@@ -4257,6 +4257,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       stage = m.stage; B = m.battle; speed = g.s.speed || 1; ended = false; quitOpen = false; logLines = []; els = {};
       waiting = null; waveWait = false; actUid = ''; gen++; clearTimeout(timer); active = true; singer = null; curRound = 1;
       if (D.BGM) D.BGM.boss = !!stage.boss;   // 首領關播首領曲
+      if (D.BGM && D.BGM.primeTeam) D.BGM.primeTeam(D.Game.s.team);   // 隊上有會放歌的角色:先把歌載好(平常不載)
       UI().go('battle');
       build(); B.drain(); sync();
       banner('第 1 波');
@@ -4587,6 +4588,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       stage = m.stage; P = m.battle; ended = false; busy = false; quitOpen = false; held = null; comboN = 0; active = true; runId++; singer = null;
       spd = D.Game.s.pzSpeed || 1;
       if (D.BGM) D.BGM.boss = !!stage.boss;   // 首領關播首領曲
+      if (D.BGM && D.BGM.primeTeam) D.BGM.primeTeam(D.Game.s.team);   // 隊上有會放歌的角色:先把歌載好(平常不載)
       UI().go('puzzle'); readyOk = false;
       build(); syncAll(); readyOk = true; banner('第 1 波');
     },
@@ -5223,9 +5225,11 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
  *   battle 戰鬥中(自動 / 轉珠)           battle.mp3  Card Table Whimsy   每次進戰鬥從頭播;換下一關/重試不會重播
  *   summon 召喚(抽卡)頁面                 summon.mp3  Pastel Glitch Reveal  每次進召喚頁從頭播
  *   boss   首領關(每 5 關,自動 / 轉珠)     boss.mp3    Music Box of Thorns   整關都播這首;每次進首領關從頭播
- *   idol   角色歌(song:true)         song_idol.mp3  Mellow Bunny  珜＆甯 開大招(轉珠:開技能)時「放歌」,像崩鐵的知更鳥:
- *          戰鬥 BGM 淡出(只暫停、不重置),歌從副歌的 drop 開始唱,**一路唱到整首歌結束**(42.95 秒 → 結尾,約 2 分 29 秒,不循環);
- *          唱完 / 戰鬥結束 / 離開畫面就淡出,戰鬥 BGM 接著原本的位置繼續(技能效果結束不會打斷歌)。音樂關著就不會放。見 sing() / endSong()。
+ *   idol   角色歌(song:true)         song_idol.mp3 + song_idol_loop.mp3  Mellow Bunny  珜＆甯 開大招(轉珠:開技能)時「放歌」,像崩鐵的知更鳥:
+ *          戰鬥 BGM 淡出(只暫停、不重置),**全場循環**:開場先從副歌的 drop 唱起,一路唱到整首結束(song_idol.mp3,42.95 秒 → 結尾,約 2 分 29 秒),
+ *          之後「其餘循環從頭開始」:接 song_idol_loop.mp3(整首從 0 秒開始,loop)一直唱,直到戰鬥結束 / 離開畫面 / 關音樂才淡出,
+ *          戰鬥 BGM 接著原本的位置繼續(技能效果結束不會打斷歌)。音樂關著就不會放。見 sing() / endSong()。
+ *          兩段都用同一個固定增益剪的,接起來音量一致;不需要跳播放位置(沒有 HTTP Range 的主機也能用)。兩個檔都是第一次進戰鬥才下載(preload 'none' + prime())。
  * 主曲離開後再回來會接著上次的位置。沒有某首音檔就改播主曲;沒有 bgm.mp3 就不會出現音樂開關。
  * 瀏覽器規定要使用者點一下才能出聲,所以第一次點擊/觸碰才會開始播。
  * 音檔放在 www/audio/;打包成單檔時 tools/bundle.js 會把 src 換成內嵌資料(沒有檔就是 null)。 */
@@ -5238,26 +5242,33 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     battle: { src: 'audio/battle.fb96f301.mp3', title: 'Card Table Whimsy', restart: true },
     summon: { src: 'audio/summon.63961355.mp3', title: 'Pastel Glitch Reveal', restart: true },
     boss: { src: 'audio/boss.6175474c.mp3', title: 'Music Box of Thorns', restart: true, fb: 'battle' },   // 首領關;沒有這個檔就用戰鬥曲
-    idol: { src: 'audio/song_idol.21ea5df9.mp3', title: 'Mellow Bunny', song: true }                       // 角色歌:不是場景,只能用 sing() 放
+    idol: { src: 'audio/song_idol.910596b3.mp3', loop_src: 'audio/song_idol_loop.3dc5ef4d.mp3', title: 'Mellow Bunny', song: true }   // 角色歌:不是場景,只能用 sing() 放;src = 開場(副歌→結尾),loop_src = 之後整首循環(從頭)
   };
-  const SONG_MAX_MS = 200000;  // 保險:整首歌約 150 秒,正常會在 ended 事件收歌;萬一 ended 沒來,200 秒後強制收
+  const SONG_MAX_MS = 1200000;  // 保險:歌會一直循環到戰鬥結束;萬一 UI 忘了收(例如整個畫面被丟著),20 分鐘後強制收
   const B = {
-    songToEnd: true,   // true = 歌一路唱到整首結束(技能效果結束不收歌);false = 效果結束就收歌(UI 會自己判斷)
-    tracks: T, has: false, cur: 'main', boss: false, singing: null,   // boss:下一場戰鬥是不是首領關(戰鬥畫面開始前設定);singing:正在放的角色歌 id(沒有 = null)
+    songToEnd: true,   // true = 歌全場循環(技能效果結束不收歌,戰鬥結束才收);false = 效果結束就收歌(UI 會自己判斷)
+    tracks: T, has: false, cur: 'main', boss: false, singing: null, songPart: 1,   // songPart:1 = 開場段(副歌→結尾),2 = 循環段(整首從頭)   // boss:下一場戰鬥是不是首領關(戰鬥畫面開始前設定);singing:正在放的角色歌 id(沒有 = null)
     get st() { const s = D.Game.s; return s.bgm || (s.bgm = { on: true, vol: 0.5 }); },
     get title() { return T.main.title; },
     get label() { return Object.keys(T).filter(k => k === 'main' || (T[k].el && T[k].ok)).map(k => T[k].title).join(' / '); },
     get el() { return T.main.el; },
-    all() { return Object.keys(T).map(k => T[k].el).filter(Boolean); },
+    all() { return Object.keys(T).flatMap(k => [T[k].el, T[k].el2]).filter(Boolean); },
+    songEl() { const t = B.singing && T[B.singing]; return t ? (B.songPart === 2 && t.el2 ? t.el2 : t.el) : null; },   // 現在正在放的那段歌
     trk(k) { const t = T[k]; return t && t.el && t.ok ? t.el : t && t.fb ? B.trk(t.fb) : T.main.el; },
     init() {
       if (!T.main.src) return;
       try {
         for (const k in T) {
           const t = T[k]; if (!t.src) continue;
-          const a = t.el = new Audio(); a.loop = !t.song; a.preload = 'auto'; a.src = t.src; a.volume = B.st.vol; t.ok = true;   // 角色歌不循環:唱完就是唱完
+          const a = t.el = new Audio(); a.loop = !t.song; a.preload = t.song ? 'none' : 'auto'; a.src = t.src; a.volume = B.st.vol; t.ok = true;   // 角色歌開場段不循環,用 prime() 在進戰鬥時才下載
           a.addEventListener('error', () => { t.ok = false; if (k === 'main') B.has = false; });
-          if (t.song) a.addEventListener('ended', () => { if (B.singing === k) B.endSong(250); });   // 整首唱完:戰鬥曲接回原位
+          if (t.song) {
+            if (t.loop_src) {   // 循環段:整首從頭,一直循環到收歌
+              const b = t.el2 = new Audio(); b.loop = true; b.preload = 'none'; b.src = t.loop_src; b.volume = B.st.vol; t.ok2 = true;
+              b.addEventListener('error', () => { t.ok2 = false; });
+            }
+            a.addEventListener('ended', () => { if (B.singing === k) B.songNext(k); });   // 開場段唱完 → 接循環段(從頭);沒有循環段就收歌
+          }
         }
         B.has = true;
         const evs = ['pointerup', 'click', 'touchend', 'keydown'], kick = () => B.play();
@@ -5276,7 +5287,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     },
     play() {
       if (!B.has || !B.st.on || document.hidden) return;
-      const a = B.singing && T[B.singing] && T[B.singing].el ? T[B.singing].el : B.trk(B.cur); if (!a) return;
+      const a = B.singing && T[B.singing] && T[B.singing].el ? B.songEl() : B.trk(B.cur); if (!a) return;
       try { const p = a.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { /* 被瀏覽器擋下就等下一次點擊 */ }
     },
     /* 切換場景:'main' / 'battle' / 'boss' / 'summon'。UI.go() 每次換畫面會呼叫 */
@@ -5298,20 +5309,38 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       if (!B.has || !t || !t.song || !t.el || !t.ok || !B.st.on || document.hidden) return false;
       const a = t.el, cur = B.trk(B.cur);
       clearTimeout(B._songT); B._songT = setTimeout(() => B.endSong(), SONG_MAX_MS);
-      if (B.singing === id && !a.paused) return true;        // 已經在唱同一首(又開了一次大招):接著唱,不重來,只是延長
-      if (B.singing && B.singing !== id) { const o = T[B.singing].el; B.fade(o, 0, 200, () => { o.pause(); o.volume = B.st.vol; }); }
-      B.singing = id;
+      if (B.singing === id) { const ac = B.songEl(); if (ac && !ac.paused) return true; }   // 已經在唱同一首(又開了一次大招):接著唱,不重來,只是延長
+      if (B.singing && B.singing !== id) B._fadeSong(B.singing, 200);
+      B.singing = id; B.songPart = 1; B.prime(id);
+      if (t.el2) { clearInterval(t.el2._f); t.el2.pause(); try { t.el2.currentTime = 0; } catch (e) { /* 還沒載入完 */ } }
       if (cur && cur !== a && !cur.paused) B.fade(cur, 0, 250, () => { cur.pause(); cur.volume = B.st.vol; });   // 只暫停,不重置位置
       clearInterval(a._f); try { a.currentTime = 0; } catch (e) { /* 還沒載入完就從頭開始 */ }
       a.volume = 0; B.play(); B.fade(a, B.st.vol, 150);
       return true;
+    },
+    /* 開場段(副歌→結尾)唱完:接循環段(整首從 0 秒開始,loop),一直唱到收歌;沒有循環段 / 載入失敗就收歌 */
+    songNext(id) {
+      const t = T[id]; if (!t || B.singing !== id) return;
+      if (!t.el2 || !t.ok2) { B.endSong(250); return; }
+      const b = t.el2; B.songPart = 2; clearInterval(b._f); try { b.currentTime = 0; } catch (e) { /* 還沒載入完就從頭開始 */ }
+      b.volume = B.st.vol; B.play();
+    },
+    /* 預先下載角色歌(preload 預設是 none,進戰鬥時才 prime,免得每個玩家一開頁就多載 4 MB);onlyIntro = 只載開場段 */
+    prime(id, onlyIntro) {
+      const t = T[id]; if (!t || !t.song) return;
+      (onlyIntro ? [t.el] : [t.el, t.el2]).forEach(a => { if (a && a.preload !== 'auto') { a.preload = 'auto'; try { if (a.load) a.load(); } catch (e) { /* 載入失敗就算了,sing() 時再試 */ } } });
+    },
+    primeTeam(ids) { (ids || []).forEach(i => { const c = D.charById[i]; if (c && c.song) B.prime(c.song, true); }); },   // 進戰鬥只先載開場段;循環段等開唱時才載(要 2 分多鐘後才用得到)
+    _fadeSong(id, ms) {
+      const t = T[id]; if (!t) return;
+      [t.el, t.el2].forEach(a => { if (a && !a.paused) B.fade(a, 0, ms, () => { a.pause(); a.volume = B.st.vol; }); });
     },
     /* 收歌:淡出;noBack = true 時不把場景曲接回來(換畫面時,場景曲由 scene() 處理) */
     endSong(ms, noBack) {
       clearTimeout(B._songT);
       const id = B.singing; if (!id) return; B.singing = null;
       const a = T[id].el, fadeMs = ms == null ? 1400 : ms;
-      if (a) B.fade(a, 0, fadeMs, () => { a.pause(); a.volume = B.st.vol; });
+      B._fadeSong(id, fadeMs);
       const back = noBack ? null : B.trk(B.cur);
       if (back && back !== a && B.st.on && B.has && !document.hidden) { clearInterval(back._f); back.volume = 0; B.play(); B.fade(back, B.st.vol, Math.max(400, fadeMs)); }
     },
