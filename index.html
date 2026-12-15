@@ -1050,7 +1050,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-15-79c8e6';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-15-5f542f';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -5175,7 +5175,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       if (UI.heroT) { clearInterval(UI.heroT); UI.heroT = null; }
       UI.cur = name;
       // 戰鬥曲:首領關 → boss;活動關卡 → ev / ev2;其他 → 自動 auto / auto2、轉珠 pz / pz2(各兩首輪流)
-      if (D.BGM) D.BGM.scene(name === 'battle' || name === 'puzzle' ? (D.BGM.boss ? 'boss' : D.BGM.ev ? D.BGM.variant('ev') : D.BGM.variant(name === 'puzzle' ? 'pz' : 'auto')) : name === 'summon' ? 'summon' : 'main');
+      if (D.BGM) D.BGM.scene(name === 'battle' || name === 'puzzle' ? (D.BGM.boss ? D.BGM.variant('boss') : D.BGM.ev ? D.BGM.variant('ev') : D.BGM.variant(name === 'puzzle' ? 'pz' : 'auto')) : name === 'summon' ? 'summon' : 'main');
       $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
       $('#nav').classList.toggle('on', name !== 'battle' && name !== 'puzzle');
       $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.to === name));
@@ -7539,7 +7539,8 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
  *   ev / ev2      🎪 活動關卡 battle_ev.mp3 / battle_ev2.mp3    Music Box Moonlight / Music Box Moonlight II(兩首輪流)
  *   battle        備援戰鬥曲  battle.mp3  Card Table Whimsy   其他戰鬥曲沒檔時才播
  *   summon 召喚(抽卡)頁面                 summon.mp3  Pastel Glitch Reveal  每次進召喚頁從頭播
- *   boss   首領關(每 5 關,自動 / 轉珠)     boss.mp3    Music Box of Thorns   整關都播這首;每次進首領關從頭播
+ *   boss / boss2 / boss3  首領關(自動 / 轉珠)  boss.mp3 / boss2.mp3 / boss3.mp3  Music Box of Thorns / Winding Card Table / Winding Card Table II
+ *          三首輪流;整關都播同一首;每次進首領關從頭播
  *   idol   角色歌(song:true)         song_idol.mp3 + song_idol_loop.mp3  Mellow Bunny  珜＆甯 開大招(轉珠:開技能)時「放歌」,像崩鐵的知更鳥:
  *          戰鬥 BGM 淡出(只暫停、不重置),**全場循環**:開場先從副歌的 drop 唱起,一路唱到整首結束(song_idol.mp3,42.95 秒 → 結尾,約 2 分 29 秒),
  *          之後「其餘循環從頭開始」:接 song_idol_loop.mp3(整首從 0 秒開始,loop)一直唱,直到戰鬥結束 / 離開畫面 / 關音樂才淡出,
@@ -7563,6 +7564,8 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     ev2: { src: 'audio/battle_ev2.0bd7823c.mp3', title: 'Music Box Moonlight II', restart: true, fb: 'ev' },
     summon: { src: 'audio/summon.63961355.mp3', title: 'Pastel Glitch Reveal', restart: true },
     boss: { src: 'audio/boss.6175474c.mp3', title: 'Music Box of Thorns', restart: true, fb: 'battle' },   // 首領關;沒有這個檔就用戰鬥曲
+    boss2: { src: 'audio/boss2.921c3a8f.mp3', title: 'Winding Card Table', restart: true, fb: 'boss' },
+    boss3: { src: 'audio/boss3.82395bf9.mp3', title: 'Winding Card Table II', restart: true, fb: 'boss' },
     idol: { src: 'audio/song_idol.910596b3.mp3', loop_src: 'audio/song_idol_loop.3dc5ef4d.mp3', title: 'Mellow Bunny', song: true }   // 角色歌:不是場景,只能用 sing() 放;src = 開場(副歌→結尾),loop_src = 之後整首循環(從頭)
   };
   const SONG_MAX_MS = 1200000;  // 保險:歌會一直循環到戰鬥結束;萬一 UI 忘了收(例如整個畫面被丟著),20 分鐘後強制收
@@ -7612,11 +7615,12 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       try { const p = a.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { /* 被瀏覽器擋下就等下一次點擊 */ }
     },
     /* 同一種戰鬥有兩首時輪流:現在已經在播這種戰鬥的曲(下一關 / 重試)就不換;從別的畫面進來就換另一首 */
-    _alt: { auto: Math.random() < 0.5 ? 0 : 1, pz: Math.random() < 0.5 ? 0 : 1, ev: Math.random() < 0.5 ? 0 : 1 },
-    variant(base) {
-      const vs = [base, base + '2'].filter(k => T[k] && T[k].src); if (vs.length < 2) return base;
+    _alt: {},
+    variant(base) {   // base / base2 / base3 有幾首就輪幾首(第一次隨機起頭)
+      const vs = [base, base + '2', base + '3'].filter(k => T[k] && T[k].src); if (vs.length < 2) return base;
       if (vs.includes(B.cur)) return B.cur;
-      B._alt[base] = 1 - (B._alt[base] | 0); return vs[B._alt[base]];
+      const i = B._alt[base] == null ? Math.floor(Math.random() * vs.length) : (B._alt[base] + 1) % vs.length;
+      B._alt[base] = i; return vs[i];
     },
     /* 切換場景:'main' / 'battle' / 'boss' / 'summon'。UI.go() 每次換畫面會呼叫 */
     scene(k) {
