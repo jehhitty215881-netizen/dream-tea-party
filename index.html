@@ -607,13 +607,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .rt-r{left:3px;bottom:3px}
 .rSR{background:linear-gradient(180deg,#fff3b0,#ffc94a 60%,#f0a020);color:#5a2400;box-shadow:0 0 6px #ffc94a99}
 .rR{background:linear-gradient(180deg,#e4f0ff,#9fc4f0);color:#1d3a5a}
-.rUR{background:linear-gradient(100deg,#ffb3e6,#fff0a0 35%,#9ff0ff 65%,#d3b0ff);background-size:200% 100%;color:#4a0f46;box-shadow:0 0 8px #ff8ad8cc,0 0 2px #fff;animation:urShine 3.2s linear infinite}
-@keyframes urShine{to{background-position:200% 0}}
-.pity{display:inline-block;margin:2px 0;padding:1px 10px;border-radius:99px;background:#ff8ad826;border:1px solid #ff8ad866;color:#ffd3f1;font-size:12px}
+.rUR{background:linear-gradient(180deg,#ff6f98,#d81b60);color:#fff;text-shadow:0 1px 2px #5a0a2acc;box-shadow:0 0 0 1px #ffd666,0 0 8px #ff4f81aa}
+.pity{display:inline-block;margin:2px 0;padding:1px 10px;border-radius:99px;background:#ff6b9422;border:1px solid #ff6b9477;color:#ffd0de;font-size:12px}
 .pity b{color:#fff;font-size:14px}
-.rt.ur .rt-art{border-color:#ff8ad8;box-shadow:0 0 0 1px #fff,0 0 16px #ff8ad8cc,0 0 26px #9ff0ff80}
-.sc.ur .sc-new{background:linear-gradient(100deg,#ffb3e6,#fff0a0 40%,#9ff0ff 70%,#d3b0ff);color:#4a0f46;box-shadow:0 4px 16px #000a,0 0 28px #ff8ad8}
-.sc.ur .sc-burst{background:repeating-conic-gradient(from 0deg,#ff8ad8 0 5deg,#ffe58a 5deg 9deg,#8fe9ff 9deg 13deg,transparent 13deg 20deg);opacity:.7}
+.cfc-star .rar{display:inline-block;font-size:15px;font-weight:900;letter-spacing:.1em;padding:3px 16px 3px 18px;border-radius:99px;text-shadow:0 1px 2px #5a0a2acc}
+.rt.ur .rt-art{border-color:#ff6b94;box-shadow:0 0 0 1px #ffd666,0 0 16px #ff4f81b0}
+.sc.ur .sc-new{background:linear-gradient(180deg,#ff6f98,#d81b60);color:#fff;text-shadow:0 2px 3px #5a0a2acc;border-color:#ffd666;box-shadow:0 4px 16px #000a,0 0 26px #ff4f81}
+.sc.ur .sc-burst{background:repeating-conic-gradient(from 0deg,#ff4f81 0 5deg,#ffd666 5deg 8deg,transparent 8deg 20deg);opacity:.65}
 .tag.rar{font-weight:900;border-color:transparent}
 .rs-grid.n1 .rt-r{font-size:12px;padding:3px 7px}
 
@@ -1928,7 +1928,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 
   /* 稀有度:SR / R。角色資料用 rar 欄位指定,沒寫就算 R(使用者從這一批之後給的立繪都是 R;之前的 14 位都是 SR)。
      機率與數值倍率在 balance.js 的 CFG.rar,這裡只放名稱與顏色 */
-  const RAR = { UR: { color: '#ff8ad8', order: 0 }, SR: { color: '#ffc94a', order: 1 }, R: { color: '#9fc4f0', order: 2 } };   // UR = 原 T0 六位(妍＆冉、珜＆甯、棉（雙人）、提塔、花（女）、花（男）),30 抽保底
+  const RAR = { UR: { color: '#ff6b94', order: 0 }, SR: { color: '#ffc94a', order: 1 }, R: { color: '#9fc4f0', order: 2 } };   // UR = 原 T0 六位(妍＆冉、珜＆甯、棉（雙人）、提塔、花（女）、花（男）),30 抽保底
   CHARS.forEach(c => { if (!RAR[c.rar]) c.rar = 'R'; });
   G.DC.RAR = RAR; G.DC.rarOf = c => (c && RAR[c.rar] ? c.rar : 'R');
 
@@ -4080,7 +4080,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       $('#s-summon').innerHTML = UI.top('召喚') + `<div class="scroll">
         <div class="cf">${D.CHARS.filter(c => hasArt(c) && D.rarOf(c) === 'UR').map((c, i) => `<div class="cfc" data-act="cfgo" data-i="${i}" data-id="${c.id}" style="--cc:${c.color};--rc:${rc(c)}">
           <div class="cfc-rays"></div><img src="${D.art[c.id].cut || D.art[c.id].src}" alt="${esc(c.name)}" draggable="false">
-          <div class="cfc-star">${D.rarOf(c)}</div><div class="cfc-name"><span>${esc(c.sub)}</span><b>${esc(c.name)}</b></div></div>`).join('')}</div>
+          <div class="cfc-star"><span class="rar r${D.rarOf(c)}">${D.rarOf(c)}</span></div><div class="cfc-name"><span>${esc(c.sub)}</span><b>${esc(c.name)}</b></div></div>`).join('')}</div>
         <div class="sub" style="text-align:center">重複角色會提升星級(最高 ${D.CFG.maxStar} ★),每顆星 +${D.CFG.starStat * 100}% 生命與攻擊<br>${rarLine()}${pityLine()}十連必定包含新角色(若尚有未獲得)・尚未獲得 ${unowned} 名</div>
         <div class="row mt2" style="justify-content:center"><button class="btn grow" data-act="poolinfo">📋 卡池一覽・機率</button></div>
         <div class="row mt2" style="justify-content:center">
