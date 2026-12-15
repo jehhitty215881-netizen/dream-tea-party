@@ -1028,6 +1028,13 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 @keyframes comboPop2{0%{opacity:0;transform:scale(1.5)}30%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes comboOut2{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-16px)}}
 @keyframes comboBeat2{to{transform:scale(1.06)}}
+
+/* ───── 禁珠:被禁的顏色變暗 + 🚫 ───── */
+.pz-board[data-ban~="o0"] .orb.o0{filter:grayscale(.75) brightness(.5)}.pz-board[data-ban~="o0"] .orb.o0::after{content:"🚫";position:absolute;right:4%;bottom:4%;font-size:calc(var(--cw,60px) * .3);line-height:1;filter:none}
+.pz-board[data-ban~="o1"] .orb.o1{filter:grayscale(.75) brightness(.5)}.pz-board[data-ban~="o1"] .orb.o1::after{content:"🚫";position:absolute;right:4%;bottom:4%;font-size:calc(var(--cw,60px) * .3);line-height:1;filter:none}
+.pz-board[data-ban~="o2"] .orb.o2{filter:grayscale(.75) brightness(.5)}.pz-board[data-ban~="o2"] .orb.o2::after{content:"🚫";position:absolute;right:4%;bottom:4%;font-size:calc(var(--cw,60px) * .3);line-height:1;filter:none}
+.pz-board[data-ban~="o3"] .orb.o3{filter:grayscale(.75) brightness(.5)}.pz-board[data-ban~="o3"] .orb.o3::after{content:"🚫";position:absolute;right:4%;bottom:4%;font-size:calc(var(--cw,60px) * .3);line-height:1;filter:none}
+.pz-board[data-ban~="o4"] .orb.o4{filter:grayscale(.75) brightness(.5)}.pz-board[data-ban~="o4"] .orb.o4::after{content:"🚫";position:absolute;right:4%;bottom:4%;font-size:calc(var(--cw,60px) * .3);line-height:1;filter:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon/apple180.6228270e.png">
@@ -1043,7 +1050,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-15-e155bf';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-15-491395';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -2673,14 +2680,15 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   }
 
   /* 找出所有「消除組」:橫/直連續 3 顆以上同色,共用珠子的線合併成一組(L、T 形算一個連擊) */
-  function findGroups(b) {
+  /* ban = 不能消除的珠子種類(禁珠:有禁珠盾的敵人還活著時,那種顏色的珠子連成線也不會消) */
+  function findGroups(b, ban) {
     const runs = [];
     for (let r = 0; r < ROWS; r++) {
       let c = 0;
       while (c < COLS) {
         const t = tyOf(b[r][c]); let j = c;
         while (j < COLS && tyOf(b[r][j]) === t) j++;
-        if (t >= 0 && j - c >= 3) { const cells = []; for (let k = c; k < j; k++) cells.push(r * COLS + k); runs.push({ t, cells }); }
+        if (t >= 0 && j - c >= 3 && !(ban && ban.has(t))) { const cells = []; for (let k = c; k < j; k++) cells.push(r * COLS + k); runs.push({ t, cells }); }
         c = j;
       }
     }
@@ -2689,7 +2697,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       while (r < ROWS) {
         const t = tyOf(b[r][c]); let j = r;
         while (j < ROWS && tyOf(b[j][c]) === t) j++;
-        if (t >= 0 && j - r >= 3) { const cells = []; for (let k = r; k < j; k++) cells.push(k * COLS + c); runs.push({ t, cells }); }
+        if (t >= 0 && j - r >= 3 && !(ban && ban.has(t))) { const cells = []; for (let k = r; k < j; k++) cells.push(k * COLS + c); runs.push({ t, cells }); }
         r = j;
       }
     }
@@ -2709,10 +2717,10 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   }
 
   /* 把整盤一直消到沒有可消為止(會修改 b 與 rng),回傳每一輪的資料 */
-  function resolve(b, rng, cfg) {
+  function resolve(b, rng, cfg, ban) {
     const rounds = []; let combos = 0, guard = 0;
     while (guard++ < 40) {
-      const groups = findGroups(b); if (!groups.length) break;
+      const groups = findGroups(b, ban); if (!groups.length) break;
       combos += groups.length;
       const clr = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
       groups.forEach(g => g.cells.forEach(([r, c]) => { clr[r][c] = true; }));
@@ -3024,7 +3032,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   /* ---------- 敵人的盾(關卡特殊玩法,參考神魔之塔) ----------
      盾沒被滿足時,「所有」打到這隻敵人的傷害都會被擋下(PCFG.shieldMul,預設 0):轉珠、燃燒珠、追擊、大招、持續傷害都一樣。
      只有「滿足條件的那一手」打得到;部分角色的大招有「解盾」,可以直接把盾拆掉。
-       forbid 禁珠   首消(第一輪消除)不能消到指定顏色 orb
+       forbid 禁珠   這隻敵人活著時,指定顏色的珠子不能消除(不擋傷害)
        num    數字盾  首消總共要消到 n 顆以上
        orb    珠子盾  累積消除 n 顆指定顏色 orb 才能破盾(left = 還差幾顆,破盾後永久解除)
        combo  連擊盾  這一手要有 n 連擊以上(第 40 關起出現)
@@ -3052,7 +3060,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   /* 盾對這一手是否「已滿足」(沒有盾、盾已破也算滿足) */
   function shieldOk(e, st) {
     const s = e && e.shield; if (!s) return true;
-    if (s.k === 'forbid') return !st.firstTypes.has(s.orb);
+    if (s.k === 'forbid') return true;   // 禁珠不擋傷害:它的效果是「那種顏色消不掉」(見 banned())
     if (s.k === 'num') return st.firstN >= s.n;
     if (s.k === 'combo') return st.combos >= s.n;
     if (s.k === 'size') return st.firstMax >= s.n;
@@ -3065,14 +3073,14 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     const nm = i => EN() ? oEn(i) + ' orbs' : ORBS[i].name + '珠', mul = Math.round(PCFG.shieldMul * 100);
     if (EN()) {
       const tail = mul > 0 ? `this enemy takes only ${mul}% damage that move` : 'this enemy takes no damage that move (orb damage, skills and damage over time are all blocked)';
-      if (s.k === 'forbid') return brief ? `No ${nm(s.orb)} in the first clear` : `Forbidden orbs: if the first clear (first round of matches) includes ${nm(s.orb)}, ${tail}.`;
+      if (s.k === 'forbid') return brief ? `${nm(s.orb)} can't be cleared` : `Forbidden orbs: while this enemy is alive, ${nm(s.orb)} can't be cleared (lines of them just stay on the board). Defeat it or break its shield to lift the ban.`;
       if (s.k === 'num') return brief ? `First clear ≥ ${s.n} orbs` : `Number shield: the first clear must remove at least ${s.n} orbs in total, otherwise ${tail}.`;
       if (s.k === 'combo') return brief ? `Need ${s.n}+ combos` : `Combo shield: the move needs ${s.n} or more combos, otherwise ${tail}.`;
       if (s.k === 'size') return brief ? `A group of ${s.n}+ in the first clear` : `Group shield: the first clear needs one connected group of at least ${s.n} orbs, otherwise ${tail}.`;
       return s.left <= 0 ? 'Orb shield broken' : (brief ? `Clear ${s.left} more ${nm(s.orb)}` : `Orb shield: clear ${s.n} ${nm(s.orb)} in total to break it (${s.left} to go). Until then this enemy takes ${mul > 0 ? mul + '% damage' : 'no damage'}.`);
     }
     const tail = mul > 0 ? `這一手對這隻敵人的傷害只剩 ${mul}%` : '這一手這隻敵人完全不受傷害(轉珠、大招、持續傷害全部擋下)';
-    if (s.k === 'forbid') return brief ? `首消不能消${nm(s.orb)}` : `禁珠:首消(第一輪消除)只要消到${nm(s.orb)},${tail}。`;
+    if (s.k === 'forbid') return brief ? `${nm(s.orb)}不能消除` : `禁珠:這隻敵人活著時,${nm(s.orb)}完全不能消除(連成一線也不會消)。打倒牠或用解盾技能就能解除。`;
     if (s.k === 'num') return brief ? `首消 ${s.n} 顆以上` : `數字盾:首消總共要消到 ${s.n} 顆以上,否則${tail}。`;
     if (s.k === 'combo') return brief ? `要 ${s.n} 連擊以上` : `連擊盾:這一手要有 ${s.n} 連擊以上,否則${tail}。`;
     if (s.k === 'size') return brief ? `首消要有一組 ${s.n} 顆以上` : `大組盾:首消要有一組連在一起的 ${s.n} 顆以上,否則${tail}。`;
@@ -3189,7 +3197,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     preview(path) {
       if (!validPath(path, this.board)) return null;
       const b = cloneBoard(this.board); applyPath(b, path);
-      const r = resolve(b, this.rng.clone(), this.cfg);
+      const r = resolve(b, this.rng.clone(), this.cfg, this.banned());
       const groups = r.rounds.flatMap(x => x.groups), y = this.yieldOf(groups, r.combos), st = moveStat(r.rounds), tg = this._tgt();
       // 盾:對目標與燃燒珠的傷害乘上盾倍率。珠子盾「還沒破但有進度」給一點預估加成,讓機器人也會去破盾
       const mul = e => (shDead(e) || shieldOk(e, st)) ? 1 : (e.shield.k === 'orb' ? this.cfg.shieldMul + (1 - this.cfg.shieldMul) * 0.6 * Math.min(1, st.cleared[e.shield.orb] / Math.max(1, e.shield.left)) : this.cfg.shieldMul);
@@ -3201,7 +3209,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     _hit(ev, e, amount, src) {
       if (!e || !e.alive || amount <= 0) return 0;
       let blk = false;
-      if (e.shield && !shDead(e)) {
+      if (e.shield && !shDead(e) && e.shield.k !== 'forbid') {   // 禁珠不擋傷害
         const okm = this._okMap, ok = okm && okm[e.idx] !== undefined ? okm[e.idx] : false;
         if (!ok) { amount *= this.cfg.shieldMul; blk = true; }
       }
@@ -3243,6 +3251,8 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       ev.push({ t: 'wave', idx: this.waveIdx, enemies: this.enemies.map(e => ({ name: e.name, color: e.color, boss: e.boss, id: e.id, maxHp: e.maxHp, hp: e.hp, cd: e.cd, cdMax: e.cdMax })), esk: this.enemies.map(e => this.nextSk(e)) });
       return 'wave';
     }
+    /* 目前不能消除的珠子種類:這一波還活著、禁珠盾沒被解掉的敵人指定的顏色 */
+    banned() { const s = new Set(); for (const e of this.enemies) if (e.alive && e.shield && e.shield.k === 'forbid') s.add(e.shield.orb); return s; }
     _snapCd() { return { t: 'tick', ecd: this.enemies.map(e => e.cd), esk: this.enemies.map(e => this.nextSk(e)), ucd: this.units.map(u => u.cd), useal: this.units.map(u => u.seal | 0), hp: this.hp }; }
 
     /* 玩家拖完一手。path = [[r,c],...] */
@@ -3251,7 +3261,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       const b = cloneBoard(this.board); applyPath(b, path);
       if (boardEq(b, this.board)) return [];
       const ev = []; this.board = b; this.stats.moves++;
-      const res = resolve(this.board, this.rng, this.cfg);
+      const res = resolve(this.board, this.rng, this.cfg, this.banned());
       res.rounds.forEach(r => ev.push(Object.assign({ t: 'round' }, r)));
       const groups = res.rounds.flatMap(x => x.groups), y = this.yieldOf(groups, res.combos);
       this.stats.combos += res.combos; this.stats.maxCombo = Math.max(this.stats.maxCombo, res.combos);
@@ -3259,7 +3269,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       // 盾:先判定這一手有沒有滿足每隻敵人的盾(珠子盾同時累計進度),再結算傷害
       const mst = moveStat(res.rounds), okMap = {};
       for (const e of this.alive) {
-        if (!e.shield || shDead(e)) continue;
+        if (!e.shield || shDead(e) || e.shield.k === 'forbid') continue;
         const ok = okMap[e.idx] = shieldOk(e, mst), sh = e.shield;
         if (sh.k === 'orb') { sh.left = Math.max(0, sh.left - mst.cleared[sh.orb]); ev.push({ t: 'shield', e: e.idx, k: sh.k, ok, left: sh.left, got: mst.cleared[sh.orb] }); }
         else ev.push({ t: 'shield', e: e.idx, k: sh.k, ok, n: mst.firstN });
@@ -4968,6 +4978,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     /* 預留欄位:活動進度 S.ev、裝備庫 S.inv、角色裝備 owned[].eq(見 events.js / equip.js;沒有內容時一律整理成空的) */
     const ev = obj(s.ev), evo = {}; let evn = 0;
     for (const k of Object.keys(ev)) { if (evn >= 50 || !/^[a-z0-9_]{1,24}$/.test(k)) continue; const e = obj(ev[k]); evo[k] = { cleared: int(e.cleared, 0, 99, 0), b: int(e.b, 0, 300, 0), all: e.all ? 1 : 0 }; evn++; }
+    if (!s.fbv2) { s.hintShd = (s.hintShd | 0) & ~1; s.fbv2 = 1; }   // 禁珠改規則(2026-12-16):讓看過舊說明的人再看一次新說明
     s.upG = s.upG ? 1 : 0;
     const fp = obj(s.fp); s.fp = { d: typeof fp.d === 'string' ? fp.d.slice(0, 10) : '', n: int(fp.n, 0, 99, 0) };
     const b = obj(s.bk); s.bk = { t: int(b.t, 0, 1e13, 0), nag: int(b.nag, 0, 1e13, 0), first: int(b.first, 0, 1e13, 0) };
@@ -6841,7 +6852,9 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     st.innerHTML = out.join('');
   }
   function syncInfo() { const i = $('#pz-info'); if (i) { const par = D.Game.par('puzzle', stage.n); i.innerHTML = `第 ${P.waveIdx + 1}/${P.waves.length} 波 ・ 第 <span class="${P.stats.moves > par ? 'over' : ''}">${P.stats.moves}</span><small class="par">/${par}★</small> 手`; } }
-  function syncAll() { syncHp(); P.enemies.forEach(e => syncEnemy(e)); syncCds(); syncStatus(); syncInfo(); }
+  /* 禁珠:被禁的顏色在棋盤上變暗、加 🚫(board 的 data-ban 列出 o0 o3 …) */
+  function syncBan() { if (!board || !P) return; const b = [...P.banned()].map(t => 'o' + t).join(' '); if (board.dataset.ban !== b) board.dataset.ban = b; }
+  function syncAll() { syncHp(); P.enemies.forEach(e => syncEnemy(e)); syncCds(); syncStatus(); syncInfo(); syncBan(); }
 
   /* ---------- 小特效 ---------- */
   function float(host, text, cls, color) {
@@ -6967,7 +6980,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     for (const e of evs) {
       if (my !== runId || !active) return;
       switch (e.t) {
-        case 'round': await doRound(e); break;
+        case 'round': await doRound(e); syncBan(); break;
         case 'combo':
           if (e.combos > 0) showCombo(e.combos, e.combos > 1 ? `全隊傷害 ×${e.mult.toFixed(2)}` : '');
           await sleep(e.combos > 0 ? 260 : 60); break;
@@ -6988,7 +7001,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
           else { float(c, '✔ 盾失效', 'heal'); await sleep(120); }
           setShield(c, en); break;
         }
-        case 'kill': { D.sfx('kill'); const c = eCard(e.e); if (c) c.classList.add('dead'); const b = c && $('.pe-cd', c); if (b) b.textContent = ''; await sleep(260); break; }
+        case 'kill': { D.sfx('kill'); setTimeout(syncBan, 0); const c = eCard(e.e); if (c) c.classList.add('dead'); const b = c && $('.pe-cd', c); if (b) b.textContent = ''; await sleep(260); break; }
         case 'heal': { D.sfx('heal'); syncHp(e.hp); float($('#pz-hp'), '+' + e.amount, 'heal'); if (D.FX) D.FX.heal($('#pz-hp')); await sleep(200); break; }
         case 'wave': {
           await sleep(250); buildEnemies(true); syncCds(null, null, e.esk); D.sfx(e.enemies.some(x => x.boss) ? 'boss' : 'wave'); banner(e.enemies.some(x => x.boss) ? '👑 首領出現!' : '第 ' + (e.idx + 1) + ' 波'); syncInfo(); shieldHint(); await sleep(700); break;
@@ -7176,6 +7189,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     pteam() { leave('team'); }
   });
 
+  BUI._P = () => P; BUI._sync = () => { if (P) syncAll(); };   // 測試 / 除錯用
   D.PuzzleUI = BUI;
 })();
 </script>
