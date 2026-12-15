@@ -996,6 +996,22 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 .gd-sec{margin:12px 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:#ffd666}
 .sheet p{line-height:1.55}
 .gd-mini h4{display:flex;align-items:center;gap:6px}
+
+/* ───── 底部導覽:召喚放中間、凸起的圓形特殊框 ───── */
+#nav{overflow:visible}
+#nav button.nav-sum{position:relative;overflow:visible}
+.nav-sum .ns-ring{position:absolute;left:50%;top:-22px;width:62px;height:62px;margin-left:-31px;border-radius:50%;
+  background:conic-gradient(from 0deg,#ff6b94,#ffd666,#8fd3ff,#b072ff,#ff6b94);animation:nsSpin 4s linear infinite;box-shadow:0 0 14px #ff6b9499,0 4px 12px #000a}
+.nav-sum .ns-ring::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#1a1228}
+.nav-sum .ns-core{position:absolute;left:50%;top:-17px;width:52px;height:52px;margin-left:-26px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#ffd6e6,#ff7fa8 45%,#b03a7a 100%);border:2px solid #fff;box-shadow:inset 0 -4px 8px #0004,inset 0 3px 6px #fff8}
+.nav-sum .ns-core i{font-size:25px!important;filter:drop-shadow(0 1px 2px #0006)!important;transform:none!important}
+.nav-sum .ns-t{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-weight:800;color:#ffd6e6}
+#nav button.nav-sum::after{display:none}
+#nav button.nav-sum.on .ns-core{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc94a 45%,#d9821f 100%);transform:scale(1.06)}
+#nav button.nav-sum.on .ns-t{color:#fff}
+.nav-sum .dot{top:-18px!important;left:calc(50% + 16px)!important}
+@keyframes nsSpin{to{transform:rotate(360deg)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon/apple180.6228270e.png">
@@ -1011,7 +1027,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-15-615fec';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-15-b6c16e';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -5097,8 +5113,11 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     init() {
       const app = $('#app');
       $('#screens').innerHTML = ['home', 'team', 'dex', 'summon', 'quest', 'battle', 'puzzle'].map(n => `<section class="screen${n === 'battle' || n === 'puzzle' ? '' : ' has-nav'}" id="s-${n}"></section>`).join('');
-      $('#nav').innerHTML = [['home', '🏠', '出戰'], ['team', '👥', '編隊'], ['dex', '📖', '圖鑑'], ['summon', '✨', '召喚'], ['quest', '📋', '任務']]
-        .map(([n, i, t]) => `<button data-act="nav" data-to="${n}"><i>${i}</i>${t}<span class="dot" hidden></span></button>`).join('');
+      // 召喚放在正中間,做成凸起的圓形按鈕(外圈旋轉光環)
+      $('#nav').innerHTML = [['home', '🏠', '出戰'], ['team', '👥', '編隊'], ['summon', '✨', '召喚'], ['dex', '📖', '圖鑑'], ['quest', '📋', '任務']]
+        .map(([n, i, t]) => n === 'summon'
+          ? `<button class="nav-sum" data-act="nav" data-to="${n}"><b class="ns-ring"></b><b class="ns-core"><i>${i}</i></b><span class="ns-t">${t}</span><span class="dot" hidden></span></button>`
+          : `<button data-act="nav" data-to="${n}"><i>${i}</i>${t}<span class="dot" hidden></span></button>`).join('');
       bindTeamPress($('#s-team'));
       app.addEventListener('click', e => {
         const t = e.target.closest('[data-act]'); if (!t) return;
