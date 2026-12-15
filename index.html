@@ -1012,6 +1012,22 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 #nav button.nav-sum.on .ns-t{color:#fff}
 .nav-sum .dot{top:-18px!important;left:calc(50% + 16px)!important}
 @keyframes nsSpin{to{transform:rotate(360deg)}}
+
+/* ───── 轉珠連擊數字變清楚(原本:漸層文字 + drop-shadow 濾鏡 + translateY(-50%) 半像素位移 + 旋轉跳動,手機上會糊) ─────
+   改成實色字 + 描邊;停下來時 transform 一律是 none(不會落在半個像素);跳動只縮放、不旋轉 */
+#pz-combo{top:calc(46% - 42px);transform:none;text-shadow:0 2px 0 #000a;-webkit-text-stroke:2px #3a1030;paint-order:stroke fill}
+#pz-combo.on{animation:comboPop2 .32s forwards}
+#pz-combo.on.out{animation:comboOut2 .4s ease-in forwards}
+#pz-combo b,#pz-combo[data-t] b{display:inline-block;background:none;-webkit-background-clip:border-box;background-clip:border-box;filter:none;color:#ffe680;
+  -webkit-text-stroke:3px #3a1030;paint-order:stroke fill;text-shadow:0 3px 0 #3a1030,0 0 12px #ff7fa899;line-height:1.05}
+#pz-combo[data-t="2"] b{color:#ffbe6a}
+#pz-combo[data-t="3"] b{color:#ff9cbc;animation:comboBeat2 .35s ease-in-out infinite alternate}
+#pz-combo[data-t="4"] b{color:#fff;-webkit-text-stroke:3px #7a1450;text-shadow:0 3px 0 #7a1450,0 0 16px #ff4f8a,0 0 26px #9b6bff;animation:comboBeat2 .28s ease-in-out infinite alternate}
+#pz-combo[data-t="3"],#pz-combo[data-t="4"]{text-shadow:0 2px 0 #000a}
+#pz-combo small{-webkit-text-stroke:0;text-shadow:0 1px 3px #000,0 0 2px #000}
+@keyframes comboPop2{0%{opacity:0;transform:scale(1.5)}30%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes comboOut2{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-16px)}}
+@keyframes comboBeat2{to{transform:scale(1.06)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon/apple180.6228270e.png">
@@ -1027,7 +1043,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-15-b6c16e';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-15-e155bf';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
