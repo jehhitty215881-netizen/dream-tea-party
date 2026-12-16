@@ -1103,7 +1103,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-33331f';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-a844f7';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -6203,7 +6203,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   D.MASCOTS = {
     auto: {
-      name: '77', color: '#6aa84f', img: 'img/mascot/bobo.62f54fca.webp', face: 'img/mascot/bobo_face.f34d0810.webp',
+      name: '77', color: '#6aa84f', box: [112, 148], img: 'img/mascot/bobo.751b1f5f.webp', face: 'img/mascot/bobo_face.f34d0810.webp',
       tips: [
         '我是77~⚔ 自動:角色會自己輪流出手,你只要看就好。',
         '角色怒氣滿了,輪到他時就能放大招喔!',
@@ -6251,7 +6251,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     homeHTML(m) {
       const M = D.MASCOTS[m]; if (!M) return '';
       const i = tipI[m] | 0;
-      return `<div class="masc" data-act="masctip" data-m="${m}"><i class="masc-img" style="background-image:url('${M.img}')"></i>
+      return `<div class="masc" data-act="masctip" data-m="${m}"><i class="masc-img" style="background-image:url('${M.img}')${M.box ? `;width:${M.box[0]}px;height:${M.box[1]}px` : ''}"></i>
         <div class="masc-bub"><b style="color:${M.color}">${esc(M.name)}</b><span>${esc(M.tips[i % M.tips.length])}</span><small>${i % M.tips.length + 1}/${M.tips.length} ・ ${D.L('點我換一句', 'tap for more')}</small></div></div>`;
     },
     /* 教學卡片上的頭像 */
