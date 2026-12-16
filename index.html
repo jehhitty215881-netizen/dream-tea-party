@@ -1103,7 +1103,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-fd00d9';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-6c141e';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -2335,9 +2335,9 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
         ]
       }
     },
-    /* ───────── 棠(R・主C + 控場,暗系;墨水書本:輸出時用墨水限制敵人) 2026-12-16 使用者提供:黑衣書本男孩、黑白樹林、墨水滴落 ───────── */
+    /* ───────── 棠(SR・主C + 控場,暗系;墨水書本:輸出時用墨水限制敵人) 2026-12-16 使用者提供:黑衣書本男孩、黑白樹林、墨水滴落 ───────── */
     {
-      id: 'tang', rar: 'R', name: '棠', sub: '墨之書・黑白樹林', role: '主C', tag: '暗系輸出/墨水控場', elem: '暗・墨', color: '#4a4458',
+      id: 'tang', rar: 'SR', name: '棠', sub: '墨之書・黑白樹林', role: '主C', tag: '暗系輸出/墨水控場', elem: '暗・墨', color: '#4a4458',
       face: [50, 28], base: { hp: 1000, atk: 156, def: 42, spd: 108 },
       passive: { name: '墨染', desc: '對處於沉默、定身或減速的敵人,所有攻擊傷害 +25%。', exploit: { any: ['silence', 'stop', 'slow'], mult: 1.25 } },
       basic: {
@@ -2555,16 +2555,16 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
      讓每個人至少在一種模式有上場機會。本來就強的角色只標示專長,不加成(atk/hp 省略 = 1)。
      m:'auto' 自動 / 'puzzle' 轉珠 / 'chain' 連線 / 'tap' 點消。數值由 tools/balance_random.js 四模式出場率調出來(README §77) */
   const SPEC = {
-    tang: { m: 'auto', atk: 2.4, hp: 1.6 },   // 棠(R,2026-12-16 新增):控場在自動戰鬥最有用
+    tang: { m: 'auto', atk: 2.1, hp: 1.45 },   // 棠(SR,2026-12-16 新增):控場在自動戰鬥最有用
     rosegoth: { m: 'auto', atk: 2.7, hp: 1.7 }, crimson: { m: 'auto', atk: 2.5, hp: 1.6 }, mermaid: { m: 'auto', atk: 1.4, hp: 1.2 }, tatiduo: { m: 'auto', atk: 1.8, hp: 1.4 },
     mushroom: { m: 'puzzle', atk: 1.45, hp: 1.2 }, heartgoth: { m: 'puzzle', atk: 1.6, hp: 1.3 }, magician: { m: 'puzzle', atk: 1.3, hp: 1.15 },
     bouquet: { m: 'chain', atk: 1.9, hp: 1.4 }, dreameater: { m: 'chain', atk: 1.8, hp: 1.4 }, nightwing: { m: 'chain', atk: 1.6, hp: 1.3 }, butterfly: { m: 'tap', atk: 2.3, hp: 1.8 },
-    imp: { m: 'chain', atk: 1.6, hp: 1.3 }, clockgoth: { m: 'chain', atk: 1.9, hp: 1.4 },
+    imp: { m: 'chain', atk: 1.6, hp: 1.3 }, clockgoth: { m: 'chain', atk: 2.0, hp: 1.45 },
     // 只標示專長(本來就在這個模式最強)
     yanran: { m: 'auto' }, bluerose: { m: 'auto' }, alice: { m: 'auto' }, tita: { m: 'auto' }, moon: { m: 'auto' }, idolduo: { m: 'auto' },
-    qiqi: { m: 'puzzle' }, xingyu: { m: 'puzzle' }, blackcat: { m: 'puzzle', atk: 1.3, hp: 1.15 }, witch: { m: 'puzzle', atk: 1.4, hp: 1.2 },
+    qiqi: { m: 'puzzle' }, xingyu: { m: 'puzzle', atk: 1.15, hp: 1.1 }, blackcat: { m: 'puzzle', atk: 1.3, hp: 1.15 }, witch: { m: 'puzzle', atk: 1.4, hp: 1.2 },
     lovesick: { m: 'chain', atk: 1.3, hp: 1.15 },
-    glassbox: { m: 'tap' }, petalboy: { m: 'tap' }, steam: { m: 'tap' }, candy: { m: 'tap' }, bookstore: { m: 'tap' }, bluebox: { m: 'auto', atk: 1.4, hp: 1.25 }, violetring: { m: 'tap' }
+    glassbox: { m: 'tap' }, petalboy: { m: 'tap' }, steam: { m: 'tap' }, candy: { m: 'tap' }, bookstore: { m: 'tap' }, bluebox: { m: 'auto', atk: 1.5, hp: 1.3 }, violetring: { m: 'tap' }
   };
   const specMul = (id, mode) => { const x = SPEC[id]; return x && x.m === mode ? { atk: x.atk || 1, hp: x.hp || 1 } : null; };
   function unitSpec(c, lv, star, skLv, bt, eq) {
@@ -2707,7 +2707,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     xingyu: 0,                                               // SR(使用者指定)
     bluebox: 1,                                              // 塔塔醬(SR,藍白箱子;藍珠)
     tatiduo: 4,                                              // 提塔＆塔提子(SR,紅黑藍雙人;暗珠)
-    tang: 4,                                                 // 棠(R,墨之書;暗珠)
+    tang: 4,                                                 // 棠(SR,墨之書;暗珠)
     glassbox: 3,                                             // SR(軟軟,使用者指定;紫珠)
     rosegoth: 0, bouquet: 1,                                 // R(塔提子玫瑰/提塔花束)
     imp: 4, crimson: 2, lovesick: 3,                         // QQ惡魔(R)/軟軟(R,銀髮紅裙;和 glassbox 同名)/塔巴思科(SR)
@@ -6823,11 +6823,11 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   const esc = UI.esc, ACT = UI.ACT, Gm = () => D.Game;
   const TIER_DATE = '2026-12-16';
   const RATE = {
-    auto: { idolduo: 2.17, yanran: 2.02, alice: 1.91, bluerose: 1.83, mermaid: 1.50, moon: 1.47, tita: 1.35, rosegoth: 1.29, tang: 1.26, crimson: 1.23, tatiduo: 1.20, bluebox: 1.20, qiqi: 1.18, glassbox: 1.04, witch: 0.95, violetring: 0.90, petalboy: 0.86, xingyu: 0.84, mushroom: 0.79, steam: 0.79, candy: 0.72, blackcat: 0.70, butterfly: 0.67, imp: 0.66, heartgoth: 0.61, clockgoth: 0.58, magician: 0.56, lovesick: 0.52, nightwing: 0.50, bouquet: 0.50, bookstore: 0.41, dreameater: 0.39 },
-    puzzle: { qiqi: 1.72, mushroom: 1.56, witch: 1.55, idolduo: 1.55, magician: 1.54, heartgoth: 1.38, steam: 1.37, blackcat: 1.36, candy: 1.30, alice: 1.27, xingyu: 1.25, glassbox: 1.22, petalboy: 1.15, moon: 1.09, bluerose: 1.06, tatiduo: 0.95, mermaid: 0.87, lovesick: 0.86, violetring: 0.85, bluebox: 0.84, imp: 0.81, tita: 0.79, butterfly: 0.72, yanran: 0.68, nightwing: 0.64, tang: 0.63, crimson: 0.60, bouquet: 0.60, dreameater: 0.59, clockgoth: 0.56, rosegoth: 0.55, bookstore: 0.48 }
+    auto: { idolduo: 2.18, yanran: 2.02, alice: 1.88, bluerose: 1.84, moon: 1.51, mermaid: 1.43, bluebox: 1.35, tita: 1.34, rosegoth: 1.29, tang: 1.24, crimson: 1.22, tatiduo: 1.20, qiqi: 1.20, glassbox: 1.03, witch: 0.92, violetring: 0.90, xingyu: 0.87, petalboy: 0.84, steam: 0.80, mushroom: 0.78, blackcat: 0.72, candy: 0.70, imp: 0.66, butterfly: 0.65, heartgoth: 0.60, clockgoth: 0.59, magician: 0.56, bouquet: 0.53, lovesick: 0.51, nightwing: 0.50, bookstore: 0.42, dreameater: 0.35 },
+    puzzle: { qiqi: 1.70, idolduo: 1.62, mushroom: 1.53, witch: 1.52, magician: 1.47, xingyu: 1.38, steam: 1.37, heartgoth: 1.34, candy: 1.33, blackcat: 1.32, glassbox: 1.19, moon: 1.18, alice: 1.18, petalboy: 1.14, bluerose: 1.10, tatiduo: 0.91, mermaid: 0.87, violetring: 0.85, lovesick: 0.84, bluebox: 0.83, tang: 0.80, imp: 0.79, tita: 0.79, butterfly: 0.72, nightwing: 0.66, yanran: 0.65, dreameater: 0.63, crimson: 0.59, bouquet: 0.58, clockgoth: 0.54, rosegoth: 0.53, bookstore: 0.47 }
   };
-  RATE.chain = { idolduo: 1.90, qiqi: 1.68, imp: 1.48, bouquet: 1.45, dreameater: 1.44, lovesick: 1.44, nightwing: 1.39, alice: 1.33, magician: 1.26, clockgoth: 1.20, yanran: 1.19, tita: 1.16, tatiduo: 1.12, steam: 1.02, xingyu: 0.90, heartgoth: 0.87, blackcat: 0.83, crimson: 0.82, violetring: 0.78, candy: 0.76, mushroom: 0.75, moon: 0.74, bluebox: 0.71, tang: 0.70, glassbox: 0.69, bookstore: 0.68, petalboy: 0.66, rosegoth: 0.63, witch: 0.60, butterfly: 0.57, mermaid: 0.52, bluerose: 0.47 };
-  RATE.tap = { steam: 1.67, idolduo: 1.51, candy: 1.46, butterfly: 1.45, violetring: 1.44, glassbox: 1.41, bookstore: 1.40, petalboy: 1.40, witch: 1.15, mushroom: 1.04, tang: 1.03, imp: 1.00, qiqi: 0.99, nightwing: 0.96, bluebox: 0.96, blackcat: 0.90, rosegoth: 0.87, lovesick: 0.87, magician: 0.86, moon: 0.85, crimson: 0.84, tatiduo: 0.84, xingyu: 0.84, tita: 0.82, heartgoth: 0.81, dreameater: 0.80, alice: 0.76, bluerose: 0.73, clockgoth: 0.69, yanran: 0.65, mermaid: 0.64, bouquet: 0.63 };
+  RATE.chain = { idolduo: 1.92, qiqi: 1.70, bouquet: 1.47, imp: 1.46, lovesick: 1.43, dreameater: 1.42, nightwing: 1.34, alice: 1.28, clockgoth: 1.26, magician: 1.25, yanran: 1.20, tita: 1.19, tatiduo: 1.09, steam: 1.02, xingyu: 0.89, heartgoth: 0.85, crimson: 0.82, tang: 0.80, blackcat: 0.80, violetring: 0.78, mushroom: 0.75, moon: 0.74, bluebox: 0.72, candy: 0.71, bookstore: 0.69, glassbox: 0.69, petalboy: 0.67, rosegoth: 0.65, witch: 0.58, butterfly: 0.55, mermaid: 0.52, bluerose: 0.46 };
+  RATE.tap = { steam: 1.65, idolduo: 1.48, candy: 1.47, violetring: 1.45, butterfly: 1.44, glassbox: 1.42, petalboy: 1.40, bookstore: 1.39, witch: 1.17, tang: 1.06, mushroom: 1.03, imp: 1.01, qiqi: 0.98, bluebox: 0.95, nightwing: 0.94, blackcat: 0.93, rosegoth: 0.90, crimson: 0.86, magician: 0.86, lovesick: 0.84, xingyu: 0.83, moon: 0.83, tita: 0.83, tatiduo: 0.81, heartgoth: 0.81, dreameater: 0.80, alice: 0.79, bluerose: 0.73, clockgoth: 0.66, mermaid: 0.65, yanran: 0.65, bouquet: 0.62 };
   const MODES = [['auto', '⚔', '自動'], ['puzzle', '🔮', '轉珠'], ['chain', '🔗', '連線'], ['tap', '👆', '點消']];
   /* 推薦隊伍:tools/rec_teams.js 窮舉各模式分級前 12 名的 4 人組合(轉珠類連隊長一起窮舉),打較難的關卡比分數。
      第一位 = 隊長(轉珠 / 連線 / 點消才有隊長技能)。k:'best' 全角色前兩名、'noUR' 不含 UR 第一名 */
