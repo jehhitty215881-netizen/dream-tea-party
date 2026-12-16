@@ -1103,7 +1103,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-a844f7';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-235c3a';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -8410,7 +8410,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
  *   pz / pz2      轉珠戰鬥   battle_pz.mp3 / battle_pz2.mp3      Ticking Clock / Ticking Clock II
  *          (2026-12-16 使用者提供,都做成小節邊界交叉淡化的無縫循環)每次從別的畫面進戰鬥時兩首輪流(variant()),
  *          每次從頭播;換下一關 / 重試不換曲也不重播
- *   ev / ev2      🎪 活動關卡 battle_ev.mp3 / battle_ev2.mp3    Music Box Moonlight / Music Box Moonlight II(兩首輪流)
+ *   ev / ev2 / ev3 🎪 活動關卡 battle_ev.mp3 / battle_ev2.mp3 / battle_ev3.mp3  Gothic Sparkles I / II / III(三首輪流;2026-12-17 使用者用螢幕錄影提供,取代 Music Box Moonlight)
  *   battle        備援戰鬥曲  battle.mp3  Card Table Whimsy   其他戰鬥曲沒檔時才播
  *   summon 召喚(抽卡)頁面                 summon.mp3  Pastel Glitch Reveal  每次進召喚頁從頭播
  *   ch / ch2      🔗 連線      battle_ch.mp3 / battle_ch2.mp3  Waltz of the Moonlit Hall / II(兩首輪流)
@@ -8438,8 +8438,9 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     auto2: { src: 'audio/battle_auto2.8ffd6577.mp3', title: 'Gothic Elegance II', restart: true, fb: 'auto' },
     pz: { src: 'audio/battle_pz.eca0b5bc.mp3', title: 'Ticking Clock', restart: true, fb: 'battle' },
     pz2: { src: 'audio/battle_pz2.f7583ef7.mp3', title: 'Ticking Clock II', restart: true, fb: 'pz' },
-    ev: { src: 'audio/battle_ev.f650d80a.mp3', title: 'Music Box Moonlight', restart: true, fb: 'battle' },
-    ev2: { src: 'audio/battle_ev2.0bd7823c.mp3', title: 'Music Box Moonlight II', restart: true, fb: 'ev' },
+    ev: { src: 'audio/battle_ev.1d2274af.mp3', title: 'Gothic Sparkles', restart: true, fb: 'battle' },
+    ev2: { src: 'audio/battle_ev2.2fa438e6.mp3', title: 'Gothic Sparkles II', restart: true, fb: 'ev' },
+    ev3: { src: 'audio/battle_ev3.aea76e71.mp3', title: 'Gothic Sparkles III', restart: true, fb: 'ev' },
     summon: { src: 'audio/summon.63961355.mp3', title: 'Pastel Glitch Reveal', restart: true },
     boss: { src: 'audio/boss.6175474c.mp3', title: 'Music Box of Thorns', restart: true, fb: 'battle' },   // 首領關;沒有這個檔就用戰鬥曲
     boss2: { src: 'audio/boss2.921c3a8f.mp3', title: 'Winding Card Table', restart: true, fb: 'boss' },
