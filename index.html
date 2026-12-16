@@ -1076,7 +1076,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-d76ec0';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-a1354f';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -5414,13 +5414,14 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     },
     go(name, noPush) {
       if (UI.heroT) { clearInterval(UI.heroT); UI.heroT = null; }
+      UI._fresh = UI.cur !== name;   // 從別的畫面切過來:回到最上面;同一個畫面重畫:保留捲動位置
       UI.cur = name;
       // 戰鬥曲:首領關 → boss;活動關卡 → ev / ev2;其他 → 自動 auto / auto2、轉珠 pz / pz2(各兩首輪流)
       if (D.BGM) D.BGM.scene(name === 'battle' || name === 'puzzle' ? (D.BGM.boss ? D.BGM.variant('boss') : D.BGM.ev ? D.BGM.variant('ev') : D.BGM.tower ? D.BGM.variant('tower') : D.BGM.variant(name === 'puzzle' ? ({ chain: 'ch', tap: 'tp' }[D.BGM.style] || 'pz') : 'auto')) : name === 'summon' ? 'summon' : 'main');
       $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
       $('#nav').classList.toggle('on', name !== 'battle' && name !== 'puzzle');
       $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.to === name));
-      if (RENDER[name]) RENDER[name]();
+      try { if (RENDER[name]) RENDER[name](); } finally { UI._fresh = false; }
       if (UI.updateBadges) UI.updateBadges();
       if (!noPush && name !== 'home') UI.pushH(name);
     },
@@ -5578,7 +5579,20 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 
   /* ---------- 首頁 ---------- */
   const recLv = n => D.recLv(n);
-  const RENDER = {
+  /* 重畫畫面時保留捲動位置(2026-12-16:點按鈕後會跳回最上面,要一直往下滑)。
+     從別的畫面切進來(UI._fresh)才回到最上面;同一個畫面重畫(換模式、換關卡、領獎、升級…)都留在原位 */
+  const keepScroll = (k, f) => function () {
+    const scr = document.getElementById('s-' + k), keep = !!scr && !UI._fresh;
+    const tops = keep ? [...scr.querySelectorAll('.scroll')].map(e => e.scrollTop) : [];
+    const r = f.apply(this, arguments);
+    if (keep && tops.some(Boolean)) {
+      const put = () => [...scr.querySelectorAll('.scroll')].forEach((e, i) => { if (tops[i] && Math.abs(e.scrollTop - tops[i]) > 1) e.scrollTop = tops[i]; });
+      put(); requestAnimationFrame(put);   // 圖片 / 非同步內容撐開後再補一次
+    }
+    return r;
+  };
+  const RENDER = new Proxy({}, { get: (t, k) => typeof t[k] === 'function' ? keepScroll(k, t[k]) : t[k] });
+  Object.assign(RENDER, {
     home() {
       if (UI.heroT) { clearInterval(UI.heroT); UI.heroT = null; } // 換關卡會重畫首頁:舊的輪播計時器一定要先清掉,否則兩個計時器會互相搶名字
       const g = Gm(), s = g.s, pg = g.prog(), n = pg.sel, max = g.maxStage();
@@ -5697,7 +5711,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
         <div class="sub" style="text-align:center;margin-top:10px">通關可獲得 💎</div></div>`;
       setupCarousel();
     }
-  };
+  });
 
   /* 召喚頁:五星角色跑馬燈(自動輪播、可左右滑、點中間那張看展示) */
   function setupCarousel() {
