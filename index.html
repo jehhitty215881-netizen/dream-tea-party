@@ -1103,7 +1103,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-d99817';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-9b1434';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -5160,9 +5160,11 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 })();
 </script>
 <script>/* 🗼 無盡挑戰塔:打完 300 關之後(其實通關第 100 關就開放)的長期目標。
- * 第 f 層 = 主線第 100 + f 關的敵人(300 關以後關卡產生器會繼續變強,沒有上限)。兩種模式共用樓層,用首頁目前選的模式打。
+ * 第 f 層 = 主線第 100 + f 關的敵人(300 關以後關卡產生器會繼續變強,沒有上限)。
+ * 2026-12-17:四種模式(轉珠 / 自動 / 連線 / 點消)各自一座塔、各自的樓層與首通獎勵(使用者:「塔的層數是分開的」),用首頁目前選的模式打。
  * 每一層只有「第一次爬上去」給獎勵:🪙(1000 + 40f);每 5 層 💎50;每 10 層 💎100 + 🍃2 + SR 裝備;每 50 層改給 UR 裝備。
- * 重打已經過的樓層不給獎勵(樓層只會往上)。存檔:S.tower = { floor: 已通過的最高層, best: { puzzle, auto } 各模式最高 }。
+ * 重打已經過的樓層不給獎勵(樓層只會往上)。存檔:S.tower = { fl: { puzzle, auto, chain, tap } 各模式已通過的最高層 }
+ *(舊存檔是共用的 floor + 各模式 best:轉珠 / 自動改用各自的 best 當樓層,見 hub.js hubNorm)。
  * 實作上掛在活動關卡的流程上:stage.ev = { id: 'tower', i: 樓層, n: Infinity, tw: 1 },events.js 的 enter / settle 會轉來這裡。 */
 (function () {
   'use strict';
@@ -5171,9 +5173,10 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   const UNLOCK = 100, BASE = 100;
   const T = D.Tower = {
     UNLOCK, BASE,
-    rec() { const s = G().s; if (!s.tower) s.tower = { floor: 0, best: { puzzle: 0, auto: 0 } }; return s.tower; },
+    rec() { const s = G().s; if (!s.tower || !s.tower.fl) s.tower = { fl: {} }; return s.tower; },
+    modeOf: m => ((D.MODES || ['puzzle', 'auto']).includes(m) ? m : 'puzzle'),
     open() { const s = G().s; return Math.max(...(D.MODES || ['puzzle', 'auto']).map(m => (s.prog[m] && s.prog[m].cleared) | 0)) >= UNLOCK; },   // 任一模式(含連線 / 點消)打到第 100 關
-    floor() { return T.rec().floor | 0; },
+    floor(m) { return T.rec().fl[T.modeOf(m || G().s.mode)] | 0; },
     stageN: f => BASE + f,
     reward(f) {
       const r = { gold: 1000 + 40 * f, gems: 0, leaf: 0, item: null };
@@ -5186,20 +5189,18 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       const n = T.stageN(f), st = mode !== 'auto' ? D.PZ.makePuzzleStage(n) : D.makeStage(n);
       return Object.assign({}, st, { name: `挑戰塔 第 ${f} 層` });
     },
-    can(f) { if (!T.open()) return 'locked'; if (!(f >= 1) || f > T.floor() + 1) return 'locked'; return 'ok'; },
+    can(f, m) { if (!T.open()) return 'locked'; if (!(f >= 1) || f > T.floor(m) + 1) return 'locked'; return 'ok'; },
     enter(f, mode) {
-      const c = T.can(f); if (c !== 'ok') return { ok: false, err: c };
-      mode = mode || G().s.mode; const ev = { id: 'tower', i: f, n: Infinity, tw: 1 };
+      mode = mode || G().s.mode; const c = T.can(f, mode); if (c !== 'ok') return { ok: false, err: c }; const ev = { id: 'tower', i: f, n: Infinity, tw: 1 };
       if (mode !== 'auto') D.PuzzleUI.start(T.stageN(f), ev); else D.BattleUI.start(T.stageN(f), ev);
       return { ok: true };
     },
     settle(stage, win, mode, rng) {
       const f = stage.ev.i, out = { first: false, gold: 0, gems: 0, leaf: 0, items: [], all: false, tw: 1, f };
       if (!win) return out;
-      const p = T.rec(), g = G();
-      { const k = (D.MODES || []).includes(mode) ? mode : mode === 'auto' ? 'auto' : 'puzzle'; p.best[k] = Math.max(p.best[k] | 0, f); }   // 四種模式各自記最高層
-      if (f === p.floor + 1) {
-        p.floor = f; out.first = true; const r = T.reward(f);
+      const p = T.rec(), g = G(), k = T.modeOf(mode || g.s.mode);
+      if (f === (p.fl[k] | 0) + 1) {
+        p.fl[k] = f; out.first = true; const r = T.reward(f);
         out.gold = r.gold; out.gems = r.gems; out.leaf = r.leaf;
         if (r.item && D.Equip) { const id = D.Equip.drop(r.item, rng || Math.random); if (id) { D.Equip.give(id); out.items.push(id); } }
         g.s.gold += out.gold; g.s.gems += out.gems; g.s.leaf = (g.s.leaf | 0) + out.leaf;
@@ -5408,7 +5409,9 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     s.upG = s.upG ? 1 : 0;
     const fp = obj(s.fp); s.fp = { d: typeof fp.d === 'string' ? fp.d.slice(0, 10) : '', n: int(fp.n, 0, 99, 0) };
     const b = obj(s.bk); s.bk = { t: int(b.t, 0, 1e13, 0), nag: int(b.nag, 0, 1e13, 0), first: int(b.first, 0, 1e13, 0) };
-    { const t = obj(s.tower), b = obj(t.best); s.tower = { floor: int(t.floor, 0, 100000, 0), best: { puzzle: int(b.puzzle, 0, 100000, 0), auto: int(b.auto, 0, 100000, 0) } }; }
+    { const t = obj(s.tower), fl = obj(t.fl), b = obj(t.best), out = {};   // 挑戰塔:四種模式各自的樓層(舊存檔:轉珠 / 自動用各自的最高紀錄)
+      for (const m of (D.MODES || ['puzzle', 'auto', 'chain', 'tap'])) out[m] = int(t.fl ? fl[m] : b[m], 0, 100000, 0);
+      s.tower = { fl: out }; }
     s.ev = evo; s.inv = D.Equip ? D.Equip.cleanInv(s.inv) : {};
     { const lv = obj(s.eqLv), o = {}; if (D.Equip) for (const id of Object.keys(lv)) if (Object.prototype.hasOwnProperty.call(D.Equip.ITEMS, id)) { const v = int(lv[id], 0, D.Equip.ENH.max, 0); if (v) o[id] = v; } s.eqLv = o; }
     for (const o of Object.values(s.owned)) { o.bt = int(o.bt, 0, CFG.btMax, 0); o.lv = Math.min(o.lv | 0 || 1, D.lvCap(o.bt)); const eq = D.Equip ? D.Equip.cleanEq(o.eq) : {}; if (Object.keys(eq).length) o.eq = eq; else delete o.eq; }
@@ -6612,19 +6615,19 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   };
   /* 🗼 挑戰塔 */
   UI.towerHTML = () => {
-    const TW = D.Tower, g = Gm(), p = TW.rec(), f = p.floor + 1, mode = g.s.mode;
+    const TW = D.Tower, g = Gm(), mode = TW.modeOf(g.s.mode), cur = TW.floor(mode), f = cur + 1;
     let h = `<h3 style="margin:0 0 4px;letter-spacing:.15em">🗼 無盡挑戰塔</h3>`;
     if (!TW.open()) return h + `<div class="ev-empty"><div class="ev-big">🗼</div><b>${D.L(`通關第 ${TW.UNLOCK} 關開放`, `Unlocks after clearing stage ${TW.UNLOCK}`)}</b><small>${D.L('任一種模式打到第 100 關就能挑戰。塔沒有頂,越上面越強。', 'Clear stage 100 in any mode. The tower has no top, and it keeps getting harder.')}</small></div>`;
     const nx = [5, 10, 50].map(k => Math.ceil(f / k) * k).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3);
     const rw = r => [`🪙${r.gold}`, r.gems ? `💎${r.gems}` : '', r.leaf ? `🍃${r.leaf}` : '', r.item ? (r.item.UR ? D.L('UR 裝備', 'UR gear') : D.L('SR 裝備', 'SR gear')) : ''].filter(Boolean).join(' ');
-    h += `<div class="tw-top"><div class="tw-f"><small>${D.L('目前', 'Cleared')}</small><b>${p.floor}</b><small>${D.L('層', 'floors')}</small></div>
-      <div class="sub">${D.L(`最高:轉珠 ${p.best.puzzle | 0}・自動 ${p.best.auto | 0}・連線 ${p.best.chain | 0}・點消 ${p.best.tap | 0} 層<br>第 ${f} 層 ≈ 主線第 ${TW.stageN(f)} 關${f % 10 === 0 ? '(首領層)' : ''}`, `Best: Puzzle ${p.best.puzzle | 0} · Auto ${p.best.auto | 0} · Chain ${p.best.chain | 0} · Tap ${p.best.tap | 0}<br>Floor ${f} ≈ main stage ${TW.stageN(f)}${f % 10 === 0 ? ' (boss floor)' : ''}`)}</div></div>
+    h += `<div class="tw-top"><div class="tw-f"><small>${D.L('目前', 'Cleared')}</small><b>${cur}</b><small>${D.L('層', 'floors')}</small></div>
+      <div class="sub">${D.L(`四種模式各自一座塔・轉珠 ${TW.floor('puzzle')}・自動 ${TW.floor('auto')}・連線 ${TW.floor('chain')}・點消 ${TW.floor('tap')} 層<br>第 ${f} 層 ≈ 主線第 ${TW.stageN(f)} 關${f % 10 === 0 ? '(首領層)' : ''}`, `Each mode has its own tower · Puzzle ${TW.floor('puzzle')} · Auto ${TW.floor('auto')} · Chain ${TW.floor('chain')} · Tap ${TW.floor('tap')}<br>Floor ${f} ≈ main stage ${TW.stageN(f)}${f % 10 === 0 ? ' (boss floor)' : ''}`)}</div></div>
       <div class="seg seg4 ev-mode">${[['puzzle', '🔮', '轉珠'], ['auto', '⚔', '自動'], ['chain', '🔗', '連線'], ['tap', '👆', '點消']].map(([m, ic, nm]) => `<button class="${mode === m ? 'on' : ''}" data-act="twmode" data-m="${m}">${ic} ${nm}</button>`).join('')}</div>
       <div class="evs next"><span class="evn">${f}</span><div class="ev-m"><b>${D.L(`第 ${f} 層`, `Floor ${f}`)}</b><small>${D.L('首次通過:', 'First clear: ')}${rw(TW.reward(f))}</small></div><button class="btn gold sm" data-act="twgo" data-f="${f}">挑戰</button></div>
       <div class="ev-sec">${D.L('接下來的大獎', 'Upcoming milestones')}</div>
       ${nx.filter(v => v !== f).map(v => `<div class="evs lock"><span class="evn">${v % 10 === 0 ? '👑' : ''}${v}</span><div class="ev-m"><b>${D.L(`第 ${v} 層`, `Floor ${v}`)}</b><small>${rw(TW.reward(v))}</small></div></div>`).join('')}
-      <p class="sub" style="margin-top:8px">${D.L('四種模式共用樓層,每層只有第一次通過給獎勵。每 5 層 💎50;每 10 層 💎100 🍃2 + SR 裝備;每 50 層換成 UR 裝備。', 'All four modes share floors; only the first clear of each floor gives rewards. Every 5 floors 💎50; every 10 floors 💎100 🍃2 + SR gear; every 50 floors UR gear instead.')}</p>
-      ${p.floor ? `<div class="row" style="justify-content:center"><button class="btn sm" data-act="twgo" data-f="${p.floor}">${D.L(`重打第 ${p.floor} 層(練習,沒有獎勵)`, `Replay floor ${p.floor} (practice, no rewards)`)}</button></div>` : ''}`;
+      <p class="sub" style="margin-top:8px">${D.L('每種模式的樓層分開算,每層只有第一次通過給獎勵。每 5 層 💎50;每 10 層 💎100 🍃2 + SR 裝備;每 50 層換成 UR 裝備。', 'Each mode has its own floors; only the first clear of each floor gives rewards. Every 5 floors 💎50; every 10 floors 💎100 🍃2 + SR gear; every 50 floors UR gear instead.')}</p>
+      ${cur ? `<div class="row" style="justify-content:center"><button class="btn sm" data-act="twgo" data-f="${cur}">${D.L(`重打第 ${cur} 層(練習,沒有獎勵)`, `Replay floor ${cur} (practice, no rewards)`)}</button></div>` : ''}`;
     return h;
   };
 
