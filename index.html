@@ -1076,7 +1076,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-579589';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-d76ec0';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -5416,7 +5416,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       if (UI.heroT) { clearInterval(UI.heroT); UI.heroT = null; }
       UI.cur = name;
       // 戰鬥曲:首領關 → boss;活動關卡 → ev / ev2;其他 → 自動 auto / auto2、轉珠 pz / pz2(各兩首輪流)
-      if (D.BGM) D.BGM.scene(name === 'battle' || name === 'puzzle' ? (D.BGM.boss ? D.BGM.variant('boss') : D.BGM.ev ? D.BGM.variant('ev') : D.BGM.variant(name === 'puzzle' ? 'pz' : 'auto')) : name === 'summon' ? 'summon' : 'main');
+      if (D.BGM) D.BGM.scene(name === 'battle' || name === 'puzzle' ? (D.BGM.boss ? D.BGM.variant('boss') : D.BGM.ev ? D.BGM.variant('ev') : D.BGM.tower ? D.BGM.variant('tower') : D.BGM.variant(name === 'puzzle' ? ({ chain: 'ch', tap: 'tp' }[D.BGM.style] || 'pz') : 'auto')) : name === 'summon' ? 'summon' : 'main');
       $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
       $('#nav').classList.toggle('on', name !== 'battle' && name !== 'puzzle');
       $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.to === name));
@@ -6654,7 +6654,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       const g = D.Game; const m = g.makeBattle(n, ev);
       stage = m.stage; B = m.battle; speed = g.s.speed || 1; ended = false; quitOpen = false; logLines = []; els = {};
       waiting = null; waveWait = false; actUid = ''; gen++; clearTimeout(timer); active = true; singer = null; curRound = 1;
-      if (D.BGM) { D.BGM.boss = !!stage.boss && (!stage.ev || !!stage.ev.tw); D.BGM.ev = !!stage.ev && !stage.ev.tw; }   // 挑戰塔用一般戰鬥曲(首領層用首領曲)   // 首領關播首領曲;活動關卡播活動曲
+      if (D.BGM) { D.BGM.boss = !!stage.boss && (!stage.ev || !!stage.ev.tw); D.BGM.ev = !!stage.ev && !stage.ev.tw; D.BGM.tower = !!(stage.ev && stage.ev.tw); D.BGM.style = 'auto'; }   // 挑戰塔用一般戰鬥曲(首領層用首領曲)   // 首領關播首領曲;活動關卡播活動曲
       if (D.BGM && D.BGM.primeTeam) D.BGM.primeTeam(D.Game.s.team);   // 隊上有會放歌的角色:先把歌載好(平常不載)
       UI().go('battle');
       build(); B.drain(); sync();
@@ -7018,7 +7018,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       const m = D.Game.makePuzzle(n, ev, style);
       stage = m.stage; P = m.battle; ended = false; busy = false; quitOpen = false; held = null; comboN = 0; active = true; runId++; singer = null;
       spd = D.Game.s.pzSpeed || 1;
-      if (D.BGM) { D.BGM.boss = !!stage.boss && (!stage.ev || !!stage.ev.tw); D.BGM.ev = !!stage.ev && !stage.ev.tw; }   // 挑戰塔用一般戰鬥曲(首領層用首領曲)   // 首領關播首領曲;活動關卡播活動曲
+      if (D.BGM) { D.BGM.boss = !!stage.boss && (!stage.ev || !!stage.ev.tw); D.BGM.ev = !!stage.ev && !stage.ev.tw; D.BGM.tower = !!(stage.ev && stage.ev.tw); D.BGM.style = style; }   // 挑戰塔用一般戰鬥曲(首領層用首領曲)   // 首領關播首領曲;活動關卡播活動曲
       if (D.BGM && D.BGM.primeTeam) D.BGM.primeTeam(D.Game.s.team);   // 隊上有會放歌的角色:先把歌載好(平常不載)
       UI().go('puzzle'); readyOk = false;
       build(); syncAll(); readyOk = true; banner('第 1 波');
@@ -7320,6 +7320,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     const sep = D.L(' ・ ', ' · ');
     $('span', bar).textContent = D.L(`剩 ${left} 次`, `${left} tap(s) left`) + (fv ? sep + '🔥FEVER ' + P.feverLeft + D.L('回合', ' turn(s)') : cb ? sep + D.L('連擊', 'Combo') + ' ' + cb + '/' + C.feverAt : '');
     bar.classList.toggle('fever', fv);
+    if (D.BGM && D.BGM.fever) D.BGM.fever(fv && !P.result);   // FEVER 換成 Relentless Drive
   }
   function release() {
     if (!held) return;
@@ -7552,7 +7553,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   function showResult() {
     if (!active) return;
     endSing(1200);
-    const g = D.Game, win = P.result === 'win', r = g.finish(P.result, stage, MODE, { hp: P.hp / P.maxHp, moves: P.stats.moves, maxCombo: P.stats.maxCombo, time: Math.round(rt.t) }); rtStop(); D.sfx(win ? 'win' : 'lose', { three: win && !stage.ev && r.got === 7 });   // 這一場三個目標都達成 → 三星短曲 if (D.BGM && D.BGM.duck) D.BGM.duck(win ? 4200 : 3800);
+    if (D.BGM && D.BGM.fever) D.BGM.fever(false); const g = D.Game, win = P.result === 'win', r = g.finish(P.result, stage, MODE, { hp: P.hp / P.maxHp, moves: P.stats.moves, maxCombo: P.stats.maxCombo, time: Math.round(rt.t) }); rtStop(); D.sfx(win ? 'win' : 'lose', { three: win && !stage.ev && r.got === 7 });   // 這一場三個目標都達成 → 三星短曲 if (D.BGM && D.BGM.duck) D.BGM.duck(win ? 4200 : 3800);
     const rows = P.units.map(u => ({ u, c: D.charById[u.id] }));
     const maxD = Math.max(1, ...rows.map(x => x.u.dmgDone)), maxH = Math.max(1, ...rows.map(x => x.u.healDone));
     const o = UI().overlay(`<div class="result">
@@ -7968,6 +7969,10 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
  *   ev / ev2      🎪 活動關卡 battle_ev.mp3 / battle_ev2.mp3    Music Box Moonlight / Music Box Moonlight II(兩首輪流)
  *   battle        備援戰鬥曲  battle.mp3  Card Table Whimsy   其他戰鬥曲沒檔時才播
  *   summon 召喚(抽卡)頁面                 summon.mp3  Pastel Glitch Reveal  每次進召喚頁從頭播
+ *   ch / ch2      🔗 連線      battle_ch.mp3 / battle_ch2.mp3  Waltz of the Moonlit Hall / II(兩首輪流)
+ *   tp            👆 點消      battle_tp.mp3  Nimble Gothic Pulse;FEVER 時改播 fever.mp3 Relentless Drive(fever(true/false))
+ *   tower / tower2 🗼 挑戰塔   tower.mp3 / tower2.mp3  Ascending Chords / II(整首循環,保留前奏;首領層播首領曲)
+ *   main 有兩首:bgm.mp3 Flecks of Fate / bgm2.mp3 Tea-Party Lullaby,每次開遊戲輪流(2026-12-16 使用者提供)
  *   boss / boss2 / boss3  首領關(自動 / 轉珠)  boss.mp3 / boss2.mp3 / boss3.mp3  Music Box of Thorns / Winding Card Table / Winding Card Table II
  *          三首輪流;整關都播同一首;每次進首領關從頭播
  *   idol   角色歌(song:true)         song_idol.mp3 + song_idol_loop.mp3  Mellow Bunny  珜＆甯 開大招(轉珠:開技能)時「放歌」,像崩鐵的知更鳥:
@@ -7995,6 +8000,13 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     boss: { src: 'audio/boss.6175474c.mp3', title: 'Music Box of Thorns', restart: true, fb: 'battle' },   // 首領關;沒有這個檔就用戰鬥曲
     boss2: { src: 'audio/boss2.921c3a8f.mp3', title: 'Winding Card Table', restart: true, fb: 'boss' },
     boss3: { src: 'audio/boss3.82395bf9.mp3', title: 'Winding Card Table II', restart: true, fb: 'boss' },
+    main2: { src: 'audio/bgm2.52e71d50.mp3', title: 'Tea-Party Lullaby' },                             // 第二首主曲:每次開遊戲跟 Flecks of Fate 輪流(init 時換進 main)
+    ch: { src: 'audio/battle_ch.37e12da4.mp3', title: 'Waltz of the Moonlit Hall', restart: true, fb: 'pz' },       // 🔗 連線
+    ch2: { src: 'audio/battle_ch2.74beb0ca.mp3', title: 'Waltz of the Moonlit Hall II', restart: true, fb: 'ch' },
+    tp: { src: 'audio/battle_tp.152b01f9.mp3', title: 'Nimble Gothic Pulse', restart: true, fb: 'pz' },             // 👆 點消
+    fever: { src: 'audio/fever.7519afcc.mp3', title: 'Relentless Drive', restart: true, overlay: true },            // 點消 FEVER 時蓋過戰鬥曲(fever(true/false))
+    tower: { src: 'audio/tower.99e26a15.mp3', title: 'Ascending Chords', restart: true, fb: 'battle' },             // 🗼 挑戰塔(首領層照舊播首領曲)
+    tower2: { src: 'audio/tower2.aac6cf19.mp3', title: 'Ascending Chords II', restart: true, fb: 'tower' },
     idol: { src: 'audio/song_idol.910596b3.mp3', loop_src: 'audio/song_idol_loop.3dc5ef4d.mp3', title: 'Mellow Bunny', song: true }   // 角色歌:不是場景,只能用 sing() 放;src = 開場(副歌→結尾),loop_src = 之後整首循環(從頭)
   };
   const SONG_MAX_MS = 1200000;  // 保險:歌會一直循環到戰鬥結束;萬一 UI 忘了收(例如整個畫面被丟著),20 分鐘後強制收
@@ -8004,12 +8016,16 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     get st() { const s = D.Game.s; return s.bgm || (s.bgm = { on: true, vol: 0.5 }); },
     get title() { return T.main.title; },
     get label() { return Object.keys(T).filter(k => k === 'main' || (T[k].el && T[k].ok)).map(k => T[k].title).join(' / '); },
+    feverOn: false,
     get el() { return T.main.el; },
     all() { return Object.keys(T).flatMap(k => [T[k].el, T[k].el2]).filter(Boolean); },
     songEl() { const t = B.singing && T[B.singing]; return t ? (B.songPart === 2 && t.el2 ? t.el2 : t.el) : null; },   // 現在正在放的那段歌
     trk(k) { const t = T[k]; return t && t.el && t.ok ? t.el : t && t.fb ? B.trk(t.fb) : T.main.el; },
     init() {
       if (!T.main.src) return;
+      try {   // 主曲兩首:每次開遊戲輪流
+        if (T.main2 && T.main2.src) { const s = D.Game.s, alt = s.bgmAlt = ((s.bgmAlt | 0) + 1) % 2; if (alt) { const m = T.main; T.main = Object.assign({}, T.main2); T.main2 = m; } delete T.main2; D.Game.save(); }
+      } catch (e) { /* 存檔還沒好就照預設 */ }
       try {
         for (const k in T) {
           const t = T[k]; if (!t.src) continue;
@@ -8040,7 +8056,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     },
     play() {
       if (!B.has || !B.st.on || document.hidden) return;
-      const a = B.singing && T[B.singing] && T[B.singing].el ? B.songEl() : B.trk(B.cur); if (!a) return;
+      const a = B.singing && T[B.singing] && T[B.singing].el ? B.songEl() : B.feverOn && T.fever && T.fever.el && T.fever.ok ? T.fever.el : B.trk(B.cur); if (!a) return;
       try { const p = a.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { /* 被瀏覽器擋下就等下一次點擊 */ }
     },
     /* 同一種戰鬥有兩首時輪流:現在已經在播這種戰鬥的曲(下一關 / 重試)就不換;從別的畫面進來就換另一首 */
@@ -8059,7 +8075,8 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     },
     /* 切換場景:'main' / 'battle' / 'boss' / 'summon'。UI.go() 每次換畫面會呼叫 */
     scene(k) {
-      if (!T[k] || T[k].song) k = 'main';
+      if (!T[k] || T[k].song || T[k].overlay) k = 'main';
+      if (B.feverOn) B.fever(false, k !== B.cur);
       if (B.singing) B.endSong(300, k !== B.cur);        // 換畫面:歌先收掉。換到別的場景時場景曲由下面接手(noBack);同一個場景就直接把場景曲接回來
       if (k === B.cur) return;
       const old = B.trk(B.cur), nw = B.trk(k); B.cur = k;
@@ -8110,6 +8127,19 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       B._fadeSong(id, fadeMs);
       const back = noBack ? null : B.trk(B.cur);
       if (back && back !== a && B.st.on && B.has && !document.hidden) { clearInterval(back._f); back.volume = 0; B.play(); B.fade(back, B.st.vol, Math.max(400, fadeMs)); }
+    },
+    /* 點消 FEVER:戰鬥曲淡出暫停(不重置),改播 Relentless Drive;結束時淡回戰鬥曲原本的位置。角色歌正在唱時不搶 */
+    fever(on, noBack) {
+      const f = T.fever; if (!f || !f.el || !f.ok) return; on = !!on; if (on === B.feverOn) return; B.feverOn = on;
+      if (!B.has || !B.st.on || document.hidden || B.singing) { if (!on) { clearInterval(f.el._f); f.el.pause(); } return; }
+      const cur = B.trk(B.cur);
+      if (on) {
+        if (cur && !cur.paused) B.fade(cur, 0, 250, () => { cur.pause(); cur.volume = B.st.vol; });
+        clearInterval(f.el._f); try { f.el.currentTime = 0; } catch (e) { /* 還沒載入完 */ } f.el.volume = 0; B.play(); B.fade(f.el, B.st.vol, 200);
+      } else {
+        B.fade(f.el, 0, 600, () => { f.el.pause(); f.el.volume = B.st.vol; });
+        if (!noBack && cur) { clearInterval(cur._f); cur.volume = 0; B.play(); B.fade(cur, B.st.vol, 800); }
+      }
     },
     titleOf(id) { return T[id] ? T[id].title : ''; },
     setOn(v) {
