@@ -1,6 +1,6 @@
-/* 夢境茶會 Service Worker(tools/bundle_site.js 產生,版本 d2200c9dce)
+/* 夢境茶會 Service Worker(tools/bundle_site.js 產生,版本 d9981753ea)
  * 讓「加到主畫面」後可以離線開:檔名帶雜湊的圖片 / 音樂 = 先用快取;index.html = 先連網,沒網路才用快取。 */
-const CACHE = 'dtp-d2200c9dce';
+const CACHE = 'dtp-d9981753ea';
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.webmanifest'])).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dtp-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

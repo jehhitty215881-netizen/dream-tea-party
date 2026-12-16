@@ -1103,7 +1103,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-d2200c';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-16-d99817';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -5637,7 +5637,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       UI._fresh = UI.cur !== name;   // 從別的畫面切過來:回到最上面;同一個畫面重畫:保留捲動位置
       UI.cur = name;
       // 戰鬥曲:首領關 → boss;活動關卡 → ev / ev2;其他 → 自動 auto / auto2、轉珠 pz / pz2(各兩首輪流)
-      if (D.BGM) D.BGM.scene(name === 'battle' || name === 'puzzle' ? (D.BGM.boss ? D.BGM.variant('boss') : D.BGM.ev ? D.BGM.variant('ev') : D.BGM.tower ? D.BGM.variant('tower') : D.BGM.variant(name === 'puzzle' ? ({ chain: 'ch', tap: 'tp' }[D.BGM.style] || 'pz') : 'auto')) : name === 'summon' ? 'summon' : 'main');
+      if (D.BGM) D.BGM.scene(name === 'battle' || name === 'puzzle' ? (D.BGM.boss ? D.BGM.variant('boss') : D.BGM.ev ? D.BGM.variant('ev') : D.BGM.tower ? D.BGM.variant('boss') : D.BGM.variant(name === 'puzzle' ? ({ chain: 'ch', tap: 'tp' }[D.BGM.style] || 'pz') : 'auto')) : name === 'summon' ? 'summon' : 'main');
       $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
       $('#nav').classList.toggle('on', name !== 'battle' && name !== 'puzzle');
       $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.to === name));
@@ -8412,7 +8412,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
  *   summon 召喚(抽卡)頁面                 summon.mp3  Pastel Glitch Reveal  每次進召喚頁從頭播
  *   ch / ch2      🔗 連線      battle_ch.mp3 / battle_ch2.mp3  Waltz of the Moonlit Hall / II(兩首輪流)
  *   tp            👆 點消      battle_tp.mp3  Nimble Gothic Pulse;FEVER 時改播 fever.mp3 Relentless Drive(fever(true/false))
- *   tower / tower2 🗼 挑戰塔   tower.mp3 / tower2.mp3  Ascending Chords / II(整首循環,保留前奏;首領層播首領曲)
+ *   🗼 挑戰塔:播首領曲 boss / boss2 / boss3 輪替(2026-12-17 使用者不喜歡 Ascending Chords,改掉)
  *   main 有兩首:bgm.mp3 Flecks of Fate / bgm2.mp3 Tea-Party Lullaby,每次開遊戲輪流(2026-12-16 使用者提供)
  *   boss / boss2 / boss3  首領關(自動 / 轉珠)  boss.mp3 / boss2.mp3 / boss3.mp3  Music Box of Thorns / Winding Card Table / Winding Card Table II
  *          三首輪流;整關都播同一首;每次進首領關從頭播
@@ -8446,8 +8446,6 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     ch2: { src: 'audio/battle_ch2.74beb0ca.mp3', title: 'Waltz of the Moonlit Hall II', restart: true, fb: 'ch' },
     tp: { src: 'audio/battle_tp.152b01f9.mp3', title: 'Nimble Gothic Pulse', restart: true, fb: 'pz' },             // 👆 點消
     fever: { src: 'audio/fever.7519afcc.mp3', title: 'Relentless Drive', restart: true, overlay: true },            // 點消 FEVER 時蓋過戰鬥曲(fever(true/false))
-    tower: { src: 'audio/tower.99e26a15.mp3', title: 'Ascending Chords', restart: true, fb: 'battle' },             // 🗼 挑戰塔(首領層照舊播首領曲)
-    tower2: { src: 'audio/tower2.aac6cf19.mp3', title: 'Ascending Chords II', restart: true, fb: 'tower' },
     idol: { src: 'audio/song_idol.910596b3.mp3', loop_src: 'audio/song_idol_loop.3dc5ef4d.mp3', title: 'Mellow Bunny', song: true }   // 角色歌:不是場景,只能用 sing() 放;src = 開場(副歌→結尾),loop_src = 之後整首循環(從頭)
   };
   const SONG_MAX_MS = 1200000;  // 保險:歌會一直循環到戰鬥結束;萬一 UI 忘了收(例如整個畫面被丟著),20 分鐘後強制收
