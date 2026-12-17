@@ -219,3 +219,17 @@ html,body{background:#100b1b}
 @media (prefers-reduced-motion: reduce) {
   #s-home .hero-wrap::after { animation: none; }
 }
+
+
+/* FIX: #screens must fill #app so absolute screens have a containing block with height */
+#screens{
+  position:absolute !important;
+  inset:0 !important;
+  height:auto !important;
+  z-index:1;
+}
+
+.screen.on{
+  display:flex !important;
+  height:100% !important;
+}
