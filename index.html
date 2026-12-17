@@ -5711,7 +5711,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       const app = $('#app');
       $('#screens').innerHTML = ['home', 'team', 'dex', 'summon', 'quest', 'battle', 'puzzle'].map(n => `<section class="screen${n === 'battle' || n === 'puzzle' ? '' : ' has-nav'}" id="s-${n}"></section>`).join('');
       // 召喚放在正中間,做成凸起的圓形按鈕(外圈旋轉光環)
-      $('#nav').innerHTML = [['home', '🏠', '出戰'], ['team', '👥', '編隊'], ['summon', '✨', '召喚'], ['dex', '📖', '圖鑑'], ['quest', '📋', '任務']]
+      $('#nav').innerHTML = [['home', '⚔️', '戰鬥'], ['team', '👥', '編隊'], ['summon', '✨', '召喚'], ['dex', '📖', '圖鑑'], ['quest', '📋', '任務']]
         .map(([n, i, t]) => n === 'summon'
           ? `<button class="nav-sum" data-act="nav" data-to="${n}"><b class="ns-ring"></b><b class="ns-core"><i>${i}</i></b><span class="ns-t">${t}</span><span class="dot" hidden></span></button>`
           : `<button data-act="nav" data-to="${n}"><i>${i}</i>${t}<span class="dot" hidden></span></button>`).join('');
