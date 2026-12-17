@@ -316,3 +316,174 @@ html,body{background:var(--skin-night)!important;color:var(--skin-cream)!importa
   top:auto!important;
   z-index:50!important;
 }
+
+
+/* =========================================================
+   DREAM TEA PARTY — GRAND VIOLET ROSE COURT THEME
+   Artwork layer + bespoke SVG iconography. Layout and game logic untouched.
+   ========================================================= */
+:root{
+  --skin-night:#170b27;
+  --skin-plum:#29143d;
+  --skin-violet:#58306f;
+  --skin-gold:#f0c982;
+  --skin-gold-hi:#fff3d0;
+  --skin-rose:#e9b5df;
+  --skin-lilac:#c78ce9;
+}
+html,body{background:#13091f!important}
+#app{
+  background-image:
+    url("./assets/dtp-court-frame.svg"),
+    radial-gradient(ellipse at 50% 8%,rgba(160,101,202,.32),transparent 46%),
+    radial-gradient(ellipse at 5% 78%,rgba(118,62,148,.25),transparent 34%),
+    radial-gradient(ellipse at 96% 86%,rgba(225,151,204,.18),transparent 32%),
+    linear-gradient(165deg,#2a1741 0%,#1c102d 55%,#13091f 100%)!important;
+  background-size:100% 100%,auto,auto,auto,auto!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+.screen{background:transparent!important}
+.screen>.scroll{position:relative;z-index:1}
+.topbar{
+  background:linear-gradient(180deg,#321c49ed,#21112fe8)!important;
+  border-bottom:1px solid #f0ce91!important;
+  box-shadow:0 4px 18px #090411bb,inset 0 1px 0 #fff7!important;
+}
+.topbar h1{color:#fff0db!important;text-shadow:0 0 12px #e7b7fa,0 2px 3px #160a22!important}
+.chip,.icon-btn,.pill,.tag{
+  background:linear-gradient(145deg,#69467e,#2b183e)!important;
+  border:1px solid #e9c789!important;
+  box-shadow:inset 0 1px 0 #fff8,0 0 0 1px #8d5e89,0 4px 10px #080311aa!important;
+}
+.title{margin-top:10px!important}
+.title b{
+  background-image:linear-gradient(180deg,#fff9ed 0%,#f3d7ed 45%,#eac17d 100%)!important;
+  filter:drop-shadow(0 2px 3px #180b28) drop-shadow(0 0 12px #d9a0ee)!important;
+  letter-spacing:.3em!important;
+}
+.title small{color:#f0d7f0!important;opacity:.9!important;text-shadow:0 0 8px #d59bea}
+.hero-wrap{filter:drop-shadow(0 10px 18px #080311cc)!important}
+.hero-wrap::before{
+  inset:-11%!important;border-radius:42%!important;
+  background:radial-gradient(ellipse,#f7d9ff55 0%,#a86ed044 48%,transparent 72%)!important;
+  filter:blur(15px)!important;
+}
+.hero-wrap::after{
+  content:"";position:absolute;inset:-5%;z-index:5;pointer-events:none;
+  border:2px solid #f6d99e;border-radius:30px;
+  box-shadow:inset 0 0 0 2px #fff5,inset 0 0 22px #e6b6fa33,0 0 0 4px #80518e88,0 0 16px #f4d39a88;
+  background:linear-gradient(135deg,#fff5d044,transparent 18%,transparent 82%,#f4d39a22);
+}
+.hero-art{
+  border:3px solid #f4d69b!important;
+  border-radius:24px!important;
+  box-shadow:inset 0 0 0 2px #fff6,0 0 0 3px #8b5a91,0 10px 28px #080311bb!important;
+}
+.hero-cap span{
+  border:1px solid #fff0c8!important;
+  background:linear-gradient(180deg,#704582,#2a153d)!important;
+  box-shadow:inset 0 1px 0 #fff9,0 0 0 2px #9c6b9b,0 5px 14px #090411bb!important;
+}
+.side-btns{gap:8px!important;filter:drop-shadow(0 4px 8px #080311bb)}
+.sbtn{
+  border:1.5px solid #f2d49a!important;border-radius:15px!important;
+  background:linear-gradient(150deg,#744a88ed,#321943f5 72%)!important;
+  box-shadow:inset 0 1px 0 #fff9,inset 0 0 0 2px #e8c58c33,0 0 0 2px #80518a,0 5px 12px #080311bb!important;
+  color:#fff0df!important;
+}
+.sbtn::before{content:"";position:absolute;inset:3px;border:1px solid #e7b8e9;border-radius:11px;pointer-events:none;opacity:.8}
+.sbtn .si{font-size:0!important;width:27px;height:27px;display:block;position:relative;z-index:1}
+.sbtn .si::before{content:"";position:absolute;inset:0;background:center/contain no-repeat;filter:drop-shadow(0 0 5px #e9b5ff)}
+.sbtn[data-act="events"] .si::before{background-image:url("./assets/icons/dtp-event.svg")}
+.sbtn[data-act="bag"] .si::before{background-image:url("./assets/icons/dtp-chest.svg")}
+.sbtn[data-act="tower"] .si::before{background-image:url("./assets/icons/dtp-tower.svg")}
+.sbtn small{font-size:10px!important;color:#fff1dc!important;text-shadow:0 1px 3px #160923}
+.sbtn.off{filter:grayscale(.7) brightness(.7)}
+.row>.btn{
+  border:1.5px solid #f5d99e!important;border-radius:17px!important;
+  background:linear-gradient(180deg,#80558f,#49265f 58%,#281438)!important;
+  box-shadow:inset 0 1px 0 #fff9,inset 0 0 0 2px #e9c78b33,0 0 0 2px #87588f,0 6px 14px #080311bb!important;
+  color:#fff2df!important;text-shadow:0 1px 3px #170923,0 0 8px #f2d49a!important;
+}
+.row>.btn.primary::before,.row>.btn.gold::before{
+  content:"";width:23px;height:23px;display:inline-block;flex:0 0 23px;
+  background:url("./assets/icons/dtp-sword.svg") center/contain no-repeat;
+  filter:drop-shadow(0 0 4px #f3d18b);
+}
+.row>.sweep-btn::before{
+  content:"";width:22px;height:22px;display:inline-block;flex:0 0 22px;
+  background:linear-gradient(135deg,#f8e4ba,#a66bc1);
+  clip-path:polygon(50% 0,65% 32%,100% 50%,65% 68%,50% 100%,35% 68%,0 50%,35% 32%);
+  filter:drop-shadow(0 0 5px #edc98c);
+}
+.sweep-btn small{color:#f7d9f2!important}
+.stage-pick .arrow{
+  background:linear-gradient(145deg,#754b8a,#2a173d)!important;
+  border:1.5px solid #f0d19a!important;
+  box-shadow:inset 0 1px 0 #fff8,0 0 0 2px #82558c,0 4px 10px #080311aa!important;
+}
+.stage-box,.stage-card,.panel,.quest-card,.reward-card,.skill-box,.lead-panel,.upbox,.up-box,.colbox,.sheet,.dialog,.result{
+  background:linear-gradient(145deg,#56366dF5,#241332F8)!important;
+  border:1px solid #f0d19a!important;
+  box-shadow:inset 0 1px 0 #fff7,inset 0 0 0 3px #d6a5e51b,0 0 0 2px #86578d,0 8px 20px #080311bb!important;
+}
+.card,.d-art,.altar-card,.ev-card,.bag-it,.eq-slot,.up-face{
+  border-color:#f0cf91!important;
+  box-shadow:inset 0 0 0 1px #fff6,0 0 0 2px #86588e,0 6px 15px #08031199!important;
+}
+.sec-title{color:#f8dfa9!important;text-shadow:0 0 9px #d89ee9!important}
+.sec-title::after{background:linear-gradient(90deg,#f2d39a,#d59be5 55%,transparent)!important;height:2px!important}
+.btn,.bag-tabs button,.filter button,.tab button{
+  border-color:#eac98f!important;
+}
+#nav{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  height:calc(var(--nav) + var(--sab))!important;
+  z-index:50!important;
+  background:linear-gradient(180deg,#5b3a70f2,#281638 48%,#160c23 100%)!important;
+  border-top:2px solid #f3d59a!important;
+  box-shadow:0 -4px 0 #8b5b91,0 -10px 24px #080311bb,inset 0 2px 0 #fff8!important;
+  backdrop-filter:blur(9px)!important;
+}
+#nav::before{
+  content:"";position:absolute;left:0;right:0;top:-7px;height:5px;
+  background:linear-gradient(90deg,transparent,#f4d69d 12%,#dca5e9 30%,#fff1cc 50%,#dca5e9 70%,#f4d69d 88%,transparent);
+  box-shadow:0 0 12px #e8b5f5;pointer-events:none;
+}
+#nav button{color:#f2ddec!important;text-shadow:0 1px 3px #14091f!important}
+#nav button:not(.nav-sum)>i{
+  width:29px!important;height:29px!important;display:block!important;
+  margin:0 auto 2px!important;font-size:0!important;line-height:0!important;
+  background:center/contain no-repeat!important;filter:drop-shadow(0 0 5px #eac5ff)!important;
+}
+#nav button[data-to="home"]>i{background-image:url("./assets/icons/dtp-sword.svg")!important}
+#nav button[data-to="team"]>i{background-image:url("./assets/icons/dtp-team.svg")!important}
+#nav button[data-to="dex"]>i{background-image:url("./assets/icons/dtp-book.svg")!important}
+#nav button[data-to="quest"]>i{background-image:url("./assets/icons/dtp-quest.svg")!important}
+#nav button.on:not(.nav-sum){color:#fff3d5!important;font-weight:800}
+#nav button.on:not(.nav-sum)>i{filter:drop-shadow(0 0 7px #fff0c7) drop-shadow(0 0 10px #dba5ee)!important;transform:translateY(-2px) scale(1.08)!important}
+#nav button.on:not(.nav-sum)::after{background:#fff0c8!important;box-shadow:0 0 10px #e9b5f5!important}
+#nav .nav-sum .ns-ring{
+  border:2px solid #fff0c7!important;
+  box-shadow:0 0 0 3px #513064,0 0 0 5px #d8a5e3,0 0 22px #f1c98a!important;
+}
+#nav .nav-sum .ns-core{
+  background:radial-gradient(circle at 35% 25%,#fff9e8 0%,#e8c6ff 24%,#ad63d0 58%,#4c2768 100%)!important;
+  border:2px solid #fff0c8!important;
+  box-shadow:inset 0 0 15px #fff9,0 0 18px #d99fea!important;
+}
+#nav .nav-sum .ns-core i{
+  font-size:0!important;width:100%;height:100%;display:block!important;
+  background:url("./assets/icons/dtp-summon.svg") center/78% no-repeat!important;
+  filter:drop-shadow(0 0 6px #fff0c9)!important;
+}
+#nav .nav-sum .ns-core i::before,#nav .nav-sum .ns-core i::after{content:none!important}
+.ev-card,.bag-it,.eq-slot,.ev-ic{background:linear-gradient(145deg,#64427b,#2c183e)!important;border-color:#dcb77d!important}
+.overlay{background:#100719d9!important;backdrop-filter:blur(6px)!important}
+.sheet,.dialog{color:#fff0df!important}
+.toast{background:linear-gradient(145deg,#56366d,#21112f)!important;border:1px solid #f0d19a!important;box-shadow:0 0 0 2px #82558c,0 6px 18px #080311bb!important}
+@media(max-width:390px){
+  .side-btns{gap:6px!important}
+  .sbtn{border-radius:13px!important}
+}
