@@ -112,3 +112,10 @@ html,body,#app{background-color:#1b1028!important}
 #s-summon .scroll>.row:has([data-act="poolinfo"]){order:5!important;flex:0 0 auto!important;margin:0!important}
 #s-summon .scroll>.sub:last-child{order:6!important;flex:0 0 auto!important;margin:0 0 8px!important;text-align:center!important}
 @media(max-width:380px){#s-summon .scroll>.cf{--cw:min(58vw,220px)!important}}
+
+
+/* v16: no blank hero slot when the current pool has no eligible UR artwork. */
+#s-summon .cf:empty{display:none!important;width:0!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important}
+#s-summon .cf:not(:empty){position:relative!important;display:block!important;overflow:visible!important;min-height:0!important}
+#s-summon .cf .cfc{display:block!important;visibility:visible!important;position:absolute!important;left:50%!important;top:4px!important;box-sizing:border-box!important}
+#s-summon .cf .cfc img{display:block!important;visibility:visible!important;opacity:1!important;object-fit:contain!important;object-position:center bottom!important}
