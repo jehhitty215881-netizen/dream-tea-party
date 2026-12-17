@@ -146,8 +146,10 @@
     };
     UI.ACT['fightpick-confirm'] = function () {
       const g = D.Game, n = pickedStage, m = pickedMode;
-      g.prog().sel = n;
+      // 切換玩法後才取得該玩法的進度物件，避免把關卡寫入上一個玩法。
       g.s.mode = m;
+      const modeProgress = g.prog();
+      modeProgress.sel = n;
       g.save();
       if (picker) UI.close(picker);
       picker = null;
