@@ -74,16 +74,11 @@ html,body,#app{background-color:#1b1028!important}
 @media(prefers-reduced-motion:reduce){#nav .nav-sum .ns-ring{animation:none!important}}
 
 
-/* v9 fixes from mobile screenshots: remove role labels from dex, center team portraits,
-   and guarantee a visible summon featured character even when the UR carousel list is empty. */
-#s-dex .card-role{display:none!important}
-#s-dex .sec-title{letter-spacing:.12em!important}
-#s-team .slots .card-art{background-position:50% 18%,center!important}
-#s-team .slots .card{overflow:hidden!important}
-#s-team .slots .card-art{background-size:cover,cover!important}
-#s-summon .scroll>.cf{height:clamp(270px,78vw,340px)!important;min-height:270px!important;flex:0 0 auto!important;overflow:visible!important;margin:0 auto 8px!important}
-#s-summon .cf .cfc{visibility:visible!important}
-#s-summon .cf .cfc img{display:block!important;visibility:visible!important;opacity:1!important;height:88%!important;max-height:100%!important;bottom:34px!important;width:auto!important;max-width:98%!important;object-fit:contain!important}
-#s-summon .cf .cfc.on{z-index:20!important;opacity:1!important}
-#s-summon .upbox{position:relative!important;z-index:1!important}
-@media(max-width:560px){#s-summon .scroll>.cf{height:clamp(270px,78vw,330px)!important}}
+
+/* v10: clearer character metadata on the dex cards only. */
+#s-dex .dex-card .card-role{display:none!important}
+#s-dex .dex-card .dex-meta{position:absolute;z-index:4;top:0;left:0;right:0;min-height:27px;display:flex;align-items:center;gap:6px;padding:3px 6px;background:linear-gradient(180deg,#160d24df,#160d2470);border-bottom:1px solid #e8c98b88;pointer-events:none}
+#s-dex .dex-card .dex-meta .orb-dot{position:static;flex:0 0 20px;width:20px;height:20px}
+#s-dex .dex-card .dex-meta .card-rar{position:static;margin-left:auto;font-size:10px}
+#s-dex .dex-card .dex-stars{margin-left:4px;color:#ffd666;font-size:11px;letter-spacing:1px;white-space:nowrap;text-shadow:0 1px 3px #000}
+#s-dex .dex-card .card-name{bottom:5px!important;padding:4px 3px!important;background:linear-gradient(180deg,transparent,#160d24e8)!important}
