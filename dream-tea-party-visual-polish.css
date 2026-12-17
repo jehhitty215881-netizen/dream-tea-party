@@ -1,0 +1,75 @@
+/* Dream Tea Party — premium visual polish
+   Append this file's contents before </style> in index.html.
+   Existing character portrait image sources are not changed. */
+:root{
+ --ink:#171126;--ink2:#29203f;--cream:#fff8f3;--pink:#f5b9d5;--gold:#f2d99f;--gold2:#b98a4b;
+ --violet:#bca6f3;--glass:rgba(39,27,62,.78);--line:rgba(255,235,211,.24);
+}
+html,body{background:#100b1b}
+#app{
+ background:
+  radial-gradient(ellipse at 50% -8%,rgba(206,165,255,.28),transparent 42%),
+  radial-gradient(ellipse at 4% 42%,rgba(123,83,171,.18),transparent 38%),
+  radial-gradient(ellipse at 100% 78%,rgba(239,167,206,.13),transparent 35%),
+  linear-gradient(155deg,#1b142c 0%,#302347 48%,#21182f 100%);
+ box-shadow:0 0 0 1px rgba(255,225,190,.12),0 0 70px #000b;
+}
+#app::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.28;
+ background-image:radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 82% 32%,#f8d8ff 0 1px,transparent 2px),radial-gradient(circle at 64% 82%,#ffe7ba 0 1px,transparent 2px);
+ background-size:83px 97px,127px 139px,173px 181px}
+.screen{isolation:isolate;background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 34%)}
+.topbar{position:relative;border-bottom:1px solid rgba(255,231,202,.09);background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent)}
+.topbar h1{color:#fff3df;text-shadow:0 1px 0 #fff4,0 3px 14px #d6a9ff55}
+.chip,.pill,.tag{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.045));border-color:rgba(255,230,203,.24);box-shadow:inset 0 1px 0 #fff2}
+.icon-btn{background:linear-gradient(145deg,#ffffff2c,#ffffff0b);border-color:#f8dfbd55;box-shadow:0 3px 12px #08051266,inset 0 1px 0 #fff5}
+#nav{background:linear-gradient(180deg,rgba(40,27,61,.55),rgba(17,12,29,.97) 38%);backdrop-filter:blur(16px) saturate(1.25);border-top:1px solid #f5dcb733;box-shadow:0 -12px 32px #09061166}
+#nav button{color:#c9bbdf}
+#nav button.on{color:#fff0d8;text-shadow:0 0 14px #f4c7e8aa}
+#nav button.on::after{width:38px;height:3px;background:linear-gradient(90deg,#f4c4de,#ffe6ad);box-shadow:0 0 12px #f4c4deaa}
+.btn{border:1px solid #fff5;box-shadow:0 5px 14px #08051255,inset 0 1px 0 #fff5;transition:transform .16s,filter .16s,box-shadow .16s}
+.btn:active{transform:translateY(1px) scale(.97);filter:brightness(1.12)}
+.btn.primary{background:linear-gradient(180deg,#ffe1ee 0%,#f2b5d1 48%,#d987b2 100%);border-color:#fff9;box-shadow:0 5px 18px #e58fbd55,inset 0 1px 0 #fff,inset 0 -2px 0 #a9578055}
+.btn.gold{background:linear-gradient(180deg,#fff0c9 0%,#e8c77f 52%,#b88c4d 100%);border-color:#fff9;box-shadow:0 5px 18px #d9b36655,inset 0 1px 0 #fff,inset 0 -2px 0 #8c672e55}
+.btn.big{letter-spacing:.22em;text-shadow:0 1px 0 #fff7}
+.sec-title{color:#f8dfc5;text-shadow:0 1px 8px #d3a8ff55}
+.sec-title::before{content:"✦";color:#f4d49b;font-size:10px}
+.sec-title::after{background:linear-gradient(90deg,#f4d49b88,#ffffff12,transparent)}
+.card{border-radius:15px;border-color:color-mix(in srgb,var(--rc,#f4d49b) 75%,#fff);box-shadow:0 8px 20px #08051288,inset 0 0 0 1px #fff7,0 0 0 1px #f4d49b22}
+.card::before{content:"";position:absolute;inset:4px;z-index:1;border:1px solid #fff5;border-radius:10px;pointer-events:none;box-shadow:inset 0 0 18px #fff1}
+.card-role{box-shadow:0 2px 8px #0007,inset 0 1px 0 #fff5}
+.card.sel{outline:2px solid #ffe5ac;box-shadow:0 0 0 4px #eaa9d655,0 0 24px #f7c4eaaa}
+.hero-wrap::before{background:radial-gradient(circle,#f6c6e777 0%,#bca6f344 38%,transparent 70%);filter:blur(14px)}
+.hero-art{border:2px solid #f8e7d6;box-shadow:0 18px 42px #070411aa,0 0 0 5px #f4d49b22,0 0 34px #c9a5f044}
+.hero-cap span{background:linear-gradient(110deg,#20172eef,#49345fef);border:1px solid #f4d49b88;box-shadow:0 4px 18px #0008,inset 0 1px 0 #fff3}
+.title b{background-image:linear-gradient(180deg,#fffdf6 8%,#f8d9e9 48%,#e8c77f 100%);filter:drop-shadow(0 3px 10px #d59cda77)}
+.stage-pick .arrow{background:linear-gradient(145deg,#ffffff2a,#ffffff08);border:1px solid #f4d49b66;box-shadow:0 3px 10px #0005,inset 0 1px 0 #fff4}
+.team-strip .mini{box-shadow:0 4px 12px #0008,0 0 0 1px #f4d49b55}
+.sheet,.dialog,.result{background:linear-gradient(155deg,rgba(86,62,119,.98),rgba(39,27,62,.99) 58%,rgba(29,20,47,.99));border:1px solid #f4d49b66;box-shadow:0 18px 55px #05030bcc,inset 0 1px 0 #fff3}
+.sheet{border-radius:24px 24px 0 0}
+.sheet::before{content:"";display:block;width:42px;height:4px;border-radius:9px;margin:-6px auto 14px;background:linear-gradient(90deg,#d5b4ef,#ffe5b3);box-shadow:0 0 12px #e8c5f477}
+.dialog{border-radius:22px}
+.d-art{box-shadow:0 10px 30px #07041199,0 0 0 3px #f4d49b33}
+.stats div,.skill,.warn{background:linear-gradient(145deg,#ffffff19,#ffffff08);border-color:#ffffff28;box-shadow:inset 0 1px 0 #fff2}
+.slot{background:linear-gradient(145deg,#ffffff12,#ffffff05);border-color:#f4d49b66;box-shadow:inset 0 0 18px #0002}
+.altar-card{border:2px solid #fff1d8;box-shadow:0 16px 42px #080512aa,0 0 0 5px #f4d49b22,0 0 28px #d9a9f066,inset 0 0 24px #fff8}
+.altar-card::before{border-color:#fff9;box-shadow:inset 0 0 18px #fff3}
+#s-battle{background:radial-gradient(ellipse at 50% 34%,#9b78bf38,transparent 48%),radial-gradient(ellipse at 50% 100%,#e4a9c51a,transparent 55%),linear-gradient(180deg,#1c142d,#302044 54%,#21182f)}
+.arena{isolation:isolate}
+.arena::before{content:"";position:absolute;inset:4% 2% 2%;z-index:-1;border-radius:26px;background:radial-gradient(ellipse at 50% 50%,#c8a6ef12,transparent 68%);border:1px solid #f4d49b16;box-shadow:inset 0 0 36px #08051222}
+.u{border-color:color-mix(in srgb,var(--rc,#f4d49b) 75%,#f4d49b);box-shadow:0 7px 18px #07041199,inset 0 0 0 1px #fff5}
+.u.enemy.boss{border-color:#ffe1a0;box-shadow:0 0 0 2px #e8c77f44,0 0 24px #f2c97877,0 8px 22px #0009}
+.u .clip{box-shadow:inset 0 0 0 1px #fff4}
+.u-hp{border:1px solid #fff5;box-shadow:0 1px 5px #0008}
+.u-hp i{background:linear-gradient(180deg,#c5ffd0,#4bc27c 70%,#25885a)}
+.u.enemy .u-hp i{background:linear-gradient(180deg,#ffd0d7,#f16b82 70%,#a72f50)}
+.pc{box-shadow:0 5px 14px #07041188,inset 0 0 0 1px #fff6}
+.pc::before{content:"";position:absolute;inset:3px;border:1px solid #fff5;border-radius:9px;z-index:1;pointer-events:none}
+.pc-orb{box-shadow:0 2px 8px #0009,0 0 10px var(--oc)}
+.pz-hp,.pz-timer{box-shadow:0 2px 8px #0007,inset 0 1px 2px #0008}
+.fchip{backdrop-filter:blur(8px);box-shadow:0 0 12px var(--fc),inset 0 1px 0 #fff4}
+#cutin .art{border-color:#fff0d6;box-shadow:0 14px 44px #000d,0 0 0 5px #f4d49b33,0 0 44px var(--cc)}
+.toast{background:linear-gradient(110deg,#39294ff2,#1c142df5);border-color:#f4d49b88;box-shadow:0 8px 24px #0008,inset 0 1px 0 #fff4}
+@media(prefers-reduced-motion:no-preference){
+ .btn.primary:not([disabled]):hover,.btn.gold:not([disabled]):hover{filter:brightness(1.06);box-shadow:0 7px 22px #e8b4d966,inset 0 1px 0 #fff}
+ .card:not(.locked):hover{transform:translateY(-2px)}
+}
