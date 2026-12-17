@@ -1,0 +1,196 @@
+/* Dream Tea Party — Palace Art Direction v2
+   Restores the intended illustrated court theme after the image-integrity cleanup.
+   Presentation only: no game logic, content, event handlers, or character art sources changed. */
+:root{
+  --palace-ink:#160d25;--palace-plum:#28153d;--palace-violet:#513267;
+  --palace-gold:#f2d39b;--palace-gold-hi:#fff0ce;--palace-rose:#e9b6d8;
+  --palace-lilac:#d7b4f2;
+}
+html,body{background:var(--palace-ink)!important}
+#app{
+  background:
+    linear-gradient(180deg,rgba(19,10,31,.1),rgba(19,10,31,.34)),
+    url("./img/ui/gothic-castle-bg.svg") center center/cover no-repeat,
+    radial-gradient(ellipse at 50% 12%,#a77acb 0%,#37224d 55%,#160d25 100%)!important;
+  background-color:var(--palace-ink)!important;
+  box-shadow:inset 0 0 0 2px #f2d39b66,inset 0 0 46px #08040fbb,0 0 60px #08040f!important;
+}
+#app::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.35;
+  background-image:
+    radial-gradient(circle at 12% 16%,#fff0d5 0 1.2px,transparent 2px),
+    radial-gradient(circle at 84% 27%,#f0d5ff 0 1px,transparent 2px),
+    radial-gradient(circle at 58% 73%,#ffe7ba 0 1px,transparent 2px);
+  background-size:91px 107px,137px 149px,179px 187px;
+  mix-blend-mode:screen;
+}
+#screens{z-index:2!important}
+.screen{background:transparent!important}
+.scroll{background-color:transparent!important}
+
+/* Header becomes a continuous lace-and-moon canopy. */
+.topbar{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  min-height:76px!important;padding:10px 12px 8px!important;
+  background:
+    url("./img/ui/moon-ornament.png") center 0/72px auto no-repeat,
+    url("./img/ui/curtain-header.png") center top/100% auto no-repeat,
+    linear-gradient(180deg,#3c2457f2,#251436e8)!important;
+  border:0!important;border-bottom:2px solid var(--palace-gold)!important;
+  box-shadow:0 5px 18px #08031199,inset 0 1px 0 #fff8!important;
+}
+.topbar h1{color:#fff0db!important;text-shadow:0 2px 5px #180b25,0 0 14px #e3b4f4!important;letter-spacing:.15em!important}
+.chip,.icon-btn,.pill,.tag{
+  color:#fff2df!important;background:linear-gradient(145deg,#68477f,#2a173f)!important;
+  border:1px solid var(--palace-gold)!important;border-radius:999px!important;
+  box-shadow:inset 0 1px 0 #fff9,inset 0 -3px 6px #160a25aa,0 0 0 2px #80548a,0 4px 12px #08031199!important;
+}
+
+/* Home: scenic castle backdrop, illustrated title ribbon, character portrait as the focal point. */
+#s-home>.scroll{
+  position:relative!important;isolation:isolate!important;
+  background:
+    linear-gradient(180deg,#1b102622 0%,#1b10260a 40%,#1b102677 100%),
+    url("./img/ui/bottom-scenery.png") center bottom/125% auto no-repeat,
+    url("./img/ui/arch-window.png") center 28%/min(96%,460px) auto no-repeat,
+    url("./img/ui/gothic-castle-bg.svg") center center/cover no-repeat!important;
+}
+#s-home>.scroll::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    url("./img/ui/corner-left.png") left 8px/24% auto no-repeat,
+    url("./img/ui/corner-right.png") right 8px/24% auto no-repeat;
+  opacity:.62;
+}
+#s-home>.scroll>*{position:relative;z-index:1}
+#s-home .title{
+  margin:8px 0 2px!important;padding:12px 0 15px!important;
+  background:url("./img/ui/title-ribbon.png") center center/min(100%,460px) auto no-repeat!important;
+  filter:drop-shadow(0 3px 9px #100719aa)!important;
+}
+#s-home .title b{
+  color:#fff0dc!important;background:none!important;-webkit-text-fill-color:#fff0dc!important;
+  font-family:"Noto Serif TC","Songti TC",serif!important;font-weight:800!important;
+  text-shadow:0 2px 5px #1a0b28,0 0 16px #e4b5f4!important;
+}
+#s-home .title small{color:#f5dff2!important;opacity:1!important;text-shadow:0 1px 5px #16091f!important}
+#s-home .hero-wrap{
+  width:min(82vw,360px)!important;margin:8px auto 18px!important;
+  filter:drop-shadow(0 12px 24px #090411cc) drop-shadow(0 0 14px #dba8ef77)!important;
+}
+#s-home .hero-wrap::before{
+  inset:-14%!important;border-radius:45%!important;
+  background:radial-gradient(ellipse,#fff0df66 0%,#d3a2ed55 38%,transparent 72%)!important;
+  filter:blur(16px)!important;
+}
+#s-home .hero-wrap::after{
+  content:""!important;display:block!important;position:absolute!important;inset:-12px!important;
+  z-index:8!important;pointer-events:none!important;border:2px solid var(--palace-gold)!important;
+  border-radius:25px!important;
+  background:
+    url("./img/ui/corner-left.png") left top/30% auto no-repeat,
+    url("./img/ui/corner-right.png") right top/30% auto no-repeat,
+    url("./img/ui/corner-left.png") left bottom/30% auto no-repeat,
+    url("./img/ui/corner-right.png") right bottom/30% auto no-repeat!important;
+  box-shadow:inset 0 0 0 2px #fff7,inset 0 0 24px #e7b6f344,0 0 0 3px #70477e,0 0 18px #f2d39a99!important;
+}
+#s-home .hero-art{
+  border:3px solid #f6dca8!important;border-radius:20px!important;
+  background-size:contain!important;background-position:center 18%!important;background-repeat:no-repeat!important;
+  background-color:#291a3d!important;
+  box-shadow:inset 0 0 0 2px #fff8,0 0 0 3px #81548b,0 12px 30px #080311cc!important;
+}
+#s-home .hero-cap span{
+  color:#fff2df!important;background:url("./img/ui/dream-button.svg") center/100% 100% no-repeat!important;
+  border:0!important;border-radius:0!important;padding:9px 25px!important;
+  min-width:150px;text-align:center;text-shadow:0 2px 4px #16091f!important;
+  filter:drop-shadow(0 4px 7px #080311aa)!important;
+}
+
+/* Shared action buttons: enamel surfaces with an ornamental SVG frame. */
+.btn{
+  color:#fff2df!important;border:1px solid #f1d39a!important;border-radius:13px!important;
+  background:linear-gradient(180deg,#69487f,#2b183f)!important;
+  box-shadow:inset 0 1px 0 #fff8,inset 0 -3px 0 #170b26aa,0 0 0 1px #80548a,0 5px 13px #08031199!important;
+  text-shadow:0 1px 4px #16091f!important;
+}
+.btn.primary,.btn.gold,#s-summon .summon-actions .btn{
+  border:0!important;border-radius:0!important;
+  background:url("./img/ui/dream-button.svg") center/100% 100% no-repeat!important;
+  color:#fff4e4!important;text-shadow:0 2px 4px #1b0c2b,0 0 8px #f4dca8!important;
+  filter:drop-shadow(0 4px 8px #080311bb)!important;
+}
+.btn:active{filter:brightness(1.15)!important;transform:translateY(1px) scale(.985)!important}
+
+/* Panels use the SVG's own frame as a border, not as a stretched full-panel image. */
+.panel,.stage-box,.stage-card,.quest-card,.reward-card,.skill-box,.lead-panel,
+.upbox,.up-box,.colbox,.sheet,.dialog,.result{
+  background:
+    radial-gradient(ellipse at 50% 0%,#dbaeed24,transparent 58%),
+    linear-gradient(145deg,#593a70f5,#342047f5 58%,#21122ff5)!important;
+  border:12px solid transparent!important;
+  border-image:url("./img/ui/dream-panel.svg") 36 fill / 12px / 0 stretch!important;
+  border-radius:12px!important;
+  box-shadow:0 8px 22px #08031199!important;
+}
+.lead-line{
+  background:linear-gradient(145deg,#56366ff5,#271638f5)!important;
+  border:1px solid #eac98f!important;border-radius:14px!important;
+  box-shadow:inset 0 1px 0 #fff6,0 5px 14px #08031188!important;
+}
+.sec-title{
+  color:#f8dfa9!important;text-shadow:0 0 9px #d89ee9,0 2px 4px #160b24!important;
+  background:url("./img/ui/title-ribbon.png") center/100% 100% no-repeat!important;
+  padding:8px 16px!important;
+}
+.sec-title::after{display:none!important}
+
+/* Card frames: crisp double gold keylines, preserve each original portrait crop. */
+.card{
+  border:2px solid #f2d39b!important;border-radius:17px!important;
+  box-shadow:inset 0 0 0 2px #fff6,0 0 0 2px #795087,0 7px 16px #080311aa!important;
+}
+.card-art{background-size:cover!important;background-position:center 20%!important}
+.card-name{color:#fff0df!important;text-shadow:0 2px 5px #16091f,0 0 8px #d8a6ec!important}
+.card-stars{color:#ffe18a!important;text-shadow:0 1px 4px #16091f!important}
+
+/* Footer is a single ornate dock. Keep controls in the existing nav hitboxes. */
+#nav{
+  position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;
+  z-index:45!important;overflow:visible!important;transform:none!important;margin:0!important;
+  display:flex!important;align-items:stretch!important;
+  height:calc(var(--nav,70px) + var(--sab,env(safe-area-inset-bottom,0px)))!important;
+  min-height:calc(var(--nav,70px) + var(--sab,env(safe-area-inset-bottom,0px)))!important;
+  background:
+    url("./img/ui/dream-footer.svg") center top/100% 100% no-repeat,
+    linear-gradient(180deg,#57376ef5,#1b102b 92%)!important;
+  border:0!important;border-top:1px solid #f2d49a!important;
+  box-shadow:0 -8px 24px #080311bb,inset 0 1px 0 #fff8!important;
+  backdrop-filter:blur(10px)!important;
+}
+#nav button{color:#f0dff0!important;text-shadow:0 1px 4px #12091d!important}
+#nav button.on{color:#fff2d6!important;filter:drop-shadow(0 0 8px #f3d39a)!important}
+#nav button:not(.nav-sum)>i{filter:drop-shadow(0 0 6px #eac5ff)!important}
+#nav button.on:not(.nav-sum)>i{filter:drop-shadow(0 0 8px #fff0c7) drop-shadow(0 0 12px #dba5ee)!important}
+#nav .nav-sum .ns-ring{
+  border:2px solid #fff0c7!important;background:conic-gradient(from 0deg,#f4d9a2,#dba6f2,#fff0c9,#9f6fc0,#f4d9a2)!important;
+  box-shadow:0 0 0 3px #513064,0 0 0 5px #d8a5e3,0 0 24px #f1c98a!important;
+}
+#nav .nav-sum .ns-core{
+  background:radial-gradient(circle at 35% 25%,#fff9e8 0%,#e8c6ff 24%,#ad63d0 58%,#4c2768 100%)!important;
+  border:2px solid #fff0c8!important;box-shadow:inset 0 0 15px #fff9,0 0 20px #d99fea!important;
+}
+#nav .nav-sum .ns-core i{filter:drop-shadow(0 0 7px #fff0c9)!important}
+#layer .overlay{backdrop-filter:blur(7px) saturate(1.15)!important}
+#layer .sheet{
+  background:linear-gradient(155deg,#58376d 0%,#38204e 48%,#21122f 100%)!important;
+  border:2px solid #f0d19a!important;border-bottom:0!important;
+  box-shadow:inset 0 1px 0 #fff9,inset 0 0 0 4px #d9a9e31e,0 -7px 0 #80528c,0 -12px 28px #080311bb!important;
+}
+#layer .sheet h3{color:#fff0d8!important;text-shadow:0 2px 4px #180b25,0 0 12px #e5b2f3!important}
+@media(max-width:390px){
+  .topbar{padding-left:9px!important;padding-right:9px!important}
+  #s-home .hero-wrap{width:min(78vw,330px)!important}
+  #nav{padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))!important}
+}
+@media(prefers-reduced-motion:reduce){#nav .nav-sum .ns-ring{animation:none!important}}
