@@ -15,6 +15,9 @@
       const style = document.createElement('style');
       style.id = 'fight-picker-style';
       style.textContent = `
+        .card[data-id="nightwing"] .card-art,.card[data-id="heartgoth"] .card-art{
+          background-position:50% 22%,center!important;
+        }
         .fight-picker{width:min(92vw,430px);max-height:min(88dvh,760px);overflow:auto;
           padding:22px 18px calc(20px + env(safe-area-inset-bottom,0px));
           border:1px solid rgba(240,211,154,.8);border-radius:24px;
