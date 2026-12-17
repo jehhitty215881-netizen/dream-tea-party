@@ -260,3 +260,58 @@ button:focus-visible,.btn:focus-visible{outline:2px solid #fff0c9!important;outl
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* Mobile viewport containment patch — keep the game canvas inside the
+   actual browser layout viewport; never let decorative layers widen it. */
+html,body{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:hidden!important;
+}
+#app{
+  width:100%!important;
+  max-width:480px!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  left:auto!important;
+  right:auto!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+#screens,.screen,.screen>.scroll{
+  min-width:0!important;
+  max-width:100%!important;
+}
+.topbar,.topbar>*{
+  min-width:0!important;
+}
+.topbar{width:100%!important;box-sizing:border-box!important}
+#nav{
+  left:0!important;right:0!important;width:100%!important;
+  max-width:100%!important;box-sizing:border-box!important;
+}
+#s-home .scroll,#s-team .scroll,#s-dex .scroll,#s-summon .scroll,
+#s-quest .scroll,#s-battle .scroll,#s-puzzle .scroll{
+  width:100%!important;max-width:100%!important;
+  box-sizing:border-box!important;overflow-x:hidden!important;
+}
+#s-home .hero-wrap,#s-home .stage-box,#s-home .team-strip{
+  max-width:100%!important;
+}
+#s-home .side-btns{min-width:0!important}
+#s-home .side-btns .sbtn{min-width:0!important;overflow:hidden!important}
+#s-home .scroll>.row:has([data-act="fight"]){
+  left:max(8px,env(safe-area-inset-left,0px))!important;
+  right:max(8px,env(safe-area-inset-right,0px))!important;
+  width:auto!important;max-width:none!important;
+}
+@media(max-width:380px){
+  #s-home .hero-wrap{width:min(72vw,300px)!important}
+  #s-home .scroll{padding-left:10px!important;padding-right:10px!important}
+  .topbar{gap:5px!important;padding-left:8px!important;padding-right:8px!important}
+  .chip{padding-left:7px!important;padding-right:7px!important;font-size:11px!important}
+  .icon-btn{width:32px!important;height:32px!important;flex:0 0 32px!important}
+}
