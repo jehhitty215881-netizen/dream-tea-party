@@ -604,8 +604,17 @@
 /* Battle tab opens directly on the stage picker; the large party hero was
    pushing stage navigation and the mode controls below the fold. */
 #s-home .title{margin:4px 0 0!important}
-#s-home .hero-wrap{display:none!important}
-#s-home .stage-pick{margin:14px 0 12px!important;gap:7px!important}
+#s-home .hero-wrap{display:block!important;position:relative!important;width:min(100%,440px)!important;
+ height:96px!important;min-height:96px!important;aspect-ratio:auto!important;margin:8px auto 8px!important;
+ overflow:visible!important;background:none!important;box-shadow:none!important}
+#s-home .hero-wrap .hero-art{display:none!important}
+#s-home .hero-wrap .side-btns{position:absolute!important;top:0!important;right:0!important;bottom:0!important;
+ left:auto!important;width:78px!important;height:100%!important;display:flex!important;
+ flex-direction:column!important;gap:6px!important;z-index:12!important}
+#s-home .hero-wrap .side-btns .sbtn{flex:1 1 0!important;width:100%!important;min-height:0!important;
+ border-radius:13px!important;background:linear-gradient(145deg,#634579f2,#2b193ef5)!important;
+ border:1px solid #e8c98b!important}
+#s-home .stage-pick{margin:10px 0 12px!important;gap:7px!important}
 #s-home .stage-box{min-width:0!important;flex:1 1 auto!important}
 #s-home .stage-box b{font-size:clamp(18px,5vw,22px)!important}
 #s-home .stage-gm{line-height:1.35!important;overflow-wrap:anywhere!important}
