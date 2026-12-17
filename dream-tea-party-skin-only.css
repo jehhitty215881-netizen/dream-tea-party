@@ -147,3 +147,145 @@ html,body{background:var(--skin-night)!important;color:var(--skin-cream)!importa
   border:0!important;
   box-shadow:none!important;
 }
+
+
+/* ===== Grand Dream-Court embellishment: decorative-only overlay ===== */
+:root{
+  --court-gold-hi:#fff5d7;
+  --court-gold:#f0c982;
+  --court-gold-deep:#9c653d;
+  --court-pink:#f4c5e8;
+  --court-crystal:#d9b4ff;
+}
+/* layered filigree, lace and starlight */
+.topbar{
+  position:relative!important;
+  isolation:isolate;
+  background:
+    url("./assets/dtp-lace-curtain.svg") center top/100% 118px no-repeat,
+    url("./assets/dtp-moon-header.svg") center top/100% auto no-repeat,
+    linear-gradient(180deg,rgba(48,25,69,.76),rgba(35,20,52,.38))!important;
+  border-bottom:1px solid #f5d99c99!important;
+  box-shadow:0 7px 24px #12071d88,inset 0 1px 0 #fff9!important;
+}
+.topbar::after{
+  content:"✧  ❧  ✦  ❧  ✧";
+  position:absolute;z-index:2;left:0;right:0;bottom:-11px;
+  color:#f8d99b;font-size:12px;letter-spacing:.8em;text-align:center;
+  text-shadow:0 0 5px #fff0c8,0 0 13px #dba6ff;
+  pointer-events:none;
+}
+.title{
+  position:relative!important;
+  text-shadow:0 2px 3px #160b24,0 0 18px #e4b6ff!important;
+}
+.title::before,.title::after{
+  content:"";position:absolute;top:52%;width:clamp(24px,10vw,76px);height:18px;
+  border-top:2px solid #f2d49b;border-bottom:1px solid #dba9ed;
+  filter:drop-shadow(0 0 4px #f4d49b);
+}
+.title::before{right:calc(100% + 8px);transform:skewY(-12deg)}
+.title::after{left:calc(100% + 8px);transform:skewY(12deg)}
+/* Main portrait becomes a jewel-like framed showcase without resizing it */
+.hero-wrap{filter:drop-shadow(0 8px 16px #0a0415aa)}
+.hero-wrap::before{
+  inset:-10%!important;border-radius:48%!important;
+  background:
+    radial-gradient(ellipse,#f7d5ff38 0%,#b77be755 34%,transparent 70%)!important;
+  filter:blur(12px)!important;
+}
+.hero-wrap::after{
+  content:"";position:absolute;z-index:5;inset:-5%;
+  border:2px solid #f1d29a;border-radius:48% 48% 42% 42%;
+  box-shadow:inset 0 0 0 2px #fff2,inset 0 0 22px #e5b4ff55,0 0 0 4px #8c5a9d55,0 0 16px #f0c58c99;
+  background:
+    radial-gradient(circle at 50% 0%,#fff0c9 0 2px,transparent 3px),
+    radial-gradient(circle at 0% 50%,#f4d5ff 0 2px,transparent 3px),
+    radial-gradient(circle at 100% 50%,#f4d5ff 0 2px,transparent 3px);
+  pointer-events:none;
+}
+/* Every button gets enamel depth; primary buttons get a brighter jewel inset */
+.btn{
+  position:relative!important;
+  border:1px solid #f5d99c!important;
+  box-shadow:
+    inset 0 1px 0 #fff9,inset 0 -3px 0 #180c28aa,
+    0 0 0 1px #9d6b9a,0 4px 10px #090411aa!important;
+}
+.btn:not(.primary):not(.gold){
+  background:
+    linear-gradient(135deg,#8e6a9e44,transparent 35%),
+    linear-gradient(180deg,#604477,#29183d)!important;
+}
+.btn.primary,.btn.gold{
+  background:
+    url("./assets/dtp-button-frame.svg") center/100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 0%,#b58bc9,#513064 72%,#28153b)!important;
+  filter:drop-shadow(0 3px 7px #080310aa) drop-shadow(0 0 5px #e8b9e966);
+  text-shadow:0 1px 2px #16091f,0 0 8px #f4dca8!important;
+}
+.btn:focus-visible,.btn:hover{
+  filter:brightness(1.14) drop-shadow(0 0 8px #f1c88c99)!important;
+}
+/* Panel edges: twin gold lines, tiny corner jewels and velvet inner glow */
+.card,.d-art,.altar-card,.stage-box,.stage-card,.panel,.quest-card,.reward-card,.skill-box,.lead-panel,.upbox,.up-box,.colbox,.sheet,.dialog,.result{
+  position:relative;
+  border:1px solid #f1d49b!important;
+  box-shadow:
+    inset 0 0 0 1px #fff5,inset 0 0 0 4px #d9a6e51c,
+    inset 0 0 24px #d9a6e522,0 7px 20px #080411bb,
+    0 0 0 1px #9a6a9c!important;
+}
+.card::after,.stage-card::after,.panel::after,.quest-card::after,.reward-card::after{
+  content:"✦";position:absolute;right:7px;top:4px;
+  color:#ffe9b4;font-size:11px;text-shadow:0 0 7px #f2c78c;
+  pointer-events:none;
+}
+.sec-title{
+  text-shadow:0 1px 2px #180b27,0 0 9px #e7baff,0 0 18px #d69be8!important;
+}
+.sec-title::before{
+  content:"✧"!important;color:#ffe7b1!important;
+  text-shadow:0 0 6px #fff0c9,0 0 14px #e8b6ff!important;
+}
+.sec-title::after{
+  height:2px!important;
+  background:linear-gradient(90deg,#fff0c9,#d9a4e9 45%,transparent)!important;
+  box-shadow:0 0 8px #e6b5f5!important;
+}
+/* Navigation is a jeweled velvet tray, keeping the original button geometry */
+#nav{
+  position:relative!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,#b889d444,transparent 46%),
+    linear-gradient(180deg,#5a3b70f5 0%,#30203f 48%,#1b102b 100%)!important;
+  border-top:2px solid #f6d99c!important;
+  box-shadow:0 -5px 0 #9b6c9a,0 -10px 22px #090411bb,inset 0 2px 0 #fff8!important;
+}
+#nav::before{
+  content:"";position:absolute;left:0;right:0;top:-7px;height:5px;
+  background:linear-gradient(90deg,transparent,#f5d99c 12%,#d99fe9 28%,#fff0c9 50%,#d99fe9 72%,#f5d99c 88%,transparent);
+  box-shadow:0 0 12px #e9b8f2;
+  pointer-events:none;
+}
+#nav button.on .ns-ring{
+  border-color:#fff0c7!important;
+  box-shadow:0 0 0 3px #4c2d60,0 0 0 5px #d4a4dc,0 0 20px #f2c78c!important;
+}
+#nav .nav-sum .ns-core{
+  background:radial-gradient(circle at 35% 25%,#fff8e5 0%,#e8c4ff 24%,#a65bd0 58%,#4b2769 100%)!important;
+  border:2px solid #fff0c8!important;
+}
+#nav button{filter:drop-shadow(0 1px 3px #080310)}
+#nav button.on{filter:drop-shadow(0 0 7px #e9b8f2)}
+/* Magical atmosphere in empty spaces, no pseudo-element intercepts input */
+#app::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.36;
+  background-image:
+    radial-gradient(circle at 8% 18%,#fff2c9 0 1px,transparent 2px),
+    radial-gradient(circle at 84% 23%,#eacaff 0 1px,transparent 2px),
+    radial-gradient(circle at 18% 77%,#f8c8eb 0 1px,transparent 2px),
+    radial-gradient(circle at 91% 72%,#fff0c9 0 1px,transparent 2px);
+  background-size:113px 137px,157px 173px,191px 157px,223px 211px;
+  mix-blend-mode:screen;
+}
