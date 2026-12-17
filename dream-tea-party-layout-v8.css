@@ -169,3 +169,86 @@ html,body,#app{background-color:#1b1028!important}
 #s-summon .scroll > .row:has([data-act="pull"]) {
   margin-top: 12px !important;
 }
+
+
+/* v17: definitive home hero visibility and summon banner clearance. */
+/* Home hero: keep a real portrait viewport beside the shortcut rail. */
+#s-home .hero-wrap{
+  position:relative!important;
+  display:block!important;
+  width:min(92vw,440px)!important;
+  min-height:250px!important;
+  height:clamp(250px,62vw,330px)!important;
+  aspect-ratio:auto!important;
+  box-sizing:border-box!important;
+  margin:10px auto 18px!important;
+  border:2px solid #e8c98b!important;
+  border-radius:24px!important;
+  background:linear-gradient(145deg,#503363e8,#241632f2)!important;
+  box-shadow:inset 0 1px 0 #fff3,0 8px 24px #09041199!important;
+  overflow:hidden!important;
+}
+#s-home .hero-art,
+#s-home .hero-art.on{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  background-size:cover!important;
+  background-position:center 20%!important;
+  border:0!important;
+  border-radius:20px!important;
+}
+#s-home .hero-art.ph{
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+#s-home .hero-cap{z-index:14!important}
+
+/* Summon: the 50% UP description lives inside .upbox/.up-m, not in .sub.
+   Give the banner enough natural height and a clear gap before the pull controls. */
+#s-summon .scroll>.upbox,
+#s-summon .scroll>.up-box{
+  order:2!important;
+  display:flex!important;
+  align-items:flex-start!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:108px!important;
+  height:auto!important;
+  flex:0 0 auto!important;
+  overflow:visible!important;
+  margin:0 0 14px!important;
+  padding:12px 13px!important;
+}
+#s-summon .up-m{
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  height:auto!important;
+  overflow:visible!important;
+  gap:7px!important;
+}
+#s-summon .up-m small,
+#s-summon .upbox small,
+#s-summon .up-box small{
+  display:block!important;
+  position:static!important;
+  height:auto!important;
+  min-height:0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.55!important;
+  margin:3px 0 5px!important;
+  z-index:auto!important;
+}
+#s-summon .scroll>.row:has([data-act="pull"]),
+#s-summon .scroll>.summon-actions{
+  order:3!important;
+  position:relative!important;
+  z-index:2!important;
+  flex:0 0 auto!important;
+  margin:4px 0 14px!important;
+  clear:both!important;
+}
