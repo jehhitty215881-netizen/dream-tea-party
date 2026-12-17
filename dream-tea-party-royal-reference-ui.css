@@ -337,3 +337,10 @@ html,body{background:#10091c!important;color:var(--royal-text)!important;overflo
   #s-dex .scroll>.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
   #s-dex>.scroll{padding-left:9px!important;padding-right:9px!important}
 }
+
+
+/* DEX FILTER OVERLAP FIX — the skill-chip row must scroll with the list, not cover cards. */
+#s-dex .catbar.skbar{position:relative!important;top:auto!important;z-index:2!important;margin-bottom:8px!important;background:transparent!important}
+#s-dex .scroll .grid{display:grid!important;width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;row-gap:12px!important;align-items:start!important;box-sizing:border-box!important}
+#s-dex .scroll .grid>.dex-card{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;aspect-ratio:3/4.25!important}
+#s-dex .scroll{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}
