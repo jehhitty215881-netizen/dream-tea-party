@@ -1322,3 +1322,23 @@ button:focus-visible{outline:2px solid #ffe3f1!important;outline-offset:3px}
   #s-home .hero-wrap{width:88vw!important;aspect-ratio:1.08!important}
   #s-home .hero-wrap .hero-art{background-size:142% auto!important;background-position:center 42%!important}
 }
+
+
+/* Navigation is anchored to the visible mobile viewport, not the scrolling app layer */
+#nav{
+  position:fixed!important;
+  left:50%!important;right:auto!important;
+  bottom:0!important;
+  width:min(100vw,480px)!important;
+  height:calc(var(--nav) + var(--sab))!important;
+  padding-bottom:var(--sab)!important;
+  transform:translateX(-50%);
+  z-index:120!important;
+  background:linear-gradient(180deg,rgba(72,48,91,.97),rgba(31,19,45,.99))!important;
+  border-top:1px solid rgba(247,218,171,.78)!important;
+  box-shadow:0 -5px 22px rgba(10,5,18,.55),inset 0 1px rgba(255,255,255,.16)!important;
+}
+#nav button{position:relative;z-index:1}
+#nav button.nav-sum{z-index:3}
+#nav button.nav-sum .ns-ring{top:-23px}
+#nav button.nav-sum .ns-core{top:-18px}
