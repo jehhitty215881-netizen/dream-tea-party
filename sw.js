@@ -17,7 +17,9 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (u.origin !== location.origin) return;
   // Character music is large and should not silently fill the offline cache.
-  if (r.destination === 'audio' || /\\/audio\\//i.test(u.pathname) || /\\.(mp3|m4a|ogg|wav|mp4|webm)$/i.test(u.pathname)) return;
+  const path = u.pathname.toLowerCase();
+  const largeMedia = ['.mp3','.m4a','.ogg','.wav','.mp4','.webm'].some(ext => path.endsWith(ext));
+  if (r.destination === 'audio' || path.includes('/audio/') || largeMedia) return;
   e.respondWith(
     fetch(r, {cache:'no-store'}).then(res => {
       if (res.ok && res.type === 'basic') {
