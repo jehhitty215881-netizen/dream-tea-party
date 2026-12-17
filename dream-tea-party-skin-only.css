@@ -128,3 +128,22 @@ html,body{background:var(--skin-night)!important;color:var(--skin-cream)!importa
 .u.enemy.boss{border-color:#ffe4a7!important;box-shadow:0 0 0 2px #e8c77f55,0 0 24px #f2c97888,0 8px 22px #000a!important}
 .pc{box-shadow:0 5px 14px #07041199,inset 0 0 0 1px #fff7!important}
 .toast{color:#fff0df!important;background:linear-gradient(110deg,#523768f5,#21132ff8)!important;border-color:#edca88!important;box-shadow:0 8px 24px #0009,inset 0 1px 0 #fff4!important}
+
+/* Existing ornamental SVG assets: decorative treatment only, no geometry changes. */
+.topbar{
+  background:
+    url("./assets/dtp-moon-header.svg") center top/100% auto no-repeat,
+    linear-gradient(180deg,rgba(64,39,83,.5),rgba(35,20,52,.38))!important;
+}
+.btn.primary,.btn.gold{
+  color:#fff2df!important;
+  background:transparent url("./assets/dtp-button-frame.svg") center/100% 100% no-repeat!important;
+  border:0!important;
+  box-shadow:none!important;
+  text-shadow:0 1px 3px #160b22!important;
+}
+#s-home .stage-box{
+  background:url("./assets/dtp-content-frame.svg") center/100% 100% no-repeat!important;
+  border:0!important;
+  box-shadow:none!important;
+}
