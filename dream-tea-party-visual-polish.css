@@ -1110,3 +1110,156 @@ button:focus-visible{outline:2px solid #ffe3f1!important;outline-offset:3px}
   #s-quest .qtabs{gap:3px;padding:4px}
   #s-quest .qtabs button{font-size:11.5px;padding:8px 1px}
 }
+
+
+/* REAL DOM SELECTORS — tuned from the live home/team markup */
+#s-home .scroll{padding-top:10px}
+#s-home .title{margin:8px 0 2px;position:relative}
+#s-home .title::before{
+  content:"✧  ❀  ☾  ❀  ✧";display:block;margin:0 auto 7px;
+  color:#f4d7a6;font-size:13px;letter-spacing:9px;
+  text-shadow:0 0 9px #e6b9f3;
+}
+#s-home .title b{
+  font-size:32px;letter-spacing:.22em;
+  background:linear-gradient(180deg,#fff9ef 0%,#f5d7ed 46%,#e7bd83 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  filter:drop-shadow(0 2px 5px #170a24)!important;
+}
+#s-home .title small{color:#e9cce8;opacity:.92}
+#s-home .hero-wrap{
+  width:min(84vw,390px);aspect-ratio:1.13;margin:18px auto 8px;
+  border-radius:24px;padding:7px;
+  background:linear-gradient(135deg,#fbe7c1,#a97ac0 18%,#432955 38%,#f5d49b 52%,#553461 68%,#f6dcae);
+  box-shadow:0 0 0 2px rgba(250,225,190,.6),0 0 0 7px rgba(79,48,99,.78),0 14px 30px #090410b8;
+  isolation:isolate;
+}
+#s-home .hero-wrap::before{
+  content:"";position:absolute;inset:-17px;border-radius:30px;z-index:-2;
+  background:radial-gradient(ellipse,rgba(199,149,228,.28),transparent 68%);
+  filter:blur(8px);animation:none;
+}
+#s-home .hero-wrap::after{
+  content:"";position:absolute;inset:-7px;border-radius:28px;z-index:5;
+  pointer-events:none;
+  border:1px solid rgba(255,232,191,.8);
+  box-shadow:inset 0 0 0 2px rgba(65,39,82,.55),inset 0 0 0 4px rgba(244,212,164,.42),0 0 18px rgba(219,174,237,.24);
+  background:
+    radial-gradient(circle at 4% 5%,#f7d9a8 0 2px,transparent 3px),
+    radial-gradient(circle at 96% 5%,#f7d9a8 0 2px,transparent 3px),
+    radial-gradient(circle at 4% 95%,#f7d9a8 0 2px,transparent 3px),
+    radial-gradient(circle at 96% 95%,#f7d9a8 0 2px,transparent 3px);
+}
+#s-home .hero-art{
+  inset:7px;border:0!important;border-radius:18px!important;
+  box-shadow:inset 0 0 0 1px rgba(255,240,214,.45)!important;
+  background-position:center 24%!important;
+}
+#s-home .hero-art::after{
+  content:"✦  ☾  ✦";position:absolute;top:8px;left:0;right:0;
+  text-align:center;color:#ffe6bd;font-size:13px;letter-spacing:9px;
+  text-shadow:0 1px 5px #251232;pointer-events:none;
+}
+#s-home .hero-name{
+  position:absolute;left:0;right:0;bottom:10px;text-align:center;
+  color:#fff1f8;font-weight:800;font-size:12px;
+  text-shadow:0 1px 5px #13091e,0 0 9px #251132;
+}
+#s-home .stage-pick{margin:18px 0 10px;gap:9px}
+#s-home .stage-box{
+  padding:12px 14px;min-width:0;flex:1;max-width:290px;
+  border:1px solid rgba(242,211,164,.52);border-radius:16px;
+  background:linear-gradient(145deg,rgba(86,58,108,.96),rgba(39,25,56,.98));
+  box-shadow:inset 0 1px #fff2,0 5px 14px #09041066;
+}
+#s-home .stage-box b{color:#ffebc7}
+#s-home .stage-pick .arrow{
+  flex:none;border:1px solid #e9c58f!important;
+  background:linear-gradient(145deg,#674a7e,#342243)!important;
+  box-shadow:inset 0 1px #fff3,0 3px 8px #09041077!important;
+}
+#s-home .stage-gm{color:#f4c5de}
+#s-home .seg{
+  border:1px solid rgba(242,211,164,.56)!important;
+  border-radius:16px!important;padding:5px!important;gap:4px!important;
+  background:linear-gradient(145deg,#4e3564,#24172f)!important;
+  box-shadow:inset 0 1px #fff2,0 5px 13px #09041066!important;
+}
+#s-home .seg button{border-radius:11px!important;color:#e8d6eb}
+#s-home .seg button.on{
+  color:#542d59!important;border:1px solid #fff0d4!important;
+  background:linear-gradient(180deg,#fff0f6,#e6b6d5)!important;
+  box-shadow:inset 0 1px #fff,0 2px 8px #160b2288!important;
+}
+#s-home .team-strip .mini{
+  border:2px solid #f2d19a!important;border-radius:13px!important;
+  box-shadow:0 0 0 2px #50345f,0 5px 10px #09041088!important;
+}
+
+/* Team screen — apply the frame to actual formation and roster elements */
+#s-team .slots{margin:8px 0 12px;gap:9px}
+#s-team .slot{
+  border:1px solid #f0d19d!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#6b4c80,#342345)!important;
+  box-shadow:inset 0 0 0 3px rgba(245,220,180,.12),0 5px 12px #09041088!important;
+}
+#s-team .slot .card{
+  border:2px solid #f4d7a5!important;border-radius:11px!important;
+  box-shadow:inset 0 0 0 1px #fff5,0 3px 10px #09041099!important;
+}
+#s-team .lead-panel{
+  margin:10px 0!important;padding:12px 14px!important;
+  border:1px solid rgba(244,211,160,.62)!important;border-radius:16px!important;
+  background:linear-gradient(135deg,#59406c,#382744)!important;
+  box-shadow:inset 0 1px #fff2,0 6px 15px #09041066!important;
+}
+#s-team .comp{
+  padding:10px!important;border-radius:15px!important;
+  border:1px solid rgba(242,211,164,.52)!important;
+  background:linear-gradient(145deg,#634875,#352344)!important;
+}
+#s-team .catbar{
+  background:linear-gradient(180deg,#24172ff5 72%,#24172f00)!important;
+}
+#s-team .cat{
+  border:1px solid rgba(240,207,157,.4)!important;
+  background:linear-gradient(145deg,#5d426f,#362447)!important;
+  color:#f5e8f4!important;
+}
+#s-team .cat.on{
+  background:linear-gradient(180deg,#fff0f6,#e9b9d8)!important;
+  color:#512c57!important;border-color:#fff0d4!important;
+}
+#s-team .sec-title{
+  color:#f4d7a6!important;
+}
+
+/* Use actual quest and collection selectors */
+#s-quest .qtabs{
+  background:linear-gradient(145deg,#4c345f,#291a3b)!important;
+  border:1px solid rgba(241,207,153,.48)!important;
+  border-radius:15px!important;padding:5px!important;
+}
+#s-quest .qtabs button.on{
+  background:linear-gradient(180deg,#fff0f6,#e8b7d6)!important;
+  color:#512c57!important;border:1px solid #fff0d4!important;
+}
+#s-quest .qrow{
+  border:1px solid rgba(241,207,153,.36)!important;
+  background:linear-gradient(110deg,#5b416f,#342344)!important;
+  box-shadow:inset 0 1px #fff2,0 4px 9px #09041055!important;
+}
+#s-quest .qrow.on{border-color:#f1d09b!important}
+#s-dex .colbox{
+  border:1px solid rgba(241,207,153,.55)!important;
+  background:linear-gradient(145deg,#5b416f,#342344)!important;
+}
+#s-dex .colc{border-color:rgba(241,207,153,.42)!important}
+
+/* Small-screen fit: retain horizontal filter scrolling */
+@media(max-width:420px){
+  #s-home .hero-wrap{width:min(82vw,350px)}
+  #s-home .stage-pick{gap:6px}
+  #s-home .stage-box{padding:10px 7px}
+  #s-home .stage-box b{font-size:19px}
+}
