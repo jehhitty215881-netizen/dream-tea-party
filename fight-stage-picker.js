@@ -18,6 +18,51 @@
         .card[data-id="nightwing"] .card-art,.card[data-id="heartgoth"] .card-art{
           background-position:50% 22%,center!important;
         }
+        /* Home hero: wide illustrated panel with a dedicated right-side shortcut rail. */
+        #s-home .hero-wrap{
+          position:relative;isolation:isolate;overflow:hidden;
+          width:min(92vw,900px);aspect-ratio:1.82;margin:18px auto 0;
+          border:4px solid #efd394;border-radius:34px;
+          background:radial-gradient(ellipse at 42% 35%,#76517e 0%,#3a244d 56%,#21142f 100%);
+          box-shadow:0 12px 30px #08041199,inset 0 0 0 3px #fff2,inset 0 0 28px #f4d49a22;
+        }
+        #s-home .hero-wrap::before{
+          content:"";position:absolute;inset:8px;border:1.5px solid #f4dfb5aa;
+          border-radius:25px;background:linear-gradient(115deg,#fff1 0%,transparent 36%,#160c2822 100%);
+          filter:none;pointer-events:none;z-index:3;
+        }
+        #s-home .hero-art{
+          inset:0 23% 0 0;border:0;border-radius:0;box-shadow:none;
+          background-repeat:no-repeat!important;
+          background-size:auto 145%,cover!important;
+          background-position:50% 22%,center!important;
+        }
+        #s-home .hero-art .hero-name{display:none}
+        #s-home .side-btns{
+          top:0;right:0;bottom:0;width:23%;padding:8px;
+          display:flex;flex-direction:column;justify-content:stretch;gap:8px;
+          border-left:2px solid #e8c98d;background:linear-gradient(180deg,#38234deF,#21132fee);
+          z-index:5;
+        }
+        #s-home .sbtn{
+          width:100%;height:auto;min-height:0;flex:1;
+          border:1.5px solid #efd394;border-radius:24px;
+          background:linear-gradient(145deg,#563967,#2a193e 78%);
+          box-shadow:inset 0 1px 0 #fff4,0 4px 12px #08041166;
+          gap:4px;color:#fff0df;
+        }
+        #s-home .sbtn .si{font-size:clamp(22px,5vw,38px);line-height:1.1;filter:drop-shadow(0 3px 4px #0008)}
+        #s-home .sbtn small{font-size:clamp(10px,2.4vw,15px);font-weight:800;line-height:1.2;opacity:1}
+        #s-home .sbtn:active{transform:scale(.97);filter:brightness(1.15)}
+        @media(max-width:420px){
+          #s-home .hero-wrap{width:92vw;aspect-ratio:1.55;border-width:3px;border-radius:26px}
+          #s-home .hero-wrap::before{inset:6px;border-radius:19px}
+          #s-home .hero-art{inset:0 25% 0 0;background-size:auto 135%,cover!important}
+          #s-home .side-btns{width:25%;padding:6px;gap:6px}
+          #s-home .sbtn{border-radius:17px}
+          #s-home .sbtn .si{font-size:25px}
+          #s-home .sbtn small{font-size:11px}
+        }
         .fight-picker{width:min(92vw,430px);max-height:min(88dvh,760px);overflow:auto;
           padding:22px 18px calc(20px + env(safe-area-inset-bottom,0px));
           border:1px solid rgba(240,211,154,.8);border-radius:24px;
