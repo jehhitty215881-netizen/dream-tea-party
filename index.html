@@ -5651,6 +5651,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     o = o || {};
     return `<div class="card${o.locked ? ' locked' : ''}${o.sel ? ' sel' : ''}" data-act="${o.act || 'detail'}" data-id="${c.id}" style="--c:${c.color};--rc:${rc(c)}">
       <div class="card-art${hasArt(c) ? '' : ' ph'}" style="${artStyle(c)}">${hasArt(c) ? '' : '<span>♠♥<br>♣♦</span>'}</div>
+      <div class="card-face${hasArt(c) ? '' : ' ph'}" style="${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:linear-gradient(145deg,#f2c4dc,#72517f)'}">${hasArt(c) ? '' : esc(String(c.name || '角').slice(0,1))}</div>
       <span class="card-role">${c.kind || c.role}</span>
       ${orbDot(c)}
       ${rarTag(c, 'card-rar')}
@@ -5918,7 +5919,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
         ${D.Mascot && D.Mascot.of(s.mode) ? D.Mascot.homeHTML(s.mode) : ''}<div class="sub" style="text-align:center;margin:6px 0 10px">${D.Mascot && D.Mascot.of(s.mode) ? '' : { puzzle: '拖曳珠子消除連擊,同色珠子讓角色攻擊,愛心珠回復', auto: '回合制:雙方輪流出手,輪到怒氣滿的角色時可以放大招(也能直接跳過戰鬥)', chain: '每回合限時 6 秒:一筆畫連起相鄰(含斜角)的同色珠,3 顆以上放開就消,時間內不限次數一直連;時間到全隊照連擊數一起出手', tap: '每回合點 3 次:點相連(含斜角)3 顆以上的同色珠馬上消;點到 4 顆以上累積連擊,連擊 8 進入 FEVER' }[s.mode] + '<br>'}${{ puzzle: '轉珠', auto: '自動戰鬥', chain: '連線', tap: '點消' }[s.mode]}已通關到第 ${pg.cleared} 關(每種模式的關卡各自計算)</div>
         <div class="row" style="justify-content:center;gap:10px"><button class="btn primary big" data-act="fight">出 戰</button>
           <button class="btn gold sweep-btn ${g.canSweep(n) ? '' : 'dim'}" data-act="sweep">🧹 掃蕩<small>${g.sweepInfo().n}/${g.sweepInfo().max}</small></button></div>
-        <div class="team-strip">${team.map(c => `<div class="mini${hasArt(c) ? '' : ' ph'}" style="--rc:${rc(c)};${artStyle(c)}">${hasArt(c) ? '' : '♠'}</div>`).join('')}</div>
+        <div class="team-strip">${team.map(c => `<div class="mini${hasArt(c) ? '' : ' ph'}" style="--rc:${rc(c)};${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:linear-gradient(145deg,#f2c4dc,#72517f)'}">${hasArt(c) ? '' : esc(String(c.name || '角').slice(0,1))}</div>`).join('')}</div>
         ${leadLine(team[0])}
         <div class="sub" style="text-align:center">隊伍平均 Lv.${avg.toFixed(1)}・<span style="color:${ok ? '#8fffa8' : '#ffb35a'}">${ok ? '戰力充足' : '建議先升級角色'}</span></div>
       </div>`;
