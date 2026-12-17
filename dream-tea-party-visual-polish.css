@@ -73,3 +73,21 @@ html,body{background:#100b1b}
  .btn.primary:not([disabled]):hover,.btn.gold:not([disabled]):hover{filter:brightness(1.06);box-shadow:0 7px 22px #e8b4d966,inset 0 1px 0 #fff}
  .card:not(.locked):hover{transform:translateY(-2px)}
 }
+
+/* Fix: enemy portrait PNGs inside the Enemy Info header must stay in the icon box.
+   The enemy renderer now returns <img>, not only inline SVG. */
+.skill.ei .ei-art{
+  width:34px!important;height:34px!important;min-width:34px;min-height:34px;
+  flex:0 0 34px!important;overflow:hidden;position:relative;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.skill.ei .ei-art img,
+.skill.ei .ei-art svg{
+  display:block;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  min-width:0!important;min-height:0!important;
+  object-fit:contain;object-position:center;
+}
+.skill.ei{position:relative;overflow:hidden}
+.skill.ei h4{position:relative;z-index:1;min-width:0}
+.skill.ei p{position:relative;z-index:1;overflow-wrap:anywhere}
