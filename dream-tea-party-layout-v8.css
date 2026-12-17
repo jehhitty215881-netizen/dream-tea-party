@@ -72,3 +72,18 @@ html,body,#app{background-color:#1b1028!important}
 #nav button{min-width:0!important}
 @media(max-width:380px){.topbar{padding-left:9px!important;padding-right:9px!important}.chip{padding:4px 8px!important;font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){#nav .nav-sum .ns-ring{animation:none!important}}
+
+
+/* v9 fixes from mobile screenshots: remove role labels from dex, center team portraits,
+   and guarantee a visible summon featured character even when the UR carousel list is empty. */
+#s-dex .card-role{display:none!important}
+#s-dex .sec-title{letter-spacing:.12em!important}
+#s-team .slots .card-art{background-position:50% 18%,center!important}
+#s-team .slots .card{overflow:hidden!important}
+#s-team .slots .card-art{background-size:cover,cover!important}
+#s-summon .scroll>.cf{height:clamp(270px,78vw,340px)!important;min-height:270px!important;flex:0 0 auto!important;overflow:visible!important;margin:0 auto 8px!important}
+#s-summon .cf .cfc{opacity:1!important;visibility:visible!important}
+#s-summon .cf .cfc img{display:block!important;visibility:visible!important;opacity:1!important;height:88%!important;max-height:100%!important;bottom:34px!important;width:auto!important;max-width:98%!important;object-fit:contain!important}
+#s-summon .cf .cfc.on{z-index:20!important}
+#s-summon .upbox{position:relative!important;z-index:1!important}
+@media(max-width:560px){#s-summon .scroll>.cf{height:clamp(270px,78vw,330px)!important}}
