@@ -1101,7 +1101,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 </style>
 <link rel="stylesheet" href="./dream-tea-party-visual-polish.css?v=20261217-redesign1">
 <link rel="stylesheet" href="./dream-tea-party-ui-refine.css?v=20261217-r2">
-<link rel="stylesheet" href="./dream-tea-party-court-art.css?v=20261217-hotfix1">
+<link rel="stylesheet" href="./dream-tea-party-court-art.css?v=20261217-summonart2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon/apple180.6228270e.png">
 <link rel="icon" type="image/png" href="img/icon/icon192.acf8dace.png">
@@ -5991,7 +5991,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       const upI = g.upInfo();
       $('#s-summon').innerHTML = UI.top('召喚') + `<div class="scroll">
         <div class="cf">${D.CHARS.filter(c => hasArt(c) && D.rarOf(c) === 'UR' && (!c.limited || (upI && upI.id === c.id))).sort((a, b) => (upI && b.id === upI.id) - (upI && a.id === upI.id)).map((c, i) => `<div class="cfc" data-act="cfgo" data-i="${i}" data-id="${c.id}" style="--cc:${c.color};--rc:${rc(c)}">
-          <div class="cfc-rays"></div><img src="${D.art[c.id].cut || D.art[c.id].src}" alt="${esc(c.name)}" draggable="false">
+          <div class="cfc-rays"></div><img src="${D.art[c.id].cut || D.art[c.id].src}" data-fallback="${D.art[c.id].src}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="${esc(c.name)}" draggable="false">
           <div class="cfc-star"><span class="rar r${D.rarOf(c)}">${D.rarOf(c)}</span></div>${upI && upI.id === c.id ? `<b class="cfc-up${upI.limited ? ' lim' : ''}">${upI.limited ? '期間限定' : 'UP'}</b>` : ''}<div class="cfc-name"><span>${esc(c.sub)}</span><b>${esc(c.name)}</b></div></div>`).join('')}</div>
         ${UI.upBox ? UI.upBox() : ''}
         <div class="sub" style="text-align:center">重複角色會提升星級(最高 ${D.CFG.maxStar} ★),每顆星 +${D.CFG.starStat * 100}% 生命與攻擊<br>${rarLine()}${pityLine()}十連必定包含新角色(若尚有未獲得)・尚未獲得 ${unowned} 名</div>
