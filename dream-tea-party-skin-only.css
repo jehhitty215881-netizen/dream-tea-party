@@ -303,3 +303,16 @@ html,body{background:var(--skin-night)!important;color:var(--skin-cream)!importa
 #nav .nav-sum .ns-core i::after{content:"✦";position:absolute;color:#f6d18b;font-size:16px;-webkit-text-fill-color:#f6d18b;transform:translate(11px,-12px);text-shadow:0 0 7px #fff0c9}
 #nav button:not(.nav-sum){color:#f0dfed!important}
 #nav button:not(.nav-sum).on{color:#fff2d8!important}
+
+
+/* FIX: keep the bottom navigation anchored to the app viewport.
+   The decorative skin previously changed #nav to position:relative,
+   which caused it to flow above the home screen on mobile. */
+#nav{
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  top:auto!important;
+  z-index:50!important;
+}
