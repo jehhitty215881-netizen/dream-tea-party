@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (u.origin !== location.origin) return;
   // Character music is large and should not silently fill the offline cache.
-  if (r.destination === 'audio' || /\/audio\//i.test(u.pathname) || /\.(mp3|m4a|ogg|wav|mp4|webm)$/i.test(u.pathname)) return;
+  if (r.destination === 'audio' || /\\/audio\\//i.test(u.pathname) || /\\.(mp3|m4a|ogg|wav|mp4|webm)$/i.test(u.pathname)) return;
   e.respondWith(
     fetch(r, {cache:'no-store'}).then(res => {
       if (res.ok && res.type === 'basic') {
@@ -25,6 +25,9 @@ self.addEventListener('fetch', e => {
         caches.open(CACHE).then(c => c.put(r, cp)).catch(() => {});
       }
       return res;
-    }).catch(() => caches.match(r).then(hit => hit || caches.match('./index.html')))
+    }).catch(() => caches.match(r, {ignoreSearch:true}).then(hit => {
+      if (hit) return hit;
+      return r.mode === 'navigate' ? caches.match('./index.html') : Response.error();
+    }))
   );
 });
