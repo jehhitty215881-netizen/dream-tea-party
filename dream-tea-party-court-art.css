@@ -97,3 +97,6 @@ html,body{background:#160d23}
 @media(min-width:600px){
  #app{border-left:1px solid #d9b77e33;border-right:1px solid #d9b77e33}
 }
+
+/* The home title receives the matching lace valance as a real vector asset. */
+#s-home .title::before{content:"";display:block;width:min(100%,420px);height:38px;margin:0 auto -2px;background:url("./assets/dtp-lace-curtain.svg") center top/100% 100% no-repeat;opacity:.92;pointer-events:none}
