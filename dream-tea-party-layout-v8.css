@@ -86,3 +86,16 @@ html,body,#app{background-color:#1b1028!important}
 /* v10 summon viewport alignment: keep the featured card at the top of the scroll flow. */
 #s-summon .scroll{justify-content:flex-start!important;align-items:stretch!important}
 #s-summon .scroll>.cf{align-self:center!important;flex:0 0 auto!important}
+
+/* v11: restore readable dex card proportions; keep metadata in a clean top rail. */
+#s-dex .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:11px!important;row-gap:14px!important}
+#s-dex .grid .dex-card{aspect-ratio:3/4.25!important;min-height:0!important;border-radius:15px!important;border-width:2px!important}
+#s-dex .dex-card .card-art{inset:29px 0 0!important;background-position:center 16%,center!important}
+#s-dex .dex-card .card::after{pointer-events:none}
+#s-dex .dex-card .dex-meta{height:28px;min-height:28px!important;box-sizing:border-box!important;justify-content:flex-start!important;gap:8px!important;padding:3px 8px!important;background:linear-gradient(180deg,#39244f,#241632)!important;border-bottom:1px solid #e8c98b!important}
+#s-dex .dex-card .dex-meta .orb-dot{width:19px!important;height:19px!important;flex:0 0 19px!important;font-size:11px!important}
+#s-dex .dex-card .dex-meta .card-rar{margin-left:0!important;font-size:11px!important;padding:3px 7px!important}
+#s-dex .dex-card .dex-stars{margin-left:auto!important;font-size:14px!important;letter-spacing:0!important;line-height:1!important;color:#ffd45c!important}
+#s-dex .dex-card .card-name{left:4px!important;right:4px!important;bottom:5px!important;padding:5px 3px!important;font-size:clamp(11px,3.2vw,14px)!important;line-height:1.2!important;background:linear-gradient(180deg,transparent,#160d24ee 65%)!important}
+#s-dex .dex-card .card::after{background:linear-gradient(transparent 48%,#1a1030e8 100%)!important}
+@media(max-width:380px){#s-dex .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
