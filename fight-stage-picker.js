@@ -13,9 +13,21 @@
       const style = document.createElement('style');
       style.id = 'fight-picker-style';
       style.textContent = `
-        .card[data-id="nightwing"] > .card-art,
+        /* Use the isolated full-body portrait assets, not the square source
+           artwork. "cover" cropped the wings, red eye-side hair and lower body. */
+        .card[data-id="nightwing"] > .card-art{
+          background-image:url("./img/cut/nightwing.016faf12.webp")!important;
+          background-size:contain!important;
+          background-position:center bottom!important;
+          background-repeat:no-repeat!important;
+          background-color:#463d50!important;
+        }
         .card[data-id="heartgoth"] > .card-art{
-          background-position:50% 22%,50% 50%!important;
+          background-image:url("./img/cut/heartgoth.f3381c84.webp")!important;
+          background-size:contain!important;
+          background-position:center bottom!important;
+          background-repeat:no-repeat!important;
+          background-color:#453c4f!important;
         }
         /* Home hero: wide illustrated panel with a dedicated right-side shortcut rail. */
         #s-home .hero-wrap{
