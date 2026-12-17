@@ -377,3 +377,69 @@
   #s-summon .cf{--cw:min(74vw,270px)!important}
   #s-team .slot .card-name{font-size:13px!important}
 }
+
+
+/* ===== Team formation: Tower of Saviors-style full character cards =====
+   Remove circular face-avatar overlays. Keep the four formation slots in one
+   horizontal row; show the character's full card illustration instead. */
+#s-team .card-face{display:none!important}
+#s-team .card-art{
+  display:block!important;inset:0!important;
+  opacity:1!important;filter:none!important;
+  background-size:100% 100%,100% 100%!important;
+  background-position:center,center!important;
+  background-repeat:no-repeat!important;
+}
+#s-team .slot .card-face{display:none!important}
+#s-team .slot .card-art{
+  background-size:100% 100%,100% 100%!important;
+  background-position:center,center!important;
+}
+@media(max-width:560px){
+  /* Four equipped characters side by side, like a classic team formation row. */
+  #s-team .slots{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:6px!important;
+    align-items:stretch!important;
+  }
+  #s-team .slot{
+    aspect-ratio:3/4.15!important;
+    min-height:0!important;
+    padding:2px!important;
+    overflow:visible!important;
+  }
+  #s-team .slot .card{
+    position:absolute!important;inset:2px!important;
+    width:calc(100% - 4px)!important;height:calc(100% - 4px)!important;
+    border-radius:10px!important;overflow:hidden!important;
+  }
+  #s-team .slot .card-art{
+    position:absolute!important;inset:0!important;
+    background-size:100% 100%,100% 100%!important;
+    background-position:center!important;
+  }
+  #s-team .slot .card-name{
+    left:2px!important;right:2px!important;bottom:17px!important;
+    font-size:clamp(9px,2.7vw,12px)!important;
+    white-space:normal!important;line-height:1.1!important;
+  }
+  #s-team .slot .card-stars{
+    bottom:3px!important;font-size:clamp(9px,2.5vw,12px)!important;
+  }
+  #s-team .slot .card-role,#s-team .slot .card-lv,
+  #s-team .slot .card-rar{
+    font-size:clamp(8px,2.4vw,10px)!important;
+    padding:2px 4px!important;
+  }
+  #s-team .slot .lead-btn{
+    width:23px!important;height:23px!important;
+    top:-11px!important;margin-left:-11px!important;font-size:12px!important;
+  }
+  /* The owned-card picker also uses full card art, never a face thumbnail. */
+  #s-team .grid .card-face{display:none!important}
+  #s-team .grid .card-art{
+    opacity:1!important;
+    background-size:100% 100%,100% 100%!important;
+    background-position:center!important;
+  }
+}
