@@ -6054,7 +6054,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     let cur = (UI.cfCur || 0) % n;
     const lay = () => cards.forEach((el, i) => {
       let o = ((i - cur) % n + n) % n; if (o > n / 2) o -= n; const a = Math.abs(o);
-      el.style.transform = `translateX(${o * 56}%) scale(${Math.max(0.5, 1 - 0.17 * a)})`;
+      el.style.transform = `translateX(${o * 84}%) scale(${Math.max(0.5, 1 - 0.17 * a)})`;
       el.style.opacity = a > 2 ? 0 : 1; el.style.zIndex = 10 - a; el.style.filter = a ? 'brightness(.5)' : '';
       el.style.pointerEvents = a > 2 ? 'none' : ''; el.classList.toggle('on', a === 0);
     });
