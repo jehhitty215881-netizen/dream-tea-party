@@ -31,11 +31,15 @@
           filter:none;pointer-events:none;z-index:3;
         }
         #s-home .hero-art{
-          inset:0 23% 0 0;border:0;border-radius:0;box-shadow:none;
+          position:absolute;inset:0 23% 0 0!important;
+          display:block;border:0!important;border-radius:0!important;
+          box-shadow:none!important;opacity:0;z-index:1;
           background-repeat:no-repeat!important;
-          background-size:auto 145%,cover!important;
-          background-position:50% 22%,center!important;
+          background-size:cover!important;
+          background-position:center center!important;
         }
+        #s-home .hero-art.on{opacity:1!important;z-index:2}
+        #s-home .hero-art.ph{display:grid;place-items:center}
         #s-home .hero-art .hero-name{display:none}
         #s-home .side-btns{
           top:0;right:0;bottom:0;width:23%;padding:8px;
@@ -56,7 +60,7 @@
         @media(max-width:420px){
           #s-home .hero-wrap{width:92vw;aspect-ratio:1.55;border-width:3px;border-radius:26px}
           #s-home .hero-wrap::before{inset:6px;border-radius:19px}
-          #s-home .hero-art{inset:0 25% 0 0;background-size:auto 135%,cover!important}
+          #s-home .hero-art{inset:0 25% 0 0!important;background-size:cover!important;background-position:center center!important}
           #s-home .side-btns{width:25%;padding:6px;gap:6px}
           #s-home .sbtn{border-radius:17px}
           #s-home .sbtn .si{font-size:25px}
