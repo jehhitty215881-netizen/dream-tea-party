@@ -91,3 +91,16 @@ html,body{background:#100b1b}
 .skill.ei{position:relative;overflow:hidden}
 .skill.ei h4{position:relative;z-index:1;min-width:0}
 .skill.ei p{position:relative;z-index:1;overflow-wrap:anywhere}
+
+
+/* Enemy portrait edge smoothing */
+.u.enemy .u-art img{
+  image-rendering: auto;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  filter: drop-shadow(0 2px 3px rgba(16,9,31,.4));
+}
+.u.enemy.boss .u-art img{
+  transform: scale(1.06) translateZ(0);
+  filter: drop-shadow(0 0 6px rgba(201,165,255,.45));
+}
