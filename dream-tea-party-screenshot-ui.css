@@ -496,3 +496,6 @@
 #layer .sheet .pick-info small{font-size:11px!important;color:#e5d5ee!important;opacity:1!important}
 #layer .sheet .pick-add{flex:none!important;font-size:12px!important;font-weight:800!important;color:#ffe0a1!important;white-space:nowrap!important}
 @media(max-width:380px){#s-team .slots,#s-team .slots.team-grid{gap:8px!important}#s-team .slots .slot .card-name{font-size:13px!important}}
+
+/* Keep rarity and compact in-team status badges on separate rows. */
+#s-team .slots .slot .team-in{top:39px!important;right:7px!important}
