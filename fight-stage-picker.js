@@ -6,10 +6,8 @@
     const D = window.DC, UI = D && D.UI;
     if (!D || !UI || !UI.ACT || !D.Game) return false;
 
-    // These two portraits were intentionally offset to the right in the source art.
-    // Center only their full-card crop; face thumbnails keep their own face framing.
-    if (D.art && D.art.nightwing) D.art.nightwing.pos = '50% 22%';
-    if (D.art && D.art.heartgoth) D.art.heartgoth.pos = '50% 22%';
+    // Crop overrides are scoped to the two full card portraits in CSS below;
+    // do not mutate shared art metadata used by hero art or face thumbnails.
 
     if (!document.getElementById('fight-picker-style')) {
       const style = document.createElement('style');
