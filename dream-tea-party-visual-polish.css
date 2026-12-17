@@ -1342,3 +1342,105 @@ button:focus-visible{outline:2px solid #ffe3f1!important;outline-offset:3px}
 #nav button.nav-sum{z-index:3}
 #nav button.nav-sum .ns-ring{top:-23px}
 #nav button.nav-sum .ns-core{top:-18px}
+
+
+/* =========================================================
+   DREAM TEA PARTY — ORIGINAL ORNATE UI SKIN
+   Artwork files: img/ui/dream-*.svg
+   ========================================================= */
+:root{
+  --dt-ink:#24162f;--dt-plum:#392348;--dt-violet:#67467d;
+  --dt-gold:#e7c18a;--dt-cream:#fff0d4;--dt-pink:#e9b8d8;
+}
+html,body{background:#1b1126!important}
+body{
+  background:
+    radial-gradient(ellipse at 50% 4%,rgba(137,94,165,.35),transparent 38%),
+    linear-gradient(180deg,#30203e,#1b1126 72%,#21152d)!important;
+}
+#app{
+  background:
+    linear-gradient(180deg,rgba(29,18,40,.12),rgba(24,14,34,.74)),
+    url("./img/ui/dream-footer.svg") center bottom/100% auto no-repeat,
+    radial-gradient(ellipse at 50% 38%,#49305c 0%,#2b1c3b 58%,#1d1329 100%)!important;
+  box-shadow:0 0 45px #09050f!important;
+}
+.screen{
+  background:
+    linear-gradient(180deg,rgba(31,19,44,.12),rgba(28,17,40,.18)),
+    url("./img/ui/dream-header.svg") center top/100% auto no-repeat!important;
+}
+.screen .scroll{
+  padding-top:clamp(120px,25vw,158px)!important;
+  padding-bottom:calc(var(--nav) + var(--sab) + 24px)!important;
+}
+.screen .scroll:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:145px;
+  background:url("./img/ui/dream-header.svg") center top/100% 145px no-repeat;
+  pointer-events:none;opacity:.94;
+}
+.screen .scroll>*{position:relative}
+.screen .title{margin-top:0!important}
+.sec-title{
+  color:#f7dfb5!important;text-shadow:0 1px 4px #170d22;
+}
+.sec-title:after{background:linear-gradient(90deg,#e5bf85aa,transparent)!important}
+.card{
+  border:2px solid #dcb77e!important;border-radius:13px!important;
+  box-shadow:0 0 0 2px #4d3262,0 5px 13px #100819a8!important;
+}
+.slot{
+  border:2px solid #dcb77e!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#624579,#30203e)!important;
+  box-shadow:inset 0 0 0 2px #fff1,0 5px 12px #0c0612a6!important;
+}
+.btn{
+  border:0!important;border-radius:0!important;
+  min-height:42px;padding:12px 22px!important;
+  color:#fff0d8!important;font-weight:800!important;
+  background:url("./img/ui/dream-button.svg") center/100% 100% no-repeat!important;
+  filter:drop-shadow(0 3px 5px #10081999);
+  text-shadow:0 1px 3px #24142f;
+}
+.btn.primary,.btn.gold{
+  color:#4b2c56!important;
+  background:
+    linear-gradient(180deg,#fff1d7,#e8bddc 55%,#c28bc7)!important;
+  border:2px solid #f8dfb2!important;border-radius:13px!important;
+  box-shadow:inset 0 2px #fff,0 3px 0 #78518b,0 6px 12px #10081988!important;
+  text-shadow:none!important;filter:none;
+}
+.sheet,.dialog{
+  border:0!important;border-radius:0!important;
+  background:url("./img/ui/dream-panel.svg") center/100% 100% no-repeat!important;
+  padding:28px 25px!important;
+  filter:drop-shadow(0 8px 16px #10081999);
+}
+.stats div,.comp,.lead-panel,.qtabs,.qrow,.colbox{
+  border:1px solid rgba(230,192,137,.62)!important;
+  border-radius:13px!important;
+  background:linear-gradient(145deg,rgba(100,68,123,.94),rgba(43,28,58,.97))!important;
+  box-shadow:inset 0 1px #fff2,0 4px 10px #10081966!important;
+}
+input,select,textarea,.field{
+  color:#fff0df!important;background:#2e1d3e!important;
+  border:1px solid #c99d69!important;border-radius:10px!important;
+}
+#nav{
+  position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;
+  width:min(100vw,480px)!important;transform:translateX(-50%);
+  height:calc(var(--nav) + var(--sab))!important;padding-bottom:var(--sab)!important;
+  z-index:200!important;
+  background:url("./img/ui/dream-footer.svg") center top/100% 100% no-repeat!important;
+  border-top:0!important;box-shadow:0 -5px 20px #10081988!important;
+}
+#nav button{color:#e9d7f0!important;text-shadow:0 1px 4px #1a1026}
+#nav button.on{color:#fff1ce!important}
+#nav button.on:after{background:#f7d9a1!important;box-shadow:0 0 8px #f4d4a2}
+#nav button.nav-sum .ns-ring{top:-24px!important}
+#nav button.nav-sum .ns-core{top:-18px!important}
+@media(max-width:480px){
+ .screen .scroll{padding-top:124px!important}
+ .screen .scroll:before{height:124px;background-size:100% 124px}
+ .sheet,.dialog{padding:25px 19px!important}
+}
