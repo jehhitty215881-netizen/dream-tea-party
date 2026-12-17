@@ -575,3 +575,156 @@ html,body{background:#100d16!important;color:var(--ui-text)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* =========================================================
+   GLOBAL SCREEN FINISH — collection, team, summon, quests,
+   settings, guide, battle and puzzle support.
+   ========================================================= */
+/* Consistent section rhythm and content hierarchy */
+.screen .scroll > :first-child{margin-top:2px}
+.screen .scroll > .sec-title:first-child{margin-top:7px!important}
+.screen .sub{color:var(--ui-muted);opacity:1}
+.screen .dim,.screen .info,.screen .blog{color:#c4bacb}
+.screen .info,.screen .blog{
+  background:#282235;border:1px solid var(--ui-line);
+  border-radius:12px;padding:10px 12px;line-height:1.55;
+}
+.screen .blog div{border-color:var(--ui-line)!important}
+.screen .warn{
+  background:rgba(176,126,92,.12)!important;
+  border:1px solid rgba(229,190,145,.22)!important;
+  color:#f0d9bd!important;
+}
+.screen .set-row{
+  display:flex;align-items:center;gap:10px;
+  min-height:50px;padding:10px 12px;margin:7px 0;
+  background:#2b2538;border:1px solid var(--ui-line);
+  border-radius:12px;
+}
+.screen .set-row>span:first-child{color:#eee5f0;font-weight:650}
+.screen .set-row .pill{margin-left:auto}
+.screen .sw{background:#4a4355!important;border:1px solid var(--ui-line-strong)!important}
+.screen .sw.on{background:#dcaec8!important}
+.screen .sw::after{background:#f7eff5!important;box-shadow:0 1px 4px #0005!important}
+.screen .catbar{
+  display:flex;gap:6px;overflow-x:auto;padding:7px 1px 9px;
+  scrollbar-width:none;
+}
+.screen .catbar::-webkit-scrollbar{display:none}
+.screen .cat,.screen .cat.sk{
+  flex:0 0 auto;border-radius:9px!important;
+  border:1px solid var(--ui-line)!important;
+  background:#302a3c!important;color:#c9bfce!important;
+}
+.screen .cat.on,.screen .cat.sk.on{
+  background:#e9bfd4!important;color:#3b293b!important;
+  border-color:#f4d7e5!important;
+}
+.screen .gd-sec,.screen .ev-sec{
+  background:#282235;border:1px solid var(--ui-line);
+  border-radius:14px;padding:11px;margin:9px 0;
+}
+.screen .gd-tl,.screen .evn,.screen .ev-m{
+  color:#f1e8f2;
+}
+.screen .gd-team,.screen .gd-cs,.screen .gd-c{
+  background:#332c40!important;border:1px solid var(--ui-line)!important;
+  border-radius:10px!important;
+}
+.screen .gd-tags .tag,.screen .tags .tag{
+  background:#3b3348!important;border:1px solid var(--ui-line)!important;
+  color:#e4d9e8!important;
+}
+.screen .eq-slots,.screen .eqm,.screen .eqp{
+  background:#262131;border:1px solid var(--ui-line);
+  border-radius:13px;padding:9px;
+}
+.screen .eq-slots .slot{background:#201c29!important}
+.screen .pool,.screen .codebox,.screen .bt-box{
+  background:#282235!important;border:1px solid var(--ui-line)!important;
+  border-radius:12px!important;
+}
+.screen .pool i{border-color:var(--ui-line-strong)!important}
+.screen .par,.screen .lim,.screen .role{
+  color:#d9cddd;
+}
+.screen .qdone{color:#9ee2b0!important}
+.screen .qwait{color:#b9afc2!important}
+.screen .ev-empty{
+  background:#282235;border:1px dashed var(--ui-line-strong);
+  border-radius:13px;padding:18px 12px;color:var(--ui-muted);
+}
+.screen .ev-big,.screen .evn{
+  color:#f4eaf4;
+}
+.screen .ev-mode,.screen .ev-m{
+  background:#332c40;border:1px solid var(--ui-line);
+  border-radius:10px;
+}
+.screen .ev-ic,.screen .bi,.screen .ic{
+  border-radius:10px;
+}
+.screen .tw-f{
+  background:#30283e!important;border:1px solid rgba(229,201,149,.32)!important;
+  box-shadow:none!important;border-radius:15px!important;
+}
+.screen .tw-f b{color:#e9bfd4!important}
+.screen .tw-f small{color:#c8bdce!important}
+.screen .altar-card{
+  border:1px solid rgba(229,201,149,.36)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.25)!important;
+  border-radius:16px!important;
+}
+.screen .altar-card::before{display:none!important}
+.screen .sbtn,.screen .sbtn.off{
+  border-radius:10px!important;
+}
+.screen .toast{color:#f5eff7!important}
+/* Detail views and character information */
+.screen .d-art{
+  border:1px solid var(--ui-line-strong)!important;
+  border-radius:14px!important;box-shadow:none!important;
+}
+.screen .d-art .nm,.screen .d-art .nm b{color:#f5eff7!important}
+.screen .stats{gap:7px}
+.screen .stats div{
+  border-radius:10px!important;padding:8px!important;
+}
+.screen .stats b{color:#f3d8e7!important}
+.screen .skill{
+  border-radius:11px!important;padding:10px!important;
+}
+.screen .skill h4{color:#f0dfea!important}
+.screen .skill h4 em{color:#e9bfd4!important}
+.screen .skill p{color:#c8bfce!important;line-height:1.5}
+.screen .lead-sk,.screen .comp{
+  background:#302a3c;border:1px solid var(--ui-line);
+  border-radius:11px;padding:10px;
+}
+/* Navigation and screen transitions stay visually quiet */
+#nav button{transition:color .15s,opacity .15s}
+#nav button:active{opacity:.72}
+#nav button i{filter:none!important}
+.overlay{
+  background:rgba(8,6,13,.72)!important;
+  backdrop-filter:blur(5px);
+}
+.overlay.center .dialog{max-height:min(84vh,760px);overflow:auto}
+.sheet{max-height:88vh;overflow-y:auto}
+button:focus-visible{
+  outline:2px solid #f0cfe0!important;outline-offset:2px;
+}
+@media(min-width:700px){
+  #app{max-width:460px!important}
+}
+@media(max-width:360px){
+  .screen .btn{padding-left:10px!important;padding-right:10px!important}
+  .screen .grid{gap:7px!important}
+  .screen .set-row{gap:7px;padding:9px}
+}
+/* Keep game-specific combat feedback and orb colors intact. */
+#s-battle .arena,#s-puzzle .pz-arena,
+#s-puzzle .pz-boardwrap,#s-puzzle .pz-board,
+#s-puzzle .orb,#s-battle .u,
+#s-puzzle .u{filter:none}
