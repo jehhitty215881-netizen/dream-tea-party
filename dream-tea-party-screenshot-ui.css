@@ -469,3 +469,30 @@
   #s-team .grid .card-name{font-size:11px!important}
   #s-team .slot .card-name{font-size:8px!important}
 }
+
+/* ===== FINAL TEAM LAYOUT FIX · four large formation slots ===== */
+#s-team .slots,#s-team .slots.team-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important;margin:8px 0 14px!important}
+#s-team .slots .slot{position:relative!important;display:block!important;width:100%!important;min-width:0!important;min-height:0!important;aspect-ratio:3/4.15!important;padding:2px!important;overflow:hidden!important;border:2px solid #e7c98b!important;border-radius:18px!important;background:linear-gradient(155deg,#56366f,#2b183f)!important;box-shadow:inset 0 0 0 2px #fff2,0 5px 14px #10071888!important}
+#s-team .slots .slot>.card{position:absolute!important;inset:2px!important;width:calc(100% - 4px)!important;height:calc(100% - 4px)!important;border:0!important;border-radius:14px!important;overflow:hidden!important}
+#s-team .slots .slot .card-role,#s-team .slots .slot .orb-dot,#s-team .slots .slot .card-face,#s-team .slots .slot .lead-btn{display:none!important}
+#s-team .slots .slot .card-lv{left:7px!important;right:auto!important;top:7px!important;z-index:6!important;font-size:12px!important;padding:4px 8px!important;border:1px solid #fff8!important;border-radius:9px!important;background:#21172be8!important}
+#s-team .slots .slot .card-rar{top:7px!important;right:7px!important;z-index:6!important}
+#s-team .slots .slot .card-name{left:5px!important;right:5px!important;bottom:27px!important;font-size:clamp(13px,3.8vw,17px)!important;line-height:1.2!important;white-space:normal!important}
+#s-team .slots .slot .card-stars{bottom:6px!important;font-size:15px!important;letter-spacing:2px!important}
+#s-team .slots .slot .team-in{position:absolute!important;z-index:8!important;top:7px!important;right:7px!important;left:auto!important;bottom:auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:auto!important;min-height:0!important;padding:3px 6px!important;border-radius:7px!important;background:#e99aba!important;color:#35152f!important;font-size:9px!important;font-weight:800!important;line-height:1.15!important;box-shadow:0 1px 4px #0008!important}
+#s-team .slots .slot-empty{display:grid!important;place-items:center!important;color:#f6dfb7!important;font-size:42px!important;font-weight:300!important;cursor:pointer!important}
+#s-team .slots .slot-empty span{display:grid!important;place-items:center!important;width:100%;height:100%!important}
+#s-team .team-lead-label{display:block!important;font-size:14px!important;font-weight:900!important;letter-spacing:.12em!important;color:#ffe3a8!important}
+#s-team .lead-panel .lead-line{display:none!important}
+#s-team .lead-panel{min-height:0!important;padding:10px 13px!important;margin:4px 0 12px!important}
+/* Picker lives in #layer, outside #s-team. */
+#layer .sheet .pick-title{margin:0 0 12px!important;text-align:left!important;font-size:20px!important;letter-spacing:.08em!important;color:#fff0dc!important}
+#layer .sheet .pick-list{display:flex!important;flex-direction:column!important;gap:8px!important;max-height:62vh!important;overflow-y:auto!important;padding:2px 3px 8px!important;overscroll-behavior:contain!important}
+#layer .sheet .pick-card{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:68px!important;padding:8px!important;border:1px solid #e7c98b88!important;border-radius:13px!important;background:linear-gradient(145deg,#65477b,#352049)!important;color:#fff0df!important;text-align:left!important}
+#layer .sheet .pick-card:disabled{opacity:.48!important}
+#layer .sheet .pick-art{flex:0 0 48px!important;width:48px!important;height:56px!important;border:1px solid #e9cc91!important;border-radius:9px!important;background-size:cover!important;background-position:center!important}
+#layer .sheet .pick-info{display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;gap:4px!important}
+#layer .sheet .pick-info b{font-size:14px!important;line-height:1.2!important}
+#layer .sheet .pick-info small{font-size:11px!important;color:#e5d5ee!important;opacity:1!important}
+#layer .sheet .pick-add{flex:none!important;font-size:12px!important;font-weight:800!important;color:#ffe0a1!important;white-space:nowrap!important}
+@media(max-width:380px){#s-team .slots,#s-team .slots.team-grid{gap:8px!important}#s-team .slots .slot .card-name{font-size:13px!important}}
