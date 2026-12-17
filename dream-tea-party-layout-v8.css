@@ -328,3 +328,54 @@ html,body,#app{background-color:#1b1028!important}
   margin:14px auto 24px!important;
   min-height:0!important;
 }
+
+/* v20: battle and summon action bars intentionally stay pinned to the
+   bottom of the viewport while their page content scrolls. */
+#s-home .scroll{
+  padding-bottom:calc(150px + var(--nav,70px) + env(safe-area-inset-bottom,0px))!important;
+}
+#s-home .scroll>.row:has([data-act="fight"]){
+  position:fixed!important;
+  left:14px!important;right:14px!important;
+  bottom:calc(var(--nav,70px) + env(safe-area-inset-bottom,0px) + 10px)!important;
+  z-index:30!important;
+  display:flex!important;
+  justify-content:center!important;
+  gap:10px!important;
+  margin:0!important;
+  padding:10px!important;
+  border:1px solid #e7c98b!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,#4b2c64f5,#241431f7)!important;
+  box-shadow:0 8px 24px #08041199,inset 0 1px 0 #fff3!important;
+  box-sizing:border-box!important;
+}
+#s-home .scroll>.row:has([data-act="fight"]) .btn{
+  flex:1 1 0!important;min-width:0!important;min-height:54px!important;
+  border-radius:16px!important;font-weight:900!important;
+}
+#s-summon .scroll>.row.summon-actions{
+  position:fixed!important;
+  left:14px!important;right:14px!important;
+  top:auto!important;
+  bottom:calc(var(--nav,70px) + env(safe-area-inset-bottom,0px) + 10px)!important;
+  z-index:30!important;
+  width:auto!important;
+  margin:0!important;
+  padding:10px!important;
+  border:1px solid #e7c98b!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,#4b2c64f5,#241431f7)!important;
+  box-shadow:0 8px 24px #08041199,inset 0 1px 0 #fff3!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+}
+#s-summon .scroll{
+  padding-bottom:calc(150px + var(--nav,70px) + env(safe-area-inset-bottom,0px))!important;
+}
+@media(max-width:380px){
+  #s-home .scroll>.row:has([data-act="fight"]),
+  #s-summon .scroll>.row.summon-actions{
+    left:9px!important;right:9px!important;padding:8px!important;gap:7px!important;
+  }
+}
