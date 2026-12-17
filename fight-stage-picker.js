@@ -1,0 +1,118 @@
+/* Dream Tea Party: dedicated stage + battle-mode picker, and centered character-card art.
+   Keeps existing battle engines and save format intact. */
+(function () {
+  'use strict';
+  function install() {
+    const D = window.DC, UI = D && D.UI;
+    if (!D || !UI || !UI.ACT || !D.Game) return false;
+
+    // These two portraits were intentionally offset to the right in the source art.
+    // Center only their full-card crop; face thumbnails keep their own face framing.
+    if (D.art && D.art.nightwing) D.art.nightwing.pos = '50% 22%';
+    if (D.art && D.art.heartgoth) D.art.heartgoth.pos = '50% 22%';
+
+    if (!document.getElementById('fight-picker-style')) {
+      const style = document.createElement('style');
+      style.id = 'fight-picker-style';
+      style.textContent = `
+        .fight-picker{width:min(92vw,430px);max-height:min(88dvh,760px);overflow:auto;
+          padding:22px 18px calc(20px + env(safe-area-inset-bottom,0px));
+          border:1px solid rgba(240,211,154,.8);border-radius:24px;
+          background:radial-gradient(ellipse at 50% 0%,#68477c 0%,transparent 58%),linear-gradient(180deg,#38234d,#1b1028);
+          box-shadow:0 18px 55px #080411cc,inset 0 1px 0 #fff5;color:#fff0df}
+        .fight-picker h2{margin:0;text-align:center;font-size:22px;letter-spacing:.14em}
+        .fight-picker .fp-sub{margin:5px 0 18px;text-align:center;color:#dfcce8;font-size:12px}
+        .fight-picker .fp-section{margin:15px 0 8px;color:#f0d39a;font-size:13px;font-weight:800;letter-spacing:.12em}
+        .fight-picker .fp-stage{display:grid;grid-template-columns:42px 1fr 42px;gap:10px;align-items:center}
+        .fight-picker .fp-arrow{height:42px;border:1px solid #e8c98d;border-radius:50%;background:#ffffff18;font-size:22px}
+        .fight-picker .fp-stage-info{padding:13px 10px;border:1px solid #e8c98d88;border-radius:16px;background:#160d2499;text-align:center}
+        .fight-picker .fp-stage-info b{display:block;font-size:21px}
+        .fight-picker .fp-stage-info span{display:block;margin-top:4px;color:#dfcce8;font-size:12px;line-height:1.5}
+        .fight-picker .fp-modes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+        .fight-picker .fp-mode{min-height:76px;padding:11px 8px;border:1px solid #e8c98d66;border-radius:15px;background:#ffffff12;text-align:left}
+        .fight-picker .fp-mode b{display:block;font-size:14px}
+        .fight-picker .fp-mode small{display:block;margin-top:4px;color:#d8c7df;font-size:11px;line-height:1.4}
+        .fight-picker .fp-mode.on{border:2px solid #f3c6df;background:linear-gradient(145deg,#754c79,#49305f);box-shadow:0 0 0 2px #e9a9cc33,inset 0 1px 0 #fff5}
+        .fight-picker .fp-actions{display:flex;gap:10px;margin-top:20px}
+        .fight-picker .fp-actions .btn{flex:1;min-height:48px}
+        .fight-picker .fp-actions .primary{font-weight:900}
+        @media(max-width:360px){.fight-picker{padding:18px 13px}.fight-picker .fp-modes{gap:7px}.fight-picker .fp-mode{padding:9px 7px}}
+      `;
+      document.head.appendChild(style);
+    }
+
+    const labels = {
+      puzzle: ['🔮 轉珠戰鬥', '拖曳珠子消除連擊，依角色屬性攻擊。'],
+      auto: ['⚔ 自動戰鬥', '角色依速度輪流行動，可手動施放大招。'],
+      chain: ['🔗 連線玩法', '限時連起同色珠子，時間到後全隊攻擊。'],
+      tap: ['👆 點消玩法', '點擊相連同色珠子消除，每回合可點三次。']
+    };
+    const modes = ['puzzle','auto','chain','tap'];
+    let picker = null, pickedStage = 1, pickedMode = 'puzzle';
+
+    function pickerHTML() {
+      const g = D.Game, n = pickedStage, st = D.makeStage(n), rw = g.reward(st);
+      const rec = D.recLv(n);
+      const boss = st.boss ? '・首領關' : '';
+      return `<div class="fight-picker">
+        <h2>選擇關卡與玩法</h2>
+        <div class="fp-sub">確認挑戰關卡與戰鬥方式後，才會進入戰鬥</div>
+        <div class="fp-section">✦ 挑戰關卡</div>
+        <div class="fp-stage">
+          <button class="fp-arrow" data-act="fightpick-stage" data-d="-1" aria-label="上一關">‹</button>
+          <div class="fp-stage-info"><b>第 ${n} 關</b><span>${st.waves.length} 波${boss}<br>建議 Lv.${rec}<br>🪙 ${rw.gold}　・　💎 ${rw.gems}${rw.first ? '（首通）' : ''}</span></div>
+          <button class="fp-arrow" data-act="fightpick-stage" data-d="1" aria-label="下一關">›</button>
+        </div>
+        <div class="fp-section">✦ 選擇玩法</div>
+        <div class="fp-modes">${modes.map(m => `<button class="fp-mode${pickedMode === m ? ' on' : ''}" data-act="fightpick-mode" data-m="${m}"><b>${labels[m][0]}</b><small>${labels[m][1]}</small></button>`).join('')}</div>
+        <div class="fp-actions">
+          <button class="btn" data-act="fightpick-cancel">返回</button>
+          <button class="btn primary" data-act="fightpick-confirm">確認出戰</button>
+        </div>
+      </div>`;
+    }
+    function redraw() { if (picker && picker.isConnected) picker.innerHTML = pickerHTML(); }
+    function openPicker() {
+      const g = D.Game;
+      pickedStage = g.prog().sel;
+      pickedMode = modes.includes(g.s.mode) ? g.s.mode : 'puzzle';
+      picker = UI.overlay(pickerHTML(), 'center', () => { picker = null; });
+    }
+
+    // Replace the old direct-start handler: the first tap now only opens this picker.
+    UI.ACT.fight = openPicker;
+    UI.ACT.fightpick = function () {};
+    UI.ACT['fightpick-stage'] = function (d) {
+      pickedStage = Math.max(1, Math.min(D.Game.maxStage(), pickedStage + (+d.d || 0)));
+      redraw();
+    };
+    UI.ACT['fightpick-mode'] = function (d) {
+      if (modes.includes(d.m)) pickedMode = d.m;
+      redraw();
+    };
+    UI.ACT['fightpick-cancel'] = function () {
+      if (picker) UI.close(picker);
+    };
+    UI.ACT['fightpick-confirm'] = function () {
+      const g = D.Game, n = pickedStage, m = pickedMode;
+      g.prog().sel = n;
+      g.s.mode = m;
+      g.save();
+      if (picker) UI.close(picker);
+      picker = null;
+      if (m === 'auto') D.BattleUI.start(n);
+      else D.PuzzleUI.start(n);
+    };
+    return true;
+  }
+
+  function boot() {
+    if (install()) return;
+    let tries = 0;
+    const wait = setInterval(() => {
+      if (install() || ++tries > 40) clearInterval(wait);
+    }, 50);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();
