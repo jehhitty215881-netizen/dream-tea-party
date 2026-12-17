@@ -4962,9 +4962,27 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
     },
 
     /* 戰鬥 */
-    prog(m) { return G.s.prog[m || G.s.mode]; },                         // 目前(或指定)模式的進度 {cleared, sel}
+    prog(m) {
+      // 四模式共用進度（2026-12-17 修正：不再分開計算）
+      const p = G.s.prog;
+      if (!p.shared) {
+        const modes = ['puzzle', 'auto', 'chain', 'tap'];
+        let maxCleared = 0, maxSel = 1;
+        const stars = {};
+        for (const mode of modes) {
+          const mp = p[mode];
+          if (mp) {
+            maxCleared = Math.max(maxCleared, mp.cleared || 0);
+            maxSel = Math.max(maxSel, mp.sel || 1);
+            if (mp.stars) for (const k in mp.stars) stars[k] = (stars[k] | 0) | (mp.stars[k] | 0);
+          }
+        }
+        p.shared = { cleared: maxCleared, sel: maxSel, stars };
+      }
+      return p.shared;
+    },
     maxStage(m) { return Math.min(D.MAX_STAGE, G.prog(m).cleared + 1); },
-    /* 獎勵(轉珠與自動戰鬥各自計算,數字已減半);first = 這模式第一次通過這一關 */
+    /* 獎勵（四模式共用進度）;first = 第一次通過這一關 */
     reward(stage, m) {
       const first = stage.n > G.prog(m).cleared, k = D.CFG.rewardMult == null ? 1 : D.CFG.rewardMult;
       return { first, gold: Math.max(1, Math.round(stage.rewardGold * k)), gems: Math.max(1, Math.round((first ? stage.gemFirst : stage.gemRepeat) * k)) };
