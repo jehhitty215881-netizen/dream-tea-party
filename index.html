@@ -1131,6 +1131,65 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 #s-team .pick-info small{font-size:10px;opacity:.7}
 #s-team .pick-add{font-size:11px;font-weight:800;color:#ffe0a1;white-space:nowrap}
 @media(max-width:360px){#s-team .slots.team-grid{gap:7px}}
+
+
+/* ══════ 2026-12-17 Mobile layout repair: nav / sheets / summon ══════
+   Keep the five-tab dock anchored to the game viewport. Reserve its
+   full footprint in every normal screen and keep modal content inside
+   the usable area above it. */
+#app{height:100vh;height:100dvh;min-height:0;isolation:isolate}
+#screens{position:absolute;inset:0;z-index:1;min-height:0}
+.screen,.screen.on{min-height:0;min-width:0}
+.screen.has-nav{padding-bottom:calc(var(--nav) + var(--sab))}
+.screen.has-nav>.scroll{min-height:0;padding-bottom:calc(30px + var(--sab));scroll-padding-bottom:calc(30px + var(--sab))}
+#nav{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+  z-index:40!important;height:calc(var(--nav) + var(--sab))!important;
+  padding-bottom:var(--sab)!important;display:none;
+}
+#nav.on{display:flex!important}
+#nav button{min-width:0;min-height:0;touch-action:manipulation}
+#nav button.nav-sum{overflow:visible}
+
+/* Bottom sheets stop above the dock; tall sheets scroll internally.
+   Center dialogs/results are constrained to the same safe viewport. */
+#layer{position:absolute;inset:0;z-index:60;pointer-events:none}
+#layer>.overlay:not(.tut):not(.sfxov):not(.showcase){
+  padding:calc(var(--sat) + 10px) 10px calc(var(--nav) + var(--sab) + 10px);
+  box-sizing:border-box;overflow:hidden;min-height:0;
+}
+#layer>.overlay:not(.center):not(.tut):not(.sfxov):not(.showcase){
+  align-items:flex-end;
+}
+#layer>.overlay.center{
+  align-items:center;justify-content:center;
+}
+#layer .sheet{
+  width:min(100%,460px);max-height:100%;min-height:0;flex:0 1 auto;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;box-sizing:border-box;
+  border-radius:24px 24px 18px 18px;
+}
+#layer .dialog,#layer .result{
+  width:min(100%,400px);max-height:100%;min-height:0;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;box-sizing:border-box;
+}
+#layer .overlay.center>.dialog,
+#layer .overlay.center>.result{margin:auto}
+
+/* Summon action buttons remain in the scroll flow, never underneath the dock. */
+#s-summon>.scroll{min-height:0;padding-bottom:calc(34px + var(--sab))}
+#s-summon .summon-actions{position:relative;z-index:1;margin-bottom:8px}
+#s-summon .summon-actions>.btn{min-width:0;white-space:normal}
+@media(max-height:700px){
+  #layer>.overlay:not(.tut):not(.sfxov):not(.showcase){
+    padding-top:calc(var(--sat) + 6px);
+    padding-bottom:calc(var(--nav) + var(--sab) + 6px);
+  }
+  #layer .sheet{padding-top:14px}
+}
+
 </style>
 
 
