@@ -210,3 +210,58 @@ html,body{background:#100b1b}
 @media (prefers-reduced-motion: reduce) {
   #s-home .hero-wrap::after { animation: none; }
 }
+
+
+/* === Refine the upper header: remove the heavy arch and ornamental frame === */
+#s-home{
+  background-image:
+    radial-gradient(ellipse at 50% 10%,rgba(174,139,210,.16),transparent 42%),
+    linear-gradient(180deg,#21172f 0%,#302044 58%,#21182f 100%)!important;
+}
+#s-home .topbar{
+  min-height:54px!important;
+  display:flex;align-items:center;gap:7px!important;
+  padding:9px 12px 8px!important;
+  background:linear-gradient(180deg,rgba(15,10,25,.55),rgba(28,20,42,.28))!important;
+  border:0!important;
+  border-bottom:1px solid rgba(240,220,199,.12)!important;
+  box-shadow:0 5px 16px rgba(5,3,12,.12)!important;
+}
+#s-home .topbar::before{display:none!important}
+#s-home .topbar h1{min-width:0;flex:1}
+#s-home .topbar .chip{
+  padding:5px 9px!important;
+  min-height:29px;
+  border-radius:10px!important;
+  background:rgba(255,255,255,.075)!important;
+  border:1px solid rgba(241,220,199,.14)!important;
+  box-shadow:none!important;
+  color:#f3e9f2!important;
+  font-size:12px!important;
+}
+#s-home .topbar .icon-btn{
+  width:30px!important;height:30px!important;
+  background:rgba(255,255,255,.075)!important;
+  border:1px solid rgba(241,220,199,.15)!important;
+  box-shadow:none!important;
+}
+#s-home .title{
+  margin:8px 0 5px!important;
+  padding:10px 8px 5px!important;
+  min-height:0!important;
+  background:none!important;
+}
+#s-home .title b{
+  font-size:25px!important;
+  letter-spacing:.16em!important;
+  text-indent:.16em!important;
+  font-weight:750!important;
+  color:#fff4ed!important;
+  text-shadow:0 2px 12px rgba(192,157,220,.28)!important;
+}
+#s-home .title small{
+  margin-top:3px!important;
+  font-size:8px!important;
+  letter-spacing:.38em!important;
+  color:rgba(232,216,239,.72)!important;
+}
