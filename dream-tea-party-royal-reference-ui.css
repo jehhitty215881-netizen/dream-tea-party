@@ -281,3 +281,54 @@ html,body{background:#10091c!important;color:var(--royal-text)!important;overflo
   #s-home .hero-wrap{aspect-ratio:1.12!important}
   #s-home .hero-art{inset:8px 25% 8px 8px!important}
 }
+
+
+/* DEX MOBILE CONTAINMENT HOTFIX — keep cards and metadata inside the viewport. */
+#s-dex,
+#s-dex>.scroll{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;overflow-x:hidden!important;
+}
+#s-dex>.scroll{
+  padding-left:12px!important;padding-right:12px!important;
+  padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))!important;
+}
+#s-dex .catbar{
+  max-width:100%!important;min-width:0!important;
+  margin-left:0!important;margin-right:0!important;
+  box-sizing:border-box!important;
+}
+#s-dex .scroll>.grid{
+  display:grid!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:9px!important;
+}
+#s-dex .scroll>.grid>.card{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;aspect-ratio:3/4.25!important;
+}
+#s-dex .scroll>.grid>.card .dex-meta{
+  position:absolute!important;left:5px!important;right:5px!important;top:5px!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:4px!important;min-width:0!important;max-width:calc(100% - 10px)!important;
+  overflow:hidden!important;white-space:nowrap!important;box-sizing:border-box!important;
+}
+#s-dex .scroll>.grid>.card .dex-meta .card-rar{
+  position:static!important;flex:0 0 auto!important;margin:0!important;
+}
+#s-dex .scroll>.grid>.card .dex-meta .dex-stars{
+  display:block!important;position:static!important;flex:1 1 auto!important;
+  min-width:0!important;overflow:hidden!important;text-overflow:clip!important;
+  white-space:nowrap!important;font-size:clamp(9px,2.5vw,13px)!important;
+  letter-spacing:0!important;text-align:left!important;
+}
+#s-dex .scroll>.grid>.card .card-name{
+  left:3px!important;right:3px!important;max-width:calc(100% - 6px)!important;
+  box-sizing:border-box!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+@media(max-width:390px){
+  #s-dex .scroll>.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+  #s-dex>.scroll{padding-left:9px!important;padding-right:9px!important}
+}
