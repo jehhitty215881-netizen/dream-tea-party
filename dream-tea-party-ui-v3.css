@@ -1973,14 +1973,15 @@ html,body{
 }
 #s-home .team-strip .mini.ph{background:#a879a0!important}
 
-/* Pin the battle and sweep actions above the fixed bottom navigation.
-   Players can launch a stage immediately without scrolling to the end. */
-#s-home{position:absolute}
+/* Keep the home screen in the normal screen flex layout.
+   Only the battle action floats above the bottom navigation. */
+#s-home{position:relative!important;min-height:0!important}
 #s-home .scroll{
+  position:relative!important;
   padding-bottom:calc(var(--nav) + var(--sab) + 112px)!important;
 }
 #s-home .scroll > .row:has(> [data-act="fight"]){
-  position:absolute!important;
+  position:fixed!important;
   left:14px!important;right:14px!important;
   bottom:calc(var(--nav) + var(--sab) + 8px)!important;
   z-index:25!important;
