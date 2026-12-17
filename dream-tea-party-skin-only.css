@@ -289,3 +289,17 @@ html,body{background:var(--skin-night)!important;color:var(--skin-cream)!importa
   background-size:113px 137px,157px 173px,191px 157px,223px 211px;
   mix-blend-mode:screen;
 }
+
+/* Custom engraved court iconography — replace stock navigation emoji only. */
+#nav button:not(.nav-sum)>i{display:block!important;width:100%!important;height:29px!important;margin:0 auto 3px!important;font-size:0!important;line-height:1!important;font-style:normal!important}
+#nav button:not(.nav-sum)>i::before{display:block;font-family:Georgia,"Times New Roman",serif;font-size:28px;line-height:29px;font-weight:normal;color:#f4d69b;-webkit-text-fill-color:#f4d69b;text-shadow:0 1px 0 #80543c,0 0 5px #f4d69b99,0 0 12px #d6a5ec88}
+#nav button[data-to="home"]>i::before{content:"⚔"}
+#nav button[data-to="team"]>i::before{content:"♙";font-size:30px}
+#nav button[data-to="dex"]>i::before{content:"❖";font-size:29px}
+#nav button[data-to="quest"]>i::before{content:"✉"}
+#nav button.on:not(.nav-sum)>i::before{color:#fff0c9;-webkit-text-fill-color:#fff0c9;text-shadow:0 0 5px #fff0c9,0 0 13px #e5b4ff,0 0 20px #dba4ee}
+#nav .nav-sum .ns-core i{font-size:0!important;width:100%;height:100%;display:grid;place-items:center;font-style:normal}
+#nav .nav-sum .ns-core i::before{content:"✧";display:block;color:#fff0c8;font-family:Georgia,"Times New Roman",serif;font-size:39px;line-height:1;-webkit-text-fill-color:#fff0c8;text-shadow:0 0 5px #fff,0 0 12px #f2c3ff,0 0 20px #d9a0ff;transform:rotate(45deg)}
+#nav .nav-sum .ns-core i::after{content:"✦";position:absolute;color:#f6d18b;font-size:16px;-webkit-text-fill-color:#f6d18b;transform:translate(11px,-12px);text-shadow:0 0 7px #fff0c9}
+#nav button:not(.nav-sum){color:#f0dfed!important}
+#nav button:not(.nav-sum).on{color:#fff2d8!important}
