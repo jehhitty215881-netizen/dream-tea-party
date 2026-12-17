@@ -1099,6 +1099,44 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 .u.enemy .u-art{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 65%,#59417f88,transparent 72%) !important;}
 .u.enemy .u-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:auto;-webkit-transform:translateZ(0);transform:translateZ(0);filter:drop-shadow(0 2px 3px rgba(16,9,31,.45));}
 .u.enemy.boss .u-art img{transform:scale(1.06) translateZ(0);filter:drop-shadow(0 0 6px rgba(201,165,255,.5));}
+
+/* ───── 編隊專用：雙欄卡位＋右側活動入口；圖鑑完全不受影響 ───── */
+#s-team .scroll{padding:10px 12px 22px;overflow-x:hidden}
+#s-team .team-stage{display:grid;grid-template-columns:minmax(0,1fr) 66px;gap:9px;align-items:stretch;margin:4px 0 12px}
+#s-team .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+#s-team .slot{width:100%;min-width:0;aspect-ratio:3/4.3;border-radius:18px;border:2px solid #e9cc91;background:linear-gradient(160deg,#54346f,#251535);box-shadow:0 4px 14px #10071d99,inset 0 0 0 1px #fff5;opacity:1;overflow:hidden}
+#s-team .slot.team-slot{display:block;padding:0}
+#s-team .slot .card{inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:15px;box-shadow:none}
+#s-team .slot .card-role{display:none!important}
+#s-team .slot .card-lv{left:7px;right:auto;top:7px;font-size:11px;padding:3px 7px;border:1px solid #fff7;border-radius:9px;background:#21172bdc}
+#s-team .slot .card-name{bottom:24px;font-size:clamp(11px,3.2vw,15px);padding:0 5px}
+#s-team .slot .card-stars{bottom:5px;font-size:12px;letter-spacing:2px}
+#s-team .slot .team-in{position:absolute;z-index:5;right:6px;top:7px;padding:3px 6px;border-radius:7px;background:#e99aba;color:#35152f;font-size:9px;font-weight:800;line-height:1.2;box-shadow:0 2px 6px #0007}
+#s-team .slot-empty{display:grid;place-items:center;cursor:pointer;color:#f6dfb7;font-size:38px;font-weight:300;background:linear-gradient(160deg,#4b2d67,#241333);border:1.5px solid #e7c98f;box-shadow:inset 0 0 0 1px #ffffff18,0 4px 14px #10071d66}
+#s-team .slot-empty span{display:grid;place-items:center;width:100%;height:100%}
+#s-team .team-shortcuts{position:relative;min-width:0;display:flex;align-items:center}
+#s-team .team-shortcuts .side-btns{position:static;display:flex;flex-direction:column;gap:9px;width:100%}
+#s-team .team-shortcuts .sbtn{width:100%;height:auto;min-height:74px;border-radius:15px;border:1.5px solid #f1d49c;background:linear-gradient(155deg,#5c3b78,#211331);box-shadow:0 4px 12px #10071dcc,inset 0 1px 0 #fff7}
+#s-team .team-shortcuts .sbtn .si{font-size:25px}
+#s-team .team-shortcuts .sbtn small{font-size:11px}
+#s-team .lead-panel{margin-top:8px}
+#s-team .team-lead-label{font-size:13px;font-weight:900;letter-spacing:.12em;color:#ffe3a8;margin:3px 2px 6px}
+#s-team .comp{margin:8px 0;gap:5px}
+#s-team .comp .tag{font-size:10px;padding:4px 7px}
+#s-team .catbar.skbar{position:relative;z-index:4;max-width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;white-space:nowrap;padding:7px 0 9px;margin:4px 0 0;scrollbar-width:none}
+#s-team .catbar.skbar::-webkit-scrollbar{display:none}
+#s-team .catbar.skbar .cat{flex:none}
+#s-team .sec-title{margin-top:14px}
+#s-team .pick-title{margin:0 0 10px;text-align:center;letter-spacing:.12em}
+#s-team .pick-list{display:flex;flex-direction:column;gap:7px;max-height:62vh;overflow-y:auto}
+#s-team .pick-card{display:flex;align-items:center;gap:10px;width:100%;padding:7px;border-radius:13px;border:1px solid #ffffff30;background:#ffffff10;text-align:left}
+#s-team .pick-card.active{opacity:.45}
+#s-team .pick-art{flex:0 0 48px;width:48px;height:58px;border-radius:9px;background-size:cover;background-position:center;border:1px solid #e9cc91}
+#s-team .pick-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+#s-team .pick-info b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#s-team .pick-info small{font-size:10px;opacity:.7}
+#s-team .pick-add{font-size:11px;font-weight:800;color:#ffe0a1;white-space:nowrap}
+@media(max-width:360px){#s-team .team-stage{grid-template-columns:minmax(0,1fr) 58px;gap:7px}#s-team .slots{gap:7px}#s-team .team-shortcuts .sbtn{min-height:68px}}
 </style>
 
 
@@ -5957,8 +5995,10 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       const g = Gm(), s = g.s;
       const slots = []; for (let i = 0; i < D.CFG.teamSize; i++) {
         const id = s.team[i];
-        if (id) { const c = D.charById[id], o = g.owned(id); slots.push(`<div class="slot${i === 0 ? ' lead' : ''}">${cardHTML(c, { lv: o.lv, star: o.star, act: 'tog' })}<button class="lead-btn${i === 0 ? ' on' : ''}" data-act="leader" data-id="${id}" aria-label="設為隊長">👑</button></div>`); }
-        else slots.push('<div class="slot">＋</div>');
+        if (id) {
+          const c = D.charById[id], o = g.owned(id);
+          slots.push(`<div class="slot team-slot${i === 0 ? ' lead' : ''}">${cardHTML(c, { lv: o.lv, star: o.star, act: 'tog' })}<span class="team-in">出戰中</span></div>`);
+        } else slots.push(`<button class="slot slot-empty" data-act="pickteam" data-slot="${i}" aria-label="選擇第 ${i + 1} 位角色"><span>＋</span></button>`);
       }
       const cnt = {}; s.team.forEach(id => { const r = D.charById[id].role; cnt[r] = (cnt[r] || 0) + 1; });
       const power = s.team.reduce((a, id) => a + g.power(id), 0);
@@ -5966,8 +6006,11 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       if (!cnt['輔助'] && !s.team.some(id => ['alice', 'steam'].includes(id))) warn = '隊伍沒有治療或輔助,長期戰會很吃力。';
       else if (!cnt['主C'] && !cnt['副C']) warn = '隊伍沒有輸出角色,可能打不倒敵人。';
       let h = UI.top('編隊') + `<div class="scroll">
-        <div class="slots">${slots.join('')}</div>
-        <div class="lead-panel">${leadLine(D.charById[s.team[0]], true)}</div>
+        <div class="team-stage">
+          <div class="slots">${slots.join('')}</div>
+          <aside class="team-shortcuts">${UI.homeChips ? UI.homeChips() : ''}</aside>
+        </div>
+        <div class="lead-panel"><div class="team-lead-label">♛ 主C・主力輸出</div>${leadLine(D.charById[s.team[0]], true)}</div>
         <div class="comp">${GROUPS.map(gp => { const n = s.team.filter(id => { const c = D.charById[id]; return c.role === gp.role && (!gp.kind || c.kind === gp.kind); }).length; return `<span class="tag" style="${n ? 'background:' + (gp.kind ? D.SUBS[gp.kind].color : D.ROLES[gp.role].color) : 'opacity:.45'}">${gp.id} ${n}</span>`; }).join('')}<span class="tag" style="margin-left:auto">戰力 ${power}</span></div>
         ${warn ? `<div class="warn">⚠ ${warn}</div>` : ''}
         <div class="row mt"><button class="btn grow" data-act="autoteam">自動編隊</button><button class="btn gold grow" data-act="lvteam">全隊升級</button></div>
@@ -6111,6 +6154,31 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   /* ---------- 動作 ---------- */
   const ACT = {
     nav(d) { if (UI.cur !== d.to) UI.go(d.to); },
+    pickteam(d) {
+      const g = Gm(), slot = Math.max(0, Math.min(D.CFG.teamSize - 1, +d.slot || 0));
+      const inTeam = new Set(g.s.team);
+      const list = g.ownedList().sort((a, b) => groupOf(a) - groupOf(b));
+      const cards = list.map(c => {
+        const o = g.owned(c.id), active = inTeam.has(c.id);
+        return `<button class="pick-card${active ? ' active' : ''}" data-act="pickadd" data-id="${c.id}" data-slot="${slot}" ${active ? 'disabled' : ''}>
+          <span class="pick-art" style="${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:linear-gradient(145deg,#f2c4dc,#72517f)'}"></span>
+          <span class="pick-info"><b>${esc(c.name)}</b><small>Lv.${o.lv} ・ ${D.rarOf(c)} ・ ${esc(c.role)}</small></span>
+          <span class="pick-add">${active ? '已在隊伍' : '選擇'}</span>
+        </button>`;
+      }).join('');
+      UI.sheet(`<h3 class="pick-title">選擇第 ${slot + 1} 位隊員</h3><div class="pick-list">${cards || '<div class="ev-empty">目前沒有可選角色</div>'}</div><button class="btn primary" style="width:100%;margin-top:10px" data-act="closeov">取消</button>`);
+    },
+    pickadd(d) {
+      const g = Gm(), slot = Math.max(0, Math.min(D.CFG.teamSize - 1, +d.slot || 0));
+      if (!g.owned(d.id)) { UI.toast('尚未獲得'); return; }
+      const team = g.s.team.slice();
+      const existing = team.indexOf(d.id);
+      if (existing >= 0) { UI.toast('這位角色已在隊伍中'); return; }
+      if (team[slot]) team[slot] = d.id;
+      else team[slot] = d.id;
+      g.s.team = team.filter(Boolean);
+      g.save(); D.sfx && D.sfx('drop'); UI.closeOverlay && UI.closeOverlay(); RENDER.team();
+    },
     stargoals() {
       const g = Gm(), n = g.prog().sel, m = g.s.mode, mask = g.starMask(n);
       UI.sheet(`<div style="text-align:center"><h3 style="margin:0 0 4px">第 ${n} 關・三星目標</h3>
