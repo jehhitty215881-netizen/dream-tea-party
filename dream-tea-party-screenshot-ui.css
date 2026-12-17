@@ -379,67 +379,86 @@
 }
 
 
-/* ===== Team formation: Tower of Saviors-style full character cards =====
-   Remove circular face-avatar overlays. Keep the four formation slots in one
-   horizontal row; show the character's full card illustration instead. */
-#s-team .card-face{display:none!important}
-#s-team .card-art{
-  display:block!important;inset:0!important;
-  opacity:1!important;filter:none!important;
-  background-size:100% 100%,100% 100%!important;
-  background-position:center,center!important;
+/* ===== Team formation correction: full portrait cards, no avatar crops =====
+   Use a spacious 2x2 formation on phones. Never stretch the source artwork:
+   preserve its proportions and use the original portrait image as the card face.
+   Scope every change to the team screen; the collection/dex remains untouched. */
+#s-team .slots{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  align-items:stretch!important;
+  margin:10px 0 16px!important;
+}
+#s-team .slot{
+  position:relative!important;
+  aspect-ratio:3/4.1!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:2px!important;
+  overflow:visible!important;
+  border-radius:17px!important;
+}
+#s-team .slot>.card{
+  position:absolute!important;
+  inset:2px!important;
+  width:calc(100% - 4px)!important;
+  height:calc(100% - 4px)!important;
+  border-radius:14px!important;
+  overflow:hidden!important;
+}
+#s-team .slot .card-face,
+#s-team .grid .card-face{display:none!important}
+#s-team .slot .card-art,
+#s-team .grid .card-art{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  width:auto!important;
+  height:auto!important;
+  opacity:1!important;
+  filter:none!important;
+  background-size:cover,cover!important;
   background-repeat:no-repeat!important;
+  background-position:center 18%,center!important;
 }
-#s-team .slot .card-face{display:none!important}
-#s-team .slot .card-art{
-  background-size:100% 100%,100% 100%!important;
-  background-position:center,center!important;
+#s-team .slot .card-name{
+  left:4px!important;right:4px!important;bottom:25px!important;
+  font-size:clamp(14px,3.8vw,19px)!important;
+  line-height:1.15!important;white-space:normal!important;
 }
-@media(max-width:560px){
-  /* Four equipped characters side by side, like a classic team formation row. */
-  #s-team .slots{
-    grid-template-columns:repeat(4,minmax(0,1fr))!important;
-    gap:6px!important;
-    align-items:stretch!important;
-  }
-  #s-team .slot{
-    aspect-ratio:3/4.15!important;
-    min-height:0!important;
-    padding:2px!important;
-    overflow:visible!important;
-  }
-  #s-team .slot .card{
-    position:absolute!important;inset:2px!important;
-    width:calc(100% - 4px)!important;height:calc(100% - 4px)!important;
-    border-radius:10px!important;overflow:hidden!important;
-  }
-  #s-team .slot .card-art{
-    position:absolute!important;inset:0!important;
-    background-size:100% 100%,100% 100%!important;
-    background-position:center!important;
-  }
-  #s-team .slot .card-name{
-    left:2px!important;right:2px!important;bottom:17px!important;
-    font-size:clamp(9px,2.7vw,12px)!important;
-    white-space:normal!important;line-height:1.1!important;
-  }
-  #s-team .slot .card-stars{
-    bottom:3px!important;font-size:clamp(9px,2.5vw,12px)!important;
-  }
-  #s-team .slot .card-role,#s-team .slot .card-lv,
-  #s-team .slot .card-rar{
-    font-size:clamp(8px,2.4vw,10px)!important;
-    padding:2px 4px!important;
-  }
-  #s-team .slot .lead-btn{
-    width:23px!important;height:23px!important;
-    top:-11px!important;margin-left:-11px!important;font-size:12px!important;
-  }
-  /* The owned-card picker also uses full card art, never a face thumbnail. */
-  #s-team .grid .card-face{display:none!important}
-  #s-team .grid .card-art{
-    opacity:1!important;
-    background-size:100% 100%,100% 100%!important;
-    background-position:center!important;
-  }
+#s-team .slot .card-stars{bottom:6px!important;font-size:15px!important}
+#s-team .slot .card-role,#s-team .slot .card-lv,
+#s-team .slot .card-rar{font-size:12px!important;padding:4px 7px!important}
+#s-team .slot .lead-btn{
+  width:30px!important;height:30px!important;
+  top:-10px!important;margin-left:-15px!important;font-size:16px!important;
+}
+#s-team .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+#s-team .grid .card{aspect-ratio:3/4.25!important;border-radius:17px!important}
+#s-team .grid .card-name{font-size:15px!important;bottom:24px!important;padding:0 6px!important}
+#s-team .grid .card-role,#s-team .grid .card-lv{font-size:11px!important;padding:4px 7px!important}
+#s-team .grid .card-stars{font-size:14px!important;bottom:6px!important}
+#s-team .scroll{
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  padding-bottom:calc(150px + var(--sab))!important;
+}
+#s-team .lead-panel{
+  position:relative!important;z-index:2!important;
+  display:block!important;visibility:visible!important;opacity:1!important;
+  min-height:112px!important;margin:12px 0 16px!important;
+  padding:16px!important;overflow:visible!important;
+}
+#s-team .lead-panel .lead-line,
+#s-team .lead-panel .lead-line small{
+  display:block!important;visibility:visible!important;
+  opacity:1!important;line-height:1.55!important;
+}
+#s-team .row.mt{position:relative!important;z-index:2!important;margin-bottom:14px!important}
+@media(max-width:380px){
+  #s-team .slots{gap:8px!important}
+  #s-team .slot .card-name{font-size:13px!important}
 }
