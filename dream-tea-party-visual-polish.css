@@ -437,3 +437,141 @@ html,body{background:#100b1b}
   body{background:#100d16!important}
   #app{max-width:440px!important}
 }
+
+
+/* =========================================================
+   DREAM TEA PARTY — GLOBAL UX/UI SYSTEM
+   Consistent visual language across every game screen.
+   Keep gameplay artwork, board geometry and mechanics intact.
+   ========================================================= */
+:root{
+  --ui-bg:#191522;
+  --ui-panel:#282235;
+  --ui-panel-2:#30283e;
+  --ui-panel-soft:rgba(48,40,62,.82);
+  --ui-line:rgba(242,226,245,.10);
+  --ui-line-strong:rgba(242,226,245,.18);
+  --ui-text:#f5eff7;
+  --ui-muted:#b7adbf;
+  --ui-pink:#e9bfd4;
+  --ui-pink-ink:#3b293b;
+  --ui-gold:#e5c995;
+}
+html,body{background:#100d16!important;color:var(--ui-text)}
+#app{
+  background:linear-gradient(180deg,#211b2c 0%,#1b1725 100%)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.055),0 24px 80px rgba(0,0,0,.48)!important;
+}
+#app::before,#app::after{opacity:0!important;pointer-events:none!important}
+.screen{
+  background:linear-gradient(180deg,#211b2c 0%,#1c1826 100%)!important;
+}
+.screen .topbar{
+  min-height:54px;padding:9px 14px 8px!important;gap:8px!important;
+  background:rgba(25,21,34,.96)!important;
+  border:0!important;border-bottom:1px solid var(--ui-line)!important;
+  box-shadow:none!important;isolation:auto!important;
+}
+.screen .topbar::before,.screen .topbar::after{display:none!important}
+.screen .topbar h1{
+  color:var(--ui-text)!important;font-size:16px!important;
+  letter-spacing:.08em!important;text-shadow:none!important;
+}
+.screen .topbar .chip{
+  background:#302a3c!important;border:1px solid var(--ui-line)!important;
+  color:#e8deed!important;border-radius:9px!important;
+  box-shadow:none!important;padding:5px 8px!important;
+}
+.screen .topbar .icon-btn{
+  background:#302a3c!important;border:1px solid var(--ui-line)!important;
+  box-shadow:none!important;width:32px!important;height:32px!important;
+}
+.screen .scroll{
+  padding-left:15px;padding-right:15px;
+  scrollbar-width:none;
+}
+.sec-title{
+  color:#ead9e8!important;opacity:1!important;
+  font-size:12px!important;font-weight:750!important;
+  letter-spacing:.13em!important;margin:17px 2px 9px!important;
+  text-shadow:none!important;
+}
+.sec-title::before{content:none!important}
+.sec-title::after{
+  height:1px!important;
+  background:linear-gradient(90deg,var(--ui-line-strong),transparent)!important;
+}
+.card{
+  border-radius:13px!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.24)!important;
+}
+.card::before{display:none!important}
+.card.sel{
+  outline:2px solid #e9bfd4!important;
+  outline-offset:1px;
+  box-shadow:0 0 0 3px rgba(233,191,212,.14),0 7px 18px rgba(0,0,0,.3)!important;
+}
+.btn{
+  border-radius:11px!important;
+  border:1px solid var(--ui-line-strong)!important;
+  box-shadow:none!important;
+  font-weight:700;transition:filter .15s,transform .12s,background .15s;
+}
+.btn:not(.primary):not(.gold){
+  background:#393247!important;color:#eee5f0!important;
+}
+.btn.primary{
+  background:linear-gradient(180deg,#f0cfe0,#e6b5ce)!important;
+  color:var(--ui-pink-ink)!important;border-color:#f6dfeb!important;
+}
+.btn.gold{
+  background:#4a403d!important;color:#f0dcb7!important;
+  border-color:rgba(229,201,149,.24)!important;
+}
+.btn.big{border-radius:12px!important;letter-spacing:.08em!important}
+.chip,.pill,.tag{
+  background:#302a3c!important;border:1px solid var(--ui-line)!important;
+  box-shadow:none!important;color:#e9e0ed!important;
+}
+.sheet,.dialog,.result{
+  background:#292336!important;
+  border:1px solid var(--ui-line-strong)!important;
+  border-radius:18px!important;
+  box-shadow:0 18px 50px rgba(0,0,0,.48)!important;
+}
+.sheet::before,.sheet::after,.dialog::before,.dialog::after,
+.result::before,.result::after{display:none!important}
+.stats div,.skill,.warn{
+  background:#332c40!important;
+  border:1px solid var(--ui-line)!important;
+  box-shadow:none!important;border-radius:11px!important;
+}
+.slot{
+  background:#211d2b!important;border:1px solid var(--ui-line-strong)!important;
+  box-shadow:none!important;border-radius:12px!important;
+}
+#nav{
+  background:rgba(23,19,31,.98)!important;
+  background-image:none!important;
+  border-top:1px solid var(--ui-line)!important;
+  box-shadow:0 -8px 24px rgba(0,0,0,.22)!important;
+  backdrop-filter:blur(16px)!important;
+}
+#nav button{color:#93899f!important}
+#nav button.on{color:#f0cddd!important;text-shadow:none!important}
+#nav button.on i{filter:none!important}
+#nav button.on::after{
+  background:#e9bfd4!important;box-shadow:none!important;
+}
+.toast{
+  background:#30283e!important;border:1px solid var(--ui-line-strong)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.35)!important;
+}
+@media(max-width:380px){
+  .screen .topbar{padding-left:10px!important;padding-right:10px!important}
+  .screen .scroll{padding-left:11px;padding-right:11px}
+  .sec-title{letter-spacing:.09em!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
