@@ -15,7 +15,7 @@ html,body,#app{background-color:#1b1028!important}
 .sec-title{margin:14px 2px 8px!important;color:#f2d69e!important;font-size:14px!important;letter-spacing:.12em!important}
 
 /* Summon: pull controls sit directly below the featured banner, not after the long rate text. */
-#s-summon .scroll{display:flex!important;flex-direction:column!important;gap:9px!important;padding:10px 14px calc(var(--nav) + var(--sab) + 22px)!important;overflow-y:auto!important}
+#s-summon .scroll{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:9px!important;padding:10px 14px calc(var(--nav) + var(--sab) + 22px)!important;overflow-y:auto!important}
 #s-summon .scroll>.cf{order:1!important;flex:none!important;margin:0 auto 2px!important}
 #s-summon .scroll>.upbox,#s-summon .scroll>.up-box{order:2!important;flex:none!important;margin:0!important}
 #s-summon .scroll>.row:has([data-act="pull"]){order:3!important;position:relative!important;z-index:8!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;width:100%!important;margin:2px 0 0!important;padding:9px!important;border:1px solid #e8c98b99!important;border-radius:17px!important;background:linear-gradient(145deg,#543767f5,#261638f7)!important;box-shadow:0 7px 20px #09041199,inset 0 1px 0 #fff3!important}
@@ -25,13 +25,13 @@ html,body,#app{background-color:#1b1028!important}
 #s-summon .scroll>.sub{order:4!important;line-height:1.55!important}
 #s-summon .scroll>.sub:last-child{order:6!important}
 #s-summon .scroll>.sub .pitybar{margin:8px 0!important}
-#s-summon .cf{width:100%!important;max-width:100%!important}
+#s-summon .cf{--cw:min(48vw,180px)!important;width:100%!important;max-width:100%!important;height:calc(var(--cw)*1.3333 + 10px)!important;align-self:center!important;flex:0 0 auto!important}
 #s-summon .cf .cfc{max-width:78vw!important}
 #s-summon .upbox,#s-summon .up-box{padding:10px 12px!important}
 #s-summon .pitybar{box-sizing:border-box!important;width:100%!important}
 @media(max-width:560px){
  #s-summon .scroll{padding-top:8px!important}
- #s-summon .cf{--cw:min(58vw,224px)!important;height:calc(var(--cw)*1.3333 + 10px)!important}
+ #s-summon .cf{--cw:min(48vw,180px)!important;height:calc(var(--cw)*1.3333 + 10px)!important}
  #s-summon .cf .cfc{width:var(--cw)!important;height:calc(var(--cw)*1.3333)!important;left:50%!important;margin-left:calc(var(--cw)/-2)!important;top:3px!important}
 }
 
@@ -82,3 +82,7 @@ html,body,#app{background-color:#1b1028!important}
 #s-dex .dex-card .dex-meta .card-rar{position:static;margin-left:auto;font-size:10px}
 #s-dex .dex-card .dex-stars{margin-left:4px;color:#ffd666;font-size:11px;letter-spacing:1px;white-space:nowrap;text-shadow:0 1px 3px #000}
 #s-dex .dex-card .card-name{bottom:5px!important;padding:4px 3px!important;background:linear-gradient(180deg,transparent,#160d24e8)!important}
+
+/* v10 summon viewport alignment: keep the featured card at the top of the scroll flow. */
+#s-summon .scroll{justify-content:flex-start!important;align-items:stretch!important}
+#s-summon .scroll>.cf{align-self:center!important;flex:0 0 auto!important}
