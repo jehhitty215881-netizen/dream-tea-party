@@ -1,0 +1,182 @@
+/* Dream Tea Party — screenshot-matched violet palace UI
+   Last-loaded presentation layer. Game state, data and handlers remain unchanged. */
+:root{
+ --dt-bg:#1a0d2b;--dt-plum:#2a1640;--dt-panel:#3b2056;--dt-panel2:#4a2a67;
+ --dt-gold:#e7c98b;--dt-gold2:#b88b4c;--dt-cream:#fff0d9;--dt-pink:#efaed0;
+ --dt-lilac:#cbb7e8;--dt-muted:#b9a8cb;
+}
+#app{
+ max-width:100%!important;background:
+ radial-gradient(ellipse at 50% 0%,#76508a55,transparent 40%),
+ radial-gradient(ellipse at 8% 50%,#68427a22,transparent 42%),
+ radial-gradient(ellipse at 95% 80%,#8c5a8d20,transparent 38%),
+ linear-gradient(180deg,#2b1741 0%,#21122f 55%,#160c24 100%)!important;
+}
+#app::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.18;
+ background-image:radial-gradient(circle at 8% 14%,#fff 0 2px,transparent 3px),radial-gradient(circle at 82% 27%,#fff 0 1.5px,transparent 3px),radial-gradient(circle at 26% 62%,#fff 0 2px,transparent 3px),radial-gradient(circle at 72% 78%,#fff 0 1.5px,transparent 3px);
+ background-size:170px 190px,220px 230px,190px 210px,240px 200px;
+}
+#screens{position:absolute;inset:0;z-index:1}
+.screen{background:linear-gradient(180deg,#ffffff05,transparent 35%)!important}
+.scroll{padding:10px 18px 24px!important;overscroll-behavior:contain}
+.topbar{
+ min-height:82px!important;padding:16px 18px 12px!important;gap:10px!important;
+ background:linear-gradient(180deg,#3a2353cc,#28163bb8)!important;
+ border-bottom:1px solid #e7c98b66!important;position:relative!important;
+ box-shadow:0 6px 20px #10071866!important;
+}
+.topbar::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#f6dfbb55,transparent);opacity:.55}
+.topbar h1{font-size:22px!important;letter-spacing:.2em!important;color:var(--dt-cream)!important;text-shadow:0 2px 8px #120719!important}
+.chip,.icon-btn,.pill,.tag{
+ border:1px solid #e7c98b80!important;
+ background:linear-gradient(145deg,#56366d,#2c193f)!important;color:#fff0df!important;
+ box-shadow:inset 0 1px 0 #fff3,0 3px 10px #0c061688!important;
+}
+.chip{padding:7px 14px!important;border-radius:999px!important;font-size:14px!important}
+.icon-btn{width:42px!important;height:42px!important;font-size:19px!important}
+.sec-title{font-size:15px!important;letter-spacing:.18em!important;color:#f5dba8!important;margin:20px 2px 10px!important}
+.sec-title::after{height:1px!important;background:linear-gradient(90deg,#e7c98b88,transparent)!important}
+.panel,.lead-panel,.stage-box,.stage-card,.quest-card,.reward-card,.skill-box,.colbox{
+ background:linear-gradient(145deg,#56366eeb,#2a173ef5)!important;
+ border:1px solid #e7c98b99!important;border-radius:22px!important;
+ box-shadow:inset 0 1px 0 #fff3,0 8px 24px #10071888!important;
+}
+.btn{
+ min-height:42px!important;padding:10px 18px!important;border-radius:15px!important;
+ border:1px solid #e7c98b99!important;background:linear-gradient(180deg,#65447b,#3a2252)!important;
+ color:#fff0df!important;font-weight:800!important;letter-spacing:.06em!important;
+ box-shadow:inset 0 1px 0 #fff4,0 4px 12px #10071899!important;
+}
+.btn.primary{background:linear-gradient(180deg,#ffd9e9,#eaa3c9)!important;color:#49233f!important;border-color:#fff1f7!important}
+.btn.gold{background:linear-gradient(180deg,#f3dca5,#c99d57)!important;color:#4b3515!important;border-color:#fff0c7!important}
+.btn.big{min-height:56px!important;border-radius:20px!important;font-size:19px!important}
+.btn:active{transform:scale(.97)!important;filter:brightness(1.08)}
+/* Home / battle entry */
+#s-home .scroll{padding:12px 18px 28px!important}
+#s-home .title{margin:10px 0 6px!important}
+#s-home .title::before{content:"";display:block;width:min(100%,440px);height:40px;margin:0 auto 8px;
+ background:url("./assets/dtp-lace-curtain.svg") center/100% 100% no-repeat;opacity:.88}
+#s-home .title b{font-size:clamp(28px,7vw,42px)!important;letter-spacing:.28em!important;text-shadow:0 3px 12px #100718!important}
+#s-home .title small{font-size:12px!important;letter-spacing:.42em!important;color:#e2cde9!important}
+#s-home .hero-wrap{width:min(72vw,390px)!important;margin:12px auto 24px!important;filter:drop-shadow(0 12px 24px #090410aa)!important}
+#s-home .hero-art{border:4px solid #f7e9d5!important;border-radius:30px!important;box-shadow:0 0 0 6px #e7c98b22,0 12px 28px #080410aa!important;background-position:center 18%!important}
+#s-home .hero-cap span{background:#21122feF!important;border:1px solid #e7c98b!important;color:#fff0dc!important;font-size:14px!important}
+#s-home .stage-pick{margin:22px 0 12px!important;gap:10px!important}
+#s-home .stage-box{padding:14px 16px!important;min-width:0!important}
+#s-home .stage-box b{font-size:24px!important;color:#fff0dc!important}
+#s-home .stage-box .sub{color:#e2cde9!important}
+#s-home .seg{width:min(100%,420px)!important;margin:14px auto!important;background:#1a0d2bcf!important;border:1px solid #e7c98b88!important;padding:5px!important}
+#s-home .seg button{font-size:14px!important;min-height:44px!important}
+#s-home .seg button.on{background:linear-gradient(180deg,#ffd9e9,#eaa3c9)!important;color:#4a2340!important}
+/* Bottom navigation — five destinations, raised summon centerpiece */
+#nav{
+ height:calc(88px + var(--sab))!important;padding:0 4px var(--sab)!important;
+ background:linear-gradient(180deg,#3c2458ee 0%,#21122ff7 50%,#160c24 100%)!important;
+ border-top:1px solid #e7c98b99!important;box-shadow:0 -8px 26px #0c061688!important;
+ backdrop-filter:blur(16px)!important;z-index:20!important;overflow:visible!important;
+}
+#nav::before{content:"";position:absolute;left:0;right:0;top:-14px;height:15px;border-top:1px solid #e7c98b88;
+ background:linear-gradient(90deg,transparent,#c99d5733 20%,transparent 50%,#c99d5733 80%,transparent);pointer-events:none}
+#nav button{font-size:13px!important;gap:4px!important;color:#cbb9dc!important;padding-top:12px!important}
+#nav button>i{font-size:27px!important;line-height:1.1!important;filter:none!important}
+#nav button.on{color:#fff0d7!important;text-shadow:0 0 10px #ffdca0aa!important}
+#nav button.on::after{top:0!important;width:38px!important;height:4px!important;background:linear-gradient(90deg,#e7c98b,#fff0c9,#e7c98b)!important;box-shadow:0 0 10px #e7c98b88!important}
+#nav .nav-sum{overflow:visible!important;padding-top:0!important}
+#nav .nav-sum .ns-ring{position:absolute!important;display:block!important;left:50%!important;top:-24px!important;width:94px!important;height:94px!important;transform:translateX(-50%)!important;border-radius:50%!important;border:5px solid #e7c98b!important;background:radial-gradient(circle,#f9d8ef,#a66eb6 72%,#49255e)!important;box-shadow:0 0 0 7px #28163d,0 0 24px #e9a8eeaa!important}
+#nav .nav-sum .ns-core{position:absolute!important;left:50%!important;top:-17px!important;width:78px!important;height:78px!important;transform:translateX(-50%)!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#fff2d4,#efb9df 48%,#9a63bd)!important;border:4px solid #fff0c9!important;display:grid!important;place-items:center!important;box-shadow:inset 0 2px 8px #fff8!important}
+#nav .nav-sum .ns-core i{font-size:34px!important;filter:none!important}
+#nav .nav-sum .ns-t{position:absolute!important;top:59px!important;left:0!important;right:0!important;text-align:center!important;font-size:14px!important;font-weight:900!important;color:#ffe9d9!important}
+#nav .nav-sum .dot{top:0!important;left:calc(50% + 30px)!important}
+/* Team / collection cards */
+#s-team .scroll,#s-dex .scroll,#s-quest .scroll{padding:12px 16px 30px!important}
+.slots{gap:10px!important;margin:6px 0 12px!important}
+.slot{border:2px solid #e7c98b99!important;border-radius:18px!important;background:linear-gradient(145deg,#694b7d,#2b193e)!important;box-shadow:inset 0 0 0 2px #fff2,0 5px 14px #10071888!important}
+.lead-panel{padding:12px 14px!important;margin:8px 0!important}
+.comp{gap:8px!important;margin:12px 0!important}
+.comp .tag{padding:7px 13px!important;font-size:14px!important;border-radius:999px!important}
+.comp .tag[style*="opacity"]{filter:saturate(.55);opacity:.62!important}
+.catbar{position:sticky!important;top:0!important;gap:8px!important;padding:8px 2px 10px!important;margin:4px -2px 8px!important;background:linear-gradient(180deg,#28163df5 78%,#28163d00)!important;z-index:8!important}
+.cat{padding:9px 16px!important;border:1px solid #d7b88b88!important;background:linear-gradient(145deg,#56366d,#2d1a42)!important;color:#f9e8dc!important;font-size:15px!important;box-shadow:inset 0 1px 0 #fff2,0 3px 8px #0c061655!important}
+.cat i{font-size:12px!important}
+.cat.on{background:linear-gradient(180deg,#ffd9e9,#eaa3c9)!important;color:#4b2542!important;border-color:#fff0f5!important}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+.card{border:3px solid var(--dt-gold)!important;border-radius:22px!important;box-shadow:0 8px 18px #09041099,inset 0 0 0 2px #fff4!important}
+.card-art{background-position:center 18%,center!important}
+.card::after{background:linear-gradient(180deg,#140b1c00 36%,#1a0e2ce8 100%)!important}
+.card-role{top:9px!important;left:9px!important;padding:5px 9px!important;border:1px solid #fff8!important;border-radius:10px!important;font-size:12px!important}
+.card-lv{top:9px!important;right:9px!important;padding:5px 8px!important;border:1px solid #fff6!important;border-radius:9px!important;font-size:12px!important}
+.card-rar{top:42px!important;right:9px!important;padding:4px 8px!important;font-size:12px!important}
+.card-name{bottom:28px!important;font-size:clamp(12px,2.6vw,18px)!important;text-shadow:0 2px 6px #100718!important}
+.card-stars{bottom:7px!important;font-size:clamp(12px,2.4vw,18px)!important;letter-spacing:2px!important}
+.card .badge-team{bottom:52px!important;left:8px!important;font-size:10px!important;padding:3px 8px!important}
+.slot .card{border-radius:14px!important}
+.slot .card-name{font-size:10px!important;bottom:16px!important}
+#s-dex .colbox{padding:12px!important;margin:0 0 12px!important}
+#s-dex .colh{font-size:15px!important;color:#fff0dc!important}
+#s-dex .colc{border:1px solid #e7c98b77!important;border-radius:14px!important;background:linear-gradient(145deg,#543469,#2b193e)!important;padding:8px!important}
+#s-dex .colc.ok{background:linear-gradient(180deg,#f3dca5,#c99d57)!important;color:#492f13!important}
+#s-dex .colc.done{opacity:.48!important}
+/* Quest page */
+.qtabs{gap:8px!important;margin:4px 0 12px!important}
+.qtabs button{padding:12px 5px!important;border:1px solid #e7c98b88!important;border-radius:16px!important;background:linear-gradient(145deg,#513266,#2b193e)!important;color:#f7e7dc!important;font-size:15px!important;box-shadow:inset 0 1px 0 #fff2!important}
+.qtabs button.on{background:linear-gradient(180deg,#ffd9e9,#eaa3c9)!important;color:#4b2542!important;border-color:#fff!important}
+.qleaf{margin:4px 0 12px!important}
+.qrow{padding:14px 13px!important;margin-bottom:10px!important;border:1px solid #e7c98b77!important;border-radius:19px!important;background:linear-gradient(145deg,#503164eF,#2a183ef5)!important;box-shadow:inset 0 1px 0 #fff2,0 5px 14px #10071855!important}
+.qrow.on{border-color:#ffd666!important;background:linear-gradient(90deg,#76506c,#39224f)!important}
+.qrow.fin{opacity:.62!important}
+.qi{font-size:28px!important;width:36px!important}
+.qm b{font-size:16px!important;color:#fff0df!important}
+.qm small{font-size:13px!important;color:#dbcce7!important}
+.qbar{height:7px!important;border-radius:9px!important;background:#170d25!important}
+.qbar i{background:linear-gradient(90deg,#e9a9d0,#e7c98b)!important}
+.qdone{color:#83e1ac!important;font-size:14px!important}
+.qr .btn{min-width:70px!important}
+.lg{gap:9px!important}
+.lgc{border:1px solid #e7c98b77!important;border-radius:16px!important;background:linear-gradient(145deg,#513266,#2b193e)!important}
+.lgc.today{background:linear-gradient(180deg,#ffd9e9,#eaa3c9)!important;color:#4b2542!important;border-color:#fff!important}
+.colbox,.skill{border-color:#e7c98b66!important}
+/* Summon screen / featured card */
+#s-summon .scroll{padding:14px 16px 28px!important}
+#s-summon .cf{gap:12px!important}
+#s-summon .cfc{border:4px solid #f5e6cf!important;border-radius:26px!important;box-shadow:0 10px 26px #090410bb,0 0 0 6px #e7c98b22!important;overflow:hidden!important}
+#s-summon .cfc-name{background:linear-gradient(transparent,#140b1ef2)!important;color:#fff0dc!important}
+#s-summon .cfc-name b{font-size:23px!important}
+#s-summon .upbox,#s-summon .up-box{border:1px solid #e7c98b!important;border-radius:20px!important;background:linear-gradient(145deg,#56366e,#2b183e)!important;box-shadow:inset 0 1px 0 #fff3,0 8px 18px #10071888!important}
+#s-summon .pitybar{max-width:100%!important}
+#s-summon .pool i{border:2px solid #e7c98b!important;border-radius:12px!important}
+/* modal and detail */
+.sheet,.dialog,.result{background:linear-gradient(180deg,#53366b,#26153b)!important;border:1px solid #e7c98b99!important;box-shadow:0 14px 38px #080411bb!important}
+.sheet{border-radius:26px 26px 0 0!important}
+.d-art{border:3px solid #e7c98b!important;border-radius:22px!important}
+.skill{background:linear-gradient(145deg,#56366e,#2b183e)!important;border:1px solid #e7c98b66!important;border-radius:16px!important}
+.stats div{background:#ffffff17!important;border:1px solid #e7c98b44!important;border-radius:13px!important}
+/* narrow phones: keep readable and avoid clipped cards */
+@media(max-width:560px){
+ .topbar{min-height:72px!important;padding:12px 12px 9px!important}
+ .topbar h1{font-size:19px!important}
+ #nav{height:calc(82px + var(--sab))!important}
+ #nav button{font-size:11px!important}
+ #nav button>i{font-size:23px!important}
+ #nav .nav-sum .ns-ring{width:82px!important;height:82px!important;top:-20px!important}
+ #nav .nav-sum .ns-core{width:68px!important;height:68px!important;top:-14px!important}
+ #nav .nav-sum .ns-core i{font-size:29px!important}
+ #nav .nav-sum .ns-t{top:54px!important;font-size:12px!important}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .card{border-radius:17px!important}
+ .card-name{font-size:14px!important;bottom:23px!important}
+ .card-stars{font-size:14px!important}
+ .cat{font-size:13px!important;padding:8px 12px!important}
+ .comp .tag{font-size:12px!important;padding:6px 10px!important}
+ .qtabs button{font-size:12px!important;padding:10px 2px!important}
+ .qrow{gap:8px!important;padding:11px 9px!important}
+ .qm b{font-size:14px!important}
+ .qm small{font-size:11px!important}
+ #s-home .hero-wrap{width:min(76vw,330px)!important}
+ #s-home .title b{font-size:27px!important}
+}
+@media(min-width:900px){
+ #app{max-width:520px!important}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
