@@ -82,8 +82,8 @@ html,body,#app{background-color:#1b1028!important}
 #s-team .slots .card{overflow:hidden!important}
 #s-team .slots .card-art{background-size:cover,cover!important}
 #s-summon .scroll>.cf{height:clamp(270px,78vw,340px)!important;min-height:270px!important;flex:0 0 auto!important;overflow:visible!important;margin:0 auto 8px!important}
-#s-summon .cf .cfc{opacity:1!important;visibility:visible!important}
+#s-summon .cf .cfc{visibility:visible!important}
 #s-summon .cf .cfc img{display:block!important;visibility:visible!important;opacity:1!important;height:88%!important;max-height:100%!important;bottom:34px!important;width:auto!important;max-width:98%!important;object-fit:contain!important}
-#s-summon .cf .cfc.on{z-index:20!important}
+#s-summon .cf .cfc.on{z-index:20!important;opacity:1!important}
 #s-summon .upbox{position:relative!important;z-index:1!important}
 @media(max-width:560px){#s-summon .scroll>.cf{height:clamp(270px,78vw,330px)!important}}
