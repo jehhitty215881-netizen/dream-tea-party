@@ -15,8 +15,9 @@
       const style = document.createElement('style');
       style.id = 'fight-picker-style';
       style.textContent = `
-        .card[data-id="nightwing"] .card-art,.card[data-id="heartgoth"] .card-art{
-          background-position:50% 22%,center!important;
+        .card[data-id="nightwing"] > .card-art,
+        .card[data-id="heartgoth"] > .card-art{
+          background-position:50% 22%,50% 50%!important;
         }
         /* Home hero: wide illustrated panel with a dedicated right-side shortcut rail. */
         #s-home .hero-wrap{
@@ -149,7 +150,7 @@
       if (picker) UI.close(picker);
       picker = null;
       if (m === 'auto') D.BattleUI.start(n);
-      else D.PuzzleUI.start(n);
+      else D.PuzzleUI.start(n, null, m === 'puzzle' ? 'drag' : m);
     };
     return true;
   }
