@@ -599,3 +599,73 @@
  #s-summon .pitybar{margin:8px 0!important;padding:10px!important}
  #s-summon .btn{min-height:44px!important;padding:9px 10px!important}
 }
+
+/* ===== Consolidated mobile UI repairs — 2026-12-17 ===== */
+/* Battle tab opens directly on the stage picker; the large party hero was
+   pushing stage navigation and the mode controls below the fold. */
+#s-home .title{margin:4px 0 0!important}
+#s-home .hero-wrap{display:none!important}
+#s-home .stage-pick{margin:14px 0 12px!important;gap:7px!important}
+#s-home .stage-box{min-width:0!important;flex:1 1 auto!important}
+#s-home .stage-box b{font-size:clamp(18px,5vw,22px)!important}
+#s-home .stage-gm{line-height:1.35!important;overflow-wrap:anywhere!important}
+#s-home .seg{margin:12px 0!important}
+#s-home .scroll{padding-top:8px!important;padding-bottom:24px!important}
+
+/* Dex: role label stays descriptive ("主力輸出"), never show the shorthand
+   主C in the visible section heading. Put orb / rarity / stars in one top rail. */
+#s-dex .sec-title{font-size:14px!important;letter-spacing:.08em!important}
+#s-dex .grid .card{overflow:hidden!important}
+#s-dex .grid .card .dex-meta{
+ position:absolute!important;left:5px!important;right:5px!important;top:5px!important;
+ z-index:8!important;display:flex!important;align-items:center!important;gap:5px!important;
+ min-height:23px!important;padding:2px 4px!important;border-radius:10px!important;
+ background:linear-gradient(90deg,#21172be8,#21172b99)!important;
+ border:1px solid #e7c98b88!important;pointer-events:none!important
+}
+#s-dex .grid .card .dex-meta .orb-dot{position:static!important;flex:0 0 auto!important}
+#s-dex .grid .card .dex-meta .card-rar{position:static!important;flex:0 0 auto!important}
+#s-dex .grid .card .dex-meta .dex-stars{position:static!important;margin-left:auto!important;
+ color:#ffd75e!important;font-size:16px!important;line-height:1!important;white-space:nowrap!important}
+#s-dex .grid .card .card-name{bottom:5px!important;z-index:7!important}
+
+/* Character art in the source image is composed with a faded duplicate on the
+   left and the actual character on the right. Crop the right-hand subject. */
+#s-team .slots .slot[data-id="butterfly"] .card-art,
+#s-team .slots .slot:has(.card[data-id="butterfly"]) .card-art,
+#s-team .grid .card[data-id="butterfly"] .card-art,
+#s-dex .grid .card[data-id="butterfly"] .card-art{
+ background-position:95% 22%,center!important;
+ background-size:cover,cover!important
+}
+#s-summon .cfc img{width:100%!important;height:100%!important;object-fit:cover!important;
+ object-position:95% 50%!important;display:block!important}
+#s-team .slots .slot .card-art{background-size:cover,cover!important}
+
+/* Summon carousel: stable centered track and independent timer, never shares
+   the battle/home hero rotation timer. */
+#s-summon .scroll{padding:10px 14px 170px!important;overflow-x:hidden!important}
+#s-summon .cf{height:min(54vh,430px)!important;min-height:270px!important;
+ margin:4px 0 12px!important;overflow:hidden!important;isolation:isolate!important}
+#s-summon .cfc{top:3px!important;will-change:transform!important}
+#s-summon .cfc img{pointer-events:none!important}
+#s-summon .summon-actions{
+ position:fixed!important;left:14px!important;right:14px!important;
+ bottom:calc(var(--nav,70px) + env(safe-area-inset-bottom) + 10px)!important;
+ z-index:29!important;display:flex!important;gap:10px!important;
+ padding:10px!important;border:1px solid #e7c98b!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#4b2c64f5,#241431f7)!important;
+ box-shadow:0 8px 24px #08041199,inset 0 1px 0 #fff3!important;
+}
+#s-summon .summon-actions .btn{flex:1 1 0!important;min-width:0!important;
+ min-height:58px!important;border-radius:16px!important;font-size:19px!important;
+ font-weight:900!important;box-shadow:0 4px 12px #10071866!important}
+#s-summon .summon-actions .btn small{display:block!important;font-size:13px!important}
+#s-summon .summon-actions .btn.gold{background:linear-gradient(180deg,#f8e4ad,#d7b66c)!important;color:#38233e!important}
+#s-summon .summon-actions .btn.primary{background:linear-gradient(180deg,#f8c9e2,#df91bd)!important;color:#48213f!important}
+@media(max-width:380px){
+ #s-summon .cf{height:300px!important;min-height:260px!important}
+ #s-summon .summon-actions{left:9px!important;right:9px!important;gap:7px!important;padding:8px!important}
+ #s-summon .summon-actions .btn{min-height:54px!important;font-size:17px!important}
+}
+
