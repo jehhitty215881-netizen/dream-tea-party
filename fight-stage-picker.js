@@ -32,7 +32,7 @@
         .card[data-id="petalboy"] > .card-art{
           background-image:url("./img/cut/petalboy.0d8339ec.webp")!important;
           background-size:contain!important;
-          background-position:52% bottom!important;
+          background-position:50% bottom!important;
           background-repeat:no-repeat!important;
           background-color:#453c4f!important;
         }
