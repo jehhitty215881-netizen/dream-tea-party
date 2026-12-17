@@ -1155,7 +1155,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-17-summon-layout-v9';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-17-summon-layout-v10';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -5682,16 +5682,14 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 
   function cardHTML(c, o) {
     o = o || {};
-    return `<div class="card${o.locked ? ' locked' : ''}${o.sel ? ' sel' : ''}" data-act="${o.act || 'detail'}" data-id="${c.id}" style="--c:${c.color};--rc:${rc(c)}">
+    return `<div class="card${o.locked ? ' locked' : ''}${o.sel ? ' sel' : ''}${o.dex ? ' dex-card' : ''}" data-act="${o.act || 'detail'}" data-id="${c.id}" style="--c:${c.color};--rc:${rc(c)}">
       <div class="card-art${hasArt(c) ? '' : ' ph'}" style="${artStyle(c)}">${hasArt(c) ? '' : '<span>♠♥<br>♣♦</span>'}</div>
       <div class="card-face${hasArt(c) ? '' : ' ph'}" style="${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:linear-gradient(145deg,#f2c4dc,#72517f)'}">${hasArt(c) ? '' : esc(String(c.name || '角').slice(0,1))}</div>
-      <span class="card-role">${c.kind || c.role}</span>
-      ${orbDot(c)}
-      ${rarTag(c, 'card-rar')}
+      ${o.dex ? `<div class="dex-meta">${orbDot(c)}${rarTag(c, 'card-rar')}<span class="dex-stars">${starStr(o.star || 0)}</span></div>` : `<span class="card-role">${c.kind || c.role}</span>${orbDot(c)}${rarTag(c, 'card-rar')}`}
       ${o.lv != null ? `<span class="card-lv">Lv.${o.lv}</span>` : ''}
       ${o.team ? '<span class="badge-team">出戰中</span>' : ''}
       <div class="card-name">${esc(c.name)}</div>
-      <div class="card-stars">${starStr(o.star || 0)}</div>
+      ${o.dex ? '' : `<div class="card-stars">${starStr(o.star || 0)}</div>`}
       ${o.locked ? '<div class="card-lock">🔒</div>' : ''}
       ${o.info ? `<span class="info" data-act="detail" data-id="${c.id}">i</span>` : ''}
     </div>`;
@@ -5978,7 +5976,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       for (const gp of GROUPS) {
         const list = D.CHARS.filter(c => c.role === gp.role && (!gp.kind || c.kind === gp.kind)).filter(filterFn(filters.dex, () => false)).filter(skFn(filters.dexSk)); if (!list.length) continue;
         h += `<div class="sec-title" style="color:${gp.kind ? D.SUBS[gp.kind].color : D.ROLES[gp.role].color}">${groupName(gp).replace('主C・', '')}</div><div class="grid">`;
-        for (const c of list) { const o = g.owned(c.id); h += cardHTML(c, { locked: !o, lv: o && o.lv, star: o && o.star }); }
+        for (const c of list) { const o = g.owned(c.id); h += cardHTML(c, { locked: !o, lv: o && o.lv, star: o && o.star, dex: true }); }
         h += '</div>';
       }
       const sc = $('#s-dex .scroll'), top = sc ? sc.scrollTop : 0;
@@ -6032,8 +6030,6 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       const unowned = D.CHARS.filter(c => !g.owned(c.id)).length;
       const upI = g.upInfo();
       const carouselChars = D.CHARS.filter(c => hasArt(c) && D.rarOf(c) === 'UR' && (!c.limited || (upI && upI.id === c.id))).sort((a, b) => (upI && b.id === upI.id) - (upI && a.id === upI.id));
-      // 若一般 UR 清單暫時為空，至少顯示本期 UP 角色，避免召喚主視覺整塊空白。
-      if (!carouselChars.length && upI) { const featured = D.charById[upI.id]; if (featured && hasArt(featured)) carouselChars.push(featured); }
       $('#s-summon').innerHTML = UI.top('召喚') + `<div class="scroll">
         <div class="cf">${carouselChars.map((c, i) => `<div class="cfc" data-act="cfgo" data-i="${i}" data-id="${c.id}" style="--cc:${c.color};--rc:${rc(c)}">
           <div class="cfc-rays"></div><img src="${D.art[c.id].src}" data-fallback="${D.art[c.id].src}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="${esc(c.name)}" draggable="false">
