@@ -262,3 +262,118 @@
  #s-home .stage-pick{margin:12px 0 7px!important}
  #s-home .scroll{padding-top:5px!important}
 }
+
+
+/* ===== Mobile readability pass · card art, summon and leader panel =====
+   2026-12-17: prioritize full character portraits and keep all content clear
+   of the fixed footer. */
+@media(max-width:560px){
+  /* Summon: one centered, fully visible featured card like the battle card stage. */
+  #s-summon .cf{
+    --cw:min(70vw,300px)!important;
+    height:calc(var(--cw)*1.3333 + 18px)!important;
+    margin:8px auto 14px!important;
+    overflow:hidden!important;
+    display:block!important;
+    position:relative!important;
+  }
+  #s-summon .cf .cfc{
+    width:var(--cw)!important;
+    height:calc(var(--cw)*1.3333)!important;
+    left:50%!important;
+    margin-left:calc(var(--cw)/-2)!important;
+    top:4px!important;
+    border-radius:20px!important;
+  }
+  #s-summon .cf .cfc:not(.on){opacity:0!important;pointer-events:none!important}
+  #s-summon .cf .cfc.on{opacity:1!important;z-index:3!important}
+  #s-summon .cf .cfc img{
+    height:84%!important;max-width:100%!important;
+    object-fit:contain!important;object-position:center bottom!important;
+  }
+
+  /* Team formation: four large slots in a readable 2x2 layout. */
+  #s-team .slots{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+    margin:8px 0 16px!important;
+  }
+  #s-team .slot{
+    aspect-ratio:3/4.1!important;
+    min-height:0!important;
+    border-radius:17px!important;
+  }
+  #s-team .slot .card{
+    inset:0!important;width:100%!important;height:100%!important;
+    border-radius:14px!important;
+  }
+  #s-team .slot .card-name{
+    font-size:clamp(14px,4vw,18px)!important;
+    bottom:25px!important;
+  }
+  #s-team .slot .card-stars{font-size:15px!important;bottom:6px!important}
+  #s-team .slot .card-role,#s-team .slot .card-lv{
+    font-size:12px!important;padding:4px 7px!important;
+  }
+  #s-team .slot .lead-btn{
+    width:30px!important;height:30px!important;
+    top:-9px!important;margin-left:-15px!important;font-size:16px!important;
+  }
+
+  /* Team / collection: show the actual portrait crop, not a tiny face badge. */
+  #s-team .grid,#s-dex .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+  #s-team .grid .card,#s-dex .grid .card{
+    aspect-ratio:3/4.25!important;
+    border-radius:17px!important;
+  }
+  #s-team .grid .card-art,#s-dex .grid .card-art{
+    background-size:cover,cover!important;
+    background-position:center 18%,center!important;
+    opacity:.2!important;
+  }
+  #s-team .grid .card-face,#s-dex .grid .card-face{
+    display:block!important;position:absolute!important;inset:0!important;
+    width:100%!important;height:100%!important;
+    border-radius:0!important;
+    background-size:245% auto,cover!important;
+    background-repeat:no-repeat!important;
+    background-position:center 35%,center!important;
+    z-index:0!important;opacity:1!important;
+  }
+  #s-team .grid .card-name,#s-dex .grid .card-name{
+    font-size:15px!important;bottom:24px!important;
+    padding:0 6px!important;
+  }
+  #s-team .grid .card-role,#s-dex .grid .card-role,
+  #s-team .grid .card-lv,#s-dex .grid .card-lv{
+    font-size:11px!important;padding:4px 7px!important;
+  }
+  #s-team .grid .card-stars,#s-dex .grid .card-stars{
+    font-size:14px!important;bottom:6px!important;
+  }
+
+  /* Never let the fixed navigation/scenery cover the leader skill or team actions. */
+  #s-team .scroll,#s-dex .scroll{
+    overflow-y:auto!important;overscroll-behavior:contain!important;
+    padding-bottom:calc(150px + var(--sab))!important;
+  }
+  #s-team .lead-panel{
+    position:relative!important;z-index:2!important;
+    display:block!important;visibility:visible!important;opacity:1!important;
+    min-height:112px!important;margin:12px 0 16px!important;
+    padding:16px!important;overflow:visible!important;
+  }
+  #s-team .lead-panel .lead-line,
+  #s-team .lead-panel .lead-line small{
+    display:block!important;visibility:visible!important;
+    opacity:1!important;line-height:1.55!important;
+  }
+  #s-team .row.mt{position:relative!important;z-index:2!important;margin-bottom:14px!important}
+}
+@media(max-width:380px){
+  #s-summon .cf{--cw:min(74vw,270px)!important}
+  #s-team .slot .card-name{font-size:13px!important}
+}
