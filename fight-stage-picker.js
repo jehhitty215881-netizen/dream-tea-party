@@ -29,6 +29,13 @@
           background-repeat:no-repeat!important;
           background-color:#453c4f!important;
         }
+        .card[data-id="petalboy"] > .card-art{
+          background-image:url("./img/cut/petalboy.0d8339ec.webp")!important;
+          background-size:contain!important;
+          background-position:52% bottom!important;
+          background-repeat:no-repeat!important;
+          background-color:#453c4f!important;
+        }
         /* Home hero: wide illustrated panel with a dedicated right-side shortcut rail. */
         #s-home .hero-wrap{
           position:relative;isolation:isolate;overflow:hidden;
