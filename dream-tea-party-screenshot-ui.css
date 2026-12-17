@@ -180,3 +180,14 @@
  .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* ===== Fix: reserve the actual fixed navigation height =====
+   The base stylesheet used --nav:62px while the palace layer renders
+   an 88px desktop / 82px phone navigation bar. This mismatch let the
+   fixed bar cover the last rows of scrollable content. */
+:root{--nav:88px}
+@media(max-width:560px){:root{--nav:82px}}
+.screen.has-nav{padding-bottom:calc(var(--nav) + var(--sab) + 8px)!important}
+.screen.has-nav>.scroll{padding-bottom:calc(24px + var(--sab))!important}
+#nav{box-sizing:border-box;bottom:0}
