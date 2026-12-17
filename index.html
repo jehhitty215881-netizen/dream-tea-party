@@ -1155,7 +1155,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-17-summon-layout-v8';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-17-summon-layout-v9';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -5977,7 +5977,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       h += catBar('dfilter', filters.dex, D.CHARS, () => false, true) + skBar('dskf', filters.dexSk, D.CHARS);
       for (const gp of GROUPS) {
         const list = D.CHARS.filter(c => c.role === gp.role && (!gp.kind || c.kind === gp.kind)).filter(filterFn(filters.dex, () => false)).filter(skFn(filters.dexSk)); if (!list.length) continue;
-        h += `<div class="sec-title" style="color:${gp.kind ? D.SUBS[gp.kind].color : D.ROLES[gp.role].color}">${groupName(gp)}</div><div class="grid">`;
+        h += `<div class="sec-title" style="color:${gp.kind ? D.SUBS[gp.kind].color : D.ROLES[gp.role].color}">${groupName(gp).replace('主C・', '')}</div><div class="grid">`;
         for (const c of list) { const o = g.owned(c.id); h += cardHTML(c, { locked: !o, lv: o && o.lv, star: o && o.star }); }
         h += '</div>';
       }
@@ -6031,9 +6031,12 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       const pl = g.pityLeft(), pityLine = () => (pl == null ? '' : `<div class="pitybar"><div class="pb-h"><span>UR 保底</span><b>${g.s.pity | 0} / ${D.CFG.urPity}</b></div><div class="pb"><i style="width:${Math.min(100, (g.s.pity | 0) / D.CFG.urPity * 100)}%"></i></div><small>再 <b>${pl}</b> 抽必得 UR</small></div>`);
       const unowned = D.CHARS.filter(c => !g.owned(c.id)).length;
       const upI = g.upInfo();
+      const carouselChars = D.CHARS.filter(c => hasArt(c) && D.rarOf(c) === 'UR' && (!c.limited || (upI && upI.id === c.id))).sort((a, b) => (upI && b.id === upI.id) - (upI && a.id === upI.id));
+      // 若一般 UR 清單暫時為空，至少顯示本期 UP 角色，避免召喚主視覺整塊空白。
+      if (!carouselChars.length && upI) { const featured = D.charById[upI.id]; if (featured && hasArt(featured)) carouselChars.push(featured); }
       $('#s-summon').innerHTML = UI.top('召喚') + `<div class="scroll">
-        <div class="cf">${D.CHARS.filter(c => hasArt(c) && D.rarOf(c) === 'UR' && (!c.limited || (upI && upI.id === c.id))).sort((a, b) => (upI && b.id === upI.id) - (upI && a.id === upI.id)).map((c, i) => `<div class="cfc" data-act="cfgo" data-i="${i}" data-id="${c.id}" style="--cc:${c.color};--rc:${rc(c)}">
-          <div class="cfc-rays"></div><img src="${D.art[c.id].cut || D.art[c.id].src}" data-fallback="${D.art[c.id].src}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="${esc(c.name)}" draggable="false">
+        <div class="cf">${carouselChars.map((c, i) => `<div class="cfc" data-act="cfgo" data-i="${i}" data-id="${c.id}" style="--cc:${c.color};--rc:${rc(c)}">
+          <div class="cfc-rays"></div><img src="${D.art[c.id].src}" data-fallback="${D.art[c.id].src}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="${esc(c.name)}" draggable="false">
           <div class="cfc-star"><span class="rar r${D.rarOf(c)}">${D.rarOf(c)}</span></div>${upI && upI.id === c.id ? `<b class="cfc-up${upI.limited ? ' lim' : ''}">${upI.limited ? '期間限定' : 'UP'}</b>` : ''}<div class="cfc-name"><span>${esc(c.sub)}</span><b>${esc(c.name)}</b></div></div>`).join('')}</div>
         ${UI.upBox ? UI.upBox() : ''}
         <div class="sub" style="text-align:center">重複角色會提升星級(最高 ${D.CFG.maxStar} ★),每顆星 +${D.CFG.starStat * 100}% 生命與攻擊<br>${rarLine()}${pityLine()}十連必定包含新角色(若尚有未獲得)・尚未獲得 ${unowned} 名</div>
