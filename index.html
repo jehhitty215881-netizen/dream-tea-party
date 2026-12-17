@@ -5925,7 +5925,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   Object.assign(RENDER, {
     home() {
       if (UI.heroT) { clearInterval(UI.heroT); UI.heroT = null; } // 換關卡會重畫首頁:舊的輪播計時器一定要先清掉,否則兩個計時器會互相搶名字
-      const g = Gm(), s = g.s;
+      const g = Gm(), s = g.s, n = g.prog().sel, rec = recLv(g.prog().sel);
       const team = s.team.map(id => D.charById[id]);
       const avg = team.reduce((a, c) => a + g.owned(c.id).lv, 0) / team.length;
       const ok = avg >= rec;
