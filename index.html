@@ -6029,7 +6029,12 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       const pl = g.pityLeft(), pityLine = () => (pl == null ? '' : `<div class="pitybar"><div class="pb-h"><span>UR 保底</span><b>${g.s.pity | 0} / ${D.CFG.urPity}</b></div><div class="pb"><i style="width:${Math.min(100, (g.s.pity | 0) / D.CFG.urPity * 100)}%"></i></div><small>再 <b>${pl}</b> 抽必得 UR</small></div>`);
       const unowned = D.CHARS.filter(c => !g.owned(c.id)).length;
       const upI = g.upInfo();
-      const carouselChars = D.CHARS.filter(c => hasArt(c) && D.rarOf(c) === 'UR' && (!c.limited || (upI && upI.id === c.id))).sort((a, b) => (upI && b.id === upI.id) - (upI && a.id === upI.id));
+      let carouselChars = D.CHARS.filter(c => hasArt(c) && D.rarOf(c) === 'UR' && (!c.limited || (upI && upI.id === c.id))).sort((a, b) => (upI && b.id === upI.id) - (upI && a.id === upI.id));
+      // 若目前卡池沒有可展示的 UR 立繪，改用 UP 角色及其他有立繪角色，避免留下整塊空白。
+      if (!carouselChars.length) {
+        const upChar = upI && D.CHARS.find(c => c.id === upI.id && hasArt(c));
+        carouselChars = [ ...(upChar ? [upChar] : []), ...D.CHARS.filter(c => hasArt(c) && (!upChar || c.id !== upChar.id)) ];
+      }
       $('#s-summon').innerHTML = UI.top('召喚') + `<div class="scroll">
         <div class="cf">${carouselChars.map((c, i) => `<div class="cfc" data-act="cfgo" data-i="${i}" data-id="${c.id}" style="--cc:${c.color};--rc:${rc(c)}">
           <div class="cfc-rays"></div><img src="${D.art[c.id].src}" data-fallback="${D.art[c.id].src}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="${esc(c.name)}" draggable="false">
