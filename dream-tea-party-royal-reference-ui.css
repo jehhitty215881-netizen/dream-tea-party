@@ -245,3 +245,39 @@ html,body{background:#10091c!important;color:var(--royal-text)!important;overflo
 }
 @media(min-width:600px){#app{border-left:1px solid #f5d6a044;border-right:1px solid #f5d6a044}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* HOTFIX 2026-12-18: remove the sliced corner stickers that caused the hero
+   portrait to show duplicated roses and broken fragments on narrow screens. */
+#s-home .hero-wrap::after{
+  inset:-5px!important;
+  border:2px solid #f2d19a!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,#f5d6a055,transparent 18% 82%,#f5d6a044)!important;
+  box-shadow:inset 0 0 0 3px #321b48,0 0 0 2px #d9a8d766,0 8px 20px #08031199!important;
+  filter:none!important;
+}
+#s-home .hero-wrap::before{
+  inset:-7px!important;
+  border:1px solid #fff0c9!important;
+  border-radius:25px!important;
+  background:linear-gradient(145deg,#4b2c63,#20112f 65%,#3b2053)!important;
+  box-shadow:inset 0 0 0 3px #d9a8d744,inset 0 0 22px #08031188!important;
+}
+#s-home .hero-art{
+  opacity:0!important;
+  filter:none!important;
+  background-color:#241432!important;
+  border:0!important;
+  border-radius:13px!important;
+  box-shadow:inset 0 0 0 1px #f5d6a0aa!important;
+}
+#s-home .hero-art.on{
+  opacity:1!important;
+  filter:contrast(1.08) saturate(1.12) brightness(1.04)!important;
+}
+#s-home .hero-art::after{background:linear-gradient(180deg,#160b2700 68%,#160b2728 100%)!important}
+@media(max-width:390px){
+  #s-home .hero-wrap{aspect-ratio:1.12!important}
+  #s-home .hero-art{inset:8px 25% 8px 8px!important}
+}
