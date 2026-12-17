@@ -1,0 +1,144 @@
+/* Dream Tea Party — UI refinement pass 02
+   Focus: team screen hierarchy, compact controls, character-first collection.
+   This is a visual-only layer; game state and data handlers remain untouched. */
+:root{
+  --ui-ink:#f8eff7;
+  --ui-muted:#c7b6ce;
+  --ui-line:rgba(226,197,224,.19);
+  --ui-panel:rgba(47,32,62,.78);
+  --ui-panel-2:rgba(61,42,76,.72);
+  --ui-pink:#efb4d0;
+  --ui-gold:#e7c98f;
+}
+#s-team .scroll{padding:12px 16px calc(var(--nav) + var(--sab) + 24px);gap:0}
+#s-team .comp{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  margin:8px 0 14px;padding:0;
+}
+#s-team .comp .tag{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:30px;padding:5px 11px;border:1px solid var(--ui-line);
+  border-radius:999px;background:rgba(255,255,255,.055);
+  color:#e9ddec;font-size:12px;font-weight:700;letter-spacing:.01em;
+  box-shadow:none;
+}
+#s-team .comp .tag[style*="background"]{filter:saturate(.84)}
+#s-team .comp .tag:last-child{margin-left:auto!important;background:rgba(231,201,143,.11)!important;color:#f4dfb8;border-color:rgba(231,201,143,.32)}
+#s-team .row.mt{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px;
+}
+#s-team .row.mt .btn{
+  min-width:0;min-height:52px;padding:12px 10px;border-radius:15px;
+  font-size:14px;letter-spacing:.015em;font-weight:750;
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.065));
+  border:1px solid rgba(231,211,232,.27);color:#f7edf6;
+  box-shadow:0 5px 14px rgba(10,5,20,.16),inset 0 1px 0 rgba(255,255,255,.13);
+}
+#s-team .row.mt .btn.gold{
+  background:linear-gradient(180deg,#684c7d,#49345f);
+  border:1px solid rgba(235,202,145,.65);color:#fff1d4;
+  box-shadow:0 5px 16px rgba(12,5,20,.22),inset 0 1px 0 rgba(255,255,255,.18);
+}
+#s-team .sec-title{
+  margin:18px 1px 10px;font-size:12px;letter-spacing:.11em;
+  color:#e8d8e9;opacity:1;font-weight:750;gap:10px;
+}
+#s-team .sec-title::before{
+  content:"";width:3px;height:15px;border-radius:4px;
+  background:linear-gradient(#f0c9dc,#d9b879);flex:none;
+}
+#s-team .sec-title::after{
+  height:1px;background:linear-gradient(90deg,rgba(231,201,143,.3),transparent);
+}
+#s-team .catbar{
+  position:static;display:flex;gap:7px;overflow-x:auto;
+  margin:0 -2px 7px;padding:5px 2px 8px;
+  background:none;backdrop-filter:none;
+  mask-image:linear-gradient(90deg,#000 0%,#000 94%,transparent 100%);
+}
+#s-team .cat{
+  min-height:34px;padding:7px 12px;border-radius:11px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(231,211,232,.17);
+  color:#dfd0e3;font-size:12px;font-weight:700;gap:6px;
+}
+#s-team .cat i{font-size:10px;color:inherit;opacity:.7}
+#s-team .cat.on{
+  background:linear-gradient(135deg,#f4c7dc,#e7a9c8);
+  border-color:rgba(255,245,250,.7);color:#482b42;
+  box-shadow:0 3px 10px rgba(221,145,183,.18);
+}
+#s-team .cat.sub{background:rgba(255,255,255,.035)}
+#s-team .grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;margin-bottom:6px;
+}
+#s-team .card{
+  border-radius:13px;border-width:1.5px;
+  box-shadow:0 5px 13px rgba(8,4,18,.28);
+  background:#30243b;isolation:isolate;
+}
+#s-team .card::after{
+  background:linear-gradient(180deg,rgba(13,8,22,.04) 30%,rgba(18,10,28,.18) 58%,rgba(18,10,28,.94) 100%);
+}
+#s-team .card.sel{
+  border-color:#f1c9dc;
+  box-shadow:0 0 0 2px rgba(239,180,208,.24),0 7px 18px rgba(8,4,18,.38);
+}
+#s-team .card-role{
+  top:5px;left:5px;padding:3px 6px;border-radius:6px;
+  font-size:9px;letter-spacing:0;background:rgba(30,19,40,.76);
+  border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(5px);
+}
+#s-team .card-lv{
+  top:5px;right:5px;padding:3px 5px;border-radius:6px;
+  font-size:9px;background:rgba(25,16,35,.72);
+  border:1px solid rgba(255,255,255,.18);
+}
+#s-team .card-rar{
+  top:27px;right:5px;padding:3px 5px;border-radius:5px;
+  font-size:9px;box-shadow:0 2px 6px #0005;
+}
+#s-team .card-name{
+  left:3px;right:3px;bottom:17px;text-align:center;
+  font-size:clamp(9px,2.7vw,11px);font-weight:800;line-height:1.2;
+  text-shadow:0 1px 5px #000;
+}
+#s-team .card-stars{
+  bottom:4px;left:0;right:0;text-align:center;
+  font-size:10px;letter-spacing:1px;
+}
+#s-team .badge-team{
+  top:51px;left:5px;padding:2px 5px;border-radius:5px;
+  font-size:8px;background:#e9a9c8;color:#44263d;
+}
+#s-team .slots{gap:9px;margin:8px 0 12px}
+#s-team .slot{
+  border:1px dashed rgba(235,211,233,.35);
+  border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+}
+#s-team .slot .card{border-radius:12px}
+#s-team .warn{
+  border-radius:12px;padding:10px 12px;
+  background:rgba(238,132,158,.10);border:1px solid rgba(238,132,158,.24);
+  color:#f5d6df;
+}
+#s-team .sub{color:var(--ui-muted);opacity:.88;line-height:1.55}
+#s-team .skill,#s-team .stats div{
+  background:rgba(255,255,255,.055);border:1px solid var(--ui-line);
+  box-shadow:none;border-radius:13px;
+}
+#s-team .skill{padding:12px;margin-top:9px}
+#s-team .skill p{color:#dfd2e3}
+@media(min-width:520px){
+  #s-team .scroll{max-width:760px;width:100%;align-self:center}
+  #s-team .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+}
+@media(max-width:370px){
+  #s-team .scroll{padding-left:12px;padding-right:12px}
+  #s-team .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #s-team .comp .tag{min-height:28px;padding:4px 9px;font-size:11px}
+  #s-team .row.mt .btn{min-height:48px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  #s-team .card,#s-team .cat,#s-team .btn{transition:none!important}
+}
