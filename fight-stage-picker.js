@@ -134,11 +134,16 @@
     UI.ACT.fight = openPicker;
     UI.ACT.fightpick = function () {};
     UI.ACT['fightpick-stage'] = function (d) {
-      pickedStage = Math.max(1, Math.min(D.Game.maxStage(), pickedStage + (+d.d || 0)));
+      // 關卡上限必須依目前選中的玩法計算，不能沿用上一個玩法的上限。
+      pickedStage = Math.max(1, Math.min(D.Game.maxStage(pickedMode), pickedStage + (+d.d || 0)));
       redraw();
     };
     UI.ACT['fightpick-mode'] = function (d) {
-      if (modes.includes(d.m)) pickedMode = d.m;
+      if (modes.includes(d.m) && d.m !== pickedMode) {
+        pickedMode = d.m;
+        // 切換玩法時載入該玩法自己的選擇關卡，不沿用其他玩法的關卡。
+        pickedStage = D.Game.prog(pickedMode).sel;
+      }
       redraw();
     };
     UI.ACT['fightpick-cancel'] = function () {
