@@ -1100,10 +1100,9 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 .u.enemy .u-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:auto;-webkit-transform:translateZ(0);transform:translateZ(0);filter:drop-shadow(0 2px 3px rgba(16,9,31,.45));}
 .u.enemy.boss .u-art img{transform:scale(1.06) translateZ(0);filter:drop-shadow(0 0 6px rgba(201,165,255,.5));}
 
-/* ───── 編隊專用：雙欄卡位＋右側活動入口；圖鑑完全不受影響 ───── */
+/* ───── 編隊專用：神魔式雙欄卡位；活動入口保留在首頁主視覺旁 ───── */
 #s-team .scroll{padding:10px 12px 22px;overflow-x:hidden}
-#s-team .team-stage{display:grid;grid-template-columns:minmax(0,1fr) 66px;gap:9px;align-items:stretch;margin:4px 0 12px}
-#s-team .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+#s-team .slots.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 12px}
 #s-team .slot{width:100%;min-width:0;aspect-ratio:3/4.3;border-radius:18px;border:2px solid #e9cc91;background:linear-gradient(160deg,#54346f,#251535);box-shadow:0 4px 14px #10071d99,inset 0 0 0 1px #fff5;opacity:1;overflow:hidden}
 #s-team .slot.team-slot{display:block;padding:0}
 #s-team .slot .card{inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:15px;box-shadow:none}
@@ -1114,11 +1113,6 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 #s-team .slot .team-in{position:absolute;z-index:5;right:6px;top:7px;padding:3px 6px;border-radius:7px;background:#e99aba;color:#35152f;font-size:9px;font-weight:800;line-height:1.2;box-shadow:0 2px 6px #0007}
 #s-team .slot-empty{display:grid;place-items:center;cursor:pointer;color:#f6dfb7;font-size:38px;font-weight:300;background:linear-gradient(160deg,#4b2d67,#241333);border:1.5px solid #e7c98f;box-shadow:inset 0 0 0 1px #ffffff18,0 4px 14px #10071d66}
 #s-team .slot-empty span{display:grid;place-items:center;width:100%;height:100%}
-#s-team .team-shortcuts{position:relative;min-width:0;display:flex;align-items:center}
-#s-team .team-shortcuts .side-btns{position:static;display:flex;flex-direction:column;gap:9px;width:100%}
-#s-team .team-shortcuts .sbtn{width:100%;height:auto;min-height:74px;border-radius:15px;border:1.5px solid #f1d49c;background:linear-gradient(155deg,#5c3b78,#211331);box-shadow:0 4px 12px #10071dcc,inset 0 1px 0 #fff7}
-#s-team .team-shortcuts .sbtn .si{font-size:25px}
-#s-team .team-shortcuts .sbtn small{font-size:11px}
 #s-team .lead-panel{margin-top:8px}
 #s-team .team-lead-label{font-size:13px;font-weight:900;letter-spacing:.12em;color:#ffe3a8;margin:3px 2px 6px}
 #s-team .comp{margin:8px 0;gap:5px}
@@ -1136,7 +1130,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 #s-team .pick-info b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #s-team .pick-info small{font-size:10px;opacity:.7}
 #s-team .pick-add{font-size:11px;font-weight:800;color:#ffe0a1;white-space:nowrap}
-@media(max-width:360px){#s-team .team-stage{grid-template-columns:minmax(0,1fr) 58px;gap:7px}#s-team .slots{gap:7px}#s-team .team-shortcuts .sbtn{min-height:68px}}
+@media(max-width:360px){#s-team .slots.team-grid{gap:7px}}
 </style>
 
 
@@ -6006,10 +6000,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       if (!cnt['輔助'] && !s.team.some(id => ['alice', 'steam'].includes(id))) warn = '隊伍沒有治療或輔助,長期戰會很吃力。';
       else if (!cnt['主C'] && !cnt['副C']) warn = '隊伍沒有輸出角色,可能打不倒敵人。';
       let h = UI.top('編隊') + `<div class="scroll">
-        <div class="team-stage">
-          <div class="slots">${slots.join('')}</div>
-          <aside class="team-shortcuts">${UI.homeChips ? UI.homeChips() : ''}</aside>
-        </div>
+        <div class="slots team-grid">${slots.join('')}</div>
         <div class="lead-panel"><div class="team-lead-label">♛ 主C・主力輸出</div>${leadLine(D.charById[s.team[0]], true)}</div>
         <div class="comp">${GROUPS.map(gp => { const n = s.team.filter(id => { const c = D.charById[id]; return c.role === gp.role && (!gp.kind || c.kind === gp.kind); }).length; return `<span class="tag" style="${n ? 'background:' + (gp.kind ? D.SUBS[gp.kind].color : D.ROLES[gp.role].color) : 'opacity:.45'}">${gp.id} ${n}</span>`; }).join('')}<span class="tag" style="margin-left:auto">戰力 ${power}</span></div>
         ${warn ? `<div class="warn">⚠ ${warn}</div>` : ''}
@@ -6177,7 +6168,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       if (team[slot]) team[slot] = d.id;
       else team[slot] = d.id;
       g.s.team = team.filter(Boolean);
-      g.save(); D.sfx && D.sfx('drop'); UI.closeOverlay && UI.closeOverlay(); RENDER.team();
+      g.save(); D.sfx && D.sfx('drop'); UI.closeTop(); RENDER.team();
     },
     stargoals() {
       const g = Gm(), n = g.prog().sel, m = g.s.mode, mask = g.starMask(n);
