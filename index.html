@@ -5925,8 +5925,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   Object.assign(RENDER, {
     home() {
       if (UI.heroT) { clearInterval(UI.heroT); UI.heroT = null; } // 換關卡會重畫首頁:舊的輪播計時器一定要先清掉,否則兩個計時器會互相搶名字
-      const g = Gm(), s = g.s, pg = g.prog(), n = pg.sel, max = g.maxStage();
-      const st = D.makeStage(n), rec = recLv(n);
+      const g = Gm(), s = g.s;
       const team = s.team.map(id => D.charById[id]);
       const avg = team.reduce((a, c) => a + g.owned(c.id).lv, 0) / team.length;
       const ok = avg >= rec;
@@ -5934,20 +5933,6 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
         <div class="title"><b>夢境茶會</b><small>DREAM TEA PARTY</small></div>
         <div class="mt2"></div>
         <div class="hero-wrap">${team.map((c, i) => `<div class="hero-art${hasArt(c) ? '' : ' ph'}${i === 0 ? ' on' : ''}" style="${artStyle(c)}">${hasArt(c) ? '' : '♠♥♣♦'}<span class="hero-name">${esc(c.name)}</span></div>`).join('')}${UI.homeChips ? UI.homeChips() : ''}</div>
-        <div class="stage-pick">
-          <button class="arrow sm" data-act="stage" data-d="-10" ${n <= 1 ? 'disabled' : ''} title="-10 關">«</button>
-          <button class="arrow" data-act="stage" data-d="-1" ${n <= 1 ? 'disabled' : ''}>‹</button>
-          <div class="stage-box"><b>${st.boss ? '👑 ' : ''}第 ${n} 關</b>
-            <div class="sub">${st.waves.length} 波${st.boss ? '・首領關' : ''}・建議 Lv.${rec}</div>
-            ${st.boss ? `<div class="sub" style="color:#ffd666;margin-top:2px">首領:${esc(D.ENEMIES[D.bossOf(n)].name)}</div>` : ''}
-            ${(() => { if (s.mode === 'auto') { const st = D.makeStage(n), a = st.barriers.map(k => D.BARICON[k] + D.tr(D.BARNAME[k][0])).concat(st.traits.filter(t => t !== 'barrier').map(t => D.tr(D.TRAITNAME[t]))); return a.length ? `<div class="stage-gm">特殊玩法:${a.join('・')}</div>` : ''; } const sh = D.PZ.makePuzzleStage(n).shields; return sh.length ? `<div class="stage-gm">特殊玩法:${sh.map(k => D.PZ.SHIELD_ICON[k] + D.PZ.SHIELD_NAME[k]).join('・')}</div>` : ''; })()}
-            <div class="sub" style="margin-top:3px">${(() => { const rw = g.reward(st); return `🪙${rw.gold} ・ 💎${rw.gems}${rw.first ? '(首通)' : ''}`; })()}</div>
-            <div class="stage-stars" data-act="stargoals" title="三星目標">${UI.starsMini(g.starMask(n))}<small>看目標 ▸ ・ 累計 ★${g.totalStars()}</small></div></div>
-          <button class="arrow" data-act="stage" data-d="1" ${n >= max ? 'disabled' : ''}>›</button>
-          <button class="arrow sm" data-act="stage" data-d="10" ${n >= max ? 'disabled' : ''} title="+10 關">»</button>
-        </div>
-        <div class="seg seg4"><button class="${s.mode === 'puzzle' ? 'on' : ''}" data-act="mode" data-m="puzzle">🔮 轉珠</button><button class="${s.mode === 'auto' ? 'on' : ''}" data-act="mode" data-m="auto">⚔ 自動</button><button class="${s.mode === 'chain' ? 'on' : ''}" data-act="mode" data-m="chain">🔗 連線</button><button class="${s.mode === 'tap' ? 'on' : ''}" data-act="mode" data-m="tap">👆 點消</button></div>
-        ${D.Mascot && D.Mascot.of(s.mode) ? D.Mascot.homeHTML(s.mode) : ''}<div class="sub" style="text-align:center;margin:6px 0 10px">${D.Mascot && D.Mascot.of(s.mode) ? '' : { puzzle: '拖曳珠子消除連擊,同色珠子讓角色攻擊,愛心珠回復', auto: '回合制:雙方輪流出手,輪到怒氣滿的角色時可以放大招(也能直接跳過戰鬥)', chain: '每回合限時 6 秒:一筆畫連起相鄰(含斜角)的同色珠,3 顆以上放開就消,時間內不限次數一直連;時間到全隊照連擊數一起出手', tap: '每回合點 3 次:點相連(含斜角)3 顆以上的同色珠馬上消;點到 4 顆以上累積連擊,連擊 8 進入 FEVER' }[s.mode] + '<br>'}${{ puzzle: '轉珠', auto: '自動戰鬥', chain: '連線', tap: '點消' }[s.mode]}已通關到第 ${pg.cleared} 關(每種模式的關卡各自計算)</div>
         <div class="row" style="justify-content:center;gap:10px"><button class="btn primary big" data-act="fight">出 戰</button>
           <button class="btn gold sweep-btn ${g.canSweep(n) ? '' : 'dim'}" data-act="sweep">🧹 掃蕩<small>${g.sweepInfo().n}/${g.sweepInfo().max}</small></button></div>
         <div class="team-strip">${team.map(c => `<div class="mini${hasArt(c) ? '' : ' ph'}" style="--rc:${rc(c)};${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:linear-gradient(145deg,#f2c4dc,#72517f)'}">${hasArt(c) ? '' : esc(String(c.name || '角').slice(0,1))}</div>`).join('')}</div>
