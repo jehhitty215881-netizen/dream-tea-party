@@ -1949,3 +1949,56 @@ html,body{
   #nav .nav-sum .ns-ring{width:52px!important;height:52px!important;margin-left:-26px!important}
   #nav .nav-sum .ns-core{width:44px!important;height:44px!important;margin-left:-22px!important}
 }
+
+
+/* DTP v7 — character face avatars + always-visible home battle action */
+#s-team .card-face,#s-dex .card-face{
+  position:absolute;z-index:2;top:34px;left:8px;
+  width:clamp(38px,11vw,48px);height:clamp(38px,11vw,48px);
+  border:2px solid #f5dfad;border-radius:50%;
+  background-size:240% auto,cover;background-position:center;
+  box-shadow:0 3px 12px #080512bb,0 0 0 2px #352344aa;
+  overflow:hidden;display:grid;place-items:center;
+  color:#fff4e7;font-size:19px;font-weight:800;
+  text-shadow:0 2px 5px #24152f;
+}
+#s-team .card-face.ph,#s-dex .card-face.ph{background:#a879a0}
+#s-home .team-strip .mini{
+  width:54px!important;height:54px!important;flex:0 0 54px;
+  border-radius:50%!important;border:2px solid #f4dba7!important;
+  background-size:240% auto,cover!important;background-position:center!important;
+  box-shadow:0 4px 14px #080512aa,0 0 0 2px #5a3d70;
+  overflow:hidden;display:grid;place-items:center;
+  color:#fff4e7;font-size:18px;font-weight:800;text-shadow:0 2px 5px #24152f;
+}
+#s-home .team-strip .mini.ph{background:#a879a0!important}
+
+/* Pin the battle and sweep actions above the fixed bottom navigation.
+   Players can launch a stage immediately without scrolling to the end. */
+#s-home{position:absolute}
+#s-home .scroll{
+  padding-bottom:calc(var(--nav) + var(--sab) + 112px)!important;
+}
+#s-home .scroll > .row:has(> [data-act="fight"]){
+  position:absolute!important;
+  left:14px!important;right:14px!important;
+  bottom:calc(var(--nav) + var(--sab) + 8px)!important;
+  z-index:25!important;
+  display:flex!important;gap:9px!important;
+  padding:8px!important;border-radius:18px!important;
+  background:linear-gradient(145deg,rgba(74,49,94,.96),rgba(30,20,45,.97))!important;
+  border:1px solid rgba(244,219,167,.62)!important;
+  box-shadow:0 8px 24px #080512aa,inset 0 1px 0 #fff3!important;
+  backdrop-filter:blur(12px);
+}
+#s-home .scroll > .row:has(> [data-act="fight"])>.btn{
+  min-width:0!important;flex:1 1 0!important;
+  min-height:46px!important;white-space:nowrap;
+}
+#s-home .scroll > .row:has(> [data-act="fight"]) .btn.big{
+  font-size:16px!important;letter-spacing:.12em!important;
+}
+#s-home .team-strip{margin-bottom:12px!important}
+@media(max-height:700px){
+  #s-home .scroll > .row:has(> [data-act="fight"]){bottom:calc(var(--nav) + var(--sab) + 6px)!important}
+}
