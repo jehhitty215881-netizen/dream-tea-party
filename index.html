@@ -1092,6 +1092,11 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 .up-tag.lim,.cfc-up.lim{background:linear-gradient(90deg,#ffd36e,#ff8fc0);color:#3a1f3f;letter-spacing:.05em}
 .ups.lim b{color:#ffd36e}.ups em.lim{background:#ffd36e33;color:#ffd36e}
 .tag.lim{background:linear-gradient(90deg,#ffd36e,#ff8fc0);color:#3a1f3f}
+
+/* Dream Tea Party: replacement enemy illustrations */
+.u.enemy .u-art{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 65%,#59417f88,transparent 72%) !important;}
+.u.enemy .u-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 5px #10091f99);}
+.u.enemy.boss .u-art img{transform:scale(1.08);filter:drop-shadow(0 0 8px #c9a5ff88);}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon/apple180.6228270e.png">
@@ -7142,7 +7147,9 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       blackmoon: `<circle cx="50" cy="50" r="42" fill="${c}"/><circle cx="50" cy="50" r="42" fill="none" stroke="#c8c2f0" stroke-width="2" opacity=".6"/><circle cx="66" cy="40" r="35" fill="#0d0820"/><ellipse cx="36" cy="58" rx="13" ry="8" fill="#f3ead0"/><circle cx="38" cy="58" r="5.5" fill="#c04a7a"/><circle cx="38" cy="58" r="2.4" fill="#1a1030"/><path d="M20 22 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2z" fill="#fff" opacity=".7"/><path d="M26 82 Q36 90 48 88" stroke="#c8c2f0" stroke-width="2" fill="none" opacity=".6"/>`,
       devourer: `<circle cx="50" cy="50" r="44" fill="${c}"/><circle cx="50" cy="50" r="40" fill="none" stroke="#9b7bff" stroke-width="2" opacity=".6"/><circle cx="50" cy="50" r="26" fill="#05020f"/><g fill="#f3ead0"><path d="M50 8 L44 26 H56Z"/><path d="M50 8 L44 26 H56Z" transform="rotate(45 50 50)"/><path d="M50 8 L44 26 H56Z" transform="rotate(90 50 50)"/><path d="M50 8 L44 26 H56Z" transform="rotate(135 50 50)"/><path d="M50 8 L44 26 H56Z" transform="rotate(180 50 50)"/><path d="M50 8 L44 26 H56Z" transform="rotate(225 50 50)"/><path d="M50 8 L44 26 H56Z" transform="rotate(270 50 50)"/><path d="M50 8 L44 26 H56Z" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#c04a7a"/><circle cx="50" cy="50" r="3.5" fill="#fff"/><path d="M20 28 L10 6 L34 20 M80 28 L90 6 L66 20" fill="${c}" stroke="#9b7bff" stroke-width="2"/>`
     };
-    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${S[id] || S.slime}</svg>`;
+    const ENEMY_ART = { slime:3, ghost:8, bat:7, sand:27, eye:17, lord:32, clockbeast:26, teapot:15, guard:19, sporeling:14, mirror:18, candle:9, doll:24, cheshire:30, hatter:2, queen:20, mirrorwitch:5, abyss:29, whale:10, puppet:21, knight:22, beetle:23, lantern:16, bunny:25, clown:6, painter:11, rose:12, timeeater:28, duke:33, unicorn:31, sandqueen:4, blackmoon:1, devourer:13 };
+    const art = ENEMY_ART[id] || 3;
+    return `<img src="img/enemies/${String(art).padStart(2, '0')}.png" alt="${id}" draggable="false">`;
   }
 
   /* ---------- 狀態 ---------- */
