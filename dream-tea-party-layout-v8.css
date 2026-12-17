@@ -252,3 +252,33 @@ html,body,#app{background-color:#1b1028!important}
   margin:4px 0 14px!important;
   clear:both!important;
 }
+
+
+/* v18: summon featured character portraits must remain fully visible.
+   Override older cover/95%-position rules; never crop the head, wings or feet. */
+#s-summon .cf .cfc img{
+  position:absolute!important;
+  left:50%!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:42px!important;
+  transform:translateX(-50%)!important;
+  width:auto!important;
+  height:80%!important;
+  max-width:92%!important;
+  max-height:calc(100% - 54px)!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  display:block!important;
+}
+@media(max-width:560px){
+  #s-summon .cf .cfc img{
+    width:auto!important;
+    height:82%!important;
+    max-width:92%!important;
+    max-height:calc(100% - 52px)!important;
+    object-fit:contain!important;
+    object-position:center bottom!important;
+    bottom:42px!important;
+  }
+}
