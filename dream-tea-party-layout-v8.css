@@ -119,3 +119,17 @@ html,body,#app{background-color:#1b1028!important}
 #s-summon .cf:not(:empty){position:relative!important;display:block!important;overflow:visible!important;min-height:0!important}
 #s-summon .cf .cfc{display:block!important;visibility:visible!important;position:absolute!important;left:50%!important;top:4px!important;box-sizing:border-box!important}
 #s-summon .cf .cfc img{display:block!important;visibility:visible!important;opacity:1!important;object-fit:contain!important;object-position:center bottom!important}
+
+/* 2026-12-17 TEAM FOOTER CLEARANCE FIX */
+/* Keep the last formation row scrollable completely above the fixed bottom nav.
+   The nav is an overlay, so reserve scrollable tail space instead of moving cards. */
+#s-team{min-height:0!important}
+#s-team>.scroll,
+#s-team .scroll{
+  flex:1 1 0!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  padding-bottom:calc(190px + var(--sab, env(safe-area-inset-bottom,0px)))!important;
+  scroll-padding-bottom:calc(190px + var(--sab, env(safe-area-inset-bottom,0px)))!important;
+}
