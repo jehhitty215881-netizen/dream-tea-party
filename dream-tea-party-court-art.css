@@ -113,18 +113,18 @@ html,body{background:#160d23}
 #nav::before{content:none!important;display:none!important}
 
 
-/* Summon showcase: keep the actual character cutout above every decorative layer. */
-#s-summon .cfc{isolation:isolate!important;background:linear-gradient(160deg,#e9d8c8 0%,#9b82a9 48%,#24132f 100%)!important}
-#s-summon .cfc::before{z-index:0!important;pointer-events:none}
-#s-summon .cfc-rays{z-index:1!important;pointer-events:none}
-#s-summon .cfc img{
+/* Summon showcase: target the real .cf carousel; keep original portrait assets visible. */
+#s-summon .cf .cfc{isolation:isolate!important;background:linear-gradient(160deg,#e9d8c8 0%,#9b82a9 48%,#24132f 100%)!important}
+#s-summon .cf .cfc::before{z-index:0!important;pointer-events:none}
+#s-summon .cf .cfc-rays{z-index:1!important;pointer-events:none}
+#s-summon .cf .cfc img{
   display:block!important;visibility:visible!important;opacity:1!important;
-  z-index:4!important;position:absolute!important;
-  left:50%!important;top:50%!important;bottom:auto!important;
-  transform:translate(-50%,-48%)!important;
-  width:auto!important;height:88%!important;max-width:94%!important;
+  position:absolute!important;left:50%!important;bottom:42px!important;top:auto!important;
+  transform:translateX(-50%)!important;
+  height:80%!important;width:auto!important;max-width:98%!important;
   object-fit:contain!important;object-position:center bottom!important;
-  filter:drop-shadow(0 5px 10px #160b22a8)!important;
+  pointer-events:none!important;
+  filter:drop-shadow(0 2px 3px #160b22aa) drop-shadow(0 7px 12px #160b2277)!important;
 }
-#s-summon .cfc-star,#s-summon .cfc-up{z-index:6!important}
-#s-summon .cfc-name{z-index:7!important}
+#s-summon .cf .cfc-star,#s-summon .cf .cfc-up{z-index:6!important}
+#s-summon .cf .cfc-name{z-index:7!important}
