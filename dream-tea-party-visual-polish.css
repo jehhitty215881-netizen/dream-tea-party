@@ -153,74 +153,6 @@ html,body{background:#100b1b}
 }
 #nav{background-image:url("./img/ui/bottom-scenery.png"),linear-gradient(180deg,rgba(40,27,61,.72),rgba(17,12,29,.98) 55%);background-repeat:no-repeat,no-repeat;background-position:center bottom,center;background-size:auto 100%,cover}
 
-
-/* ───── Decorative UI (safe, non-breaking) ───── */
-/* Title ribbon - decorative only, doesn't affect layout */
-.title {
-  position: relative;
-}
-.title::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -12px;
-  transform: translateX(-50%);
-  width: min(380px, 88vw);
-  height: 72px;
-  background: url("./img/ui/title-ribbon.png") center/contain no-repeat;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.9;
-}
-.title b, .title small { position: relative; z-index: 1; }
-
-/* Soft curtain accent above home content - fixed height, no overflow */
-#s-home .scroll {
-  position: relative;
-}
-#s-home .scroll::before {
-  content: "";
-  display: block;
-  height: 52px;
-  margin: 0 auto 2px;
-  max-width: 420px;
-  background: url("./img/ui/curtain-header.png") center top/contain no-repeat;
-  pointer-events: none;
-  opacity: 0.85;
-}
-
-/* Moon ornament - small, absolute, won't push layout */
-#s-home .hero-wrap {
-  position: relative;
-}
-#s-home .hero-wrap::after {
-  content: "";
-  position: absolute;
-  right: 4px;
-  top: 4px;
-  width: 56px;
-  height: 60px;
-  background: url("./img/ui/moon-ornament.png") center/contain no-repeat;
-  pointer-events: none;
-  opacity: 0.75;
-  z-index: 3;
-  animation: moonFloat 7s ease-in-out infinite;
-}
-@keyframes moonFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-/* Stage box keeps original style; just a subtle inner glow */
-.stage-box {
-  box-shadow: inset 0 0 0 1px rgba(244,212,155,0.25), 0 6px 18px rgba(0,0,0,0.35);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #s-home .hero-wrap::after { animation: none; }
-}
-
-
 /* FIX: #screens must fill #app so absolute screens have a containing block with height */
 #screens{
   position:absolute !important;
@@ -232,4 +164,37 @@ html,body{background:#100b1b}
 .screen.on{
   display:flex !important;
   height:100% !important;
+}
+
+
+/* ───── Fix: ensure home content is visible ───── */
+/* Title text must stay readable over the ribbon */
+#s-home .title b {
+  color: #fff8f0 !important;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6), 0 0 12px rgba(244,180,220,0.4);
+  font-size: 26px;
+  letter-spacing: 0.18em;
+}
+#s-home .title small {
+  color: rgba(255,240,220,0.85) !important;
+  opacity: 1;
+}
+
+/* Ensure stage box and hero wrap are not collapsed */
+#s-home .stage-box {
+  background: rgba(30,20,50,0.72);
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin: 8px auto;
+  max-width: 280px;
+}
+#s-home .hero-wrap {
+  min-height: 200px;
+}
+#s-home .scroll {
+  display: flex;
+  flex-direction: column;
 }
