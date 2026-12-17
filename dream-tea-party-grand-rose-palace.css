@@ -1,0 +1,244 @@
+/* Dream Tea Party — Grand Rose Palace art pass
+   Visual-only layer: original screen structure, controls, data and game logic are preserved. */
+:root{
+  --court-night:#170d27;
+  --court-plum:#2a1741;
+  --court-violet:#57336f;
+  --court-gold:#f4d39a;
+  --court-gold-hi:#fff3d5;
+  --court-rose:#edb9dc;
+  --court-lilac:#d8b4f4;
+}
+
+/* A true illustrated palace atmosphere, using the project's own artwork. */
+#app{
+  background:
+    url("./assets/dtp-court-frame.svg") center center/100% 100% no-repeat,
+    url("./img/ui/bottom-scenery.png") center bottom/100% auto no-repeat,
+    radial-gradient(ellipse at 50% 9%,#bd8add55,transparent 42%),
+    radial-gradient(ellipse at 7% 58%,#8e5eb544,transparent 34%),
+    radial-gradient(ellipse at 94% 68%,#e7b2e533,transparent 33%),
+    linear-gradient(180deg,#35204b 0%,#21132f 58%,#170d27 100%)!important;
+  background-color:#170d27!important;
+  box-shadow:inset 0 0 0 1px #fff2,inset 0 0 38px #090410aa,0 0 60px #08040f!important;
+}
+#app::before{
+  opacity:.48!important;
+  background-image:
+    radial-gradient(circle at 12% 16%,#fff5df 0 1.2px,transparent 2px),
+    radial-gradient(circle at 82% 28%,#f3d6ff 0 1.2px,transparent 2px),
+    radial-gradient(circle at 63% 81%,#ffe8bb 0 1.2px,transparent 2px),
+    radial-gradient(circle at 42% 48%,#fff 0 1px,transparent 2px);
+  background-size:91px 107px,137px 149px,179px 187px,211px 193px!important;
+  mix-blend-mode:screen;
+}
+#screens{position:absolute!important;inset:0!important;z-index:2!important}
+.screen{background:transparent!important;min-height:0!important}
+.scroll{scrollbar-width:none!important;overscroll-behavior:contain!important}
+.scroll::-webkit-scrollbar{display:none!important}
+
+/* Top resource bar: lace canopy + moon medallion. */
+.topbar{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  min-height:76px!important;
+  background:
+    url("./img/ui/moon-ornament.png") center 1px/74px auto no-repeat,
+    url("./img/ui/curtain-header.png") center top/100% 100% no-repeat,
+    linear-gradient(180deg,#3a2453f2,#241533e8)!important;
+  border:0!important;border-bottom:1px solid #f4d39a!important;
+  box-shadow:0 5px 18px #09041188,inset 0 1px 0 #fff8!important;
+}
+.topbar::after{
+  content:"";position:absolute;left:5%;right:5%;bottom:-4px;height:2px;
+  background:linear-gradient(90deg,transparent,#fff0c8,#d9a4e9,#fff0c8,transparent);
+  box-shadow:0 0 10px #f2d29a;pointer-events:none;
+}
+.topbar h1{
+  color:#fff2df!important;text-shadow:0 2px 4px #160b24,0 0 14px #d7a4ee!important;
+  letter-spacing:.16em!important;
+}
+.chip,.icon-btn,.pill,.tag{
+  color:#fff2df!important;
+  background:linear-gradient(145deg,#65447e,#2a173f)!important;
+  border:1px solid #f4d39a!important;border-radius:999px!important;
+  box-shadow:inset 0 1px 0 #fff9,inset 0 -3px 6px #160a25aa,0 0 0 2px #80548a,0 4px 12px #08031199!important;
+}
+
+/* Home backdrop: the gothic window and rose courtyard sit behind the existing hero. */
+#s-home>.scroll{
+  position:relative!important;isolation:isolate!important;
+  background:
+    linear-gradient(180deg,#21122d1a 0%,#21122d08 44%,#21122d55 100%),
+    url("./img/ui/curtain-header.png") center top/100% auto no-repeat,
+    url("./img/ui/arch-window.png") center 27%/min(92%,430px) auto no-repeat,
+    url("./img/ui/bottom-scenery.png") center bottom/145% auto no-repeat,
+    radial-gradient(ellipse at 50% 35%,#9b6eb533,transparent 56%)!important;
+}
+#s-home>.scroll::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    url("./img/ui/corner-left.png") left 10px/23% auto no-repeat,
+    url("./img/ui/corner-right.png") right 10px/23% auto no-repeat,
+    radial-gradient(ellipse at 50% 0%,#f5d9ff24,transparent 55%);
+  opacity:.9;
+}
+#s-home .title{
+  position:relative!important;isolation:isolate!important;
+  padding:10px 0 12px!important;
+  background:url("./img/ui/title-ribbon.png") center center/ min(100%,460px) auto no-repeat!important;
+  filter:drop-shadow(0 3px 9px #11091b99);
+}
+#s-home .title b{
+  color:#fff1dc!important;
+  background:linear-gradient(180deg,#fff9ed 0%,#f4d9ed 45%,#f0c77f 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:0 2px 6px #1a0c29!important;
+}
+#s-home .title small{color:#f0d7f0!important;opacity:1!important;text-shadow:0 1px 6px #1b0b2a!important}
+
+/* Main character portrait: retain its current size and carousel behavior; add real floral corners. */
+#s-home .hero-wrap{
+  isolation:isolate!important;
+  filter:drop-shadow(0 12px 24px #090411bb) drop-shadow(0 0 12px #d9a6ed66)!important;
+}
+#s-home .hero-wrap::before{
+  inset:-12%!important;border-radius:42%!important;
+  background:radial-gradient(ellipse,#f7dcff55 0%,#c18be755 35%,transparent 72%)!important;
+  filter:blur(14px)!important;
+}
+#s-home .hero-wrap::after{
+  content:""!important;display:block!important;position:absolute!important;
+  z-index:8!important;pointer-events:none!important;inset:-13px!important;
+  border:2px solid #f6d99e!important;border-radius:29px!important;
+  box-shadow:inset 0 0 0 2px #fff7,inset 0 0 22px #e7b6f344,0 0 0 3px #70477e,0 0 18px #f2d39a99!important;
+  background:
+    url("./img/ui/corner-left.png") left top/34% 36% no-repeat,
+    url("./img/ui/corner-right.png") right top/34% 36% no-repeat,
+    url("./img/ui/corner-left.png") left bottom/34% 36% no-repeat,
+    url("./img/ui/corner-right.png") right bottom/34% 36% no-repeat!important;
+}
+#s-home .hero-art{
+  border:3px solid #f6dca8!important;border-radius:22px!important;
+  box-shadow:inset 0 0 0 2px #fff8,0 0 0 3px #81548b,0 12px 30px #080311cc!important;
+  background-position:center 18%!important;
+}
+#s-home .hero-cap span{
+  color:#fff2df!important;
+  background:url("./img/ui/dream-button.svg") center/100% 100% no-repeat,linear-gradient(180deg,#65437a,#2a173f)!important;
+  border:1px solid #f4d39a!important;border-radius:16px!important;
+  box-shadow:0 0 0 2px #80548a,0 5px 15px #080311bb!important;
+}
+
+/* Three side shortcuts: use the illustrated button sprite and jeweled icon artwork. */
+#s-home .side-btns{gap:8px!important;filter:drop-shadow(0 5px 9px #080311bb)!important}
+#s-home .side-btns .sbtn{
+  border:1px solid #f6d99e!important;border-radius:15px!important;
+  background:
+    linear-gradient(180deg,#fff2 0%,transparent 40%,#170b2a55 100%),
+    linear-gradient(145deg,#68477f,#2b183f)!important;
+  box-shadow:inset 0 1px 0 #fff9,inset 0 0 0 2px #e9c58d44,0 0 0 2px #80548a,0 5px 13px #080311bb!important;
+  color:#fff2df!important;
+}
+#s-home .side-btns .sbtn::before{
+  inset:4px!important;border:1px solid #f0c9ed!important;border-radius:10px!important;
+  box-shadow:inset 0 0 9px #fff2!important;opacity:.9!important;
+}
+#s-home .side-btns .sbtn .si{width:30px!important;height:30px!important}
+#s-home .side-btns .sbtn small{font-size:11px!important;color:#fff1dc!important;text-shadow:0 1px 4px #16091f!important}
+
+/* Primary action buttons: ornate enamel, not plain rounded rectangles. */
+.btn{
+  color:#fff2df!important;
+  border:1px solid #f1d39a!important;border-radius:14px!important;
+  background:linear-gradient(180deg,#6a4a80,#2c1941)!important;
+  box-shadow:inset 0 1px 0 #fff8,inset 0 -3px 0 #170b26aa,0 0 0 1px #80548a,0 5px 13px #08031199!important;
+  text-shadow:0 1px 4px #16091f!important;
+}
+.btn.primary,.btn.gold{
+  border:0!important;border-radius:0!important;
+  background:url("./assets/dtp-button-frame.svg") center/100% 100% no-repeat!important;
+  filter:drop-shadow(0 4px 8px #080311bb) drop-shadow(0 0 7px #e8b9e966)!important;
+  color:#fff4e4!important;text-shadow:0 2px 4px #1b0c2b,0 0 8px #f4dca8!important;
+}
+.btn:active{filter:brightness(1.18)!important;transform:translateY(1px) scale(.985)!important}
+
+/* Real illustrated panel frame across all existing game panels and popups. */
+.panel,.stage-box,.stage-card,.quest-card,.reward-card,.skill-box,.lead-panel,
+.upbox,.up-box,.colbox,.sheet,.dialog,.result{
+  color:#fff1df!important;
+  background:url("./img/ui/dream-panel.svg") center/100% 100% no-repeat,linear-gradient(145deg,#593a70,#261538)!important;
+  border:0!important;border-radius:17px!important;
+  box-shadow:0 8px 22px #08031199,inset 0 1px 0 #fff5!important;
+}
+.lead-line{
+  background:url("./img/ui/dream-panel.svg") center/100% 100% no-repeat,linear-gradient(145deg,#56366f,#271638)!important;
+  border:0!important;border-radius:15px!important;
+  box-shadow:0 5px 14px #08031188,inset 0 1px 0 #fff5!important;
+}
+.sec-title{
+  color:#f8dfa9!important;text-shadow:0 0 9px #d89ee9,0 2px 4px #160b24!important;
+  background:url("./img/ui/title-ribbon.png") center/100% 100% no-repeat!important;
+  padding:8px 16px!important;
+}
+.sec-title::before{color:#fff0c9!important;text-shadow:0 0 8px #f5d39a!important}
+.sec-title::after{display:none!important}
+
+/* Bottom navigation: anchored to the bottom edge on every screen, never in document flow. */
+#nav{
+  position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;
+  display:flex!important;align-items:stretch!important;
+  height:calc(var(--nav,62px) + var(--sab,env(safe-area-inset-bottom,0px)))!important;
+  min-height:calc(var(--nav,62px) + var(--sab,env(safe-area-inset-bottom,0px)))!important;
+  margin:0!important;transform:none!important;
+  z-index:45!important;overflow:visible!important;
+  background:
+    url("./img/ui/dream-footer.svg") center top/100% 100% no-repeat,
+    linear-gradient(180deg,#55366df5,#1b102b 90%)!important;
+  border:0!important;border-top:1px solid #f2d49a!important;
+  box-shadow:0 -8px 24px #080311bb,inset 0 1px 0 #fff8!important;
+  backdrop-filter:blur(12px)!important;
+}
+#nav button{color:#e9d8ed!important;text-shadow:0 1px 4px #12091d!important}
+#nav button.on{color:#fff2d6!important;filter:drop-shadow(0 0 8px #f3d39a)!important}
+#nav button:not(.nav-sum)>i{
+  filter:drop-shadow(0 0 6px #eac5ff)!important;
+}
+#nav button.on:not(.nav-sum)>i{filter:drop-shadow(0 0 8px #fff0c7) drop-shadow(0 0 12px #dba5ee)!important}
+#nav .nav-sum .ns-ring{
+  border:2px solid #fff0c7!important;
+  box-shadow:0 0 0 3px #513064,0 0 0 5px #d8a5e3,0 0 24px #f1c98a!important;
+}
+#nav .nav-sum .ns-core{
+  background:radial-gradient(circle at 35% 25%,#fff9e8 0%,#e8c6ff 24%,#ad63d0 58%,#4c2768 100%)!important;
+  border:2px solid #fff0c8!important;
+  box-shadow:inset 0 0 15px #fff9,0 0 20px #d99fea!important;
+}
+#nav .nav-sum .ns-core i{
+  background:url("./assets/icons/dtp-summon.svg") center/78% no-repeat!important;
+  filter:drop-shadow(0 0 7px #fff0c9)!important;
+}
+
+/* Summon page: the featured card gets the same gold-and-rose illustrated frame. */
+#s-summon .cfc{
+  border:3px solid #f5d99e!important;border-radius:22px!important;
+  box-shadow:inset 0 0 0 2px #fff9,inset 0 0 0 6px #6c477a,0 0 0 2px #8e6094,0 14px 32px #080311cc!important;
+}
+#s-summon .upbox,#s-summon .up-box{
+  background:url("./img/ui/dream-panel.svg") center/100% 100% no-repeat,linear-gradient(145deg,#593a70,#261538)!important;
+}
+#s-summon .summon-actions .btn{
+  border:0!important;border-radius:0!important;
+  background:url("./assets/dtp-button-frame.svg") center/100% 100% no-repeat!important;
+  color:#fff2df!important;filter:drop-shadow(0 4px 8px #080311bb)!important;
+}
+
+/* Safe-area and viewport guard: only the nav is pinned; each screen keeps its own scroll. */
+@media(max-width:390px){
+  .topbar{padding-left:10px!important;padding-right:10px!important}
+  #s-home .hero-wrap::after{inset:-10px!important}
+  #nav{padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #nav .nav-sum .ns-ring{animation:none!important}
+}
