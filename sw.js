@@ -1,5 +1,5 @@
-const CACHE = 'dtp-20261217-ui-v5';
-const CORE = ['./', './index.html', './dream-tea-party-ui-v3.css'];
+const CACHE = 'dtp-20261217-ui-v6';
+const CORE = ['./', './index.html', './dream-tea-party-ui-v3.css', './dream-tea-party-screenshot-ui.css'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
   self.skipWaiting();
