@@ -8,7 +8,7 @@
 <title>夢境茶會 試玩版</title>
 <meta name="claude:search" content="A portrait mobile puzzle-RPG prototype in the style of Tower of Saviors: drag orbs on a 6x5 board to chain combos, build a team of four anime-style character cards, heal with heart orbs, cast character skills, and also play an auto-battle mode. Dreamy purple pastel look; gacha-style summoning and leveling.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261218-skill-cutin-fix1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261218-skill-character-cutin2">
 
 
 
@@ -27,7 +27,7 @@
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-18-skill-cutin-fix1';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-18-skill-character-cutin2';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -6489,7 +6489,7 @@
         else if (e.t === 'shield') { float(e.tgt, '🛡' + e.amt, 'sh'); D.sfx('armor'); if (D.FX && els[e.tgt]) D.FX.shield(els[e.tgt].root); }
         else if (!e.bad && e.t !== 'shield') { D.sfx('buff'); if (D.FX && els[e.tgt]) D.FX.buff(els[e.tgt].root); }
         break;
-      case 'skill': { const u = B.unit(e.src); D.sfx(e.src[0] === 'A' ? 'skill' : 'eskill', { boss: !!(u && u.boss), k: u && u.orb }); float(e.src, e.name, 'skn', e.color); if (D.FX && els[e.src]) D.FX.aura(els[e.src].root, e.color); if (u && u.side === 'A') addLog(u, e.name, e.color); break; }
+      case 'skill': { const u = B.unit(e.src); D.sfx(e.src[0] === 'A' ? 'skill' : 'eskill', { boss: !!(u && u.boss), k: u && u.orb }); cutin(e); float(e.src, e.name, 'skn', e.color); if (D.FX && els[e.src]) D.FX.aura(els[e.src].root, e.color); if (u && u.side === 'A') addLog(u, e.name, e.color); break; }
       case 'ult': { const u = B.unit(e.src); D.sfx('ult', { k: u && u.orb, id: u && u.id }); cutin(e); if (u) addLog(u, '★' + e.name, e.color); startSing(e); break; }
       case 'die': D.sfx('kill'); break;
       case 'miss': float(e.tgt, 'MISS', 'txt'); D.sfx('miss'); break;
