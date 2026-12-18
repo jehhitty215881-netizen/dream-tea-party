@@ -9,4 +9,4 @@
 - `fight-stage-picker.js`：戰鬥關卡選擇器。
 - `img/`、`assets/`、`audio/`：角色、介面素材與音訊。
 - `sw.js`：Service Worker 快取設定。
-- `archive/css-legacy/`：舊版 CSS 補丁封存區，不會被遊戲載入；保留作為回溯資料。
+- `archive/css-legacy.css`：舊版 CSS 補丁合併成單一檔案（每段標明原檔名），不會被遊戲載入；保留作為回溯資料。
