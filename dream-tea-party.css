@@ -4457,3 +4457,10 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
   text-shadow:0 1px 2px #100818,0 0 3px #100818!important;
   white-space:nowrap!important;
 }
+
+/* 20261218-role-turn-number-restore1: restore the original numeric turn counter only */
+#s-puzzle .pz-team .pc-sk::before{content:none!important;display:none!important}
+#s-puzzle .pz-team .pc-sk span{
+  justify-content:flex-end!important;
+  padding-right:6px!important;
+}
