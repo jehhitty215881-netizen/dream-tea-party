@@ -3884,3 +3884,17 @@ input[type="checkbox"],input[type="radio"]{accent-color:#c79bd8}
 .eqp .bi{filter:drop-shadow(0 2px 4px rgba(20,8,31,.4))!important}
 .eqp .eqm b{color:#fff1d8!important}
 .eqp .eqm small{color:#f0dff0!important;opacity:1!important}
+
+/* 2026-12-18 HOTFIX 9: team row tidy-up (cards are ~81x116px, so keep chrome minimal).
+   - The "In Team" pill is redundant in the team row (every card here is in the team); it is replaced by a 👑 badge on the leader only.
+   - Top row: Lv chip (left) and rarity chip (right) share the same height and baseline.
+   - Second row: element orb (left) mirrors the leader crown (right).
+   - Name is one tidy line (ellipsis) with a thinner outline; stars sit below it. */
+html body #app #s-team .slot.team-slot .card .card-lv{left:7px!important;top:7px!important;right:auto!important;height:17px!important;padding:0 6px!important;display:flex!important;align-items:center!important;font-size:9px!important;line-height:1!important}
+html body #app #s-team .slot.team-slot .card .card-rar{right:7px!important;left:auto!important;top:7px!important;bottom:auto!important;height:17px!important;padding:0 6px!important;display:flex!important;align-items:center!important;font-size:9px!important;line-height:1!important}
+html body #app #s-team .slot.team-slot .card .orb-dot{left:8px!important;top:29px!important;right:auto!important;bottom:auto!important;width:16px!important;height:16px!important}
+html body #app #s-team .slot.team-slot .team-in{display:none!important}
+html body #app #s-team .slot.team-slot.lead .team-in{display:flex!important;position:absolute!important;z-index:8!important;right:8px!important;left:auto!important;top:29px!important;width:16px!important;height:16px!important;min-width:0!important;padding:0!important;align-items:center!important;justify-content:center!important;font-size:0!important;border-radius:50%!important;background:linear-gradient(145deg,#ffe3a1,#e3a64d)!important;border:1px solid #fff3c9!important;box-shadow:0 1px 4px #0008!important}
+html body #app #s-team .slot.team-slot.lead .team-in::before{content:"♛";font-size:10px;line-height:1;color:#4a2a12}
+html body #app #s-team .slot.team-slot .card .card-name{left:5px!important;right:5px!important;bottom:21px!important;font-size:12px!important;font-weight:800!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;-webkit-text-stroke:2px rgba(36,18,56,.9)!important}
+html body #app #s-team .slot.team-slot .card .card-stars{bottom:7px!important;font-size:10px!important;letter-spacing:0!important}
