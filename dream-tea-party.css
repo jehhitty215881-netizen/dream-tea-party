@@ -3925,3 +3925,45 @@ html body #app #nav,html body #app #nav *{font-family:system-ui,-apple-system,"N
 .bn-tabs{display:flex;gap:8px;margin:2px 2px 10px}
 button.bn-tab{flex:1;padding:10px 0;border-radius:14px;font-size:14px;font-weight:900;letter-spacing:.08em}
 button.bn-tab.on{color:#3a1f3f!important;background:linear-gradient(90deg,#ffd36e,#ff8fc0)!important;border:1.5px solid #fff9!important;box-shadow:0 0 14px #ff8fc088!important;text-shadow:none!important}
+
+
+/* BATTLE + MATCH-3 ROYAL FINISH — CSS-only skin, preserves combat logic, colors and geometry. */
+#s-battle .b-top,#s-puzzle .b-top{
+ background:radial-gradient(ellipse at 50% 0%,rgba(244,218,255,.18),transparent 65%),linear-gradient(180deg,rgba(79,53,103,.96),rgba(42,25,62,.94))!important;
+ border-bottom:1px solid rgba(255,225,180,.62)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 3px 10px rgba(18,7,29,.2)!important;
+}
+#s-battle .b-top .mid b,#s-puzzle .b-top .mid b{color:#fff0cf!important;text-shadow:0 1px 4px #251432,0 0 10px rgba(255,222,176,.3)!important;letter-spacing:.1em!important}
+#s-battle .b-top .mid span,#s-puzzle .b-top .mid span{color:#f0dced!important;opacity:.92!important}
+#s-battle .pill,#s-puzzle .pill{border:1px solid rgba(255,226,181,.78)!important;background:linear-gradient(145deg,rgba(170,133,190,.96),rgba(74,48,99,.98))!important;color:#fff2e6!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 7px rgba(18,7,29,.28)!important;text-shadow:0 1px 3px rgba(24,9,38,.6)!important}
+#s-battle .pill.on,#s-puzzle .pill.on{color:#4b315c!important;background:linear-gradient(180deg,#fff2d8,#e6c8e5)!important;border-color:#fff0c9!important;box-shadow:inset 0 1px 0 #fff,0 0 10px rgba(255,225,179,.26)!important}
+#s-battle .b-order{border-bottom:1px solid rgba(255,226,181,.22)!important;background:linear-gradient(90deg,rgba(76,49,99,.76),rgba(42,26,62,.66))!important}
+#s-battle .b-order .ot{color:#f0dced!important;opacity:.9!important}
+#s-battle .oi{box-shadow:0 1px 5px rgba(12,4,22,.5),inset 0 1px 0 rgba(255,255,255,.42)!important}
+#s-battle .oi.cur{border-color:#fff0c9!important;box-shadow:0 0 0 2px rgba(236,196,135,.28),0 0 12px rgba(255,224,164,.72)!important}
+#s-battle .arena{background:radial-gradient(ellipse at 50% 42%,rgba(173,132,196,.18),transparent 68%),linear-gradient(145deg,rgba(91,62,116,.34),rgba(37,22,55,.54))!important}
+#s-battle .u{border:1px solid rgba(255,226,180,.78)!important;border-radius:13px!important;background:linear-gradient(145deg,#76568c,#2c1a40)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.52),inset 0 0 0 2px rgba(255,238,211,.12),0 4px 12px rgba(12,4,22,.38)!important}
+#s-battle .u.enemy{border-color:rgba(231,172,187,.82)!important}
+#s-battle .u.enemy.boss{border:2px solid #f3d39b!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.48),0 0 0 2px rgba(179,132,83,.42),0 0 18px rgba(242,201,133,.34)!important}
+#s-battle .u.ally{border-color:rgba(211,187,231,.88)!important}
+#s-battle .u.acting::after{border-color:#fff0c9!important;box-shadow:0 0 12px rgba(255,226,173,.68)!important}
+#s-battle .u-name{color:#fff3e7!important;text-shadow:0 1px 3px #170a25,0 0 7px rgba(0,0,0,.75)!important}
+#s-battle .u-hp,#s-battle .u-en{border:1px solid rgba(255,231,195,.66)!important;background:linear-gradient(180deg,#21142f,#10091a)!important;box-shadow:inset 0 1px 2px #000b,0 1px 2px #0008!important}
+#s-battle .u-hp i{filter:drop-shadow(0 0 3px rgba(111,237,160,.42))!important}
+#s-battle .u.enemy .u-hp i{filter:drop-shadow(0 0 3px rgba(255,119,150,.46))!important}
+#s-battle .u-en i{filter:drop-shadow(0 0 3px rgba(255,210,106,.48))!important}
+#s-battle .u-cd{background:#1c102a!important;border:1px solid rgba(255,231,195,.38)!important}
+#s-battle .u-bd span,#s-battle .u-fam{filter:drop-shadow(0 1px 2px #12071d)!important}
+#s-battle .fchip{border-color:rgba(255,226,181,.68)!important;background:linear-gradient(145deg,rgba(110,77,137,.94),rgba(38,23,57,.96))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 8px rgba(12,4,22,.25)!important}
+#s-battle .blog,#s-battle .bprompt{border:1px solid rgba(255,226,181,.78)!important;background:linear-gradient(145deg,rgba(115,81,139,.97),rgba(38,23,56,.97))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 6px 16px rgba(13,5,22,.32)!important}
+#s-puzzle .pz-arena{background:radial-gradient(ellipse at 50% 35%,rgba(202,163,222,.19),transparent 70%),linear-gradient(145deg,rgba(87,58,113,.38),rgba(34,20,51,.56))!important;border-bottom:1px solid rgba(255,226,181,.28)!important}
+#s-puzzle .pz-team .pc{border:1px solid rgba(255,226,180,.82)!important;border-radius:12px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,242,216,.14),0 4px 10px rgba(12,4,22,.3)!important}
+#s-puzzle .pz-team .pc.sel,#s-puzzle .pz-team .pc.on{border-color:#fff0c9!important;box-shadow:inset 0 0 0 1px #fff8,0 0 0 2px rgba(239,199,145,.35),0 0 13px rgba(226,180,236,.28)!important}
+#s-puzzle .pz-hp{border:1px solid rgba(255,226,180,.86)!important;background:linear-gradient(180deg,#21142f,#10091a)!important;box-shadow:inset 0 1px 3px #000a,0 2px 7px rgba(12,4,22,.3)!important}
+#s-puzzle .pz-hp i{filter:drop-shadow(0 0 4px rgba(120,238,165,.48))!important}
+#s-puzzle .pz-timer{border:1px solid rgba(255,226,180,.72)!important;background:linear-gradient(180deg,#21142f,#10091a)!important;box-shadow:inset 0 1px 3px #000a,0 2px 6px rgba(12,4,22,.24)!important}
+#s-puzzle .pz-board{border:2px solid rgba(255,226,180,.94)!important;border-radius:16px!important;box-shadow:inset 0 0 0 2px rgba(255,245,221,.16),inset 0 0 28px rgba(12,4,22,.58),0 0 0 2px rgba(114,81,141,.68),0 8px 22px rgba(12,4,22,.42),0 0 15px rgba(228,190,239,.16)!important}
+#s-puzzle .orb i{box-shadow:inset 0 -5px 9px #0007,inset 0 2px 3px #fff9,0 0 0 1.5px rgba(255,235,199,.72),0 2px 7px #000a,0 0 8px rgba(235,204,255,.18)!important}
+#s-puzzle .orb.held i{box-shadow:inset 0 -5px 9px #0007,inset 0 2px 3px #fff9,0 0 0 2px #fff0c9,0 8px 18px #000c,0 0 14px rgba(255,226,174,.52)!important}
+#s-puzzle .pz-st em{border:1px solid rgba(255,226,181,.62)!important;background:linear-gradient(145deg,rgba(117,82,141,.9),rgba(43,26,64,.94))!important;color:#fff0e8!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)!important}
+#s-battle button:focus-visible,#s-puzzle button:focus-visible{outline:2px solid #fff0c9!important;outline-offset:2px!important}
+@media(prefers-reduced-motion:reduce){#s-battle .u.acting::after{animation:none!important}}
