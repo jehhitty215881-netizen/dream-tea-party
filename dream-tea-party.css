@@ -4808,3 +4808,27 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
   #s-puzzle .pz-arena{flex-basis:clamp(118px,19dvh,158px)!important}
   #s-puzzle .pz-boardwrap{margin-top:4px!important}
 }
+
+/* 20261219-turn-count-slim1: slim down the orange per-character turn-count meter */
+#s-puzzle .pz-team .pc-sk{
+  height:11px!important;
+  bottom:4px!important;
+  border-width:1px!important;
+  border-radius:6px!important;
+  box-shadow:inset 0 1px 1px rgba(8,3,17,.68)!important;
+}
+#s-puzzle .pz-team .pc-sk i{
+  background:linear-gradient(180deg,#ffe6a0,#d99a3d)!important;
+  opacity:.9!important;
+}
+#s-puzzle .pz-team .pc-sk span{
+  padding-right:5px!important;
+  font-size:9px!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  text-shadow:0 1px 2px rgba(16,8,24,.9)!important;
+}
+@media(max-width:390px){
+  #s-puzzle .pz-team .pc-sk{height:10px!important;bottom:4px!important}
+  #s-puzzle .pz-team .pc-sk span{font-size:8px!important}
+}
