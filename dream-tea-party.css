@@ -3083,3 +3083,19 @@ html,body{background:#755a91!important;color:var(--dta-cream)!important}
    (.card::after plus .card-name used to double up into a dark band with a visible edge). */
 .card::after{background:linear-gradient(180deg,rgba(27,16,43,0) 58%,rgba(22,11,37,.5) 100%)!important}
 .card .card-name,.slot .card-name{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(22,13,36,.28))!important}
+
+/* 2026-12-18 HOTFIX 7: no black gradient/plate behind character names on cards. */
+.card::after,.slot .card::after{background:none!important}
+.card .card-name,.slot .card-name,.slot.team-slot .card-name,#s-dex .card-name{
+  background:none!important;box-shadow:none!important;
+  text-shadow:0 1px 3px rgba(34,18,52,.95),0 0 8px rgba(34,18,52,.85),0 0 14px rgba(34,18,52,.6)!important}
+.card .card-stars,.slot .card-stars,.dex-stars{background:none!important;
+  text-shadow:0 1px 3px rgba(34,18,52,.95),0 0 7px rgba(34,18,52,.7)!important}
+html body #app #s-team .slot .card::after,
+html body #app #s-team .slot.team-slot .card::after,
+html body #app .scroll .card::after{background:none!important}
+html body #app #s-team .slot .card .card-name,
+html body #app #s-team .slot.team-slot .card .card-name,
+html body #app .scroll .card .card-name{background:none!important;box-shadow:none!important;
+  text-shadow:0 1px 3px rgba(34,18,52,.95),0 0 8px rgba(34,18,52,.85),0 0 14px rgba(34,18,52,.6)!important}
+html body #app .card .card-name{-webkit-text-stroke:3px rgba(36,18,56,.92);paint-order:stroke fill;color:#fff!important}
