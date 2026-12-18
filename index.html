@@ -8,7 +8,7 @@
 <title>夢境茶會 試玩版</title>
 <meta name="claude:search" content="A portrait mobile puzzle-RPG prototype in the style of Tower of Saviors: drag orbs on a 6x5 board to chain combos, build a team of four anime-style character cards, heal with heart orbs, cast character skills, and also play an auto-battle mode. Dreamy purple pastel look; gacha-style summoning and leveling.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261218-team2col-fix4">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261218-result-fix5">
 
 
 
@@ -27,7 +27,7 @@
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-18-team2col-fix4';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-18-result-fix5';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -6529,7 +6529,7 @@
         <div class="bars"><div class="bar d"><i style="width:${x.d / maxD * 100}%"></i></div><div class="bar h"><i style="width:${x.h / maxH * 100}%"></i></div></div>
         <div class="n">${Math.round(x.d)}<br>${Math.round(x.h)}</div></div>`).join('')}
         <div class="sub" style="text-align:right;margin-top:2px">上:造成傷害 ・ 下:治療量</div></div>
-      <div class="row mt" style="justify-content:center;flex-wrap:wrap">
+      <div class="row mt res-actions" style="justify-content:center;flex-wrap:wrap">
         ${stage.ev ? (win && stage.ev.i < stage.ev.n ? '<button class="btn primary" data-act="bnext">下一關</button>' : '') + `<button class="btn${win ? '' : ' primary'}" data-act="bretry">${win ? '再打一次' : '再試一次'}</button><button class="btn gold" data-act="evback" data-tw="${stage.ev.tw ? 1 : ''}">${stage.ev.tw ? '🗼 挑戰塔' : '🎪 活動'}</button>` : win ? '<button class="btn primary" data-act="bnext">下一關</button><button class="btn" data-act="bretry">再打一次</button>' : '<button class="btn primary" data-act="bretry">再試一次</button><button class="btn gold" data-act="bteam">去編隊/升級</button>'}
         <button class="btn" data-act="bhome">回首頁</button></div></div>`, 'center');
     o.dataset.lock = '1';
@@ -7150,7 +7150,7 @@
         <div class="bars"><div class="bar d"><i style="width:${x.u.dmgDone / maxD * 100}%"></i></div><div class="bar h"><i style="width:${x.u.healDone / maxH * 100}%"></i></div></div>
         <div class="n">${Math.round(x.u.dmgDone)}<br>${Math.round(x.u.healDone)}</div></div>`).join('')}
         <div class="sub" style="text-align:right;margin-top:2px">上:造成傷害 ・ 下:治療量</div></div>
-      <div class="row mt" style="justify-content:center;flex-wrap:wrap">
+      <div class="row mt res-actions" style="justify-content:center;flex-wrap:wrap">
         ${stage.ev ? (win && stage.ev.i < stage.ev.n ? '<button class="btn primary" data-act="pnext">下一關</button>' : '') + `<button class="btn${win ? '' : ' primary'}" data-act="pretry">${win ? '再打一次' : '再試一次'}</button><button class="btn gold" data-act="evback" data-tw="${stage.ev.tw ? 1 : ''}">${stage.ev.tw ? '🗼 挑戰塔' : '🎪 活動'}</button>` : win ? '<button class="btn primary" data-act="pnext">下一關</button><button class="btn" data-act="pretry">再打一次</button>' : '<button class="btn primary" data-act="pretry">再試一次</button><button class="btn gold" data-act="pteam">去編隊</button>'}
         <button class="btn" data-act="phome">回首頁</button></div></div>`, 'center');
     o.dataset.lock = '1';

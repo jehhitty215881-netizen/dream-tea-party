@@ -4029,3 +4029,10 @@ html body #app #s-team .slot.team-slot .card .team-in{right:12px!important;top:1
 html body #app #s-team .slot.team-slot .card .card-rar{right:13px!important;top:44px!important;font-size:13px!important}
 html body #app #s-team .slot.team-slot .card .card-name{bottom:34px!important;font-size:19px!important}
 html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;font-size:18px!important}
+
+/* 2026-12-18 HOTFIX 11: battle result - keep the action buttons (next stage / retry / home)
+   pinned to the bottom of the result card so you never have to scroll for them. */
+#layer .result > .res-actions{position:sticky;bottom:-14px;z-index:6;margin:12px -12px -14px!important;
+  padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px))!important;
+  background:linear-gradient(180deg,rgba(47,27,69,0),#2f1b45 34%,#2a1840);
+  border-radius:0 0 22px 22px}
