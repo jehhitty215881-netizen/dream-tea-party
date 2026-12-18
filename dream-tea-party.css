@@ -4096,11 +4096,26 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 #s-puzzle .pz-hp i{border-radius:6px!important;background:linear-gradient(180deg,#a9e8b5,#54bb7d)!important;filter:none!important}
 #s-puzzle .pz-hp span{font-size:11px!important;letter-spacing:.07em!important}
 #s-puzzle .pz-timer{
- margin:5px 12px 6px!important;height:5px!important;border:0!important;
- border-radius:99px!important;background:rgba(20,12,30,.55)!important;box-shadow:none!important;
+ margin:6px 12px 8px!important;height:24px!important;min-height:24px!important;
+ border:1px solid rgba(255,226,180,.82)!important;
+ border-radius:10px!important;background:rgba(20,12,30,.92)!important;
+ box-shadow:inset 0 1px 3px #080311cc,0 2px 5px rgba(12,4,22,.3)!important;
+ overflow:hidden!important;
 }
-#s-puzzle .pz-timer i{border-radius:99px!important;opacity:.9!important}
-#s-puzzle .pz-timer span{font-size:8px!important}
+#s-puzzle .pz-timer i{
+ border-radius:8px!important;opacity:.72!important;z-index:0!important;
+}
+#s-puzzle .pz-timer span{
+ position:absolute!important;inset:0!important;z-index:2!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:0 6px!important;font-size:12px!important;line-height:1!important;
+ font-weight:900!important;letter-spacing:.03em!important;color:#fff8e9!important;
+ white-space:nowrap!important;text-shadow:0 1px 2px #100818,0 0 4px #100818!important;
+}
+#s-puzzle .pz-timer.free::after{
+ z-index:2!important;font-size:12px!important;line-height:1!important;
+ color:#fff8e9!important;text-shadow:0 1px 2px #100818,0 0 4px #100818!important;
+}
 #s-puzzle .pz-boardwrap{margin:0 auto 7px!important;width:min(calc(100% - 24px),calc((100dvh - 345px)*1.2))!important}
 #s-puzzle .pz-board{
  border:1px solid rgba(229,205,177,.78)!important;border-radius:12px!important;
@@ -4464,3 +4479,6 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
   justify-content:flex-end!important;
   padding-right:6px!important;
 }
+
+
+/* 20261218-timer-label-visible1: restore readable label on the team HP-adjacent round bar */
