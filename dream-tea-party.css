@@ -3099,3 +3099,99 @@ html body #app #s-team .slot.team-slot .card .card-name,
 html body #app .scroll .card .card-name{background:none!important;box-shadow:none!important;
   text-shadow:0 1px 3px rgba(34,18,52,.95),0 0 8px rgba(34,18,52,.85),0 0 14px rgba(34,18,52,.6)!important}
 html body #app .card .card-name{-webkit-text-stroke:3px rgba(36,18,56,.92);paint-order:stroke fill;color:#fff!important}
+
+
+/* 2026-12-18 JEWEL FINISH PASS
+   Surface, typography and state polish only. Existing layout geometry and actions stay intact. */
+:root{
+ --dtp-ivory:#fff2e2;
+ --dtp-champagne:#f3d7a5;
+ --dtp-lilac:#d9b9e7;
+ --dtp-shadow:rgba(35,18,52,.28);
+}
+.topbar h1{
+ color:var(--dtp-ivory)!important;
+ text-shadow:0 1px 2px rgba(39,20,55,.72),0 0 12px rgba(239,207,230,.42)!important;
+}
+.topbar .chip,.topbar .icon-btn{
+ border-color:rgba(255,235,198,.92)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(45,24,62,.20),0 3px 9px var(--dtp-shadow)!important;
+}
+.topbar .icon-btn{color:#fff0d7!important}
+.sec-title{
+ color:var(--dtp-champagne)!important;
+ letter-spacing:.16em!important;
+ text-shadow:0 1px 2px rgba(36,18,54,.9),0 0 9px rgba(228,190,231,.45)!important;
+}
+.sec-title::before{filter:drop-shadow(0 0 5px rgba(255,226,167,.7))}
+.sec-title::after{
+ background:linear-gradient(90deg,rgba(243,215,165,.95),rgba(217,185,231,.65),transparent)!important;
+}
+.panel,.lead-panel,.stage-box,.stage-card,.quest-card,.reward-card,.skill-box,.skill,
+.qrow,.upbox,.up-box,.warn,.sheet,.dialog,.result,.sc,.rs{
+ border-color:rgba(247,222,178,.94)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.54),
+ inset 0 0 0 1px rgba(255,242,220,.20),
+ 0 7px 18px rgba(34,17,52,.20)!important;
+}
+.btn,.chip,.icon-btn,.cat,.tag{
+ -webkit-tap-highlight-color:transparent;
+}
+.btn{
+ text-shadow:0 1px 2px rgba(35,18,52,.82)!important;
+}
+.btn:focus-visible,.icon-btn:focus-visible,#nav button:focus-visible,
+.cat:focus-visible{
+ outline:2px solid #fff0c9!important;
+ outline-offset:2px!important;
+}
+#s-dex .catbar .cat,#s-dex .skbar .cat{
+ color:#fff0e7!important;
+ border-color:rgba(244,216,171,.82)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 2px 6px rgba(33,17,50,.18)!important;
+}
+#s-dex .catbar .cat.on,#s-dex .skbar .cat.on{
+ color:#4a2d60!important;
+ border-color:#fff0c9!important;
+ background:linear-gradient(180deg,#fff1d8 0%,#e8c6df 100%)!important;
+ box-shadow:inset 0 1px 0 #fff,0 0 0 2px rgba(239,207,155,.28),0 3px 9px rgba(33,17,50,.22)!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.6)!important;
+}
+#s-team .comp .tag{
+ border-color:rgba(255,232,192,.84)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 5px rgba(31,15,46,.16)!important;
+ text-shadow:0 1px 2px rgba(31,15,46,.5)!important;
+}
+#s-team .row.mt .btn,#s-summon .summon-actions .btn{
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),
+ inset 0 -2px 0 rgba(31,15,46,.2),0 4px 10px rgba(31,15,46,.20)!important;
+}
+#s-team .row.mt .btn.gold,#s-summon .summon-actions .btn.primary{
+ border:1px solid rgba(255,239,205,.95)!important;
+}
+#s-team .scroll>.grid>.card,#s-dex .scroll>.grid>.card{
+ border-color:#f3d7a5!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),
+ inset 0 0 0 3px rgba(255,232,194,.12),
+ 0 5px 13px rgba(31,15,46,.24)!important;
+}
+#s-team .scroll>.grid>.card .card-role,#s-dex .scroll>.grid>.card .card-role{
+ border:1px solid rgba(255,242,215,.72)!important;
+ box-shadow:0 2px 5px rgba(27,13,40,.30),inset 0 1px 0 rgba(255,255,255,.38)!important;
+}
+#s-team .scroll>.grid>.card .card-lv,#s-dex .scroll>.grid>.card .card-lv{
+ color:#fff0d8!important;
+ border:1px solid rgba(255,229,185,.64)!important;
+ background:linear-gradient(145deg,rgba(70,47,91,.94),rgba(35,21,53,.96))!important;
+ box-shadow:0 2px 5px rgba(24,11,37,.28),inset 0 1px 0 rgba(255,255,255,.28)!important;
+}
+#nav button{transition:color .18s ease,filter .18s ease!important}
+#nav button.on{filter:drop-shadow(0 0 5px rgba(255,226,174,.34))!important}
+#nav button.on i{filter:drop-shadow(0 0 5px rgba(255,224,174,.65))!important}
+.toast{
+ border-color:rgba(255,236,198,.94)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(30,14,45,.28)!important;
+}
+@media (prefers-reduced-motion:reduce){
+ .btn,.card,#nav button{transition:none!important}
+}
