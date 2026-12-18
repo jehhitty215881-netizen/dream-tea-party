@@ -1,5 +1,5 @@
-const CACHE = 'dtp-20261218-puzzle-battle-polish2';
-const CORE = ['./', './index.html', './dream-tea-party.css?v=20261218-puzzle-battle-polish2'];
+const CACHE = 'dtp-20261219-turn-count-slim1';
+const CORE = ['./', './index.html', './dream-tea-party.css?v=20261219-turn-count-slim1'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
   self.skipWaiting();
