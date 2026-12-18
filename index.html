@@ -8,7 +8,7 @@
 <title>夢境茶會 試玩版</title>
 <meta name="claude:search" content="A portrait mobile puzzle-RPG prototype in the style of Tower of Saviors: drag orbs on a 6x5 board to chain combos, build a team of four anime-style character cards, heal with heart orbs, cast character skills, and also play an auto-battle mode. Dreamy purple pastel look; gacha-style summoning and leveling.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261218-summon-showcase1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261218-skill-cutin-fix1">
 
 
 
@@ -27,7 +27,7 @@
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-18-summon-showcase1';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-18-skill-cutin-fix1';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -6440,17 +6440,24 @@
     f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
   }
   function cutin(e) {
-    const u = B.unit(e.src), c = D.charById[u.id], el = $('#cutin'); if (!el) return;
+    const u = B && B.unit(e.src), c = u && D.charById[u.id], el = $('#cutin'); if (!el) return;
+    if (!c) { flash(e.color || '#d9a5c9'); return; }
     const has = UI().hasArt(c), cut = has && D.art[c.id] && D.art[c.id].cut;
-    el.style.setProperty('--cc', e.color);
-    const fig = cut
-      ? `<div class="burst"></div><img class="cut" src="${cut}" alt="">`
-      : `<div class="art${has ? '' : ' ph'}" style="${UI().artStyle(c)}">${has ? '' : '♠♥♣♦'}</div>`;
-    el.innerHTML = `<div class="shade"></div><div class="wrap">${fig}<div class="band"><span>${esc(c.name)}</span><b>${esc(e.name)}</b></div></div>`;
+    const color = e.color || c.color || '#d9a5c9';
+    el.style.setProperty('--cc', color);
+    const fallback = `<div class="art${has ? '' : ' ph'}" style="${UI().artStyle(c)}">${has ? '' : '♠♥♣♦'}</div>`;
+    const fig = cut ? `<div class="burst"></div><img class="cut" src="${cut}" alt="">` : fallback;
+    el.innerHTML = `<div class="shade"></div><div class="wrap">${fig}<div class="band"><span>${esc(c.name)}</span><b>${esc(e.name || '必殺技')}</b></div></div>`;
+    const cutImg = el.querySelector('img.cut');
+    if (cutImg) cutImg.addEventListener('error', () => {
+      if (!el.isConnected || !el.classList.contains('on')) return;
+      const wrap = cutImg.parentElement;
+      if (wrap && cutImg.isConnected) cutImg.replaceWith(Object.assign(document.createElement('div'), { className: `art${has ? '' : ' ph'}`, style: UI().artStyle(c), textContent: has ? '' : '♠♥♣♦' }));
+    }, { once: true });
     el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
     const tk = (cutin.k = (cutin.k || 0) + 1);
-    setTimeout(() => { if (cutin.k === tk) el.classList.remove('on'); }, 960);
-    flash(e.color);
+    setTimeout(() => { if (cutin.k === tk) el.classList.remove('on'); }, 1050);
+    flash(color);
   }
 
   const SKIPTXT = { sleep: '💤 沉睡中', stop: '⏸ 動彈不得', slow: '🐌 慢了一拍' };
@@ -6781,12 +6788,20 @@
   const hideCombo = () => { clearTimeout(comboT); const c = $('#pz-combo'); if (c) c.classList.remove('on', 'out'); };
   function cutin(u) {
     const c = D.charById[u.id], el = $('#cutin'); if (!el) return Promise.resolve();
+    if (!c) { flash(u.color || '#d9a5c9'); return sleep(420); }
     const has = UI().hasArt(c), cut = has && D.art[c.id] && D.art[c.id].cut;
-    el.style.setProperty('--cc', u.color);
-    const fig = cut ? `<div class="burst"></div><img class="cut" src="${cut}" alt="">` : `<div class="art${has ? '' : ' ph'}" style="${UI().artStyle(c)}">${has ? '' : '♠♥♣♦'}</div>`;
-    el.innerHTML = `<div class="shade"></div><div class="wrap">${fig}<div class="band"><span>${esc(c.name)}</span><b>${esc(u.skill.name)}</b></div></div>`;
-    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); flash(u.color);
-    return sleep(950).then(() => el.classList.remove('on'));
+    el.style.setProperty('--cc', u.color || c.color || '#d9a5c9');
+    const fallback = `<div class="art${has ? '' : ' ph'}" style="${UI().artStyle(c)}">${has ? '' : '♠♥♣♦'}</div>`;
+    const fig = cut ? `<div class="burst"></div><img class="cut" src="${cut}" alt="">` : fallback;
+    el.innerHTML = `<div class="shade"></div><div class="wrap">${fig}<div class="band"><span>${esc(c.name)}</span><b>${esc((u.skill && u.skill.name) || '必殺技')}</b></div></div>`;
+    const cutImg = el.querySelector('img.cut');
+    if (cutImg) cutImg.addEventListener('error', () => {
+      if (!el.isConnected || !el.classList.contains('on')) return;
+      const wrap = cutImg.parentElement;
+      if (wrap && cutImg.isConnected) cutImg.replaceWith(Object.assign(document.createElement('div'), { className: `art${has ? '' : ' ph'}`, style: UI().artStyle(c), textContent: has ? '' : '♠♥♣♦' }));
+    }, { once: true });
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); flash(u.color || c.color || '#d9a5c9');
+    return sleep(1050).then(() => el.classList.remove('on'));
   }
 
   /* ---------- 拖曳珠子 ---------- */
