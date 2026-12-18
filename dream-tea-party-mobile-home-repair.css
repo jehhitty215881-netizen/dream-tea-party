@@ -152,7 +152,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
 
 /* Emergency regression rollback: use the original known-good portrait source and crop. */
 #s-home .hero-art{
- background-image:initial!important;
+ /* Keep the character artwork's inline background-image; resetting it caused the blank hero panel. */
  background-size:cover!important;
  background-position:center 20%!important;
  background-repeat:no-repeat!important;
@@ -207,4 +207,45 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
 @media(max-width:380px){
  #s-team .slot.team-slot .card-lv{left:5px!important;top:6px!important;padding:3px 5px!important}
  #s-team .slot.team-slot .team-in{right:5px!important;top:6px!important;padding:3px 5px!important}
+}
+
+
+/* 2026-12-18 RESTORE PATCH
+   Keep the real inline character art visible; only size/crop it, never erase its source. */
+#s-home .hero-art{
+  background-size:contain!important;
+  background-position:center bottom!important;
+  background-repeat:no-repeat!important;
+  background-color:transparent!important;
+  background-blend-mode:normal!important;
+}
+#s-home .hero-art.on{opacity:1!important;visibility:visible!important;z-index:3!important}
+
+/* Compact but readable team badges on four-across mobile formation cards. */
+#s-team .slot.team-slot .card-lv{
+  max-width:calc(50% - 5px)!important;
+  padding:3px 4px!important;
+  font-size:clamp(8px,2.25vw,10px)!important;
+  line-height:1.15!important;
+}
+#s-team .slot.team-slot .team-in{
+  max-width:calc(50% - 5px)!important;
+  padding:3px 4px!important;
+  font-size:clamp(8px,2.25vw,10px)!important;
+  line-height:1.15!important;
+}
+#s-team .slots.team-grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:clamp(5px,1.8vw,9px)!important;
+  align-items:stretch!important;
+}
+#s-team .slot.team-slot{
+  min-width:0!important;
+  aspect-ratio:3/4.3!important;
+}
+#s-team .slot .card{min-width:0!important;min-height:0!important}
+@media(max-width:380px){
+  #s-team .slot.team-slot .card-lv{left:4px!important;top:5px!important}
+  #s-team .slot.team-slot .team-in{right:4px!important;top:5px!important}
 }
