@@ -2760,3 +2760,128 @@ html,body{background:#4f3470!important}
 #nav>button{color:#fff2e8!important;text-shadow:0 1px 4px rgba(40,20,60,.8),0 0 8px rgba(231,190,232,.48)!important}
 #nav>button.on{color:#fff1c8!important;filter:drop-shadow(0 0 7px rgba(255,224,170,.65))!important}
 
+/* 2026-12-18 MASTER ROYAL GARDEN UI — unified visual layer */
+/* Unified art direction: moonlit lavender garden, amethyst velvet, rose-gold filigree.
+   Paint only. Existing layout, card art, game mechanics and touch targets remain intact. */
+:root{
+ --dta-ink:#38234f;--dta-plum:#4a3064;--dta-plum2:#684982;
+ --dta-violet:#9270ad;--dta-lilac:#c9a9d8;--dta-rose:#e5b4d5;
+ --dta-gold:#e7c38b;--dta-gold-hi:#fff0cf;--dta-cream:#fff4ec;
+ --dta-shadow:rgba(39,20,58,.24);
+}
+html,body{background:#755a91!important;color:var(--dta-cream)!important}
+#app{
+ background:
+  linear-gradient(180deg,rgba(143,107,173,.04),rgba(78,49,106,.10)),
+  url("./img/ui/dream-garden-bg.svg?v=1") center center/cover no-repeat,
+  #80639c!important;
+}
+#screens,.screen,.scroll,
+#s-home,#s-team,#s-dex,#s-summon,#s-quest,#s-battle,#s-puzzle{
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+}
+#s-home>.scroll,#s-team>.scroll,#s-dex>.scroll,#s-summon>.scroll,
+#s-quest>.scroll,#s-battle>.scroll,#s-puzzle>.scroll{
+ background:linear-gradient(180deg,rgba(130,94,158,.035),rgba(75,47,103,.075))!important;
+ color:var(--dta-cream)!important;
+}
+.topbar{
+ color:#fff4ed!important;
+ background:
+  url("./assets/dtp-lace-curtain.svg") center/100% 100% no-repeat,
+  linear-gradient(180deg,rgba(143,111,166,.94),rgba(87,59,116,.90))!important;
+ border-bottom:1px solid var(--dta-gold)!important;
+ box-shadow:0 4px 16px rgba(43,23,62,.16),inset 0 1px 0 #fff9!important;
+}
+.topbar h1,.topbar .chip,.topbar .icon-btn{
+ color:#fff3e9!important;text-shadow:0 1px 3px rgba(48,27,67,.45)!important;
+}
+.topbar .chip,.topbar .icon-btn{
+ border-color:rgba(255,229,187,.88)!important;
+ background:linear-gradient(145deg,rgba(167,132,183,.88),rgba(91,62,119,.94))!important;
+ box-shadow:inset 0 1px 0 #fff9,0 3px 9px rgba(41,23,59,.20)!important;
+}
+#s-home .title b{color:#fff1e6!important;-webkit-text-fill-color:#fff1e6!important;text-shadow:0 2px 8px #57396f,0 0 16px #f2cce8!important}
+#s-home .title small{color:#f5d9ed!important;text-shadow:0 1px 4px #51366a!important}
+.sec-title{color:#ffe6bb!important;text-shadow:0 1px 4px #543768,0 0 10px #e8c6df99!important}
+.sec-title:after{background:linear-gradient(90deg,transparent,#f4d7a7,#e5b4d5,transparent)!important}
+.btn{
+ color:#fff5ed!important;border:1px solid var(--dta-gold)!important;
+ background:linear-gradient(155deg,#a17eb5 0%,#76548f 52%,#503568 100%)!important;
+ box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 rgba(48,26,68,.24),0 4px 11px rgba(42,22,61,.20)!important;
+ text-shadow:0 1px 3px #503568!important;
+}
+.btn.primary,.btn.gold,.btn.big{
+ color:#fff6ec!important;
+ background:
+  linear-gradient(180deg,rgba(255,245,220,.18),rgba(106,69,130,.12)),
+  url("./assets/dtp-button-frame.svg?v=4") center/100% 100% no-repeat!important;
+ filter:drop-shadow(0 3px 7px rgba(45,24,64,.25))!important;
+}
+.btn:active,.icon-btn:active,.chip:active{filter:brightness(1.12)!important}
+.chip,.icon-btn,.pill,.tag,.cat,.qtabs button{
+ color:#fff3ea!important;border:1px solid rgba(239,207,155,.92)!important;
+ background:linear-gradient(145deg,rgba(151,116,174,.94),rgba(83,55,111,.96))!important;
+ box-shadow:inset 0 1px 0 #fff9,0 3px 8px rgba(40,20,59,.18)!important;
+}
+.pill.on,.seg button.on,.qtabs button.on,.cat.on{
+ color:#55386b!important;border-color:#fff0c9!important;
+ background:linear-gradient(180deg,#fff1d5,#ebc9df 52%,#c7a1d4)!important;
+ box-shadow:inset 0 1px 0 #fff,0 0 12px rgba(239,202,226,.42)!important;
+}
+.seg{border-color:var(--dta-gold)!important;background:rgba(69,43,91,.76)!important;box-shadow:inset 0 1px 5px rgba(37,19,54,.22)!important}
+.seg button{color:#f8e8f1!important}
+.cat.sub,.qtabs button{background:linear-gradient(145deg,#84649e,#54386f)!important}
+.panel,.lead-panel,.stage-box,.stage-card,.quest-card,.reward-card,.skill-box,.skill,
+.qrow,.upbox,.up-box,.warn,.colbox,.lgc,.sheet,.dialog,.result{
+ color:#fff4ed!important;border:1px solid rgba(239,207,155,.92)!important;
+ background:
+  url("./assets/dtp-content-frame.svg?v=5") center/100% 100% no-repeat,
+  linear-gradient(145deg,rgba(151,119,174,.92),rgba(102,73,133,.94) 58%,rgba(75,49,104,.96))!important;
+ box-shadow:inset 0 1px 0 #fff9,inset 0 0 0 1px rgba(255,239,211,.18),0 6px 16px rgba(39,20,58,.18)!important;
+}
+.skill h4,.lead-line b,.qdone,.lgc u{color:#fff0c9!important}
+.lead-line{color:#fff4ed!important;border-color:rgba(239,207,155,.72)!important;background:linear-gradient(120deg,rgba(140,101,163,.76),rgba(83,55,111,.82))!important}
+.warn{background:linear-gradient(145deg,rgba(156,91,126,.90),rgba(100,48,88,.94))!important}
+.qrow.on,.lgc.today{border-color:#fff0c9!important;background:linear-gradient(120deg,#a17caf,#705184)!important}
+.qbar{background:rgba(50,31,70,.50)!important}.qbar i{background:linear-gradient(90deg,#e6b4d5,#ffe4a9)!important}
+.card,.slot,.pc,.u,.d-art,.rt-art,.pl i,.pool i{
+ border-color:rgba(244,215,170,.96)!important;
+ box-shadow:inset 0 0 0 1px #fff9,0 5px 13px rgba(38,20,57,.22),0 0 0 1px rgba(216,177,220,.35)!important;
+}
+.card-name,.pc-name,.u-name{color:#fff5ec!important;text-shadow:0 2px 4px #38234f,0 0 8px #c89bd5!important}
+.card-stars,.stars-big,.stage-box .stage-stars,.res-stars{color:#ffe4a5!important;text-shadow:0 0 8px #d8a7d9!important}
+.card-lv{background:linear-gradient(145deg,#8868a1,#4a3064)!important;color:#fff0df!important;border:1px solid #e9ca96!important}
+.card.sel{outline-color:#fff0ca!important;box-shadow:0 0 0 3px #e5b4d588,0 0 18px #fff0c988!important}
+#s-team .slot.team-slot,#s-team .slot.slot-empty{border-color:#f1d5a5!important}
+#s-home .hero-art{border-color:#f0d3a1!important;box-shadow:inset 0 0 0 1px #fff9,0 5px 16px rgba(40,20,59,.24),0 0 12px #e5b4d577!important}
+#s-home .hero-cap span{color:#fff3e8!important;text-shadow:0 1px 4px #4b3064!important}
+#s-summon .cf .cfc{border-color:#fff0c9!important;box-shadow:0 0 0 2px #e5b4d566,0 10px 24px rgba(39,20,58,.28),inset 0 0 0 1px #fff9!important}
+#s-summon .cf .cfc-name{color:#fff4ed!important;text-shadow:0 2px 5px #39234f!important}
+#s-summon .up-face{border-color:#efd19d!important}
+#s-battle .b-top .mid b,#s-puzzle .b-top .mid b{color:#fff0ca!important;text-shadow:0 1px 5px #4b3064!important}
+#s-battle .arena,#s-puzzle .pz-arena{background:linear-gradient(145deg,rgba(127,91,154,.28),rgba(57,36,80,.36))!important}
+#s-puzzle .pz-board{border-color:#f0d19c!important;box-shadow:inset 0 0 0 1px #fff8,0 0 0 2px #795b91,0 6px 18px rgba(35,17,53,.22)!important}
+#s-puzzle .pz-hp,#s-puzzle .pz-timer{border-color:#e7c38b!important}
+#s-quest .qtabs{filter:drop-shadow(0 3px 6px rgba(42,22,61,.16))}
+#layer>.overlay{background:rgba(42,25,58,.58)!important;backdrop-filter:blur(7px) saturate(1.08)!important}
+#layer .sheet,#layer .dialog,#layer .result{
+ border-color:#f0d4a2!important;
+ background:
+  url("./assets/dtp-content-frame.svg?v=5") center/100% 100% no-repeat,
+  linear-gradient(145deg,rgba(148,112,171,.98),rgba(87,58,116,.99))!important;
+}
+#layer .sheet h3,#layer .dialog h3{color:#fff0ca!important;text-shadow:0 1px 5px #56396f!important}
+#layer .set-row{border-bottom-color:rgba(255,228,190,.35)!important;color:#fff4ed!important}
+.toast{color:#fff5ed!important;border:1px solid #f0d3a0!important;background:linear-gradient(145deg,#9b78b2,#55386f)!important;box-shadow:0 8px 22px rgba(36,18,53,.24)!important}
+#nav{
+ background:
+  url("./assets/dtp-nav-ornament.svg?v=1") center/100% 100% no-repeat,
+  linear-gradient(180deg,rgba(139,103,164,.94),rgba(74,48,100,.97))!important;
+ border:0!important;box-shadow:0 -5px 18px rgba(39,20,58,.20),inset 0 1px 0 #fff9!important;
+}
+#nav>button{color:#fff3ea!important;text-shadow:0 1px 4px #4a3064!important}
+#nav>button.on{color:#fff0c9!important;filter:drop-shadow(0 0 7px rgba(255,230,175,.68))!important}
+#nav .nav-sum .ns-ring{filter:drop-shadow(0 0 8px #f4d5ed)!important}
+#nav .nav-sum .ns-core{filter:drop-shadow(0 3px 8px rgba(41,20,59,.28)) drop-shadow(0 0 8px #edc4e6)!important}
+
