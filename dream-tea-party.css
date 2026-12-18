@@ -2737,7 +2737,7 @@ html,body{background:#4f3470!important}
 }
 #app::after{z-index:0!important;opacity:.9!important;pointer-events:none!important}
 #screens{z-index:1}
-#nav{z-index:2;background-image:url("./assets/dtp-nav-ornament.svg?v=2"),linear-gradient(180deg,rgba(98,66,127,.90),rgba(46,27,68,.96))!important;background-size:100% 100%,cover!important;background-position:center!important;background-repeat:no-repeat!important;border-top:0!important;box-shadow:0 -6px 20px rgba(31,15,46,.24),inset 0 1px 0 #fff9!important}
+#nav{z-index:2;background-image:url("./assets/dtp-nav-ornament.svg?v=3"),linear-gradient(180deg,rgba(98,66,127,.90),rgba(46,27,68,.96))!important;background-size:100% 100%,cover!important;background-position:center!important;background-repeat:no-repeat!important;border-top:0!important;box-shadow:0 -6px 20px rgba(31,15,46,.24),inset 0 1px 0 #fff9!important}
 #layer{z-index:50}
 .topbar{
  background-image:url("./assets/dtp-lace-curtain.svg"),url("./assets/dtp-moon-header.svg"),linear-gradient(180deg,rgba(131,94,157,.76),rgba(80,52,111,.72))!important;
@@ -2876,7 +2876,7 @@ html,body{background:#755a91!important;color:var(--dta-cream)!important}
 .toast{color:#fff5ed!important;border:1px solid #f0d3a0!important;background:linear-gradient(145deg,#9b78b2,#55386f)!important;box-shadow:0 8px 22px rgba(36,18,53,.24)!important}
 #nav{
  background:
-  url("./assets/dtp-nav-ornament.svg?v=2") center/100% 100% no-repeat,
+  url("./assets/dtp-nav-ornament.svg?v=3") center/100% 100% no-repeat,
   linear-gradient(180deg,rgba(139,103,164,.94),rgba(74,48,100,.97))!important;
  border:0!important;box-shadow:0 -5px 18px rgba(39,20,58,.20),inset 0 1px 0 #fff9!important;
 }
@@ -3382,3 +3382,39 @@ html body #app #s-team .slot.team-slot .card-art{background-position:50% 8%!impo
 .pick-add{font-size:11px;font-weight:800;color:#ffe0a1!important;white-space:nowrap}
 .pick-card.active,.pick-card[disabled]{opacity:.62!important;background:linear-gradient(180deg,#4a2f66cc,#2c1a42cc)!important;border-color:#ffffff33!important;box-shadow:none!important}
 .pick-card.active .pick-add{color:#d8c4ea!important}
+
+/* Royal garden navigation frame v3: intricate engraved filigree, rose jewels and layered velvet. */
+#nav{
+ background:
+  url("./assets/dtp-nav-ornament.svg?v=3") center/100% 100% no-repeat,
+  linear-gradient(180deg,#88649f,#3a2054)!important;
+ border:0!important;
+ box-shadow:0 -8px 24px rgba(28,12,42,.36),inset 0 1px 0 rgba(255,248,226,.72)!important;
+}
+#nav>button:not(.nav-sum){
+ color:#fff4e8!important;
+ text-shadow:0 2px 3px rgba(35,15,52,.92),0 0 8px rgba(255,222,246,.34)!important;
+}
+#nav>button:not(.nav-sum)::before{
+ inset:14px 5px!important;
+ border:1px solid rgba(255,229,183,.26)!important;
+ border-radius:14px!important;
+ background:linear-gradient(145deg,rgba(255,246,224,.12),rgba(46,22,68,.10) 65%,rgba(255,222,190,.06))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 6px rgba(25,10,38,.22)!important;
+}
+#nav>button:not(.nav-sum).on::before{
+ border-color:rgba(255,239,198,.78)!important;
+ background:linear-gradient(145deg,rgba(255,238,201,.24),rgba(193,145,206,.12) 55%,rgba(43,19,62,.12))!important;
+ box-shadow:inset 0 1px 0 #fff8,0 0 13px rgba(250,220,175,.24)!important;
+}
+#nav>button:not(.nav-sum) i{
+ filter:drop-shadow(0 2px 2px rgba(26,10,39,.58)) drop-shadow(0 0 5px rgba(237,203,250,.22))!important;
+}
+#nav .nav-sum .ns-ring{
+ box-shadow:0 0 0 3px #38204f,0 0 0 6px #f4d69b,
+  0 0 0 9px rgba(255,241,209,.38),0 0 28px rgba(236,190,247,.92)!important;
+}
+#nav .nav-sum .ns-core{
+ box-shadow:inset 0 0 0 3px #8959a5,inset 0 0 0 5px rgba(255,248,222,.46),
+  0 0 0 3px #f4d69b,0 0 24px rgba(222,168,238,.92)!important;
+}
