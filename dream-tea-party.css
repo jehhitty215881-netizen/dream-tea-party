@@ -3368,3 +3368,17 @@ html body #app #s-team .slot.team-slot .card-art{background-position:50% 8%!impo
   color:#f8eaf2!important;
   text-shadow:0 1px 2px rgba(36,18,54,.62)!important;
 }
+
+/* 2026-12-18 HOTFIX 9: the team-member picker sheet is rendered in the overlay layer, outside #s-team,
+   so the #s-team-scoped .pick-* rules never matched it. Same rules, unscoped. */
+.pick-title{margin:0 0 10px;text-align:center;letter-spacing:.12em}
+.pick-list{display:flex;flex-direction:column;gap:7px;max-height:62vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pick-card{display:flex;align-items:center;gap:10px;width:100%;padding:7px;border-radius:13px;text-align:left}
+.pick-card.active{opacity:.45}
+.pick-art{flex:0 0 48px;width:48px;height:58px;border-radius:9px;background-size:cover;background-position:center;border:1px solid #e9cc91}
+.pick-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.pick-info b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick-info small{font-size:10px;opacity:.75}
+.pick-add{font-size:11px;font-weight:800;color:#ffe0a1!important;white-space:nowrap}
+.pick-card.active,.pick-card[disabled]{opacity:.62!important;background:linear-gradient(180deg,#4a2f66cc,#2c1a42cc)!important;border-color:#ffffff33!important;box-shadow:none!important}
+.pick-card.active .pick-add{color:#d8c4ea!important}

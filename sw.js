@@ -1,4 +1,4 @@
-const CACHE = 'dtp-20261218-task-nav-polish2';
+const CACHE = 'dtp-20261218-picker-fix3';
 const CORE = ['./', './index.html', './dream-tea-party.css'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
