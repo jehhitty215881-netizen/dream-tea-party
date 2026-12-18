@@ -360,3 +360,20 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
 }
 #s-home .hero-art .hero-name{mix-blend-mode:normal!important}
 #s-home .hero-art.ph{mix-blend-mode:normal!important}
+
+
+/* 2026-12-18 HOTFIX: restore natural character artwork colors.
+   The previous white-canvas blend fix multiplied the whole portrait,
+   turning the featured character into a near-black silhouette.
+   Keep the original image source and geometry; do not blend the art. */
+#s-home .hero-art,
+#s-home .hero-art.on{
+  mix-blend-mode:normal!important;
+  background-blend-mode:normal!important;
+  filter:none!important;
+}
+#s-home .hero-art.on{
+  opacity:1!important;
+  visibility:visible!important;
+}
+#s-home .hero-art .hero-name{mix-blend-mode:normal!important}
