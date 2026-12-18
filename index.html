@@ -5732,6 +5732,8 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   /* ---------- 共用:立繪 / 卡牌 ---------- */
   /* a.pos:立繪不是置中構圖時(R 角色的主角在畫面右側),卡片這類直式視窗要靠右取景 */
   function artStyle(c) { const a = D.art[c.id]; return a ? `background-image:url(${a.src}),linear-gradient(${a.top},${a.bot})${a.pos ? `;background-position:${a.pos},center` : ''}` : ''; }
+  /* 首頁優先使用已去背立繪，避免原始卡面灰底被當成背景展示。 */
+  function homeArtStyle(c) { const a = D.art[c.id]; return a ? `background-image:url(${a.cut || a.src});background-size:contain;background-position:center bottom;background-repeat:no-repeat` : ''; }
   function hasArt(c) { return !!D.art[c.id]; }
   function starStr(n) { return n > 0 ? '★'.repeat(n) : ''; }
   function rc(c) { return c.kind ? D.SUBS[c.kind].color : D.ROLES[c.role].color; }
@@ -5990,7 +5992,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       $('#s-home').innerHTML = UI.top('') + `<div class="scroll">
         <div class="title"><b>夢境茶會</b><small>DREAM TEA PARTY</small></div>
         <div class="mt2"></div>
-        <div class="hero-wrap">${team.map((c, i) => `<div class="hero-art${hasArt(c) ? '' : ' ph'}${i === 0 ? ' on' : ''}" style="${artStyle(c)}">${hasArt(c) ? '' : '♠♥♣♦'}<span class="hero-name">${esc(c.name)}</span></div>`).join('')}${UI.homeChips ? UI.homeChips() : ''}</div>
+        <div class="hero-wrap">${team.map((c, i) => `<div class="hero-art${hasArt(c) ? '' : ' ph'}${i === 0 ? ' on' : ''}" style="${homeArtStyle(c)}">${hasArt(c) ? '' : '♠♥♣♦'}<span class="hero-name">${esc(c.name)}</span></div>`).join('')}${UI.homeChips ? UI.homeChips() : ''}</div>
         <div class="row" style="justify-content:center;gap:10px"><button class="btn primary big" data-act="fight">出 戰</button>
           <button class="btn gold sweep-btn ${g.canSweep(n) ? '' : 'dim'}" data-act="sweep">🧹 掃蕩<small>${g.sweepInfo().n}/${g.sweepInfo().max}</small></button></div>
         <div class="team-strip">${team.map(c => `<div class="mini${hasArt(c) ? '' : ' ph'}" style="--rc:${rc(c)};${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:linear-gradient(145deg,#f2c4dc,#72517f)'}">${hasArt(c) ? '' : esc(String(c.name || '角').slice(0,1))}</div>`).join('')}</div>
