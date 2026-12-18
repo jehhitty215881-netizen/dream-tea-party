@@ -8,7 +8,7 @@
 <title>夢境茶會 試玩版</title>
 <meta name="claude:search" content="A portrait mobile puzzle-RPG prototype in the style of Tower of Saviors: drag orbs on a 6x5 board to chain combos, build a team of four anime-style character cards, heal with heart orbs, cast character skills, and also play an auto-battle mode. Dreamy purple pastel look; gacha-style summoning and leveling.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261218-orb-black-touch-cd2">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261218-role-turn-number-restore1">
 
 
 
@@ -27,7 +27,7 @@
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='20261218-orb-black-touch-cd2';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='20261218-role-turn-number-restore1';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -6744,7 +6744,7 @@
     });
     P.units.forEach(u => {
       const c = uCard(u.idx); if (!c) return; const v = ucd ? ucd[u.idx] : u.cd;
-      $('.pc-sk i', c).style.width = (1 - v / u.maxCd) * 100 + '%'; $('.pc-sk span', c).textContent = v <= 0 ? '就緒' : '冷卻 ' + v;
+      $('.pc-sk i', c).style.width = (1 - v / u.maxCd) * 100 + '%'; $('.pc-sk span', c).textContent = v <= 0 ? '' : v;
       const sl = u.seal > 0; c.classList.toggle('sealed', sl); const was = c.classList.contains('ready'); c.classList.toggle('ready', v <= 0 && !P.result && !sl); if (!was && v <= 0 && !P.result && !sl && readyOk) D.sfx('ready');
     });
     syncBadges();
