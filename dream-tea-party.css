@@ -3206,3 +3206,116 @@ html body #app #s-team .slot.team-slot .card .card-rar{right:10px!important;left
 html body #app #s-team .slot.team-slot .card .card-name{left:4px!important;right:4px!important;bottom:23px!important;top:auto!important;height:auto!important;padding:0!important;font-size:14px!important;line-height:1.15!important;text-align:center!important}
 html body #app #s-team .slot.team-slot .card .card-stars{left:0!important;right:0!important;bottom:9px!important;top:auto!important;height:auto!important;line-height:1!important;text-align:center!important;font-size:12px!important}
 html body #app #s-team .slot.team-slot .card-art{background-position:50% 8%!important}
+
+
+/* 2026-12-18 TASK + BOTTOM NAV DETAIL POLISH
+   Surface-only finish: preserve all current dimensions, spacing, order and actions. */
+#s-quest .qtabs button{
+  color:#fff1e8!important;
+  border:1px solid rgba(255,229,190,.88)!important;
+  background:
+    linear-gradient(180deg,rgba(255,248,230,.22),rgba(255,255,255,.035) 48%,rgba(35,17,51,.18)),
+    linear-gradient(145deg,#9473aa 0%,#705087 56%,#503568 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),
+    inset 0 -1px 0 rgba(43,23,62,.24),0 3px 8px rgba(32,15,48,.22)!important;
+  text-shadow:0 1px 3px rgba(37,19,54,.76)!important;
+}
+#s-quest .qtabs button.on{
+  color:#563765!important;
+  border-color:#fff0ca!important;
+  background:
+    linear-gradient(180deg,#fff5df 0%,#f0d6e9 58%,#d7b4df 100%)!important;
+  box-shadow:inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(100,61,119,.16),
+    0 0 0 2px rgba(239,207,155,.20),0 4px 10px rgba(35,17,52,.24),
+    0 0 12px rgba(238,203,231,.32)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.72)!important;
+}
+#s-quest .qrow{
+  position:relative!important;
+  color:#fff4ed!important;
+  border:1px solid rgba(247,218,170,.92)!important;
+  background:
+    linear-gradient(115deg,rgba(255,241,219,.14),transparent 42%),
+    linear-gradient(145deg,rgba(133,99,158,.96),rgba(91,62,120,.97) 58%,rgba(61,39,85,.98))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.54),
+    inset 0 0 0 1px rgba(255,241,216,.15),
+    inset 0 -8px 18px rgba(34,17,51,.13),
+    0 5px 13px rgba(31,15,47,.20)!important;
+  text-shadow:0 1px 2px rgba(35,18,52,.56)!important;
+}
+#s-quest .qrow.on{
+  border-color:#fff0c9!important;
+  background:
+    linear-gradient(115deg,rgba(255,239,198,.22),transparent 46%),
+    linear-gradient(145deg,#a789b3,#80618f 58%,#604473)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),
+    inset 0 0 0 1px rgba(255,241,216,.24),
+    0 0 0 1px rgba(255,229,178,.18),
+    0 5px 15px rgba(31,15,47,.24)!important;
+}
+#s-quest .qrow.fin{opacity:.76!important}
+#s-quest .qm b{color:#fff1dc!important;text-shadow:0 1px 3px #49305f!important}
+#s-quest .qm small{color:#f7e8f2!important;opacity:.92!important}
+#s-quest .qbar{
+  background:rgba(39,22,57,.54)!important;
+  border:1px solid rgba(255,230,190,.32)!important;
+  box-shadow:inset 0 1px 2px rgba(22,10,34,.35)!important;
+}
+#s-quest .qbar i{
+  background:linear-gradient(90deg,#d9a8df 0%,#f0c7df 48%,#fff0c9 100%)!important;
+  box-shadow:0 0 8px rgba(255,224,181,.42)!important;
+}
+#s-quest .qwait{color:#f2dced!important;opacity:.88!important}
+#s-quest .qdone{color:#fff0c9!important;text-shadow:0 0 7px rgba(255,226,174,.36)!important}
+
+/* The five navigation destinations share one royal frame; summon remains the jewel centerpiece. */
+#nav{
+  border-top:1px solid rgba(255,239,205,.92)!important;
+  box-shadow:0 -6px 20px rgba(31,15,47,.30),
+    inset 0 1px 0 rgba(255,255,255,.42),
+    inset 0 8px 18px rgba(225,190,225,.08)!important;
+}
+#nav>button:not(.nav-sum){
+  text-shadow:0 1px 2px rgba(35,18,52,.88),0 0 8px rgba(236,207,231,.24)!important;
+}
+#nav>button:not(.nav-sum) i{
+  filter:drop-shadow(0 2px 2px rgba(34,17,51,.44))!important;
+  transition:filter .18s ease,transform .18s ease!important;
+}
+#nav>button:not(.nav-sum).on i{
+  filter:drop-shadow(0 0 5px rgba(255,237,195,.78))
+    drop-shadow(0 2px 2px rgba(34,17,51,.42))!important;
+}
+#nav>button:not(.nav-sum)::before{
+  content:"";
+  position:absolute;
+  inset:7px 8px;
+  border:1px solid rgba(255,230,191,.10);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(255,246,225,.075),transparent 54%,rgba(30,14,46,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+  pointer-events:none;
+  z-index:-1;
+}
+#nav>button:not(.nav-sum).on::before{
+  border-color:rgba(255,232,190,.46);
+  background:linear-gradient(145deg,rgba(255,240,205,.18),rgba(190,151,205,.08) 58%,rgba(30,14,46,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 10px rgba(242,211,172,.12);
+}
+#nav .nav-sum .ns-ring{
+  box-shadow:0 0 0 3px #3a2450,0 0 0 5px rgba(245,220,176,.68),
+    0 0 22px rgba(233,198,240,.78)!important;
+}
+#nav .nav-sum .ns-core{
+  box-shadow:inset 0 0 0 3px #8c5fa5,
+    inset 0 0 0 5px rgba(255,245,221,.36),
+    0 0 0 3px #f5d6a0,0 0 20px rgba(217,168,215,.78)!important;
+}
+#nav .nav-sum .ns-core i{
+  filter:drop-shadow(0 2px 2px rgba(70,37,92,.42))
+    drop-shadow(0 0 7px rgba(255,245,214,.82))!important;
+}
+@media (prefers-reduced-motion:no-preference){
+  #nav>button:not(.nav-sum):active{filter:brightness(1.12)!important}
+}
