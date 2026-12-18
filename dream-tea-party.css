@@ -2618,3 +2618,73 @@ body{color:var(--dta-cream)!important}
   filter:drop-shadow(0 3px 8px #080311bb) drop-shadow(0 0 8px #d9a5c977)!important;
 }
 
+
+/* 2026-12-18 REFERENCE ART PASS — remove muddy overlay and apply palace frame */
+/* The near-opaque screen gradients were hiding the castle artwork.
+   Use the existing illustrated scenery as the actual canvas, with only a light violet veil. */
+#app{
+  background:
+    linear-gradient(180deg,rgba(39,18,57,.025) 0%,rgba(39,18,57,.10) 58%,rgba(28,12,43,.16) 100%),
+    url("./img/ui/bottom-scenery.png") center bottom/115% auto no-repeat,
+    url("./img/ui/arch-window.png") center 22%/min(100%,520px) auto no-repeat,
+    url("./img/ui/gothic-castle-bg.svg") center/cover no-repeat,
+    #38204f!important;
+  box-shadow:inset 0 0 0 1px #f4d39a88,0 0 40px #08031166!important;
+}
+/* Full-screen gold filigree / rose / crescent frame from the two visual references.
+   This is a pointer-transparent decorative overlay; it does not participate in layout. */
+#app::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:38;
+  pointer-events:none;
+  background:url("./assets/dtp-court-frame.svg?v=2") center/100% 100% no-repeat;
+  opacity:.96;
+}
+#screens,.screen{background:transparent!important}
+#s-team,#s-dex,#s-summon,#s-battle,#s-puzzle,#s-quest{
+  background:transparent!important;
+  background-image:none!important;
+}
+#s-team>.scroll,#s-dex>.scroll,#s-summon>.scroll,
+#s-battle>.scroll,#s-puzzle>.scroll,#s-quest>.scroll{
+  background:linear-gradient(180deg,rgba(45,22,66,.035),rgba(28,12,43,.055))!important;
+  background-color:transparent!important;
+}
+/* The header carries both the lace curtain and crescent ornament, as in the references. */
+.topbar{
+  background-image:
+    url("./assets/dtp-lace-curtain.svg") center/100% 100% no-repeat,
+    url("./assets/dtp-moon-header.svg") center/100% 100% no-repeat,
+    linear-gradient(180deg,rgba(111,73,135,.78),rgba(43,24,63,.80))!important;
+  background-color:transparent!important;
+  border-bottom-color:#f4d39a!important;
+}
+/* Brighter translucent velvet panels let the scenery breathe through the UI. */
+#s-team .lead-panel,#s-team .warn,#s-team .comp,#s-team .row.mt,
+#s-dex .catbar,#s-dex .skbar,#s-summon .upbox,
+.panel,.lead-panel,.stage-box,.stage-card,.quest-card,.reward-card,.skill-box,.skill,
+.qrow,.upbox,.up-box,.colbox,.lgc{
+  background-image:
+    url("./assets/dtp-content-frame.svg?v=5"),
+    linear-gradient(145deg,rgba(128,91,151,.80),rgba(80,48,104,.84) 56%,rgba(44,25,65,.86))!important;
+  background-size:100% 100%,cover!important;
+  background-position:center,center!important;
+  background-repeat:no-repeat,no-repeat!important;
+  box-shadow:inset 0 1px 0 #fff8,inset 0 0 0 1px #f6dba633,0 7px 18px #10071955!important;
+}
+#s-team .lead-line,#s-team .leadLine{
+  background:linear-gradient(90deg,rgba(151,111,171,.18),rgba(52,30,73,.22))!important;
+  color:#fff1e7!important;
+}
+/* The global frame now supplies the ornate lower edge; keep the dock's own surface light and clean. */
+#nav{
+  background-image:linear-gradient(180deg,rgba(103,67,127,.78),rgba(34,17,51,.88))!important;
+  background-color:transparent!important;
+  border-top:1px solid #f4d39a!important;
+  box-shadow:0 -5px 18px #08031155,inset 0 1px 0 #fff7!important;
+}
+#nav>button{color:#fff0e7!important;text-shadow:0 1px 4px #180b26,0 0 8px #d9a5c9aa!important}
+#nav>button.on{color:#fff3c9!important}
+
