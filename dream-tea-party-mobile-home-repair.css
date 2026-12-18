@@ -50,3 +50,102 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
  #s-home .hero-wrap{height:clamp(250px,39dvh,360px)!important}
  #s-home>.scroll{padding-bottom:calc(92px + var(--sab,0px))!important}
 }
+
+
+/* 2026-12-18 follow-up: correct actual home cutouts, summon scale and settings flow. */
+#s-home .hero-art{
+  background-size:contain!important;
+  background-position:center bottom!important;
+  background-repeat:no-repeat!important;
+  background-color:transparent!important;
+  background-blend-mode:normal!important;
+}
+#s-home .hero-art.on{opacity:1!important;visibility:visible!important}
+/* The summon carousel card was too tall for the phone viewport. */
+#s-summon .cf{
+  --cw:min(54vw,218px)!important;
+  height:calc(var(--cw)*1.3333 + 16px)!important;
+  margin:8px 0 10px!important;
+}
+#s-summon .cf .cfc{
+  width:var(--cw)!important;
+  height:calc(var(--cw)*1.3333)!important;
+  border:2px solid #f3d49a!important;
+  border-radius:18px!important;
+  background:linear-gradient(165deg,#7e6393,#3c2455 58%,#1c102b)!important;
+  box-shadow:0 8px 22px #080311bb, inset 0 0 0 1px #fff5!important;
+}
+#s-summon .cf .cfc img{
+  height:78%!important;
+  width:auto!important;
+  max-width:96%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  mix-blend-mode:multiply!important;
+}
+#s-summon .cf .cfc-name{padding:22px 7px 8px!important}
+#s-summon .cf .cfc-name span{font-size:10px!important;line-height:1.35!important}
+#s-summon .cf .cfc-name b{font-size:clamp(15px,4.4vw,19px)!important}
+#s-summon>.scroll{padding-top:8px!important;padding-bottom:calc(112px + var(--sab,0px))!important}
+#s-summon .upbox{
+  align-items:flex-start!important;
+  min-height:0!important;
+  border:1.5px solid #f3d49a!important;
+  border-radius:16px!important;
+  box-shadow:inset 0 1px 0 #fff5,0 6px 16px #08031188!important;
+}
+#s-summon .up-m small{line-height:1.5!important}
+#s-summon .sub{line-height:1.55!important;overflow-wrap:anywhere!important}
+#s-summon .summon-actions .btn{min-height:54px!important}
+/* Settings: music catalogue text must flow above its controls, never underneath the frame. */
+#layer .sheet{
+  position:relative!important;
+  isolation:isolate!important;
+  padding:18px 16px calc(22px + var(--sab,0px))!important;
+  border:1px solid #f3d49a!important;
+  border-radius:22px 22px 0 0!important;
+  background:linear-gradient(160deg,#523568f7,#29163ffb 62%,#1a102bfc)!important;
+  box-shadow:inset 0 1px 0 #fff6,0 0 0 3px #f3d49a22,0 -8px 28px #08031188!important;
+}
+#layer .sheet h3{position:relative!important;margin:0 0 12px!important;color:#fff0df!important;z-index:2}
+#layer .sheet .set-row{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  min-width:0!important;
+  padding:13px 2px!important;
+  border-bottom:1px solid #f3d49a30!important;
+  line-height:1.45!important;
+}
+#layer .sheet .set-row>span:first-child{flex:1 1 auto!important;min-width:0!important;margin:0!important}
+#layer .sheet .set-row>span:first-child small.sub{
+  display:block!important;
+  max-height:5.8em!important;
+  overflow-y:auto!important;
+  overflow-wrap:anywhere!important;
+  white-space:normal!important;
+  line-height:1.45!important;
+  margin-top:4px!important;
+  padding-right:4px!important;
+  scrollbar-width:thin!important;
+}
+#layer .sheet .set-row:has(>span small.sub){
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:8px!important;
+}
+#layer .sheet .set-row:has(>span small.sub)>div{
+  grid-column:1!important;
+  justify-self:end!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+}
+#layer .sheet .set-row .pill{flex:none!important;white-space:nowrap!important}
+#layer .sheet .set-row .sw{flex:none!important}
+@media(max-width:390px){
+  #s-summon .cf{--cw:min(54vw,198px)!important}
+  #layer .sheet{padding-left:13px!important;padding-right:13px!important}
+  #layer .sheet .set-row{padding:11px 1px!important}
+}
