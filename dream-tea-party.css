@@ -3681,7 +3681,9 @@ input[type="checkbox"],input[type="radio"]{accent-color:#c79bd8}
  background:radial-gradient(circle at 32% 25%,rgba(255,249,229,.46),transparent 38%),
    linear-gradient(145deg,#9c75b0,#4c2e68)!important;
 }
-#s-puzzle .orb:active,#s-battle button:active,#battle button:active{
+#s-puzzle .orb:active{filter:brightness(1.18)!important}
+#s-puzzle .orb:active i{transform:scale(.97)!important}
+#s-battle button:active,#battle button:active{
  filter:brightness(1.22)!important;
  transform:scale(.97)!important;
 }
@@ -4403,4 +4405,55 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 }
 @media(max-height:740px){
   #s-puzzle .pz-boardwrap{margin-top:10px!important}
+}
+
+
+/* 20261218-orb-black-touch-cd2: forbidden orbs are solid black; keep their cells and hit areas unchanged */
+#s-puzzle .pz-board[data-ban~="o0"] .orb.o0,
+#s-puzzle .pz-board[data-ban~="o1"] .orb.o1,
+#s-puzzle .pz-board[data-ban~="o2"] .orb.o2,
+#s-puzzle .pz-board[data-ban~="o3"] .orb.o3,
+#s-puzzle .pz-board[data-ban~="o4"] .orb.o4,
+#s-puzzle .pz-board[data-ban~="o5"] .orb.o5,
+#s-puzzle .pz-board[data-ban~="o6"] .orb.o6{
+  filter:none!important;background:#08070d!important;
+}
+#s-puzzle .pz-board[data-ban~="o0"] .orb.o0 i,
+#s-puzzle .pz-board[data-ban~="o1"] .orb.o1 i,
+#s-puzzle .pz-board[data-ban~="o2"] .orb.o2 i,
+#s-puzzle .pz-board[data-ban~="o3"] .orb.o3 i,
+#s-puzzle .pz-board[data-ban~="o4"] .orb.o4 i,
+#s-puzzle .pz-board[data-ban~="o5"] .orb.o5 i,
+#s-puzzle .pz-board[data-ban~="o6"] .orb.o6 i{
+  background:#08070d!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)!important;
+}
+#s-puzzle .pz-board[data-ban~="o0"] .orb.o0 i svg,
+#s-puzzle .pz-board[data-ban~="o1"] .orb.o1 i svg,
+#s-puzzle .pz-board[data-ban~="o2"] .orb.o2 i svg,
+#s-puzzle .pz-board[data-ban~="o3"] .orb.o3 i svg,
+#s-puzzle .pz-board[data-ban~="o4"] .orb.o4 i svg,
+#s-puzzle .pz-board[data-ban~="o5"] .orb.o5 i svg,
+#s-puzzle .pz-board[data-ban~="o6"] .orb.o6 i svg{opacity:0!important}
+#s-puzzle .pz-board[data-ban] .orb::after{content:none!important}
+
+/* A pressed orb must retain its cell-position transform; animate only its inner face. */
+#s-puzzle .orb:active{filter:brightness(1.18)!important}
+#s-puzzle .orb:active i{transform:scale(.97)!important}
+#s-puzzle .orb.held i{transform:scale(1.2)!important}
+
+/* Cooldown is a remaining-turn count, not a use counter. Show it legibly. */
+#s-puzzle .pz-team .pc-sk{
+  height:17px!important;bottom:3px!important;overflow:hidden!important;
+  background:#17101f!important;border:1px solid rgba(255,230,190,.65)!important;
+}
+#s-puzzle .pz-team .pc-sk::before{content:none!important;display:none!important}
+#s-puzzle .pz-team .pc-sk i{z-index:1!important;opacity:.9!important}
+#s-puzzle .pz-team .pc-sk span{
+  position:absolute!important;inset:0!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+  padding:0!important;font-size:10px!important;font-weight:900!important;
+  letter-spacing:.02em!important;color:#fff8e9!important;z-index:2!important;
+  text-shadow:0 1px 2px #100818,0 0 3px #100818!important;
+  white-space:nowrap!important;
 }
