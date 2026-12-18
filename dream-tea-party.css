@@ -2709,3 +2709,54 @@ body{color:var(--dta-cream)!important}
   background-color:rgba(111,76,137,.76)!important;
 }
 
+
+/* 2026-12-18 DREAM GARDEN ART DIRECTION — dedicated scenery and dock ornament */
+/* A dedicated illustrated garden replaces the stacked near-black fallback gradients. */
+html,body{background:#4f3470!important}
+#app{
+ background:
+  linear-gradient(180deg,rgba(83,53,116,.025),rgba(83,53,116,.045) 55%,rgba(52,31,75,.10)),
+  url("./img/ui/dream-garden-bg.svg?v=1") center center/cover no-repeat,
+  #76569a!important;
+ box-shadow:0 0 60px rgba(20,9,34,.34)!important;
+}
+#screens,.screen,.scroll,
+#s-home,#s-team,#s-dex,#s-summon,#s-battle,#s-puzzle,#s-quest{
+ background:transparent!important;
+ background-color:transparent!important;
+ background-image:none!important;
+}
+#s-home>.scroll,#s-team>.scroll,#s-dex>.scroll,#s-summon>.scroll,
+#s-battle>.scroll,#s-puzzle>.scroll,#s-quest>.scroll{
+ background:linear-gradient(180deg,rgba(112,77,148,.025),rgba(62,37,89,.045))!important;
+ background-color:transparent!important;
+ background-image:none!important;
+}
+#s-team>.scroll{
+ background:linear-gradient(180deg,rgba(123,88,153,.035),rgba(73,47,101,.075))!important;
+}
+#app::after{z-index:0!important;opacity:.9!important;pointer-events:none!important}
+#screens{z-index:1}
+#nav{z-index:2;background-image:url("./assets/dtp-nav-ornament.svg?v=1"),linear-gradient(180deg,rgba(98,66,127,.90),rgba(46,27,68,.96))!important;background-size:100% 100%,cover!important;background-position:center!important;background-repeat:no-repeat!important;border-top:0!important;box-shadow:0 -6px 20px rgba(31,15,46,.24),inset 0 1px 0 #fff9!important}
+#layer{z-index:50}
+.topbar{
+ background-image:url("./assets/dtp-lace-curtain.svg"),url("./assets/dtp-moon-header.svg"),linear-gradient(180deg,rgba(131,94,157,.76),rgba(80,52,111,.72))!important;
+ background-size:100% 100%,100% 100%,cover!important;
+ border-bottom:1px solid rgba(255,225,180,.75)!important;
+ box-shadow:0 4px 18px rgba(40,20,60,.12)!important;
+}
+.panel,.lead-panel,.stage-box,.stage-card,.quest-card,.reward-card,.skill-box,.skill,
+.qrow,.upbox,.up-box,.warn,.colbox,.lgc{
+ background-image:url("./assets/dtp-content-frame.svg?v=5"),linear-gradient(145deg,rgba(139,104,165,.80),rgba(92,62,125,.84) 56%,rgba(59,37,82,.88))!important;
+ background-size:100% 100%,cover!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+ box-shadow:inset 0 1px 0 #fff8,inset 0 0 0 1px rgba(255,229,190,.20),0 7px 18px rgba(30,15,45,.22)!important;
+}
+#s-team .lead-panel,#s-team .warn,#s-team .comp,#s-team .row.mt{
+ background-image:url("./assets/dtp-content-frame.svg?v=5"),linear-gradient(145deg,rgba(144,108,169,.82),rgba(91,62,121,.86) 58%,rgba(61,39,85,.88))!important;
+}
+#s-home .hero-wrap::before{opacity:.92}
+#nav>button{color:#fff2e8!important;text-shadow:0 1px 4px rgba(40,20,60,.8),0 0 8px rgba(231,190,232,.48)!important}
+#nav>button.on{color:#fff1c8!important;filter:drop-shadow(0 0 7px rgba(255,224,170,.65))!important}
+
