@@ -2324,3 +2324,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
     left:calc(50% - min(27vw,99px))!important;
   }
 }
+
+/* 2026-12-18 HOTFIX 3: frame SVGs now stretch with preserveAspectRatio="none";
+   give the leader panel room so its last text line clears the bottom ornament. */
+#s-team .lead-panel{padding:22px 16px 26px!important}

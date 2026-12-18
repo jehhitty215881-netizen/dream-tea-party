@@ -1,4 +1,4 @@
-const CACHE = 'dtp-20261218-carousel-fix2';
+const CACHE = 'dtp-20261218-frame-fix3';
 const CORE = ['./', './index.html', './dream-tea-party.css'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
