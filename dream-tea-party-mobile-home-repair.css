@@ -345,3 +345,18 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
   .screen.has-nav{padding-bottom:calc(74px + var(--sab,0px) + 8px)!important}
   #s-home .hero-wrap{height:clamp(235px,36dvh,310px)!important}
 }
+
+
+/* 2026-12-18 HOME ART WHITE-CANVAS FIX
+   Blend the source illustration's white canvas into the purple stage backdrop.
+   Keep the illustration's proportions and existing gold frame; do not crop it. */
+#s-home .hero-wrap{isolation:isolate!important;background:linear-gradient(160deg,#56366e,#21132f)!important}
+#s-home .hero-art{
+  mix-blend-mode:multiply!important;
+  background-color:transparent!important;
+  background-blend-mode:normal!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+#s-home .hero-art .hero-name{mix-blend-mode:normal!important}
+#s-home .hero-art.ph{mix-blend-mode:normal!important}
