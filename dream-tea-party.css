@@ -2347,3 +2347,211 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
   font-size:clamp(9px,2.6vw,13px)!important;line-height:1!important;
 }
 #s-dex .scroll>.grid>.card .card-name{bottom:27px!important}
+
+
+/* 2026-12-18 ROYAL VIOLET UI UNIFICATION — VISUAL ONLY */
+/* Palette and surface language: moonlit gothic castle, velvet plum, antique gold,
+   rose-metal accents. This block changes paint only; geometry and behavior stay owned
+   by the existing layout and game styles. */
+:root{
+  --pink:#d9a5c9;
+  --gold:#e8c68d;
+  --gold2:#b98a52;
+  --dta-ink:#10091b;
+  --dta-plum:#1b1029;
+  --dta-plum2:#2b1740;
+  --dta-violet:#49305f;
+  --dta-rose:#d9a5c9;
+  --dta-gold:#e8c68d;
+  --dta-gold-hi:#fff0cf;
+  --dta-cream:#fff0e3;
+}
+#app{background-color:var(--dta-ink)!important}
+body{color:var(--dta-cream)!important}
+
+/* All main destinations share the same night-castle atmosphere. */
+#s-battle,#s-puzzle,#s-quest{
+  background-image:
+    linear-gradient(180deg,rgba(16,8,27,.76),rgba(24,11,38,.66) 46%,rgba(14,8,24,.84)),
+    url("./img/ui/gothic-castle-bg.svg")!important;
+  background-position:center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-color:var(--dta-ink)!important;
+}
+#s-home>.scroll{background-color:var(--dta-ink)!important}
+#s-team,#s-dex,#s-summon{background-color:var(--dta-ink)!important}
+#s-team>.scroll,#s-dex>.scroll,#s-summon>.scroll{
+  background-color:rgba(19,9,31,.18)!important;
+  color:var(--dta-cream)!important;
+}
+
+/* Header, title and section typography. */
+.topbar{
+  border-bottom-color:#e8c68d!important;
+  box-shadow:0 6px 18px #080311bb,inset 0 1px 0 #fff8,0 1px 0 #d9a5c977!important;
+}
+.topbar h1{
+  color:#fff0dc!important;
+  text-shadow:0 2px 5px #100719,0 0 12px #d6a5df,0 0 22px #e8c68d55!important;
+}
+#s-home .title b{
+  color:#fff0d9!important;
+  -webkit-text-fill-color:#fff0d9!important;
+  text-shadow:0 2px 4px #12091d,0 0 10px #dbb0e8,0 0 20px #e8c68d88!important;
+}
+#s-home .title small{color:#ead0e8!important;text-shadow:0 1px 4px #100719!important}
+.sec-title{
+  color:#f5d9a5!important;
+  text-shadow:0 1px 5px #100719,0 0 12px #c88edb88!important;
+}
+.sec-title::before{color:#f1d29b!important;text-shadow:0 0 9px #f5dda8aa!important}
+.sec-title::after{
+  background:linear-gradient(90deg,#f2d49b,#d9a5c9 48%,transparent)!important;
+}
+
+/* Button finish: enamelled violet, antique-gold bevel, soft rose crystal light. */
+.btn{
+  color:#fff0e3!important;
+  border-color:#e8c68d!important;
+  background:linear-gradient(155deg,#76548b,#432657 54%,#1a1029)!important;
+  box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 #12091eaa,0 5px 14px #080311bb,0 0 0 1px #f2d59a22!important;
+  text-shadow:0 1px 3px #160a22!important;
+}
+.btn.primary,.btn.gold,.btn.big{
+  color:#fff4e7!important;
+  text-shadow:0 1px 3px #2b1538,0 0 9px #fff4!important;
+  filter:drop-shadow(0 4px 8px #080311cc) drop-shadow(0 0 5px #d9a5c955)!important;
+}
+.btn.primary{background-image:linear-gradient(180deg,#f3d5e8aa,#8f5c9d55 55%,#27133244),url("./assets/dtp-button-frame.svg?v=3")!important}
+.btn.gold{background-image:linear-gradient(180deg,#ffe7b866,#9c6b3b44 55%,#25142c55),url("./assets/dtp-button-frame.svg?v=3")!important}
+.btn[disabled],.btn.dis{box-shadow:inset 0 1px 0 #ffffff33,0 3px 8px #08031188!important}
+.btn:focus-visible{outline-color:#fff0cf!important;box-shadow:0 0 0 2px #d9a5c9aa,0 0 16px #e8c68d77!important}
+
+/* Selection chips, filters and toggle states. */
+.chip,.icon-btn,.pill,.tag{
+  color:#fff0e3!important;
+  border-color:#dcb981!important;
+  background:linear-gradient(145deg,#694b7e,#382149 58%,#1c102a)!important;
+  box-shadow:inset 0 1px 0 #fff8,0 3px 9px #080311aa!important;
+}
+.pill.on,.seg button.on,.qtabs button.on,.cat.on{
+  color:#3b2348!important;
+  border-color:#fff0c9!important;
+  background:linear-gradient(180deg,#fff0cf 0%,#eac4c9 40%,#bb86ba 100%)!important;
+  box-shadow:inset 0 1px 0 #fff,0 2px 12px #d9a5c966!important;
+  text-shadow:0 1px 0 #fff8!important;
+}
+.seg{border-color:#d7b27b!important;background:linear-gradient(145deg,#160c24,#39214c)!important;box-shadow:inset 0 1px 5px #080311aa,0 0 0 1px #e8c68d33!important}
+.seg button{color:#ead9ef!important;text-shadow:0 1px 3px #100719!important}
+.cat{border-color:#dcb981!important;background:linear-gradient(145deg,#67477b,#2b193d)!important;color:#fff0e3!important}
+.cat.sub{background:linear-gradient(145deg,#50345f,#251532)!important;color:#e7d5e9!important}
+.qtabs button{border-color:#dcb981!important;background:linear-gradient(145deg,#654477,#2b183d)!important;color:#fff0e3!important}
+
+/* Panels and cards: rich velvet surfaces with a fine metallic inner highlight. */
+.panel,.lead-panel,.stage-box,.stage-card,.quest-card,.reward-card,.skill-box,.skill,
+.qrow,.upbox,.up-box,.warn,.colbox,.lgc{
+  color:#fff0e3!important;
+  border-color:#dcb981!important;
+  background-image:linear-gradient(145deg,rgba(112,76,134,.92),rgba(48,27,68,.97) 55%,rgba(22,12,36,.98))!important;
+  box-shadow:inset 0 1px 0 #fff7,inset 0 0 0 1px #f0d49a22,0 7px 19px #08031199!important;
+}
+.skill{border-color:#cba76f!important}
+.skill h4{color:#ffe8c3!important;text-shadow:0 1px 4px #100719!important}
+.skill h4 em{color:#fff2e6!important;border:1px solid #f1d39a!important;box-shadow:inset 0 1px 0 #fff7,0 2px 6px #10071977!important}
+.lead-line{color:#fff0df!important;border-color:#dcb981!important;background:linear-gradient(120deg,#654775bb,#271633ee)!important;box-shadow:inset 0 1px 0 #fff4,0 4px 12px #08031166!important}
+.lead-line b{color:#ffe2aa!important}
+.warn{border-color:#d99a9f!important;background:linear-gradient(140deg,#70405fdd,#35172fef)!important;color:#ffe8e2!important}
+.qrow.on,.lgc.today{border-color:#f0d39a!important;background:linear-gradient(120deg,#76507c,#382047)!important;box-shadow:inset 0 1px 0 #fff8,0 0 13px #d9a5c944!important}
+.qrow.fin,.lgc.done{border-color:#987b9d!important}
+.qbar{background:#10091d!important}
+.qbar i{background:linear-gradient(90deg,#c18ad4,#f0d49a)!important}
+.qdone,.lgc u{color:#f0d49a!important}
+.qwait{color:#d4c2db!important}
+
+/* Character cards retain their original illustrations and crop. Only the frame treatment changes. */
+.card,.slot,.pc,.u,.d-art,.rt-art,.pl i,.pool i{
+  border-color:#dcb981!important;
+  box-shadow:inset 0 0 0 1px #fff7,0 6px 16px #080311bb,0 0 0 1px #9d74ad55!important;
+}
+.card::before{border-color:#f5dfb8bb!important}
+.card::after{background:linear-gradient(180deg,transparent 44%,rgba(17,8,28,.92) 100%)!important}
+.card-name,.pc-name,.u-name{color:#fff1e3!important;text-shadow:0 2px 4px #100719,0 0 8px #d6a5df88!important}
+.card-stars,.stars-big,.stage-box .stage-stars,.res-stars{color:#ffe0a0!important;text-shadow:0 0 8px #d9a5c988!important}
+.card-role,.badge-team{border:1px solid #f4d59a!important;box-shadow:0 2px 7px #08031199!important}
+.card-lv{border:1px solid #cba76f!important;background:linear-gradient(145deg,#4b315e,#1b1029)!important;color:#ffe9cf!important}
+.card-rar,.rt-r{border:1px solid #fff0c9!important;box-shadow:0 2px 6px #080311aa,0 0 8px #e8c68d55!important}
+.card.sel{outline-color:#fff0cf!important;box-shadow:0 0 0 4px #d9a5c966,0 0 22px #e8c68d99!important}
+#s-home .hero-art{border-color:#e8c68d!important;box-shadow:inset 0 0 0 1px #fff7,0 5px 18px #080311cc,0 0 15px #d9a5c955!important}
+#s-home .hero-cap span{color:#fff0de!important;text-shadow:0 1px 3px #100719!important}
+#s-team .slot.team-slot,#s-team .slot.slot-empty{border-color:#f0d39a!important;box-shadow:inset 0 0 0 1px #fff8,0 6px 16px #080311bb,0 0 10px #d9a5c933!important}
+#s-team .scroll>.grid>.card:before,#s-dex .scroll>.grid>.card:before{border-color:#f7dfb5bb!important}
+#s-dex .dex-meta .dex-stars{color:#ffe1a0!important;text-shadow:0 1px 4px #100719,0 0 8px #c994df!important}
+
+/* Battle and puzzle surfaces: keep all mechanic colors, refine only the frame and backdrop. */
+.b-top .mid b{color:#ffe8c3!important;text-shadow:0 1px 5px #080311,0 0 10px #d9a5c966!important}
+.arena,.pz-arena{color:#fff0e3!important}
+.u.enemy,.u.ally{border-color:#dcb981!important;box-shadow:inset 0 0 0 1px #fff5,0 5px 15px #080311bb,0 0 11px #d9a5c933!important}
+.u.enemy.boss{border-color:#ffe0a0!important;box-shadow:inset 0 0 0 1px #fff8,0 0 0 1px #a87845,0 0 17px #e8c68d88!important}
+.pc{border-color:#dcb981!important;box-shadow:inset 0 0 0 1px #fff7,0 5px 14px #080311bb!important}
+.pz-board{
+  border-color:#e8c68d!important;
+  box-shadow:inset 0 0 0 1px #fff5,inset 0 0 28px #080311cc,0 0 0 2px #52365e,0 7px 20px #080311bb!important;
+  background-color:#1b1029!important;
+}
+.pz-hp,.pz-timer{border-color:#cba76f!important;box-shadow:inset 0 1px 3px #080311cc,0 1px 0 #fff3!important}
+.pz-st em,.fchip{border-color:#dcb98188!important;background:linear-gradient(145deg,#4c315fdd,#1c1029ee)!important;color:#fff0e3!important}
+.wave-banner{color:#fff0cf!important;text-shadow:0 0 12px #d9a5c9,0 4px 18px #080311!important}
+#pz-combo{color:#fff0df!important;text-shadow:0 0 16px #e2b2e9,0 3px 10px #080311!important}
+
+/* Summon presentation, reward tiles and rarity accents. */
+#s-summon .cf .cfc{border-color:#f1d49a!important;box-shadow:0 0 0 3px #d9a5c944,0 12px 30px #080311cc,inset 0 0 0 1px #fff8!important}
+#s-summon .cf .cfc-name{color:#fff0df!important;text-shadow:0 2px 5px #100719,0 0 9px #d9a5c988!important}
+#s-summon .up-face{border-color:#e8c68d!important;box-shadow:0 4px 12px #080311bb,0 0 10px #d9a5c944!important}
+.rs{border-color:#e8c68d!important;background:linear-gradient(155deg,#5d3b72f5,#271538f8 56%,#130a21fa)!important;box-shadow:inset 0 1px 0 #fff8,0 14px 44px #080311cc!important}
+.rs-title{color:#ffe8c3!important;text-shadow:0 1px 5px #080311,0 0 12px #d9a5c9!important}
+.rt-art{border-color:#dcb981!important;box-shadow:inset 0 0 0 1px #fff7,0 4px 10px #080311aa!important}
+.rt.ur .rt-art{border-color:#ffe0a0!important;box-shadow:0 0 0 1px #d9a5c9,0 0 18px #e8c68d99!important}
+
+/* Reward / detail overlays and the limited showcase. */
+#layer>.overlay{background:rgba(8,4,15,.78)!important;backdrop-filter:blur(5px) saturate(.9)!important}
+#layer .sheet,#layer .dialog,#layer .result{
+  color:#fff0e3!important;
+  border-color:#e8c68d!important;
+  background-image:linear-gradient(155deg,rgba(91,59,112,.97),rgba(43,24,62,.985) 54%,rgba(17,9,28,.99))!important;
+  box-shadow:inset 0 1px 0 #fff8,inset 0 0 0 1px #f0d49a33,0 14px 38px #05020bbb!important;
+}
+#layer .sheet h3,#layer .dialog h3{color:#ffe7be!important;text-shadow:0 1px 5px #100719,0 0 10px #d9a5c966!important}
+#layer .set-row{border-bottom-color:#e8c68d33!important;color:#fff0e3!important}
+#layer .set-row .pill,#layer .set-row .sw{border-color:#dcb981!important}
+.toast{color:#fff0df!important;border-color:#f0d39a!important;background:linear-gradient(110deg,#654477,#241332)!important;box-shadow:0 5px 18px #080311bb,0 0 12px #d9a5c944!important}
+.overlay.showcase{background:radial-gradient(ellipse at 50% 34%,#523365 0%,#1a0d29 58%,#08040f 100%)!important}
+.sc{--cc:#d9a5c9!important}
+.sc-img,#cutin .cut{
+  filter:drop-shadow(2px 0 0 #e8c68d) drop-shadow(-2px 0 0 #e8c68d)
+    drop-shadow(0 2px 0 #e8c68d) drop-shadow(0 -2px 0 #e8c68d)
+    drop-shadow(0 9px 24px #080311cc) drop-shadow(0 0 28px #d9a5c9aa)!important;
+}
+.sc-ph,#cutin .art{border-color:#e8c68d!important;box-shadow:0 12px 40px #080311cc,0 0 26px #d9a5c988!important}
+.sc-band{background:linear-gradient(90deg,transparent,#49305f 14%,#a66c9c 50%,#49305f 86%,transparent)!important}
+.sc-band b{color:#fff0d9!important;text-shadow:0 2px 7px #100719,0 0 12px #e8c68d88!important}
+.sc-band span{color:#f5d9c9!important}
+.sc-new{border-color:#fff0c9!important;background:linear-gradient(180deg,#fff0c9,#e7c17e 58%,#a66a48)!important;color:#42264a!important;box-shadow:0 4px 16px #080311cc,0 0 22px #e8c68d99!important}
+.sc-sk{border-color:#dcb981!important;background:linear-gradient(145deg,#50315fdd,#180e28ee)!important;box-shadow:inset 0 1px 0 #fff6,0 6px 18px #08031199!important}
+
+/* Bottom dock: keep its existing frame and proportions, unify its jewel-like finish. */
+#nav{
+  border-top-color:#e8c68d!important;
+  background-image:url("./assets/dtp-court-frame.svg"),linear-gradient(180deg,#53336bf5,#160b24fc)!important;
+  box-shadow:0 -8px 24px #080311cc,inset 0 1px 0 #fff9,0 -1px 0 #d9a5c977!important;
+}
+#nav>button{color:#ead9ec!important;text-shadow:0 2px 4px #100719,0 0 8px #d9a5c944!important}
+#nav>button.on{color:#fff0c9!important;filter:drop-shadow(0 0 8px #e8c68d)!important}
+#nav>button.on::after{background:linear-gradient(90deg,#d9a5c9,#fff0cf,#e8c68d)!important;box-shadow:0 0 11px #e8c68d!important}
+.nav-sum .ns-ring{background:conic-gradient(#fff0cf,#d9a5c9,#8f65ac,#e8c68d,#fff0cf)!important;box-shadow:0 0 0 3px #251432,0 0 24px #d9a5c9aa!important}
+.nav-sum .ns-core{background:radial-gradient(circle at 35% 25%,#fff5df,#dfb8df 42%,#69457f)!important;border-color:#fff0cf!important;box-shadow:inset 0 0 0 3px #8c5fa5,0 0 0 3px #e8c68d,0 0 18px #d9a5c9bb!important}
+.nav-sum .ns-core i,.nav-sum .ns-t{color:#fff0df!important;text-shadow:0 0 9px #fff4,0 2px 4px #100719!important}
+
+/* Keep elemental and combat feedback colors semantically clear. */
+.orb.o0,.orb.o1,.orb.o2,.orb.o3,.orb.o4,.orb.o5,.orb.o6{color:inherit}
+
