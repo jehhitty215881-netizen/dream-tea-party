@@ -4823,6 +4823,12 @@
           heroes[i].classList.remove('on'); i = (i + 1) % heroes.length; heroes[i].classList.add('on');
         }, 3600);
       }
+      // 手機端直接綁定首頁出戰鍵，避免裝飾層／事件委派導致點擊沒有送達。
+      const fightBtn = $('#s-home [data-act="fight"]');
+      if (fightBtn) fightBtn.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        ACT.fight({}, fightBtn, e);
+      }, { once: true });
     },
 
     dex() {
@@ -5086,7 +5092,7 @@
         }
       } catch (err) {
         console.error('[Dream Tea Party] 出戰啟動失敗', err);
-        UI.toast('戰鬥載入失敗，請再按一次；若持續發生請重新整理');
+        UI.toast('戰鬥啟動失敗：' + String(err && err.message || err).slice(0, 54));
       }
     },
     mode(d) { const g = Gm(); if (g.s.mode !== d.m) { g.s.mode = d.m; g.save(); } RENDER.home(); },
