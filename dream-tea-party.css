@@ -4229,3 +4229,105 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
  #s-summon .cf .cfc-name{padding:22px 6px 8px!important}
  #s-summon .summon-actions .btn{min-height:52px!important}
 }
+
+
+/* BATTLE UI POLISH II — refine combat hierarchy without changing gameplay geometry. */
+#s-battle .arena{
+ position:relative!important;
+ border-top:1px solid rgba(255,232,196,.18)!important;
+ border-bottom:1px solid rgba(255,232,196,.24)!important;
+}
+#s-battle .u{
+ overflow:hidden!important;
+ backdrop-filter:blur(3px) saturate(1.08)!important;
+}
+#s-battle .u::before{
+ content:""!important;position:absolute!important;inset:3px!important;
+ border:1px solid rgba(255,242,220,.16)!important;border-radius:9px!important;
+ pointer-events:none!important;z-index:2!important;
+}
+#s-battle .u.ally{
+ background:linear-gradient(155deg,rgba(135,105,157,.96),rgba(48,31,68,.98))!important;
+}
+#s-battle .u.enemy{
+ background:linear-gradient(155deg,rgba(131,76,105,.96),rgba(49,25,53,.98))!important;
+}
+#s-battle .u.enemy.boss{
+ background:radial-gradient(ellipse at 50% 0%,rgba(255,224,173,.2),transparent 65%),linear-gradient(155deg,#89617d,#3a203e)!important;
+}
+#s-battle .u.acting{
+ filter:brightness(1.12) saturate(1.08)!important;
+}
+#s-battle .u.acting::after{
+ inset:-3px!important;border-width:2px!important;
+ box-shadow:0 0 9px rgba(255,226,173,.62),0 0 20px rgba(219,175,238,.28)!important;
+}
+#s-battle .u-name{
+ letter-spacing:.035em!important;font-weight:800!important;
+}
+#s-battle .u-hp,#s-battle .u-en{
+ border-radius:99px!important;overflow:hidden!important;
+}
+#s-battle .u-hp i,#s-battle .u-en i{
+ border-radius:99px!important;
+}
+#s-battle .b-order{
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;
+}
+#s-battle .oi{
+ border:1px solid rgba(255,231,195,.48)!important;
+}
+#s-battle .oi.cur{
+ transform:translateY(-1px)!important;
+}
+#s-puzzle .pz-arena{
+ position:relative!important;
+}
+#s-puzzle .pz-enemies .u.enemy{
+ border:1px solid rgba(244,213,191,.74)!important;
+ border-radius:12px!important;
+ background:linear-gradient(155deg,rgba(133,91,133,.96),rgba(44,27,57,.98))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 0 0 2px rgba(255,238,211,.09),0 5px 12px rgba(12,4,22,.3)!important;
+}
+#s-puzzle .pz-enemies .u.enemy.boss{
+ border-color:#f3d39b!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1px rgba(179,132,83,.4),0 0 15px rgba(242,201,133,.24),0 5px 12px rgba(12,4,22,.34)!important;
+}
+#s-puzzle .pz-enemies .u.enemy .u-name{
+ color:#fff4e9!important;font-weight:800!important;letter-spacing:.04em!important;
+ text-shadow:0 1px 3px #160b20,0 0 7px #160b20!important;
+}
+#s-puzzle .pz-board{
+ overflow:hidden!important;
+ background:
+  linear-gradient(rgba(255,242,220,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,242,220,.035) 1px,transparent 1px),
+  linear-gradient(145deg,#493456,#30213f)!important;
+ background-size:16.6667% 20%,16.6667% 20%,auto!important;
+}
+#s-puzzle .orb{
+ filter:drop-shadow(0 2px 2px rgba(12,5,20,.24))!important;
+}
+#s-puzzle .orb i{
+ border:1px solid rgba(255,244,226,.54)!important;
+}
+#s-puzzle .orb:active{
+ filter:brightness(1.18) drop-shadow(0 3px 4px rgba(12,5,20,.35))!important;
+}
+#s-puzzle .pz-team .pc{
+ overflow:hidden!important;
+ background:linear-gradient(155deg,#76588d,#30203f)!important;
+}
+#s-puzzle .pz-team .pc.sel,#s-puzzle .pz-team .pc.on{
+ background:linear-gradient(155deg,#9874a8,#49315e)!important;
+}
+#s-puzzle .pz-hp span{
+ color:#fff2df!important;text-shadow:0 1px 3px #170a25!important;
+}
+@media(max-width:390px){
+ #s-puzzle .pz-enemies .u.enemy{border-radius:10px!important}
+ #s-battle .u{border-radius:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #s-battle .u,#s-puzzle .orb{transition:none!important;transform:none!important}
+}
