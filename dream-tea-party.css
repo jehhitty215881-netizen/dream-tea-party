@@ -3967,3 +3967,53 @@ button.bn-tab.on{color:#3a1f3f!important;background:linear-gradient(90deg,#ffd36
 #s-puzzle .pz-st em{border:1px solid rgba(255,226,181,.62)!important;background:linear-gradient(145deg,rgba(117,82,141,.9),rgba(43,26,64,.94))!important;color:#fff0e8!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)!important}
 #s-battle button:focus-visible,#s-puzzle button:focus-visible{outline:2px solid #fff0c9!important;outline-offset:2px!important}
 @media(prefers-reduced-motion:reduce){#s-battle .u.acting::after{animation:none!important}}
+
+
+/* EVENT + ENDLESS TOWER — royal chapter-card refinement; preserve all actions and sizing. */
+#layer .ev-card{
+ position:relative!important;overflow:hidden!important;
+ border:1px solid rgba(255,226,180,.76)!important;border-radius:15px!important;
+ background:linear-gradient(115deg,rgba(255,239,214,.13),transparent 42%),linear-gradient(145deg,rgba(135,99,160,.97),rgba(79,52,105,.98) 58%,rgba(43,27,63,.98))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,241,216,.12),0 5px 14px rgba(19,8,30,.3)!important;
+}
+#layer .ev-card.live{
+ border-color:#fff0c9!important;
+ background:radial-gradient(ellipse at 0 50%,rgba(255,226,177,.18),transparent 58%),linear-gradient(145deg,#9875aa,#634477 60%,#392448)!important;
+ box-shadow:inset 0 1px 0 #fff9,0 0 0 1px rgba(255,225,175,.22),0 0 14px rgba(225,180,233,.2),0 5px 14px rgba(19,8,30,.3)!important;
+}
+#layer .ev-card .ev-ic{border:1px solid rgba(255,231,190,.9)!important;box-shadow:inset 0 1px 0 #fff9,0 0 0 2px rgba(226,184,235,.2),0 4px 9px rgba(17,7,27,.3)!important}
+#layer .ev-card .ev-m b{color:#fff0d8!important;text-shadow:0 1px 3px #291638!important;letter-spacing:.04em!important}
+#layer .ev-card .ev-m small{color:#f4e3f0!important;opacity:.94!important}
+#layer .ev-card .ev-s{color:#ffe8b9!important}
+#layer .ev-sec{margin:16px 2px 8px!important;color:#ffe8bf!important;opacity:1!important;letter-spacing:.16em!important;text-shadow:0 1px 4px #291638,0 0 8px rgba(244,207,151,.24)!important}
+#layer .evs{
+ position:relative!important;overflow:hidden!important;
+ border:1px solid rgba(255,226,180,.62)!important;border-radius:13px!important;
+ background:linear-gradient(145deg,rgba(130,96,154,.94),rgba(54,34,77,.98))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 4px 10px rgba(17,7,27,.24)!important;
+}
+#layer .evs.next{border-color:#fff0c9!important;background:linear-gradient(145deg,#a989b3,#765486 62%,#49305f)!important;box-shadow:inset 0 1px 0 #fff9,0 0 0 1px rgba(255,227,180,.2),0 0 12px rgba(237,195,161,.18)!important}
+#layer .evs.done{border-color:rgba(219,202,226,.58)!important;background:linear-gradient(145deg,rgba(101,82,119,.9),rgba(47,34,66,.96))!important}
+#layer .evs.lock{opacity:.54!important;filter:saturate(.65)!important}
+#layer .evs .evn{color:#fff0c9!important;text-shadow:0 1px 3px #21112f,0 0 8px rgba(255,221,164,.28)!important}
+#layer .evs .ev-m b{color:#fff0df!important}
+#layer .evs .ev-m small{color:#f1dfed!important;opacity:.94!important}
+#layer .evs.all{border-color:#f4d39b!important;background:linear-gradient(145deg,#a27ba9,#654477 60%,#3b264f)!important}
+#layer .tw-f{
+ border:2px solid #fff0c9!important;border-radius:20px!important;
+ background:radial-gradient(circle at 50% 18%,rgba(255,243,214,.3),transparent 58%),linear-gradient(155deg,#a47eb2,#62447f 58%,#2b1a42)!important;
+ box-shadow:inset 0 1px 0 #fff, inset 0 0 0 3px rgba(255,231,187,.2),0 0 0 2px rgba(207,163,220,.3),0 0 17px rgba(225,183,236,.25),0 6px 15px rgba(16,6,26,.35)!important;
+}
+#layer .tw-f b{color:#fff0c9!important;text-shadow:0 2px 5px #39204f,0 0 12px rgba(255,220,156,.46)!important}
+#layer .tw-f small{color:#fff0e5!important;opacity:.96!important;letter-spacing:.08em!important}
+#layer .ev-mode button{
+ border:1px solid rgba(255,226,180,.65)!important;
+ background:linear-gradient(145deg,rgba(133,99,160,.92),rgba(54,34,77,.96))!important;
+ color:#fff0e4!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 3px 8px rgba(17,7,27,.2)!important;
+}
+#layer .ev-mode button.on{border-color:#fff0c9!important;background:linear-gradient(180deg,#fff1d6,#dfc0e5)!important;color:#553665!important;box-shadow:inset 0 1px 0 #fff,0 0 10px rgba(244,211,157,.25)!important}
+#layer .ev-empty{border:1px solid rgba(255,226,180,.48)!important;border-radius:16px!important;background:linear-gradient(145deg,rgba(130,96,154,.72),rgba(48,29,69,.82))!important;padding:22px 14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 5px 13px rgba(17,7,27,.2)!important}
+#layer .ev-empty b{color:#fff0d8!important}
+#layer .ev-empty small{color:#f1deed!important;opacity:.92!important}
+#layer .ev-card[data-act],#layer .evs button{transition:filter .16s ease,transform .16s ease,box-shadow .16s ease!important}
+#layer .ev-card[data-act]:active,#layer .evs button:active{filter:brightness(1.12)!important;transform:scale(.985)!important}
