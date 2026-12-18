@@ -1,1 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" preserveAspectRatio="none"><defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff1c5"/><stop offset=".4" stop-color="#d9a65f"/><stop offset="1" stop-color="#80502d"/></linearGradient><linearGradient id="violet" x2="0" y2="1"><stop stop-color="#78459a"/><stop offset=".48" stop-color="#48245f"/><stop offset="1" stop-color="#241332"/></linearGradient></defs><path d="M34 7Q14 7 8 30v52q6 23 26 23h352q20 0 26-23V30q-6-23-26-23z" fill="#160c25" stroke="url(#gold)" stroke-width="7"/><path d="M36 15Q22 15 17 32v48q5 17 19 17h348q14 0 19-17V32q-5-17-19-17z" fill="url(#violet)" stroke="#f5d69a" stroke-width="2"/><path d="M50 24h320M50 88h320" stroke="#e9c4ff" stroke-opacity=".35"/><path d="M210 0l13 17 23 7-23 7-13 17-13-17-23-7 23-7z" fill="#e5a5f0" stroke="url(#gold)" stroke-width="2"/><path d="M5 56l18-12v24zM415 56l-18-12v24z" fill="#d49ce9" stroke="url(#gold)" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#fff5d7"/><stop offset=".24" stop-color="#e8bd78"/><stop offset=".52" stop-color="#fff0c4"/><stop offset=".8" stop-color="#95613c"/><stop offset="1" stop-color="#f3d49a"/>
+  </linearGradient>
+  <linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#805895"/><stop offset=".3" stop-color="#5a3975"/><stop offset=".72" stop-color="#38214f"/><stop offset="1" stop-color="#21112f"/>
+  </linearGradient>
+  <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#f8e2f4"/><stop offset=".5" stop-color="#d7a0dc"/><stop offset="1" stop-color="#8f5da4"/>
+  </linearGradient>
+  <radialGradient id="stone">
+    <stop stop-color="#fff9e5"/><stop offset=".35" stop-color="#e4bce9"/><stop offset=".78" stop-color="#9965ae"/><stop offset="1" stop-color="#38204d"/>
+  </radialGradient>
+  <filter id="shine" x="-20%" y="-40%" width="140%" height="180%">
+    <feGaussianBlur stdDeviation="1.4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<path d="M38 5Q18 5 11 24L3 56 11 88Q18 107 38 107H382Q402 107 409 88L417 56 409 24Q402 5 382 5Z" fill="#10091d" stroke="#080411" stroke-width="3"/>
+<path d="M40 9Q23 9 17 26L10 56 17 86Q23 103 40 103H380Q397 103 403 86L410 56 403 26Q397 9 380 9Z" fill="url(#enamel)" stroke="url(#gold)" stroke-width="5"/>
+<path d="M43 16H377Q391 16 396 29L402 56 396 83Q391 96 377 96H43Q29 96 24 83L18 56 24 29Q29 16 43 16Z" fill="none" stroke="#f7dfb6" stroke-width="1.15" opacity=".78"/>
+<path d="M72 23H348M72 89H348" stroke="url(#rose)" stroke-width="1.4" opacity=".52"/>
+<path d="M91 28H329M91 84H329" stroke="#fff1d5" stroke-width=".65" opacity=".38"/>
+<g fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round">
+  <path d="M31 55C43 30 61 26 74 38C84 48 77 62 66 60C57 58 58 48 66 46"/>
+  <path d="M31 57C43 82 61 86 74 74C84 64 77 50 66 52"/>
+  <path d="M389 55C377 30 359 26 346 38C336 48 343 62 354 60C363 58 362 48 354 46"/>
+  <path d="M389 57C377 82 359 86 346 74C336 64 343 50 354 52"/>
+</g>
+<g fill="url(#rose)" stroke="url(#gold)" stroke-width="1.5" filter="url(#shine)">
+  <path d="M28 56L38 45 48 56 38 67Z"/>
+  <path d="M392 56L382 45 372 56 382 67Z"/>
+  <path d="M210 4L217 17 230 24 217 31 210 44 203 31 190 24 203 17Z"/>
+  <path d="M210 68L217 78 210 88 203 78Z"/>
+</g>
+<g fill="url(#stone)" stroke="#fff0ce" stroke-width="1.2">
+  <path d="M38 46L46 56 38 66 30 56Z"/>
+  <path d="M382 46L390 56 382 66 374 56Z"/>
+</g>
+<g fill="none" stroke="#fff1d6" stroke-width=".8" opacity=".78">
+  <path d="M20 32Q38 19 56 29M400 32Q382 19 364 29"/>
+  <path d="M20 80Q38 93 56 83M400 80Q382 93 364 83"/>
+  <path d="M172 12Q190 25 199 18M248 18Q257 25 275 12"/>
+</g>
+</svg>
