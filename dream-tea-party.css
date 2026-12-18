@@ -3689,3 +3689,87 @@ input[type="checkbox"],input[type="radio"]{accent-color:#c79bd8}
 #s-dex .card:focus-visible,.bag-it:focus-visible,.pick-card:focus-visible{
  outline:2px solid #fff0c9!important;outline-offset:2px!important;
 }
+
+
+/* ROYAL MODAL & REWARD FINISH — visual-only refinement, preserve dimensions and handlers. */
+#layer>.overlay:not(.tut):not(.sfxov):not(.showcase){
+ background:
+  radial-gradient(ellipse at 50% 8%,rgba(224,190,238,.18),transparent 52%),
+  rgba(24,11,38,.72)!important;
+ backdrop-filter:blur(9px) saturate(1.18)!important;
+}
+#layer .sheet,#layer .dialog,#layer .result{
+ position:relative!important;
+ border:1px solid rgba(255,230,184,.96)!important;
+ border-radius:22px!important;
+ background:
+  linear-gradient(145deg,rgba(255,244,220,.12),transparent 28%),
+  radial-gradient(ellipse at 50% 0%,rgba(225,188,236,.26),transparent 56%),
+  linear-gradient(155deg,#86649c 0%,#654779 48%,#39234f 100%)!important;
+ box-shadow:
+  inset 0 1px 0 rgba(255,255,255,.72),
+  inset 0 0 0 2px rgba(255,231,190,.18),
+  inset 0 -12px 24px rgba(25,10,40,.18),
+  0 14px 38px rgba(12,4,22,.52),
+  0 0 0 1px rgba(255,244,218,.16)!important;
+}
+#layer .sheet::before,#layer .dialog::before,#layer .result::before{
+ content:""!important;position:absolute!important;inset:6px!important;
+ border:1px solid rgba(255,229,184,.48)!important;border-radius:16px!important;
+ pointer-events:none!important;z-index:0!important;
+}
+#layer .sheet>* ,#layer .dialog>* ,#layer .result>*{position:relative;z-index:1}
+#layer .sheet h3,#layer .dialog h3,#layer .result h3{
+ color:#fff1ce!important;
+ letter-spacing:.12em!important;
+ text-shadow:0 2px 4px rgba(37,16,54,.8),0 0 12px rgba(255,226,184,.26)!important;
+}
+#layer .sheet p,#layer .dialog p,#layer .result p{color:#fff2eb!important}
+#layer .overlay button,#layer .overlay [data-act]{
+ border-color:rgba(255,225,174,.9)!important;
+}
+#layer .overlay .btn{
+ border:1px solid rgba(255,226,177,.92)!important;
+ border-radius:13px!important;
+ background:
+  linear-gradient(145deg,rgba(255,255,255,.14),transparent 45%),
+  linear-gradient(180deg,#9776aa 0%,#68487f 55%,#422a5b 100%)!important;
+ color:#fff4e8!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.64),
+   inset 0 -2px 0 rgba(29,12,43,.28),0 4px 10px rgba(20,8,32,.32)!important;
+ text-shadow:0 1px 3px rgba(27,10,41,.72)!important;
+}
+#layer .overlay .btn.primary,#layer .overlay .btn.gold{
+ background:linear-gradient(180deg,#fff2d5 0%,#edcfaa 48%,#c89bc4 100%)!important;
+ color:#4a2f5e!important;border-color:#fff3d5!important;
+ box-shadow:inset 0 1px 0 #fff,0 3px 11px rgba(24,9,38,.34),0 0 10px rgba(255,224,174,.22)!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.7)!important;
+}
+#layer .overlay .btn:active{transform:translateY(1px) scale(.985)!important;filter:brightness(1.12)!important}
+.toast{
+ border:1px solid rgba(255,231,190,.96)!important;
+ border-radius:14px!important;
+ background:
+  linear-gradient(145deg,rgba(255,255,255,.16),transparent 45%),
+  linear-gradient(135deg,#9875ac,#604176 58%,#39234f)!important;
+ color:#fff7ed!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),
+   0 8px 24px rgba(18,7,29,.42),0 0 12px rgba(241,207,157,.18)!important;
+ text-shadow:0 1px 3px rgba(25,9,38,.8)!important;
+}
+.reward-card,.reward,.reward-item,.result .item,.result .rewards>*,
+#layer .reward-card,#layer .reward-item{
+ border:1px solid rgba(255,225,176,.78)!important;
+ border-radius:13px!important;
+ background:linear-gradient(145deg,rgba(198,158,215,.25),rgba(46,27,66,.52))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 3px 9px rgba(18,7,29,.25)!important;
+}
+#layer .reward-card img,#layer .reward-item img,.reward-card img,.reward-item img{
+ filter:drop-shadow(0 3px 4px rgba(20,8,31,.38))!important;
+}
+#layer .overlay .close,#layer .overlay [data-act="close"]{
+ border:1px solid rgba(255,231,190,.9)!important;
+ background:radial-gradient(circle at 32% 25%,#b18bc0,#64447d 72%,#3a2451)!important;
+ color:#fff3df!important;border-radius:50%!important;
+ box-shadow:inset 0 1px 0 #fff9,0 3px 9px rgba(18,7,29,.35)!important;
+}
