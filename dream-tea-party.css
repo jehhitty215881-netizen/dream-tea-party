@@ -2295,3 +2295,32 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
   #s-dex .scroll>.grid>.card .dex-meta .dex-stars{font-size:clamp(7px,2.15vw,10px)!important}
   #s-summon .cf{--cw:min(54vw,198px)!important}
 }
+
+
+/* 2026-12-18 HOTFIX 2: deterministic summon carousel centering.
+   Do not rely on calc(var(--cw) / -2), which is not consistently supported.
+   Keep JS translate3d() as the only per-card movement transform. */
+#s-summon .cf{
+  --cw:min(54vw,218px)!important;
+  position:relative!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+#s-summon .cf .cfc{
+  left:calc(50% - min(27vw,109px))!important;
+  right:auto!important;
+  margin-left:0!important;
+  width:var(--cw)!important;
+  max-width:var(--cw)!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:390px){
+  #s-summon .cf{--cw:min(54vw,198px)!important}
+  #s-summon .cf .cfc{
+    left:calc(50% - min(27vw,99px))!important;
+  }
+}
