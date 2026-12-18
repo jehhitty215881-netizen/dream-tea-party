@@ -1,4 +1,4 @@
-const CACHE = 'dtp-20261218-home-rollback1';
+const CACHE = 'dtp-20261218-team-cards1';
 const CORE = ['./', './index.html', './dream-tea-party-royal-unified.css', './dream-tea-party-mobile-home-repair.css'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
