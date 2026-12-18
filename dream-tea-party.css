@@ -2101,3 +2101,45 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
   #s-team .scroll>.grid,#s-dex .scroll>.grid{gap:7px!important;row-gap:10px!important}
   #s-summon .cf{height:clamp(300px,44dvh,380px)!important}
 }
+
+
+/* 2026-12-18: restore summon carousel's absolute card stack.
+   setupCarousel() positions cards with translate3d(); cards must not enter normal flow. */
+#s-summon .cf{
+  --cw:min(54vw,218px)!important;
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:calc(var(--cw)*1.3333 + 28px)!important;
+  min-height:0!important;
+  padding:8px 0!important;
+  margin:8px auto 12px!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+#s-summon .cf .cfc{
+  position:absolute!important;
+  left:50%!important;
+  top:8px!important;
+  margin-left:calc(var(--cw)/-2)!important;
+  width:var(--cw)!important;
+  height:calc(var(--cw)*1.3333)!important;
+  box-sizing:border-box!important;
+}
+#s-summon .cf .cfc img{
+  position:absolute!important;
+  left:0!important;
+  bottom:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  padding:8px 8px 48px!important;
+  box-sizing:border-box!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+}
+@media(max-width:390px){
+  #s-summon .cf{--cw:min(54vw,198px)!important}
+}
