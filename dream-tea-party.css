@@ -2688,3 +2688,24 @@ body{color:var(--dta-cream)!important}
 #nav>button{color:#fff0e7!important;text-shadow:0 1px 4px #180b26,0 0 8px #d9a5c9aa!important}
 #nav>button.on{color:#fff3c9!important}
 
+
+/* 2026-12-18 TEAM SCREEN BACKGROUND FIX — put scenery on the visible scroll layer */
+/* The team page's visible scrolling surface was still reading as a near-black
+   fallback. Put the castle illustration directly on that surface instead of
+   relying on the #app background to show through multiple transparent layers. */
+#s-team>.scroll{
+  background:
+    linear-gradient(180deg,rgba(75,43,101,.08) 0%,rgba(56,29,79,.14) 58%,rgba(42,20,62,.22) 100%),
+    url("./img/ui/gothic-castle-bg.svg") center top/cover no-repeat,
+    #49305f!important;
+  background-attachment:scroll!important;
+  background-blend-mode:normal!important;
+}
+#s-team{
+  background:transparent!important;
+  background-color:transparent!important;
+}
+#s-team .lead-panel,#s-team .warn,#s-team .comp,#s-team .row.mt{
+  background-color:rgba(111,76,137,.76)!important;
+}
+
