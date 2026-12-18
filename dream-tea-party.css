@@ -4381,3 +4381,18 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
   #s-puzzle .pz-team .pc-go{font-size:9px!important;padding:3px 4px!important}
   #s-puzzle .pz-team .pc-orb{width:23px!important;height:23px!important}
 }
+
+/* 20261218-enemy-art-size1: enlarge monster artwork only; keep enemy card geometry and labels */
+#s-puzzle .pz-enemies .u.enemy .clip{overflow:hidden!important}
+#s-puzzle .pz-enemies .u.enemy .u-art{
+  transform:scale(1.28)!important;
+  transform-origin:50% 43%!important;
+}
+#s-puzzle .pz-enemies .u.enemy .u-art svg{
+  width:100%!important;height:100%!important;
+}
+#s-puzzle .pz-enemies .u.enemy .u-name,
+#s-puzzle .pz-enemies .u.enemy .u-hp,
+#s-puzzle .pz-enemies .u.enemy .pe-cd,
+#s-puzzle .pz-enemies .u.enemy .u-bd,
+#s-puzzle .pz-enemies .u.enemy .u-fam{transform:none!important}
