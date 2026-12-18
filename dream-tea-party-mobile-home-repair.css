@@ -1,0 +1,52 @@
+/* Dream Tea Party — mobile home repair, reference-matched violet palace */
+:root{--dt-ink:#160b25;--dt-plum:#28163d;--dt-violet:#65447c;--dt-gold:#f3d49a;--dt-rose:#e9b8dc;--dt-cream:#fff2e2}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
+#app{width:100%!important;max-width:560px!important;height:100vh;height:100dvh;overflow:hidden!important;background:linear-gradient(180deg,#170d29aa,#1a0d2c88),url("./img/ui/gothic-castle-bg.svg") center/cover no-repeat,#1a0d2b!important}
+.screen{min-width:0!important}
+.topbar{min-height:66px!important;gap:6px!important;padding:9px 9px 8px!important;background:url("./assets/dtp-lace-curtain.svg") center/100% 100% no-repeat,linear-gradient(180deg,#4b2c63,#21112f)!important;border-bottom:1px solid #f3d49a!important;box-shadow:0 5px 16px #08031199!important}
+.topbar h1{font-family:"Noto Serif TC",serif!important;color:#fff0df!important;letter-spacing:.12em!important}
+.chip,.icon-btn{border:1px solid #f3d49a99!important;background:linear-gradient(145deg,#67477f,#2a173f)!important;color:#fff0df!important;box-shadow:inset 0 1px #fff5,0 3px 9px #08031188!important}
+#s-home>.scroll{padding:5px 12px calc(96px + var(--sab,0px))!important;overflow-y:auto!important;background:linear-gradient(180deg,#1b0e2b33,#160b25aa),url("./img/ui/gothic-castle-bg.svg") center/cover no-repeat!important}
+#s-home .title{position:relative;z-index:4;margin:0 auto 3px!important;padding:11px 6px 12px!important;background:url("./img/ui/title-ribbon.png") center/100% 100% no-repeat!important;filter:drop-shadow(0 4px 8px #080311bb)}
+#s-home .title b{font-family:"Noto Serif TC",serif!important;font-size:clamp(26px,7vw,36px)!important;letter-spacing:.22em!important;color:#fff0df!important;-webkit-text-fill-color:#fff0df!important;background:none!important;text-shadow:0 2px 5px #160b25,0 0 12px #e7b8ef!important}
+#s-home .title small{color:#f0d9ed!important;opacity:1!important;letter-spacing:.34em!important}
+#s-home .mt2{height:0!important;margin:0!important}
+/* Portrait viewport: give the illustration room; never crop a character at the waist/head. */
+#s-home .hero-wrap{position:relative!important;isolation:isolate!important;overflow:visible!important;width:100%!important;max-width:520px!important;height:clamp(300px,43dvh,490px)!important;aspect-ratio:auto!important;margin:4px auto 14px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#s-home .hero-wrap::before{content:""!important;position:absolute!important;inset:-5px -4px!important;z-index:3!important;pointer-events:none!important;border:0!important;border-radius:0!important;background:url("./assets/dtp-content-frame.svg") center/100% 100% no-repeat!important;filter:drop-shadow(0 5px 8px #080311bb)!important}
+#s-home .hero-art{position:absolute!important;inset:10px 25% 10px 10px!important;z-index:1!important;display:block!important;border:0!important;border-radius:8px!important;box-shadow:none!important;background-color:transparent!important;background-size:contain!important;background-position:center bottom!important;background-repeat:no-repeat!important;opacity:0!important;visibility:hidden!important}
+#s-home .hero-art.on{opacity:1!important;visibility:visible!important;z-index:2!important}
+#s-home .hero-art.ph{display:grid!important;place-items:center!important;background:radial-gradient(ellipse,#704d87,#261638)!important;color:#fff}
+#s-home .hero-art .hero-name{display:none!important}
+#s-home .side-btns{position:absolute!important;top:7px!important;right:7px!important;bottom:7px!important;left:auto!important;width:23%!important;height:auto!important;z-index:7!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;gap:7px!important;padding:8px 5px!important;border:0!important;border-left:1px solid #f3d49a88!important;background:linear-gradient(180deg,#38234df2,#21132ff5)!important;box-shadow:inset 0 0 18px #09041188!important}
+#s-home .side-btns .sbtn{position:relative!important;flex:1 1 0!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:4px 2px!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:url("./assets/dtp-button-frame.svg") center/100% 100% no-repeat!important;box-shadow:none!important;color:#fff1e2!important;filter:drop-shadow(0 3px 5px #080311aa)!important}
+#s-home .side-btns .si{font-size:clamp(20px,5vw,28px)!important;line-height:1!important}
+#s-home .side-btns small{font-family:"Noto Serif TC",serif!important;font-size:clamp(10px,2.8vw,14px)!important;letter-spacing:.08em!important;color:#fff0df!important;text-shadow:0 2px 4px #12091c!important}
+#s-home .hero-cap{z-index:8!important;left:12%!important;right:28%!important;bottom:-8px!important}
+#s-home .hero-cap span{min-width:120px!important;padding:7px 20px!important;border:0!important;border-radius:0!important;background:url("./img/ui/dream-button.svg") center/100% 100% no-repeat!important;color:#fff1e2!important;font-family:"Noto Serif TC",serif!important;font-size:15px!important;filter:drop-shadow(0 3px 6px #080311aa)}
+#s-home .hero-wrap+.row{display:flex!important;gap:10px!important;width:100%!important;margin:10px auto 8px!important;padding:0 2px!important}
+#s-home .hero-wrap+.row>.btn{flex:1 1 0!important;min-width:0!important;min-height:56px!important;padding:9px 8px!important;font-family:"Noto Serif TC",serif!important;font-size:clamp(15px,4vw,19px)!important;letter-spacing:.1em!important;border:0!important;border-radius:0!important;background:url("./assets/dtp-button-frame.svg") center/100% 100% no-repeat!important;color:#fff1e2!important;box-shadow:none!important}
+#s-home .hero-wrap+.row>.btn.gold{background:url("./assets/dtp-button-frame.svg") center/100% 100% no-repeat!important;color:#e8cce8!important}
+#s-home .hero-wrap+.row>.btn small{display:block;font-size:10px!important;opacity:.82}
+#s-home .team-strip{display:none!important}
+#s-home .lead-line,#s-home .leadLine,#s-home .lead-panel{margin:8px auto!important;max-width:500px!important;border:1px solid #f3d49a99!important;background:linear-gradient(145deg,#56356fef,#241333f5)!important;border-radius:14px!important}
+#s-home .sub{text-shadow:0 1px 4px #160b25;color:#ead8ed!important}
+#nav{height:calc(84px + var(--sab,0px))!important;min-height:80px!important;padding:8px 4px calc(7px + var(--sab,0px))!important;z-index:45!important;background:url("./assets/dtp-court-frame.svg") center/100% 100% no-repeat,linear-gradient(180deg,#4b2b61f5,#1b0e2bfa)!important;border:0!important;box-shadow:0 -8px 24px #080311bb!important;backdrop-filter:blur(8px)!important}
+#nav>button{color:#ead9ef!important;font-family:"Noto Serif TC",serif!important;font-size:12px!important;text-shadow:0 2px 4px #12091c!important}
+#nav>button i{font-size:25px!important}
+#nav .nav-sum .ns-ring{top:-22px!important;width:88px!important;height:88px!important;border:4px solid #f3d49a!important;background:radial-gradient(circle,#f7d9ee,#9b65b8 72%,#49255e)!important;box-shadow:0 0 0 5px #28163d,0 0 20px #e9b8dcaa!important}
+#nav .nav-sum .ns-core{top:-15px!important;width:74px!important;height:74px!important;background:radial-gradient(circle at 35% 25%,#fff2d7,#e9b8dc 48%,#9060b2)!important;border:3px solid #fff0c9!important}
+#nav .nav-sum .ns-t{top:57px!important;color:#fff0df!important;font-size:13px!important}
+@media(max-width:420px){
+ #app{max-width:100vw!important}
+ #s-home>.scroll{padding-left:8px!important;padding-right:8px!important}
+ #s-home .hero-wrap{height:clamp(290px,42dvh,420px)!important}
+ #s-home .hero-art{inset:9px 26% 9px 8px!important;background-size:contain!important;background-position:center bottom!important}
+ #s-home .side-btns{right:5px!important;width:24%!important;padding:6px 3px!important}
+ #s-home .hero-cap{left:10%!important;right:29%!important}
+ #nav{height:78px!important}
+}
+@media(max-height:720px){
+ #s-home .hero-wrap{height:clamp(250px,39dvh,360px)!important}
+ #s-home>.scroll{padding-bottom:calc(92px + var(--sab,0px))!important}
+}
