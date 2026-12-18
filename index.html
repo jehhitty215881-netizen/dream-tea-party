@@ -1198,7 +1198,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
 
 
 <link rel="stylesheet" href="./dream-tea-party-royal-unified.css?v=20261218-royal-unified2">
-<link rel="stylesheet" href="./dream-tea-party-mobile-home-repair.css?v=20261218-mobile-home2">
+<link rel="stylesheet" href="./dream-tea-party-mobile-home-repair.css?v=20261218-home-rollback1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon/apple180.6228270e.png">
 <link rel="icon" type="image/png" href="img/icon/icon192.acf8dace.png">
@@ -1213,7 +1213,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-18-mobile-home2';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='2026-12-18-home-rollback1';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -5732,8 +5732,6 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
   /* ---------- 共用:立繪 / 卡牌 ---------- */
   /* a.pos:立繪不是置中構圖時(R 角色的主角在畫面右側),卡片這類直式視窗要靠右取景 */
   function artStyle(c) { const a = D.art[c.id]; return a ? `background-image:url(${a.src}),linear-gradient(${a.top},${a.bot})${a.pos ? `;background-position:${a.pos},center` : ''}` : ''; }
-  /* 首頁優先使用已去背立繪，避免原始卡面灰底被當成背景展示。 */
-  function homeArtStyle(c) { const a = D.art[c.id]; return a ? `background-image:url(${a.cut || a.src});background-size:contain;background-position:center bottom;background-repeat:no-repeat` : ''; }
   function hasArt(c) { return !!D.art[c.id]; }
   function starStr(n) { return n > 0 ? '★'.repeat(n) : ''; }
   function rc(c) { return c.kind ? D.SUBS[c.kind].color : D.ROLES[c.role].color; }
@@ -5992,7 +5990,7 @@ html[lang=en] .rew .chip{font-size:12px;padding:4px 8px;gap:3px}
       $('#s-home').innerHTML = UI.top('') + `<div class="scroll">
         <div class="title"><b>夢境茶會</b><small>DREAM TEA PARTY</small></div>
         <div class="mt2"></div>
-        <div class="hero-wrap">${team.map((c, i) => `<div class="hero-art${hasArt(c) ? '' : ' ph'}${i === 0 ? ' on' : ''}" style="${homeArtStyle(c)}">${hasArt(c) ? '' : '♠♥♣♦'}<span class="hero-name">${esc(c.name)}</span></div>`).join('')}${UI.homeChips ? UI.homeChips() : ''}</div>
+        <div class="hero-wrap">${team.map((c, i) => `<div class="hero-art${hasArt(c) ? '' : ' ph'}${i === 0 ? ' on' : ''}" style="${artStyle(c)}">${hasArt(c) ? '' : '♠♥♣♦'}<span class="hero-name">${esc(c.name)}</span></div>`).join('')}${UI.homeChips ? UI.homeChips() : ''}</div>
         <div class="row" style="justify-content:center;gap:10px"><button class="btn primary big" data-act="fight">出 戰</button>
           <button class="btn gold sweep-btn ${g.canSweep(n) ? '' : 'dim'}" data-act="sweep">🧹 掃蕩<small>${g.sweepInfo().n}/${g.sweepInfo().max}</small></button></div>
         <div class="team-strip">${team.map(c => `<div class="mini${hasArt(c) ? '' : ' ph'}" style="--rc:${rc(c)};${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:linear-gradient(145deg,#f2c4dc,#72517f)'}">${hasArt(c) ? '' : esc(String(c.name || '角').slice(0,1))}</div>`).join('')}</div>
