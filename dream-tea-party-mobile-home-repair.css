@@ -180,3 +180,31 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
 #s-team .slot.slot-empty:before{content:"";position:absolute;inset:6px;border:1px solid #e9ce9a99;border-radius:15px;pointer-events:none}
 #s-team .slot-empty span{font-family:serif;font-size:clamp(42px,7vw,62px);font-weight:300;text-shadow:0 0 12px #e6b8ff,0 2px 5px #160b24}
 @media(max-width:520px){#s-team .slot .card-lv{left:8px!important;top:8px!important}#s-team .slot .team-in{right:8px!important;top:8px!important}#s-team .slot .card-rar{right:8px!important;top:42px!important}}
+
+
+/* Team cards: keep level and in-team badges in separate compact corners. */
+#s-team .slot.team-slot .card{position:relative;overflow:hidden}
+#s-team .slot.team-slot .card-lv{
+ position:absolute!important;left:7px!important;right:auto!important;top:8px!important;
+ width:auto!important;max-width:43%!important;min-width:0!important;
+ box-sizing:border-box!important;padding:4px 7px!important;
+ border-radius:999px!important;border:1px solid rgba(255,239,211,.72)!important;
+ background:rgba(30,18,43,.92)!important;color:#fff4e7!important;
+ font-size:clamp(9px,2.5vw,12px)!important;line-height:1.15!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ z-index:8!important;
+}
+#s-team .slot.team-slot .team-in{
+ position:absolute!important;left:auto!important;right:7px!important;top:8px!important;
+ width:auto!important;max-width:43%!important;min-width:0!important;
+ box-sizing:border-box!important;padding:4px 7px!important;
+ border:1px solid rgba(255,238,213,.8)!important;border-radius:999px!important;
+ background:linear-gradient(180deg,#f3a8ca,#d979ad)!important;color:#35152f!important;
+ font-size:clamp(8px,2.25vw,10px)!important;line-height:1.15!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ text-align:center!important;z-index:9!important;
+}
+@media(max-width:380px){
+ #s-team .slot.team-slot .card-lv{left:5px!important;top:6px!important;padding:3px 5px!important}
+ #s-team .slot.team-slot .team-in{right:5px!important;top:6px!important;padding:3px 5px!important}
+}
