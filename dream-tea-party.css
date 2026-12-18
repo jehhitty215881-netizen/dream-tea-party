@@ -2591,8 +2591,9 @@ body{color:var(--dta-cream)!important}
 }
 #s-home .hero-wrap::before{
   background-image:url("./assets/dtp-content-frame.svg?v=5"),
-    radial-gradient(ellipse at 35% 45%,#c99de655,transparent 65%)!important;
-  background-size:100% 100%,cover!important;
+    radial-gradient(ellipse at 35% 45%,#c99de655,transparent 65%),
+    linear-gradient(145deg,#68447fef,#301a49f7 58%,#1d102e)!important;
+  background-size:100% 100%,cover,cover!important;
 }
 #s-team .slot.slot-empty{
   background-image:url("./assets/dtp-content-frame.svg?v=5"),
