@@ -1,5 +1,5 @@
 const CACHE = 'dtp-20261218-mobile-home1';
-const CORE = ['./', './index.html', './dream-tea-party-royal-unified.css'];
+const CORE = ['./', './index.html', './dream-tea-party-royal-unified.css', './dream-tea-party-mobile-home-repair.css'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
   self.skipWaiting();
