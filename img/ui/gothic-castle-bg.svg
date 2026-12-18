@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#100b20"/><stop offset=".48" stop-color="#28143f"/><stop offset="1" stop-color="#100b20"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#fff4f0"/><stop offset=".55" stop-color="#d9b8ff"/><stop offset="1" stop-color="#9b70c9" stop-opacity=".12"/></radialGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#5b3b72"/><stop offset="1" stop-color="#171027"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0c9"/><stop offset=".45" stop-color="#d4a75e"/><stop offset="1" stop-color="#76502d"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#d7aaff" stop-opacity=".85"/><stop offset="1" stop-color="#754bb7" stop-opacity=".06"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+ <pattern id="stars" width="83" height="97" patternUnits="userSpaceOnUse"><circle cx="13" cy="19" r="1.2" fill="#fff0d2" opacity=".75"/><circle cx="61" cy="58" r=".9" fill="#d9b7ff" opacity=".8"/><path d="M38 5v7m-3.5-3.5h7" stroke="#f4d9ff" stroke-width=".7" opacity=".65"/></pattern>
+</defs>
+<rect width="480" height="900" fill="url(#sky)"/>
+<circle cx="320" cy="176" r="104" fill="#bd91f2" opacity=".24" filter="url(#glow)"/>
+<circle cx="320" cy="176" r="68" fill="url(#moon)"/>
+<path d="M0 0h480v900H0z" fill="url(#stars)"/>
+<!-- distant mountains -->
+<path d="M0 330 58 270l35 38 62-90 60 88 57-68 58 67 50-87 100 112v230H0z" fill="#211335"/>
+<path d="M0 386 80 330l45 36 70-75 57 70 65-50 60 60 53-72 50 54v170H0z" fill="#2d1b47"/>
+<!-- castle mass -->
+<g fill="#170f29" stroke="#b78bdc" stroke-opacity=".42" stroke-width="2">
+ <path d="M178 390V270h24v-52h20v52h24v120z"/>
+ <path d="M222 390V226h28v-80h22v80h28v164z"/>
+ <path d="M282 390V270h25v-62h22v62h25v120z"/>
+ <path d="M132 390V310h25v-45h18v45h25v80z"/>
+ <path d="M344 390V315h22v-50h18v50h22v75z"/>
+ <path d="M196 260h26v-48l13-23 13 23v48M250 146h22v-49l11-21 11 21v49M307 208h22v-44l11-20 11 20v44"/>
+ <path d="M130 390h280v32H130z"/>
+</g>
+<g fill="#d9a8ff" opacity=".85">
+ <path d="M246 284h8v26h-8zM292 285h7v22h-7zM163 330h7v20h-7zM361 333h7v20h-7zM211 298h7v24h-7z"/>
+</g>
+<g stroke="#e7c48b" stroke-width="1.4" fill="none" opacity=".7">
+ <path d="M176 390v-120m46-44v164m60-120v120m62-75v75M130 390h280"/>
+</g>
+<!-- bridge and waterfalls -->
+<path d="M0 438Q110 390 210 428T480 420v132H0z" fill="#1b1230"/>
+<path d="M0 455Q120 418 238 454T480 446" fill="none" stroke="#c9a0ed" stroke-width="7" opacity=".32"/>
+<path d="M0 460Q120 423 238 459T480 451" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".6"/>
+<path d="M90 445q22 78 36 150h20q-5-75-34-153M363 442q-22 83-34 153h22q25-83 32-151" fill="url(#water)" opacity=".55"/>
+<path d="M0 550Q110 510 240 548T480 540v360H0z" fill="#120d21"/>
+<!-- foreground terrace floor -->
+<path d="M0 660Q240 610 480 660v240H0z" fill="url(#stone)"/>
+<path d="M0 674Q240 626 480 674" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".6"/>
+<g stroke="#b58bd3" stroke-opacity=".24" fill="none">
+ <path d="M0 735Q240 685 480 735M0 808Q240 755 480 808M70 900l100-215m140 215L210 685M0 860l240-130 240 130"/>
+</g>
+<!-- gothic arch columns -->
+<g fill="none" stroke="url(#gold)" stroke-width="5" opacity=".72">
+ <path d="M-8 0v610m20-610v610M0 0q100 30 100 140v470M480 0v610m-20-610v610M480 0q-100 30-100 140v470"/>
+ <path d="M-8 260q45-150 100-150M488 260q-45-150-100-150"/>
+</g>
+<g fill="none" stroke="#d9b2f4" stroke-width="2" opacity=".38">
+ <path d="M18 110v430M462 110v430M24 170q35-90 68-90M456 170q-35-90-68-90"/>
+</g>
+<!-- lanterns -->
+<g stroke="url(#gold)" stroke-width="2" fill="#f4d7a0">
+ <path d="M70 150v-30m-14 30h28l-4 48H60z" fill="#8e5a9f"/>
+ <path d="M390 150v-30m-14 30h28l-4 48h-20z" fill="#8e5a9f"/>
+ <path d="M64 160h12v25H64zM384 160h12v25h-12z" fill="#ffe7b1" opacity=".8"/>
+</g>
+<g fill="#f3d6ff" opacity=".75" filter="url(#soft)"><circle cx="70" cy="175" r="22"/><circle cx="390" cy="175" r="22"/></g>
+<!-- rose vines -->
+<g fill="none" stroke="#b88b72" stroke-width="3" opacity=".8"><path d="M0 610q65-90 120-18t100-5M480 610q-65-90-120-18t-100-5"/></g>
+<g fill="#64274f" stroke="#e5a7c8" stroke-width="1.5">
+ <circle cx="35" cy="588" r="15"/><circle cx="72" cy="570" r="11"/><circle cx="108" cy="594" r="14"/>
+ <circle cx="445" cy="588" r="15"/><circle cx="408" cy="570" r="11"/><circle cx="372" cy="594" r="14"/>
+</g>
+<g fill="#e7b4d8" opacity=".9"><path d="M18 625q-18-18 0-25 15 9 0 25M92 625q-18-18 0-25 15 9 0 25M460 625q-18-18 0-25 15 9 0 25"/></g>
+<!-- gold dust -->
+<g fill="#ffe4a8"><circle cx="142" cy="205" r="2"/><circle cx="420" cy="280" r="2"/><circle cx="42" cy="355" r="1.5"/><circle cx="300" cy="520" r="2"/><circle cx="180" cy="620" r="1.5"/><circle cx="440" cy="710" r="2"/></g>
+<path d="M0 0h480v900H0z" fill="none" stroke="#d6ae70" stroke-opacity=".32" stroke-width="8"/>
+</svg>
