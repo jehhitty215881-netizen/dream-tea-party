@@ -4331,3 +4331,33 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 @media(prefers-reduced-motion:reduce){
  #s-battle .u,#s-puzzle .orb{transition:none!important;transform:none!important}
 }
+
+
+/* 2026-12-18 PUZZLE MOBILE FIT HOTFIX
+   Keep the 6x5 board sized to the actual battle viewport instead of letting
+   the dVH calculation expand it to the full phone width. Gameplay untouched. */
+#s-puzzle{
+  min-height:0!important;
+  overflow:hidden!important;
+}
+#s-puzzle .pz-arena{
+  flex:0 0 clamp(112px,19dvh,148px)!important;
+  min-height:0!important;
+  padding:9px 12px 7px!important;
+}
+#s-puzzle .pz-boardwrap{
+  flex:0 0 auto!important;
+  width:min(calc(100% - 36px),clamp(260px,calc((100dvh - 440px)*1.2),360px))!important;
+  max-width:360px!important;
+  margin:0 auto 5px!important;
+  padding-bottom:0!important;
+}
+@media(max-height:640px){
+  #s-puzzle .pz-arena{flex-basis:clamp(104px,17dvh,126px)!important}
+  #s-puzzle .pz-boardwrap{
+    width:min(calc(100% - 28px),clamp(244px,calc((100dvh - 390px)*1.2),320px))!important;
+  }
+}
+@media(min-width:600px){
+  #s-puzzle .pz-boardwrap{max-width:420px!important}
+}
