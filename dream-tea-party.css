@@ -2328,3 +2328,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
 /* 2026-12-18 HOTFIX 3: frame SVGs now stretch with preserveAspectRatio="none";
    give the leader panel room so its last text line clears the bottom ornament. */
 #s-team .lead-panel{padding:22px 16px 26px!important}
+
+/* 2026-12-18 HOTFIX 4: summon carousel art was shifted left by half its width.
+   An old rule centred the <img> with left:50% + translateX(-50%); later rules pin it to
+   inset:0, so the leftover translateX pushed it off-centre. Card movement lives on .cfc, not the img. */
+#s-summon .cf .cfc img{transform:none!important;left:0!important;right:0!important}
