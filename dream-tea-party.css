@@ -3508,3 +3508,94 @@ html body #app #s-team .slot.team-slot .card-art{background-position:50% 8%!impo
  #nav>button:not(.nav-sum)>i{font-size:23px!important}
  #nav>button:not(.nav-sum)>.nav-label{font-size:11px!important}
 }
+
+
+/* GLOBAL INTERACTIVE CONTROL SKIN — apply the same amethyst / champagne-gold finish
+   to every real button and selector across all screens, without changing layout or actions. */
+:root{
+ --dt-control-gold:#f0d19a;
+ --dt-control-cream:#fff1e4;
+ --dt-control-shadow:rgba(20,8,33,.42);
+}
+button:not(#nav button),
+[role="button"],
+input[type="button"],input[type="submit"],input[type="reset"]{
+ -webkit-tap-highlight-color:transparent;
+ transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,
+   filter .16s ease,transform .12s ease,color .18s ease!important;
+}
+button:not(#nav button){
+ color:var(--dt-control-cream);
+ border-color:rgba(240,209,154,.78);
+}
+button:not(#nav button):not(.orb):not(.pc):not(.card):not(.slot):not(.u):not(.eq-slot):not(.bag-it){
+ background-image:linear-gradient(145deg,rgba(255,248,229,.10),rgba(255,255,255,0) 42%,rgba(24,10,39,.12));
+}
+button:not(#nav button):not(:disabled):not([disabled]):not(.dis):not(.disabled):hover{
+ filter:brightness(1.12) saturate(1.06);
+ border-color:#fff0c9;
+ box-shadow:inset 0 1px 0 #fff9,0 0 0 1px rgba(255,226,177,.24),0 4px 12px rgba(20,8,33,.28);
+}
+button:not(#nav button):not(:disabled):not([disabled]):not(.dis):not(.disabled):active{
+ transform:translateY(1px) scale(.985);
+ filter:brightness(1.16);
+ box-shadow:inset 0 2px 5px rgba(25,10,39,.28),0 1px 4px rgba(20,8,33,.22)!important;
+}
+button:focus-visible,[role="button"]:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:2px solid #fff0c9!important;
+ outline-offset:2px!important;
+ box-shadow:0 0 0 4px rgba(220,169,225,.26),0 0 13px rgba(255,226,177,.28)!important;
+}
+button:disabled,button[disabled],button.dis,button.disabled,
+[aria-disabled="true"]{
+ cursor:not-allowed!important;
+ filter:saturate(.48) brightness(.78)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 5px rgba(20,8,33,.18)!important;
+}
+.btn,.pill,.chip,.icon-btn,.tag,.cat,.qtabs button,.seg button,
+.bag-tabs button,.filter button,.tab button,.tabs button,
+.pick-add,.lead-btn,.eq-btn,.shop-btn,.claim-btn{
+ color:var(--dt-control-cream)!important;
+ border:1px solid rgba(240,209,154,.86)!important;
+ background:linear-gradient(155deg,#8b6a9d 0%,#604176 48%,#38224f 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.62),
+   inset 0 -2px 0 rgba(30,13,45,.28),0 3px 9px var(--dt-control-shadow)!important;
+ text-shadow:0 1px 3px rgba(30,13,45,.62)!important;
+}
+.btn.primary,.btn.gold,.btn.big,
+.pill.on,.seg button.on,.qtabs button.on,.cat.on,
+.bag-tabs button.on,.filter button.on,.tab button.on,.tabs button.on,
+button.on.btn,button.on.pill{
+ color:#4a315b!important;
+ border-color:#fff0c9!important;
+ background:linear-gradient(180deg,#fff4d9 0%,#f0d6df 48%,#d8b6df 100%)!important;
+ box-shadow:inset 0 1px 0 #fff,
+   inset 0 -1px 0 rgba(104,65,120,.15),
+   0 0 0 1px rgba(255,235,194,.28),0 3px 11px rgba(31,13,47,.28)!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.66)!important;
+}
+.icon-btn{
+ border-radius:50%!important;
+ background:radial-gradient(circle at 32% 25%,#9b7bac,#59396f 66%,#2d193f)!important;
+ box-shadow:inset 0 1px 0 #fff9,inset 0 0 0 2px rgba(255,237,202,.12),
+   0 0 0 1px rgba(240,209,154,.46),0 3px 9px var(--dt-control-shadow)!important;
+}
+.sw{
+ border:1px solid rgba(240,209,154,.82)!important;
+ background:linear-gradient(145deg,#39224f,#76528a)!important;
+ box-shadow:inset 0 2px 4px rgba(20,8,33,.42),0 1px 3px rgba(20,8,33,.22)!important;
+}
+.sw::after{
+ background:radial-gradient(circle at 32% 28%,#fff,#f5e3c5 55%,#c99b70)!important;
+ border:1px solid #fff0cf!important;
+ box-shadow:0 1px 5px rgba(20,8,33,.42)!important;
+}
+.sw.on{
+ background:linear-gradient(90deg,#79528f,#d6a8d5)!important;
+}
+input:not([type="checkbox"]):not([type="radio"]),select,textarea{
+ accent-color:#c69bd5;
+ border-color:rgba(240,209,154,.66);
+}
+input[type="checkbox"],input[type="radio"]{accent-color:#c79bd8}
