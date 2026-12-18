@@ -3078,3 +3078,8 @@ html,body{background:#755a91!important;color:var(--dta-cream)!important}
 }
 #nav>button.on{ text-shadow:0 0 9px rgba(255,230,175,.78)!important }
 .sec-title{ text-shadow:0 1px 4px #4d3266,0 0 10px rgba(232,198,223,.55)!important }
+
+/* 2026-12-18 HOTFIX 6: soften the stacked black gradients at the bottom of character cards
+   (.card::after plus .card-name used to double up into a dark band with a visible edge). */
+.card::after{background:linear-gradient(180deg,rgba(27,16,43,0) 58%,rgba(22,11,37,.5) 100%)!important}
+.card .card-name,.slot .card-name{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(22,13,36,.28))!important}
