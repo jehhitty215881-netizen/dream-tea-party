@@ -2993,3 +2993,88 @@ html,body{background:#755a91!important;color:var(--dta-cream)!important}
 /* 2026-12-18 HOTFIX: make the home battle CTA an explicit top-level touch target. */
 #s-home .hero-wrap+.row{position:relative!important;z-index:12!important;pointer-events:auto!important}
 #s-home .hero-wrap+.row>[data-act="fight"]{position:relative!important;z-index:13!important;pointer-events:auto!important;touch-action:manipulation!important}
+
+
+/* 2026-12-18 AMETHYST FINISH PASS
+   Replace unavailable stretched frame-image references with native layered finishes.
+   No geometry, content order, or interaction behavior is changed. */
+:root{
+ --dtp-velvet-1:#8f70a8;
+ --dtp-velvet-2:#684b82;
+ --dtp-velvet-3:#38244f;
+ --dtp-rose-gold:#efd2a0;
+ --dtp-rose-light:#fff0d3;
+}
+.topbar{
+ background:
+  linear-gradient(180deg,rgba(193,160,202,.22),transparent 38%),
+  linear-gradient(180deg,#9072a8 0%,#76578f 58%,#614477 100%)!important;
+ border-bottom:1px solid var(--dtp-rose-gold)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 5px 16px rgba(35,18,51,.20)!important;
+}
+.panel,.lead-panel,.stage-box,.stage-card,.quest-card,.reward-card,.skill-box,.skill,
+.qrow,.upbox,.up-box,.warn,.colbox,.lgc,.sheet,.dialog,.result,
+#s-team .comp,#s-team .row.mt,#s-dex .catbar,#s-dex .skbar{
+ background-image:
+  linear-gradient(145deg,rgba(198,164,211,.20),transparent 34%),
+  linear-gradient(145deg,#8969a2 0%,#684a82 52%,#4a3263 100%)!important;
+ background-size:100% 100%,100% 100%!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+ border-color:rgba(247,218,170,.94)!important;
+ box-shadow:
+  inset 0 1px 0 rgba(255,255,255,.48),
+  inset 0 0 0 1px rgba(255,239,210,.22),
+  inset 0 -10px 22px rgba(38,20,55,.12),
+  0 6px 16px rgba(35,18,51,.18)!important;
+}
+.panel::before,.lead-panel::before,.stage-box::before,.stage-card::before,
+.quest-card::before,.reward-card::before,.skill-box::before,.skill::before,
+.qrow::before,.upbox::before,.up-box::before,.warn::before,
+.colbox::before,.lgc::before{
+ border-color:rgba(255,239,213,.18)!important;
+}
+.btn,.btn.primary,.btn.gold,.btn.big,
+#s-home .side-btns .sbtn,#s-home .hero-wrap+.row>.btn{
+ background:
+  linear-gradient(180deg,rgba(255,246,222,.22),rgba(255,255,255,.035) 38%,rgba(31,16,45,.16)),
+  linear-gradient(145deg,#9878ad 0%,#74538e 48%,#503568 100%)!important;
+ border:1px solid var(--dtp-rose-gold)!important;
+ border-radius:14px!important;
+ box-shadow:
+  inset 0 1px 0 rgba(255,255,255,.62),
+  inset 0 -2px 0 rgba(36,18,53,.25),
+  0 3px 8px rgba(31,15,46,.24),
+  0 0 0 1px rgba(255,241,211,.16)!important;
+ filter:none!important;
+}
+.btn:active,.icon-btn:active,.chip:active{filter:brightness(1.10)!important}
+#s-home .hero-wrap::before{
+ background:
+  linear-gradient(145deg,rgba(205,174,218,.18),transparent 36%),
+  linear-gradient(145deg,rgba(116,82,143,.96),rgba(55,34,77,.98))!important;
+ border:1.5px solid var(--dtp-rose-gold)!important;
+ border-radius:22px!important;
+ box-shadow:
+  inset 0 0 0 3px rgba(255,239,210,.22),
+  inset 0 0 22px rgba(26,12,39,.24),
+  0 7px 18px rgba(29,13,43,.26)!important;
+}
+#s-home .side-btns{
+ border-left:1px solid rgba(247,218,170,.66)!important;
+ background:linear-gradient(180deg,rgba(54,34,75,.94),rgba(37,22,55,.97))!important;
+ box-shadow:inset 0 0 18px rgba(12,6,20,.30)!important;
+}
+.card,.slot,.pc,.u,.d-art,.rt-art,.pl i,.pool i{
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.62),
+ 0 5px 13px rgba(38,20,57,.22),0 0 0 1px rgba(216,177,220,.35)!important;
+}
+#nav{
+ background:
+  linear-gradient(180deg,rgba(194,159,207,.24),transparent 28%),
+  linear-gradient(180deg,rgba(113,81,139,.98),rgba(64,42,89,.99))!important;
+ border-top:1px solid rgba(255,236,201,.85)!important;
+ box-shadow:0 -5px 18px rgba(39,20,58,.24),inset 0 1px 0 rgba(255,255,255,.30)!important;
+}
+#nav>button.on{ text-shadow:0 0 9px rgba(255,230,175,.78)!important }
+.sec-title{ text-shadow:0 1px 4px #4d3266,0 0 10px rgba(232,198,223,.55)!important }
