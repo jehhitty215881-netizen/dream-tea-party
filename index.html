@@ -8,7 +8,7 @@
 <title>夢境茶會 試玩版</title>
 <meta name="claude:search" content="A portrait mobile puzzle-RPG prototype in the style of Tower of Saviors: drag orbs on a 6x5 board to chain combos, build a team of four anime-style character cards, heal with heart orbs, cast character skills, and also play an auto-battle mode. Dreamy purple pastel look; gacha-style summoning and leveling.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261218-team-tidy3">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261218-bn-tabs1">
 
 
 
@@ -3691,7 +3691,8 @@
     if (!S.tb) { S.tb = 1; S.auto = false; }   // 自動戰鬥改成回合制:舊存檔改成預設「手動放大招」一次(想自動可在戰鬥中按「自動」)
     if (S.moveTime == null) S.moveTime = 5;
     if (!S.stats) S.stats = { battles: 0, wins: 0, pulls: 0 };
-    S.pity = Math.max(0, Math.min(Math.max(0, (D.CFG.urPity | 0) - 1), Number(S.pity) | 0));   // UR 保底計數:距離上次 UR 已抽幾次(0 ~ 保底-1)
+    S.pity = Math.max(0, Math.min(Math.max(0, (D.CFG.urPity | 0) - 1), Number(S.pity) | 0));   // UR 保底計數:距離上次 UR 已抽幾次(0 ~ 保底-1)  ← 普通池
+    S.pityL = Math.max(0, Math.min(Math.max(0, (D.CFG.urPity | 0) - 1), Number(S.pityL) | 0));   // 限定池自己的 UR 保底計數(兩個池各算各的)
     if (!S.bgm) S.bgm = { on: true, vol: 0.5 };
     if (!S.sfx) S.sfx = { on: true, vol: 0.8 };
     Object.values(S.owned).forEach(o => { if (!o.sk || o.sk < 1) o.sk = 1; });
@@ -3830,7 +3831,12 @@
       return null;
     },
     isLimited: id => !!(D.charById[id] && D.charById[id].limited),
-    pool(r, t) { const L = G.limitedNow(t); return D.CHARS.filter(c => D.rarOf(c) === r && (!c.limited || (L && L.id === c.id))); },   // 限定角色只在自己的期間內進卡池
+    /* 兩個卡池(2026-12-18):'lim' 限定池 = 限定期間才開放,限定角色當 UP;'std' 普通池 = 常駐,UR 照日期輪替 UP,不含限定角色。
+       兩個池各自有獨立的 UR 保底(S.pityL / S.pity)與大保底旗標(S.upGL / S.upG)。bn 不給 = 有限定池就看限定池,否則普通池。 */
+    bnOf(bn) { return bn === 'std' || !G.limitedNow() ? 'std' : 'lim'; },
+    bnUp(t, bn) { return G.upInfo(t, G.bnOf(bn) === 'std'); },
+    pityOf(bn) { return (G.bnOf(bn) === 'lim' ? G.s.pityL : G.s.pity) | 0; },
+    pool(r, t, bn) { const L = G.limitedNow(t), b = G.bnOf(bn); return D.CHARS.filter(c => D.rarOf(c) === r && (!c.limited || (b === 'lim' && L && L.id === c.id))); },   // 限定角色只在限定池、而且只在自己的期間內出現
     /* ── UR UP 輪替:每 CFG.up.days 天換一位 UP 的 UR,完全由「日期」決定(不存檔,同一天所有人看到同一位) ── */
     dayNum(t) { const d = new Date(t == null ? Date.now() : t); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); },
     upOrder() {   // 輪替順序:CFG.up.order 裡真的存在的 UR,再接上其餘沒列到的 UR
@@ -3849,29 +3855,29 @@
       return base;
     },
     /* 接下來 n 期的輪替表(含目前這一期) */
-    upSchedule(n, t) {
-      const U = D.CFG.up, ord = G.upOrder(), cur = G.upInfo(t); if (!cur) return [];
+    upSchedule(n, t, regular) {   // regular = true:普通池的輪替表(不列限定)
+      const U = D.CFG.up, ord = G.upOrder(), cur = G.upInfo(t, regular); if (!cur) return [];
       const [y, m, d] = U.epoch.split('-').map(Number), e = Math.floor(Date.UTC(y, m - 1, d) / 86400000), ymd = x => new Date(x * 86400000).toISOString().slice(0, 10), mod = (a, b) => ((a % b) + b) % b;
       const rows = Array.from({ length: n }, (_, i) => { const k = cur.k + i, s0 = e + k * U.days; return { id: ord[mod(k, ord.length)], k, start: ymd(s0), end: ymd(s0 + U.days - 1), now: i === 0 && !cur.limited }; });
       if (cur.limited) rows.unshift({ id: cur.id, k: -1, start: cur.start, end: cur.end, now: true, limited: true });
       return rows;
     },
     /* UR 出現時,各角色的比例:UP 那位 = rate,其餘平分 */
-    urShare(id, t) {
-      const ord = G.upOrder(), up = G.upInfo(t);
+    urShare(id, t, bn) {
+      const ord = G.upOrder(), up = G.bnUp(t, bn);
       if (up && up.limited) return id === up.id ? up.rate : ord.includes(id) ? (1 - up.rate) / ord.length : 0;   // 限定期間:限定 = rate,其餘常駐 UR 平分
       if (!ord.includes(id)) return 0; if (!up || ord.length < 2) return 1 / ord.length;
       return id === up.id ? up.rate : (1 - up.rate) / (ord.length - 1);
     },
     /* 抽出一位 UR。大保底(CFG.up.spark):上一次抽到的 UR 不是當期 UP → 下一次的 UR 必定是當時的 UP(S.upG = 1,跨期也保留) */
-    pickUR(t) {
-      const ord = G.upOrder(), up = G.upInfo(t); if (!ord.length) return null;
+    pickUR(t, bn) {
+      const b = G.bnOf(bn), K = b === 'lim' ? 'upGL' : 'upG', ord = G.upOrder(), up = G.bnUp(t, b); if (!ord.length) return null;
       if (!up || (ord.length < 2 && !up.limited)) return ord[Math.floor(Math.random() * ord.length)];
       let id;
-      if (D.CFG.up.spark && G.s.upG) id = up.id;
+      if (D.CFG.up.spark && G.s[K]) id = up.id;
       else if (Math.random() < up.rate) id = up.id;
       else { const others = ord.filter(x => x !== up.id); id = others[Math.floor(Math.random() * others.length)]; }
-      if (D.CFG.up.spark) G.s.upG = id === up.id ? 0 : 1;
+      if (D.CFG.up.spark) G.s[K] = id === up.id ? 0 : 1;
       return id;
     },
     /* 每日免費單抽(CFG.freePull 次 / 天,依本地日期;手機時間往回調不會重給) */
@@ -3879,26 +3885,26 @@
       const n = D.CFG.freePull | 0, t = D.Hub ? D.Hub.dayKey() : new Date().toDateString(), f = G.s.fp || { d: '', n: 0 };
       if (!n) return 0; if (!f.d || t > f.d) return n; return Math.max(0, n - (f.n | 0));
     },
-    summonFree() {
+    summonFree(bn) {
       if (G.freeLeft() < 1) return null;
       const t = D.Hub ? D.Hub.dayKey() : new Date().toDateString(), f = G.s.fp && G.s.fp.d === t ? G.s.fp : { d: t, n: 0 };
       f.n = (f.n | 0) + 1; G.s.fp = f;
-      const res = [G.applyPull(G.nextPull())];
+      const res = [G.applyPull(G.nextPull(bn))];
       G.s.stats.pulls += 1; hook('summon', { n: 1 }); save(); return res;
     },
-    rollOne() {
-      const rs = Object.keys(D.CFG.rar).filter(r => G.pool(r).length); if (!rs.length) return D.CHARS[0].id;
+    rollOne(bn) {
+      const rs = Object.keys(D.CFG.rar).filter(r => G.pool(r, undefined, bn).length); if (!rs.length) return D.CHARS[0].id;
       let x = Math.random() * rs.reduce((a, r) => a + D.CFG.rar[r].rate, 0), pick = rs[rs.length - 1];
       for (const r of rs) { x -= D.CFG.rar[r].rate; if (x < 0) { pick = r; break; } }
-      if (pick === 'UR') return G.pickUR();
-      const p = G.pool(pick); return p[Math.floor(Math.random() * p.length)].id;
+      if (pick === 'UR') return G.pickUR(undefined, bn);
+      const p = G.pool(pick, undefined, bn); return p[Math.floor(Math.random() * p.length)].id;
     },
     /* UR 保底:pity = 距離上次 UR 已抽幾次;累計到 CFG.urPity 抽的那一抽必定是 UR(UR 池沒人或 urPity = 0 就不保底) */
-    pityLeft() { const P = D.CFG.urPity | 0; return P > 0 && G.pool('UR').length ? Math.max(1, P - (G.s.pity | 0)) : null; },
-    nextPull() {
-      const P = D.CFG.urPity | 0, ur = G.pool('UR'); let id;
-      if (P > 0 && ur.length && (G.s.pity | 0) + 1 >= P) id = G.pickUR(); else id = G.rollOne();
-      G.s.pity = D.rarOf(D.charById[id]) === 'UR' ? 0 : (G.s.pity | 0) + 1; return id;
+    pityLeft(bn) { const P = D.CFG.urPity | 0; return P > 0 && G.pool('UR', undefined, bn).length ? Math.max(1, P - G.pityOf(bn)) : null; },
+    nextPull(bn) {
+      const P = D.CFG.urPity | 0, ur = G.pool('UR', undefined, bn), K = G.bnOf(bn) === 'lim' ? 'pityL' : 'pity'; let id;
+      if (P > 0 && ur.length && (G.s[K] | 0) + 1 >= P) id = G.pickUR(undefined, bn); else id = G.rollOne(bn);
+      G.s[K] = D.rarOf(D.charById[id]) === 'UR' ? 0 : (G.s[K] | 0) + 1; return id;
     },
     applyPull(id) {
       const o = G.owned(id);
@@ -3907,19 +3913,19 @@
       o.star++; return { id, isNew: false, star: o.star };
     },
     /* 卡池一覽:每個稀有度的機率(已正規化)、人數、每位角色的機率,UR → SR → R */
-    poolInfo() {
-      const rs = Object.keys(D.CFG.rar).filter(r => G.pool(r).length).sort((a, b) => D.RAR[a].order - D.RAR[b].order);
+    poolInfo(bn) {
+      const rs = Object.keys(D.CFG.rar).filter(r => G.pool(r, undefined, bn).length).sort((a, b) => D.RAR[a].order - D.RAR[b].order);
       const sum = rs.reduce((a, r) => a + D.CFG.rar[r].rate, 0);
-      return rs.map(r => { const list = G.pool(r), p = D.CFG.rar[r].rate / sum; return { r, p, n: list.length, each: p / list.length, list }; });
+      return rs.map(r => { const list = G.pool(r, undefined, bn), p = D.CFG.rar[r].rate / sum; return { r, p, n: list.length, each: p / list.length, list }; });
     },
-    summon(n) {
+    summon(n, bn) {
       const cost = n === 10 ? D.CFG.summon10Cost : D.CFG.summonCost * n;
       if (G.s.gems < cost) return null;
       G.s.gems -= cost;
-      const rolls = []; for (let i = 0; i < n; i++) rolls.push(G.nextPull());
+      const rolls = []; for (let i = 0; i < n; i++) rolls.push(G.nextPull(bn));
       const isUR = id => D.rarOf(D.charById[id]) === 'UR';
       if (n >= 10) { // 十連保底:至少一張 SR 以上(SR / UR),且至少一名新角色(若還有未擁有的);保底換掉的格子不會動到 UR
-        const sr = G.pool('SR').map(c => c.id);
+        const sr = G.pool('SR', undefined, bn).map(c => c.id);
         let srSlot = -1;
         if (sr.length && !rolls.some(id => sr.includes(id) || isUR(id))) { srSlot = n - 2; rolls[srSlot] = sr[Math.floor(Math.random() * sr.length)]; }
         const un = D.CHARS.filter(c => !G.owned(c.id) && D.rarOf(c) !== 'UR').map(c => c.id);   // 新角色保底只從非 UR 挑:UR 只走機率與 30 抽保底
@@ -4485,7 +4491,7 @@
     const ev = obj(s.ev), evo = {}; let evn = 0;
     for (const k of Object.keys(ev)) { if (evn >= 50 || !/^[a-z0-9_]{1,24}$/.test(k)) continue; const e = obj(ev[k]); evo[k] = { cleared: int(e.cleared, 0, 99, 0), b: int(e.b, 0, 300, 0), all: e.all ? 1 : 0 }; evn++; }
     if (!s.fbv2) { s.hintShd = (s.hintShd | 0) & ~1; s.fbv2 = 1; }   // 禁珠改規則(2026-12-16):讓看過舊說明的人再看一次新說明
-    s.upG = s.upG ? 1 : 0;
+    s.upG = s.upG ? 1 : 0; s.upGL = s.upGL ? 1 : 0;   // 大保底旗標:普通池 / 限定池各一個
     const fp = obj(s.fp); s.fp = { d: typeof fp.d === 'string' ? fp.d.slice(0, 10) : '', n: int(fp.n, 0, 99, 0) };
     const b = obj(s.bk); s.bk = { t: int(b.t, 0, 1e13, 0), nag: int(b.nag, 0, 1e13, 0), first: int(b.first, 0, 1e13, 0) };
     { const t = obj(s.tower), fl = obj(t.fl), b = obj(t.best), out = {};   // 挑戰塔:四種模式各自的樓層(舊存檔:轉珠 / 自動用各自的最高紀錄)
@@ -4781,8 +4787,9 @@
   }
 
   /* ---------- 召喚結果面板 ---------- */
+  const BN = () => Gm().bnOf(UI.sumBn);   // 目前看的卡池('lim' 限定池 / 'std' 普通池;只存在畫面上,沒有限定池時一律普通池)
   function resultHTML(res) {
-    const g = Gm(), n = res.length, upNow = g.upInfo();
+    const g = Gm(), n = res.length, upNow = g.bnUp(undefined, BN());
     const nNew = res.filter(r => r.isNew).length, nUp = res.filter(r => !r.isNew && !r.maxed).length, gold = res.reduce((a, r) => a + (r.gold || 0), 0);
     const sum = [nNew ? `<b class="gd">新角色 ${nNew}</b>` : '', nUp ? `升星 ${nUp} 次` : '', gold ? `🪙+${gold}` : ''].filter(Boolean).join('・') || '沒有新收穫';
     const tiles = res.map((r, i) => {
@@ -4806,41 +4813,41 @@
   /* ---------- 卡池一覽與機率 ---------- */
   const pctTxt = v => { const s = (v * 100).toFixed(2); return (s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s) + '%'; };
   /* ---------- UR UP 輪替 ---------- */
-  const upInfoNow = () => Gm().upInfo();
+  const upInfoNow = () => Gm().bnUp(undefined, BN());
   const mdOf = ymd => { const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(ymd || ''); return m ? `${+m[1]}/${+m[2]}` : ''; };
-  const upRule = () => { const g = Gm(), u = g.upInfo(); if (!u) return '';
+  const upRule = () => { const g = Gm(), u = g.bnUp(undefined, BN()); if (!u) return '';
     const lim = u.limited ? `<li>${D.L(`<b>期間限定</b>:${esc(D.charById[u.id].name)} 只在 ${mdOf(u.start)} ~ ${mdOf(u.end)} 進入卡池,這段期間由她們擔任 UP(一般輪替暫停);期間外抽不到,已擁有的照常使用。`, `<b>Limited</b>: ${esc(D.tr(D.charById[u.id].name))} are only in the pool ${mdOf(u.start)}–${mdOf(u.end)} and are the featured UR during that time (the regular rotation pauses). Outside this window they can't be pulled; owned copies keep working.`)}</li>` : '';
     return lim + `<li>${D.L(`<b>UR UP 輪替</b>:每 ${D.CFG.up.days} 天換一位 UP 的 UR;抽到 UR 時有 <b>${pctTxt(u.rate)}</b> 是 UP 那位,其餘 UR 平分剩下的(保底那一抽也一樣)。UR 整體機率不變。${D.CFG.up.spark ? '<b>大保底</b>:抽到的 UR 不是 UP 的話,下一隻 UR 必定是當期 UP(會一直保留到抽到為止)。' : ''}${D.CFG.freePull ? `每天有 ${D.CFG.freePull} 次<b>免費單抽</b>。` : ''}`,
       `<b>UR rate-up rotation</b>: a different UR is featured every ${D.CFG.up.days} days. When you pull a UR, there is a <b>${pctTxt(u.rate)}</b> chance it is the featured one, and the other URs split the rest (the pity pull works the same). The overall UR rate does not change.${D.CFG.up.spark ? ' <b>Rate-up guarantee</b>: if your UR is not the featured one, your next UR is guaranteed to be the current featured UR (kept until you get it).' : ''}${D.CFG.freePull ? ` You get ${D.CFG.freePull} <b>free single pull</b> every day.` : ''}`)}</li>`; };
-  const upHeader = x => { const g = Gm(), u = g.upInfo(), n0 = g.upOrder().length, other = u.limited ? (1 - u.rate) / n0 * x.p : n0 > 1 ? (1 - u.rate) / (n0 - 1) * x.p : x.p;
+  const upHeader = x => { const g = Gm(), u = g.bnUp(undefined, BN()), n0 = g.upOrder().length, other = u.limited ? (1 - u.rate) / n0 * x.p : n0 > 1 ? (1 - u.rate) / (n0 - 1) * x.p : x.p;
     return D.L(`UR・${x.n} 名・UP 每位 ${pctTxt(x.p * u.rate)}・其他每位 ${pctTxt(other)}`, `UR · ${x.n} total · UP ${pctTxt(x.p * u.rate)} · others ${pctTxt(other)} each`); };
   function upScheduleHTML() {
-    const g = Gm(), sch = g.upSchedule(g.upOrder().length); if (!sch.length) return '';
+    const g = Gm(), sch = g.upSchedule(g.upOrder().length, undefined, BN() === 'std'); if (!sch.length) return '';
     return `<div class="sec-title sm" style="color:${D.RAR.UR.color}">${D.L('UR UP 輪替表', 'UR rate-up schedule')}</div><div class="up-sch">${sch.map(x => { const c = D.charById[x.id];
       return `<div class="ups${x.now ? ' now' : ''}${x.limited ? ' lim' : ''}"><span class="d">${mdOf(x.start)} ~ ${mdOf(x.end)}</span><b>${esc(c.name)}</b>${x.limited ? '<em class="lim">期間限定</em>' : ''}${x.now ? '<em>本期</em>' : ''}</div>`; }).join('')}</div>`;
   }
   /* 召喚頁的 UP 橫幅 */
   UI.upBox = () => {
-    const g = Gm(), u = g.upInfo(); if (!u) return '';
-    const c = D.charById[u.id], nx = D.charById[u.next], share = g.urShare(u.id), base = 1 / g.upOrder().length;
+    const g = Gm(), bn = BN(), u = g.bnUp(undefined, bn); if (!u) return '';
+    const c = D.charById[u.id], nx = D.charById[u.next], share = g.urShare(u.id, undefined, bn), base = 1 / g.upOrder().length;
     const l1 = u.limited ? D.L(`抽到 UR 時,<b>${pctTxt(share)}</b> 是她們・只有 ${mdOf(u.start)} ~ ${mdOf(u.end)} 抽得到`, `When you pull a UR, <b>${pctTxt(share)}</b> chance it's this one · only available ${mdOf(u.start)}–${mdOf(u.end)}`) : D.L(`抽到 UR 時,<b>${pctTxt(share)}</b> 是他(平常每位 ${pctTxt(base)})`, `When you pull a UR, <b>${pctTxt(share)}</b> chance it's this one (normally ${pctTxt(base)} each)`);
     const l2 = u.left <= 1 ? D.L('最後一天', 'Last day') : D.L(`還剩 ${u.left} 天`, `${u.left} days left`);
-    const l3 = (D.CFG.up.spark && g.s.upG ? D.L('<b class="upg">大保底中:下一隻 UR 必定是他</b><br>', '<b class="upg">Guarantee active: your next UR will be this one</b><br>') : '') + (u.limited ? D.L(`限定期間結束後回到一般輪替(現在輪到:${esc(nx.name)})`, `After this, the regular rotation resumes (now: ${esc(D.tr(nx.name))})`) : D.L(`下一期:${esc(nx.name)}`, `Next: ${esc(D.tr(nx.name))}`));
+    const l3 = (D.CFG.up.spark && (bn === 'lim' ? g.s.upGL : g.s.upG) ? D.L('<b class="upg">大保底中:下一隻 UR 必定是他</b><br>', '<b class="upg">Guarantee active: your next UR will be this one</b><br>') : '') + (u.limited ? D.L(`限定期間結束後回到一般輪替(現在輪到:${esc(nx.name)})`, `After this, the regular rotation resumes (now: ${esc(D.tr(nx.name))})`) : D.L(`下一期:${esc(nx.name)}`, `Next: ${esc(D.tr(nx.name))}`));
     return `<div class="upbox" data-act="detail" data-id="${c.id}" style="--rc:${rc(c)};--cc:${c.color}"><i class="up-face" style="${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:#b4515c'}"></i>
       <div class="up-m"><div class="up-h"><span class="up-tag${u.limited ? ' lim' : ''}">${u.limited ? '期間限定' : 'UP'}</span><b>${esc(c.name)}</b><em>${l2}</em></div><small>${l1}</small><small class="dim">${l3}</small></div></div>`;
   };
 
   function poolHTML() {
-    const g = Gm(), info = g.poolInfo(), C = D.CFG, upI0 = g.upInfo();
+    const g = Gm(), bn = BN(), info = g.poolInfo(bn), C = D.CFG, upI0 = g.bnUp(undefined, bn);
     const owned = id => g.owned(id), total = D.CHARS.length, got = D.CHARS.filter(c => owned(c.id)).length;
-    let h = `<h3 style="margin:0 0 4px;letter-spacing:.15em">卡池一覽・機率</h3>
+    let h = `<h3 style="margin:0 0 4px;letter-spacing:.15em">${bn === 'lim' ? '限定池' : '普通池'}・卡池一覽・機率</h3>
       <div class="sub" style="margin:0 0 10px">共 ${total} 名角色・已收集 ${got} 名</div>
       <div class="pl-rates">${info.map(x => `<div style="--rc:${D.RAR[x.r].color}"><span class="rar r${x.r}">${x.r}</span><b>${pctTxt(x.p)}</b><small>${x.n} 名・每位 ${pctTxt(x.each)}</small></div>`).join('')}</div>
       <ul class="pl-rules">
         <li>每抽先決定稀有度,再從該稀有度的角色裡平均抽一位。</li>
         ${upRule()}
         <li>單抽 💎${C.summonCost}・十連 💎${C.summon10Cost}。十連<b>至少 1 張 SR 以上</b>,且必定包含新角色(若尚有未獲得)。</li>
-        ${C.urPity && g.pool('UR').length ? `<li><b>UR 保底</b>:累計 ${C.urPity} 抽沒出 UR,第 ${C.urPity} 抽必定是 UR,出 UR 後重新計算。目前已 ${g.s.pity | 0} 抽沒出(再 <b>${g.pityLeft()}</b> 抽必得)。</li>` : ''}
+        ${C.urPity && g.pool('UR', undefined, bn).length ? `<li><b>UR 保底</b>:累計 ${C.urPity} 抽沒出 UR,第 ${C.urPity} 抽必定是 UR,出 UR 後重新計算。限定池與普通池<b>各自計算</b>。這個池目前已 ${g.pityOf(bn)} 抽沒出(再 <b>${g.pityLeft(bn)}</b> 抽必得)。</li>` : ''}
         <li>抽到已擁有的角色會升星(最高 ${C.maxStar} ★,每顆星 +${Math.round(C.starStat * 100)}% 生命與攻擊);已滿星則換成 🪙300。</li>
         <li>R 角色的生命與攻擊為 SR 的 ${Math.round(C.rar.R.stat * 100)}%,技能較單純;只有 UR 會出現在召喚頁的跑馬燈。</li>
       </ul>`;
@@ -4980,20 +4987,22 @@
     summon() {
       const g = Gm(), s = g.s;
       // 機率說明:只有一種稀有度時不顯示;兩種以上時顯示各自機率與十連 SR 保底
-      const rarLine = () => { const rs = Object.keys(D.CFG.rar).filter(r => g.pool(r).length); if (rs.length < 2) return '';
+      const bn = BN(), limOn = !!g.limitedNow();
+      const rarLine = () => { const rs = Object.keys(D.CFG.rar).filter(r => g.pool(r, undefined, bn).length); if (rs.length < 2) return '';
         const sum = rs.reduce((a, r) => a + D.CFG.rar[r].rate, 0);
-        return `機率 ${rs.map(r => `<b style="color:${D.RAR[r].color}">${r} ${Math.round(D.CFG.rar[r].rate / sum * 100)}%</b>(${g.pool(r).length} 名)`).join('・')}・十連至少 1 張 SR 以上<br>`; };
-      const pl = g.pityLeft(), pityLine = () => (pl == null ? '' : `<div class="pitybar"><div class="pb-h"><span>UR 保底</span><b>${g.s.pity | 0} / ${D.CFG.urPity}</b></div><div class="pb"><i style="width:${Math.min(100, (g.s.pity | 0) / D.CFG.urPity * 100)}%"></i></div><small>再 <b>${pl}</b> 抽必得 UR</small></div>`);
+        return `機率 ${rs.map(r => `<b style="color:${D.RAR[r].color}">${r} ${Math.round(D.CFG.rar[r].rate / sum * 100)}%</b>(${g.pool(r, undefined, bn).length} 名)`).join('・')}・十連至少 1 張 SR 以上<br>`; };
+      const pl = g.pityLeft(bn), pv = g.pityOf(bn), pityLine = () => (pl == null ? '' : `<div class="pitybar"><div class="pb-h"><span>UR 保底</span><b>${pv} / ${D.CFG.urPity}</b></div><div class="pb"><i style="width:${Math.min(100, pv / D.CFG.urPity * 100)}%"></i></div><small>再 <b>${pl}</b> 抽必得 UR</small></div>`);
       const unowned = D.CHARS.filter(c => !g.owned(c.id)).length;
-      const upI = g.upInfo();
-      let carouselChars = D.CHARS.filter(c => hasArt(c) && D.rarOf(c) === 'UR' && (!c.limited || (upI && upI.id === c.id))).sort((a, b) => (upI && b.id === upI.id) - (upI && a.id === upI.id));
+      const upI = g.bnUp(undefined, bn);
+      let carouselChars = D.CHARS.filter(c => hasArt(c) && D.rarOf(c) === 'UR' && (!c.limited || (bn === 'lim' && upI && upI.id === c.id))).sort((a, b) => (upI && b.id === upI.id) - (upI && a.id === upI.id));
       // 若目前卡池沒有可展示的 UR 立繪，改用 UP 角色及其他有立繪角色，避免留下整塊空白。
       if (!carouselChars.length) {
         const upChar = upI && D.CHARS.find(c => c.id === upI.id && hasArt(c));
         carouselChars = [ ...(upChar ? [upChar] : []), ...D.CHARS.filter(c => hasArt(c) && (!upChar || c.id !== upChar.id)) ];
       }
+      const tabs = limOn ? `<div class="bn-tabs"><button class="bn-tab${bn === 'lim' ? ' on' : ''}" data-act="sumbn" data-b="lim">✨ 限定池</button><button class="bn-tab${bn === 'std' ? ' on' : ''}" data-act="sumbn" data-b="std">🍵 普通池</button></div>` : '';
       $('#s-summon').innerHTML = UI.top('召喚') + `<div class="scroll">
-        <div class="cf">${carouselChars.map((c, i) => `<div class="cfc" data-act="cfgo" data-i="${i}" data-id="${c.id}" style="--cc:${c.color};--rc:${rc(c)}">
+        ${tabs}<div class="cf">${carouselChars.map((c, i) => `<div class="cfc" data-act="cfgo" data-i="${i}" data-id="${c.id}" style="--cc:${c.color};--rc:${rc(c)}">
           <div class="cfc-rays"></div><img src="${D.art[c.id].src}" data-fallback="${D.art[c.id].src}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="${esc(c.name)}" draggable="false">
           <div class="cfc-star"><span class="rar r${D.rarOf(c)}">${D.rarOf(c)}</span></div>${upI && upI.id === c.id ? `<b class="cfc-up${upI.limited ? ' lim' : ''}">${upI.limited ? '期間限定' : 'UP'}</b>` : ''}<div class="cfc-name"><span>${esc(c.sub)}</span><b>${esc(c.name)}</b></div></div>`).join('')}</div>
         ${UI.upBox ? UI.upBox() : ''}
@@ -5227,7 +5236,7 @@
     pull(d) {
       const g = Gm(), free = d.n === 'free', n = free ? 1 : +d.n, cost = n === 10 ? D.CFG.summon10Cost : D.CFG.summonCost;
       if (!free && g.s.gems < cost) { UI.toast('💎 不足,去通關賺取吧'); return; }
-      const res = free ? g.summonFree() : g.summon(n); if (!res) return;
+      const res = free ? g.summonFree(BN()) : g.summon(n, BN()); if (!res) return;
       UI.updateRes(); RENDER.summon(); D.sfx('pull');
       const showResult = () => { if (!res.some(r => r.isNew)) D.sfx(res.some(r => !r.maxed) ? 'starup' : 'star'); return UI.overlay(resultHTML(res), 'center'); };
       const fresh = res.filter(r => r.isNew).map(r => r.id);
@@ -5235,6 +5244,7 @@
       const best = ['UR', 'SR', 'R'].find(r => res.some(x => D.rarOf(D.charById[x.id]) === r)) || 'R';
       if (UI.summonIntro) UI.summonIntro(best, next); else next();
     },
+    sumbn(d) { UI.sumBn = d.b === 'std' ? 'std' : 'lim'; UI.cfCur = 0; RENDER.summon(); },   // 切換限定池 / 普通池
     poolinfo() { UI.sheet(poolHTML()); },
     scnext(d, el) { const o = el.closest('.overlay'); if (o && o._next) o._next(); },
     scskip(d, el) { const o = el.closest('.overlay'); if (o && o._skip) o._skip(); },
