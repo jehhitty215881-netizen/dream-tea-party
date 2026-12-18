@@ -1,4 +1,4 @@
-const CACHE = 'dtp-20261218-consolidated1';
+const CACHE = 'dtp-20261218-royal-ui1';
 const CORE = ['./', './index.html', './dream-tea-party.css'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
