@@ -302,6 +302,12 @@
   "top": "#b2afb5",
   "bot": "#cfcccf",
   "cut": "img/cut/stardeer.f0b6d7ce.webp"
+ },
+ "qqxmas": {
+  "src": "img/chars/qqxmas.c7d3100d.webp",
+  "top": "#b5b0c4",
+  "bot": "#b5b0c4",
+  "cut": "img/cut/qqxmas.1d56b6d3.webp"
  }
 };
 </script>
@@ -1322,6 +1328,31 @@
         ]
       }
     },
+    /* ───────── QQ軟糖(聖誕)(UR・主C 爆發 + 全隊增傷 + 回怒氣;光屬;期間限定)2026-12-18 使用者提供:金框貝雷帽、紅白聖誕服、金色星光
+       定位:大招 = 全體高額光屬傷害 + 全隊增傷 3 回合 + 全隊回怒氣;技能 = 穩定單體傷害 + 機率回自己怒氣。
+       門檻:大招要滿怒氣(100)、技能有冷卻;增傷只有 3 回合,要抓時機接隊友大招。數值是設計稿版本,實戰請再用平衡工具調整。 ───────── */
+    {
+      id: 'qqxmas', rar: 'UR', limited: true, name: 'QQ軟糖（聖誕）', sub: '聖誕星光・金框貝雷帽', role: '主C', tag: '光屬爆發/全隊增傷/回怒', elem: '光・星', color: '#e3b866',
+      face: [50, 33], base: { hp: 1500, atk: 205, def: 52, spd: 110 },
+      basic: { name: '星糖敲擊', mult: 1.0 },
+      skill: {
+        name: '聖誕星糖', cd: 5, target: 'foe',
+        desc: '對單體造成 280% 傷害,60% 機率額外回復自己 25 點怒氣。',
+        fx: [
+          { k: 'dmg', to: 'foe', mult: 2.8 },
+          { k: 'energy', to: 'self', amt: 25, chance: 0.6 }
+        ]
+      },
+      ult: {
+        name: '聖誕星光祭',
+        desc: '金色星光灑落:全體敵人受到 420% 光屬傷害;全隊傷害 +40%(3 回合);全隊回復 35 點怒氣,讓大家更快再放大招。',
+        fx: [
+          { k: 'dmg', to: 'foes', mult: 4.2 },
+          { k: 'status', to: 'allies', t: 'atkup', val: 0.40, dur: 6, key: 'qqxmas_a', name: '聖誕增傷' },
+          { k: 'energy', to: 'allies', amt: 35 }
+        ]
+      }
+    },
     /* ───────── 棠(SR・主C + 控場,暗系;墨水書本:輸出時用墨水限制敵人) 2026-12-16 使用者提供:黑衣書本男孩、黑白樹林、墨水滴落 ───────── */
     {
       id: 'tang', rar: 'SR', name: '棠', sub: '墨之書・黑白樹林', role: '主C', tag: '暗系輸出/墨水控場', elem: '暗・墨', color: '#4a4458',
@@ -1509,7 +1540,7 @@
     up: { days: 10, epoch: '2026-12-16', rate: 0.5, order: [], spark: true },   // spark = 大保底:抽到的 UR 不是 UP,下一隻 UR 必定是 UP
     /* 期間限定 UR(2026-12-17):不在常駐卡池;只有 start ~ end(含)期間會出現,而且這段期間取代一般輪替當 UP(rate = 抽到 UR 時是他的機率)。
        期間外抽不到、也不會出現在 UP 輪替表;已經抽到的人照常使用。 */
-    limited: [{ id: 'stardeer', start: '2026-12-17', end: '2026-12-31', rate: 0.5 }],
+    limited: [{ id: 'stardeer', start: '2026-12-17', end: '2026-12-31', rate: 0.5 }, { id: 'qqxmas', start: '2027-01-01', end: '2027-01-07', rate: 0.5 }],   // 一次只會有一位限定 UP(取第一筆在期間內的):兩段日期不能重疊
     freePull: 1,                                 // 每日免費單抽次數(召喚頁;算進每日任務「召喚 1 次」)   // UR UP 輪替:依日期(不用存檔)每 days 天換一位;UR 出現時有 rate 的機率是 UP 那位,其餘 UR 平分剩下的;epoch = 第 1 期的第一天;order 空 = 照角色表順序輪(新 UR 會自動加進輪替)
     urPity: 30,                                  // UR 保底:累計 30 抽沒出 UR,第 30 抽必定是 UR(出 UR 後重新計算);0 = 不保底
     startGems: 900,   // 2026-12-16:700 → 900,新帳號(含「重新開始」刷首抽)剛好一次十連
@@ -1555,6 +1586,7 @@
     yanran: { m: 'auto' }, bluerose: { m: 'auto' }, alice: { m: 'auto' }, tita: { m: 'auto' }, moon: { m: 'auto' }, idolduo: { m: 'auto' },
     qiqi: { m: 'puzzle' }, xingyu: { m: 'puzzle', atk: 1.15, hp: 1.1 }, blackcat: { m: 'puzzle', atk: 1.3, hp: 1.15 }, witch: { m: 'puzzle', atk: 1.4, hp: 1.2 },
     lovesick: { m: 'chain', atk: 1.3, hp: 1.15 },
+    qqxmas: { m: 'auto' },   // QQ軟糖(聖誕)(期間限定 UR,2026-12-18):大招回怒氣、全隊增傷,自動戰鬥的怒氣循環最吃香
     stardeer: { m: 'chain', atk: 1.25, hp: 1.1 },   // 花＆琳醬(期間限定 UR,2026-12-17):領域增益在連線一回合多次消珠最吃香
     glassbox: { m: 'tap' }, petalboy: { m: 'tap' }, steam: { m: 'tap' }, candy: { m: 'tap' }, bookstore: { m: 'tap' }, bluebox: { m: 'auto', atk: 1.5, hp: 1.3 }, violetring: { m: 'tap' }
   };
@@ -1707,7 +1739,8 @@
     violetring: 1,                                           // 緋緋(SR,使用者指定;藍珠)
     idolduo: 0,                                              // 珜＆甯(UR,紅珠)
     qiqi: 2,                                                 // 柒七(UR,銀白月亮;月光金珠)
-    stardeer: 2                                              // 花＆琳醬(期間限定 UR,星鹿;月光金珠)
+    stardeer: 2,                                             // 花＆琳醬(期間限定 UR,星鹿;月光金珠)
+    qqxmas: 2                                                // QQ軟糖(聖誕)(期間限定 UR,金色星光;月光金珠)
   };
   const orbOf = id => { const c = D.charById && D.charById[id]; return c && c.orb != null ? c.orb : (ORB_OF[id] != null ? ORB_OF[id] : 0); };
 
@@ -1933,6 +1966,7 @@
     bluebox: { cd: 9, fx: [{ k: 'dmgAll', mult: 1.5 }, { k: 'regen', pct: 0.08, turns: 4 }, { k: 'buff', who: 'team', val: 0.25, turns: 3 }, { k: 'guard', pct: 0.2, turns: 3 }] },   // 玩偶出擊 + 玩偶陪伴(每手回血)
     qiqi: { cd: 8, fx: [{ k: 'dmgAll', mult: 1.6 }, { k: 'buff', who: 'team', val: 0.3, turns: 3 }, { k: 'chase', val: 0.25, turns: 3 }, { k: 'guard', pct: 0.25, turns: 3 }, { k: 'delay', n: 1 }, { k: 'weak', val: 0.2, turns: 3 }, { k: 'enhance', to: 'self', n: 4 }] },   // 星月審判:全體傷害 + 全隊增傷 + 星月追擊強化 + 減傷 / 延遲 / 易傷 + 月光金珠變強化珠
     stardeer: { cd: 9, fx: [{ k: 'buff', who: 'team', val: 0.4, turns: 3 }, { k: 'enhance', to: 'self', n: 6 }, { k: 'time', sec: 2, turns: 3 }, { k: 'heal', pct: 0.15 }] },   // 星鹿之約:全隊增益 + 產生 6 顆強化月光金珠+ 轉珠時間 + 輕度回復
+    qqxmas: { cd: 8, fx: [{ k: 'dmgAll', mult: 2.6 }, { k: 'buff', who: 'team', val: 0.3, turns: 3 }, { k: 'cdCut', n: 1 }] },   // 聖誕星光祭:全體高額傷害 + 全隊增傷 3 手 + 隊友大招冷卻 -1(對應自動戰鬥的回怒氣)
     idolduo: { cd: 8, fx: [{ k: 'time', sec: 2, turns: 4 }, { k: 'buff', who: 'team', val: 0.3, turns: 4 }, { k: 'delay', n: 2 }, { k: 'encore', val: 0.6, turns: 4 }] },   // 放歌:效果持續 4 手,歌就唱 4 手
     /* R 角色:效果比 SR 少一項、數值較低 */
     imp: { cd: 8, fx: [{ k: 'dmgAll', mult: 1.2 }, { k: 'dot', mult: 0.7, turns: 4 }, { k: 'delay', n: 1 }] },
@@ -2045,6 +2079,7 @@
     tang: { name: '墨之書', fx: [{ k: 'atkOrb', orbs: [4], mult: 1.45 }, { k: 'combo', val: 0.06 }] },
     qiqi: { name: '星月權柄', fx: [{ k: 'allAtk', val: 0.4 }, { k: 'atkAll', mult: 1.1 }, { k: 'chase', val: 0.15 }] },   // 2026-12-16:加上「全隊攻擊」(使用者:只要消,全隊隊員都能攻擊)
     stardeer: { name: '星鹿之約', fx: [{ k: 'atkAll', mult: 1.35 }, { k: 'hp', mult: 1.15 }, { k: 'combo', val: 0.06 }] },
+    qqxmas: { name: '聖誕星光', fx: [{ k: 'atkOrb', orbs: [2], mult: 1.4 }, { k: 'combo', val: 0.06 }] },
     bluebox: { name: '收藏家的箱庭', fx: [{ k: 'atkOrb', orbs: [1], mult: 1.3 }, { k: 'hp', mult: 1.2 }] }
   };
   function describeLeaderFx(f) {
@@ -5932,11 +5967,11 @@
   const esc = UI.esc, ACT = UI.ACT, Gm = () => D.Game;
   const TIER_DATE = '2026-12-16';
   const RATE = {
-    auto: { yanran: 1.99, hanatati: 1.45, idolduo: 1.92, bluerose: 1.81, alice: 1.77, mermaid: 1.62, moon: 1.52, tita: 1.47, bluebox: 1.37, rosegoth: 1.35, crimson: 1.27, stardeer: 1.26, tatiduo: 1.21, tang: 1.20, witch: 1.08, qiqi: 0.95, glassbox: 0.88, steam: 0.85, candy: 0.82, violetring: 0.82, mushroom: 0.81, petalboy: 0.78, blackcat: 0.77, xingyu: 0.77, clockgoth: 0.63, butterfly: 0.59, nightwing: 0.58, bouquet: 0.58, heartgoth: 0.54, lovesick: 0.53, imp: 0.51, magician: 0.48, dreameater: 0.47, bookstore: 0.45 },
-    puzzle: { qiqi: 1.77, hanatati: 1.05, witch: 1.59, mushroom: 1.45, magician: 1.41, glassbox: 1.41, idolduo: 1.41, xingyu: 1.32, steam: 1.31, candy: 1.28, heartgoth: 1.26, moon: 1.26, blackcat: 1.25, petalboy: 1.19, alice: 1.14, mermaid: 1.01, bluerose: 0.99, stardeer: 0.98, bluebox: 0.88, nightwing: 0.86, lovesick: 0.84, tang: 0.83, tita: 0.81, tatiduo: 0.79, butterfly: 0.79, violetring: 0.79, bouquet: 0.77, imp: 0.73, yanran: 0.69, dreameater: 0.64, crimson: 0.64, clockgoth: 0.59, rosegoth: 0.44, bookstore: 0.43 }
+    auto: { qqxmas: 1.75, yanran: 1.99, hanatati: 1.45, idolduo: 1.92, bluerose: 1.81, alice: 1.77, mermaid: 1.62, moon: 1.52, tita: 1.47, bluebox: 1.37, rosegoth: 1.35, crimson: 1.27, stardeer: 1.26, tatiduo: 1.21, tang: 1.20, witch: 1.08, qiqi: 0.95, glassbox: 0.88, steam: 0.85, candy: 0.82, violetring: 0.82, mushroom: 0.81, petalboy: 0.78, blackcat: 0.77, xingyu: 0.77, clockgoth: 0.63, butterfly: 0.59, nightwing: 0.58, bouquet: 0.58, heartgoth: 0.54, lovesick: 0.53, imp: 0.51, magician: 0.48, dreameater: 0.47, bookstore: 0.45 },
+    puzzle: { qqxmas: 1.20, qiqi: 1.77, hanatati: 1.05, witch: 1.59, mushroom: 1.45, magician: 1.41, glassbox: 1.41, idolduo: 1.41, xingyu: 1.32, steam: 1.31, candy: 1.28, heartgoth: 1.26, moon: 1.26, blackcat: 1.25, petalboy: 1.19, alice: 1.14, mermaid: 1.01, bluerose: 0.99, stardeer: 0.98, bluebox: 0.88, nightwing: 0.86, lovesick: 0.84, tang: 0.83, tita: 0.81, tatiduo: 0.79, butterfly: 0.79, violetring: 0.79, bouquet: 0.77, imp: 0.73, yanran: 0.69, dreameater: 0.64, crimson: 0.64, clockgoth: 0.59, rosegoth: 0.44, bookstore: 0.43 }
   };
-  RATE.chain = { idolduo: 1.80, hanatati: 1.00, qiqi: 1.67, stardeer: 1.60, lovesick: 1.50, nightwing: 1.46, imp: 1.45, dreameater: 1.44, clockgoth: 1.33, alice: 1.24, bouquet: 1.24, yanran: 1.15, magician: 1.09, steam: 1.09, tatiduo: 0.99, tita: 0.99, blackcat: 0.92, xingyu: 0.92, moon: 0.89, violetring: 0.88, petalboy: 0.87, tang: 0.81, crimson: 0.80, candy: 0.76, heartgoth: 0.74, mushroom: 0.71, glassbox: 0.65, mermaid: 0.64, rosegoth: 0.61, witch: 0.60, bluebox: 0.58, butterfly: 0.51, bluerose: 0.47, bookstore: 0.44 };
-  RATE.tap = { butterfly: 1.71, hanatati: 0.90, violetring: 1.56, steam: 1.54, glassbox: 1.46, bookstore: 1.45, candy: 1.40, idolduo: 1.37, petalboy: 1.24, witch: 1.08, blackcat: 1.07, tang: 1.05, bluebox: 1.04, imp: 1.02, mushroom: 0.96, qiqi: 0.92, dreameater: 0.90, heartgoth: 0.90, xingyu: 0.89, nightwing: 0.87, stardeer: 0.87, tatiduo: 0.85, lovesick: 0.85, magician: 0.82, alice: 0.82, rosegoth: 0.81, moon: 0.80, tita: 0.79, bouquet: 0.79, bluerose: 0.78, crimson: 0.74, mermaid: 0.71, clockgoth: 0.63, yanran: 0.56 };
+  RATE.chain = { qqxmas: 1.35, idolduo: 1.80, hanatati: 1.00, qiqi: 1.67, stardeer: 1.60, lovesick: 1.50, nightwing: 1.46, imp: 1.45, dreameater: 1.44, clockgoth: 1.33, alice: 1.24, bouquet: 1.24, yanran: 1.15, magician: 1.09, steam: 1.09, tatiduo: 0.99, tita: 0.99, blackcat: 0.92, xingyu: 0.92, moon: 0.89, violetring: 0.88, petalboy: 0.87, tang: 0.81, crimson: 0.80, candy: 0.76, heartgoth: 0.74, mushroom: 0.71, glassbox: 0.65, mermaid: 0.64, rosegoth: 0.61, witch: 0.60, bluebox: 0.58, butterfly: 0.51, bluerose: 0.47, bookstore: 0.44 };
+  RATE.tap = { qqxmas: 1.10, butterfly: 1.71, hanatati: 0.90, violetring: 1.56, steam: 1.54, glassbox: 1.46, bookstore: 1.45, candy: 1.40, idolduo: 1.37, petalboy: 1.24, witch: 1.08, blackcat: 1.07, tang: 1.05, bluebox: 1.04, imp: 1.02, mushroom: 0.96, qiqi: 0.92, dreameater: 0.90, heartgoth: 0.90, xingyu: 0.89, nightwing: 0.87, stardeer: 0.87, tatiduo: 0.85, lovesick: 0.85, magician: 0.82, alice: 0.82, rosegoth: 0.81, moon: 0.80, tita: 0.79, bouquet: 0.79, bluerose: 0.78, crimson: 0.74, mermaid: 0.71, clockgoth: 0.63, yanran: 0.56 };
   const MODES = [['auto', '⚔', '自動'], ['puzzle', '🔮', '轉珠'], ['chain', '🔗', '連線'], ['tap', '👆', '點消']];
   /* 推薦隊伍:tools/rec_teams.js 窮舉各模式分級前 12 名的 4 人組合(轉珠類連隊長一起窮舉),打較難的關卡比分數。
      第一位 = 隊長(轉珠 / 連線 / 點消才有隊長技能)。k:'best' 全角色前兩名、'noUR' 不含 UR 第一名 */

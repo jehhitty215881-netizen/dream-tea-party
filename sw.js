@@ -1,4 +1,4 @@
-const CACHE = 'dtp-20261218-hanatati1';
+const CACHE = 'dtp-20261218-qqxmas1';
 const CORE = ['./', './index.html', './dream-tea-party.css?v=20261218-team-tidy3'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
