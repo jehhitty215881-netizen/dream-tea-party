@@ -4396,3 +4396,11 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 #s-puzzle .pz-enemies .u.enemy .pe-cd,
 #s-puzzle .pz-enemies .u.enemy .u-bd,
 #s-puzzle .pz-enemies .u.enemy .u-fam{transform:none!important}
+
+/* 20261218-board-lower1: lower the puzzle grid slightly without moving team/enemy HUD */
+#s-puzzle .pz-boardwrap{
+  margin-top:14px!important;
+}
+@media(max-height:740px){
+  #s-puzzle .pz-boardwrap{margin-top:10px!important}
+}
