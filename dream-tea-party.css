@@ -4331,3 +4331,53 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 @media(prefers-reduced-motion:reduce){
  #s-battle .u,#s-puzzle .orb{transition:none!important;transform:none!important}
 }
+
+/* 20261218-role-card-fix1: keep role-card labels fully visible on narrow phones */
+#s-puzzle .pz-team .pc{
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+#s-puzzle .pz-team .pc-orb{
+  left:4px!important;top:4px!important;
+  width:25px!important;height:25px!important;
+  font-size:13px!important;z-index:6!important;
+}
+#s-puzzle .pz-team .pc-go{
+  top:5px!important;left:auto!important;right:4px!important;
+  transform:none!important;animation:none!important;
+  max-width:calc(100% - 35px)!important;
+  padding:3px 6px!important;font-size:10px!important;line-height:1.25!important;
+  z-index:7!important;white-space:nowrap!important;
+  border:1px solid rgba(255,248,220,.85)!important;
+  box-shadow:0 2px 7px rgba(15,7,25,.65)!important;
+}
+#s-puzzle .pz-team .pc.ready .pc-go{
+  display:block!important;
+}
+#s-puzzle .pz-team .pc-name{
+  bottom:21px!important;
+  font-size:11px!important;line-height:1.25!important;
+  padding:0 3px!important;
+}
+#s-puzzle .pz-team .pc-sk{
+  left:4px!important;right:4px!important;bottom:3px!important;
+  height:15px!important;overflow:hidden!important;
+  border-radius:7px!important;z-index:5!important;
+}
+#s-puzzle .pz-team .pc-sk::before{
+  content:"次數";position:absolute;left:5px;top:0;bottom:0;
+  display:flex;align-items:center;color:#fff0d7;
+  font-size:9px;font-weight:800;letter-spacing:.04em;
+  text-shadow:0 1px 2px #160b20;z-index:2;pointer-events:none;
+}
+#s-puzzle .pz-team .pc-sk span{
+  display:flex!important;align-items:center;justify-content:flex-end!important;
+  padding-right:5px!important;font-size:10px!important;line-height:1!important;
+  color:#fff!important;z-index:3!important;
+  text-shadow:0 1px 2px #160b20!important;
+}
+@media(max-width:390px){
+  #s-puzzle .pz-team{gap:5px!important;padding-left:8px!important;padding-right:8px!important}
+  #s-puzzle .pz-team .pc-go{font-size:9px!important;padding:3px 4px!important}
+  #s-puzzle .pz-team .pc-orb{width:23px!important;height:23px!important}
+}
