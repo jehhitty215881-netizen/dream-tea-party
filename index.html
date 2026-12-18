@@ -5072,7 +5072,23 @@
       D.sfx && D.sfx('coin'); UI.updateRes();
       if (o) { sweepFill(o, n, r); const b = $('[data-act="sweep"]'); if (b) b.querySelector('small').textContent = r.left + '/' + inf.max; }
     },
-    fight() { const g = Gm(), n = g.prog().sel; if (g.s.mode === 'auto') D.BattleUI.start(n); else D.PuzzleUI.start(n); },
+    fight() {
+      const g = Gm(), n = g.prog().sel, mode = g.s.mode;
+      try {
+        if (mode === 'auto') {
+          if (!D.BattleUI || typeof D.BattleUI.start !== 'function') throw new Error('自動戰鬥模組尚未載入');
+          D.BattleUI.start(n);
+        } else if (mode === 'puzzle' || mode === 'chain' || mode === 'tap') {
+          if (!D.PuzzleUI || typeof D.PuzzleUI.start !== 'function') throw new Error('轉珠戰鬥模組尚未載入');
+          D.PuzzleUI.start(n);
+        } else {
+          throw new Error('未知戰鬥模式：' + mode);
+        }
+      } catch (err) {
+        console.error('[Dream Tea Party] 出戰啟動失敗', err);
+        UI.toast('戰鬥載入失敗，請再按一次；若持續發生請重新整理');
+      }
+    },
     mode(d) { const g = Gm(); if (g.s.mode !== d.m) { g.s.mode = d.m; g.save(); } RENDER.home(); },
     detail(d) {
       const c = D.charById[d.id]; detailId = c.id;

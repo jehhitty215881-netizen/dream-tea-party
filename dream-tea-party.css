@@ -2989,3 +2989,7 @@ html,body{background:#755a91!important;color:var(--dta-cream)!important}
 #layer .overlay .btn.primary{color:#fff6ec!important}
 #layer .overlay .btn.gold{color:#fff6ec!important}
 
+
+/* 2026-12-18 HOTFIX: make the home battle CTA an explicit top-level touch target. */
+#s-home .hero-wrap+.row{position:relative!important;z-index:12!important;pointer-events:auto!important}
+#s-home .hero-wrap+.row>[data-act="fight"]{position:relative!important;z-index:13!important;pointer-events:auto!important;touch-action:manipulation!important}
