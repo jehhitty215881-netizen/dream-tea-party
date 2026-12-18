@@ -1,5 +1,5 @@
-const CACHE = 'dtp-20261218-timer-label-visible1';
-const CORE = ['./', './index.html', './dream-tea-party.css?v=20261218-timer-label-visible1'];
+const CACHE = 'dtp-20261218-home-battle-cta-polish1';
+const CORE = ['./', './index.html', './dream-tea-party.css?v=20261218-home-battle-cta-polish1'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
   self.skipWaiting();
