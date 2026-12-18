@@ -3418,3 +3418,93 @@ html body #app #s-team .slot.team-slot .card-art{background-position:50% 8%!impo
  box-shadow:inset 0 0 0 3px #8959a5,inset 0 0 0 5px rgba(255,248,222,.46),
   0 0 0 3px #f4d69b,0 0 24px rgba(222,168,238,.92)!important;
 }
+
+
+/* NAV BUTTON SKIN HOTFIX: style the actual clickable buttons, not only the backdrop.
+   The previous pseudo-element sat at z-index:-1 and was hidden behind #nav. */
+#nav>button:not(.nav-sum){
+  isolation:isolate!important;
+  position:relative!important;
+  overflow:visible!important;
+  margin:7px 2px 5px!important;
+  border:1px solid rgba(255,226,177,.96)!important;
+  border-radius:15px!important;
+  color:#fff3e8!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,242,211,.27),transparent 62%),
+    linear-gradient(180deg,rgba(161,119,174,.98) 0%,rgba(104,69,133,.99) 48%,rgba(54,32,78,.99) 100%)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.82),
+    inset 0 0 0 2px rgba(255,237,202,.18),
+    inset 0 -5px 10px rgba(27,12,42,.34),
+    0 3px 9px rgba(24,10,37,.40),
+    0 0 0 1px rgba(255,242,213,.28)!important;
+  text-shadow:0 2px 3px rgba(26,10,40,.95),0 0 8px rgba(255,231,249,.32)!important;
+  transform:translateZ(0);
+}
+#nav>button:not(.nav-sum)::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:4px!important;
+  border:1px solid rgba(255,232,190,.64)!important;
+  border-radius:10px!important;
+  background:
+    linear-gradient(135deg,rgba(255,250,232,.13),transparent 34%,rgba(34,15,52,.12) 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,225,181,.18)!important;
+  pointer-events:none!important;
+}
+#nav>button:not(.nav-sum)>i,
+#nav>button:not(.nav-sum)>.nav-label,
+#nav>button:not(.nav-sum)>.dot{
+  position:relative!important;
+  z-index:2!important;
+}
+#nav>button:not(.nav-sum)>i{
+  font-size:25px!important;
+  line-height:1.12!important;
+  filter:drop-shadow(0 2px 2px rgba(25,10,39,.58)) drop-shadow(0 0 5px rgba(255,226,191,.34))!important;
+}
+#nav>button:not(.nav-sum)>.nav-label{
+  display:block!important;
+  color:#fff3e8!important;
+  font-family:"Noto Serif TC","Songti TC",serif!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  letter-spacing:.12em!important;
+  line-height:1.25!important;
+  text-shadow:0 2px 3px rgba(26,10,40,.95),0 0 7px rgba(255,231,249,.34)!important;
+}
+#nav>button:not(.nav-sum).on{
+  border-color:#fff2c9!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,248,225,.42),transparent 65%),
+    linear-gradient(180deg,#bd9ac4 0%,#89649f 52%,#5b3a78 100%)!important;
+  box-shadow:inset 0 1px 0 #fff,
+    inset 0 0 0 2px rgba(255,242,211,.28),
+    0 0 0 1px rgba(255,231,184,.66),
+    0 0 15px rgba(246,214,169,.36),
+    0 4px 12px rgba(24,10,37,.44)!important;
+}
+#nav>button:not(.nav-sum).on::before{
+  border-color:rgba(255,244,211,.9)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 0 8px rgba(255,231,190,.24)!important;
+}
+#nav>button:not(.nav-sum).on::after{
+  top:3px!important;
+  width:22px!important;
+  height:2px!important;
+  border-radius:99px!important;
+  background:linear-gradient(90deg,#e7bd7a,#fff3ce,#e7bd7a)!important;
+  box-shadow:0 0 8px rgba(255,231,184,.85)!important;
+}
+#nav>button:not(.nav-sum):active{filter:brightness(1.16)!important;transform:translateY(1px)!important}
+#nav>button.nav-sum{z-index:4!important;margin-top:-14px!important}
+#nav>button.nav-sum .ns-core{z-index:2!important}
+#nav>button.nav-sum .ns-ring{z-index:1!important}
+#nav>button.nav-sum .ns-t{z-index:3!important}
+@media(max-width:420px){
+ #nav>button:not(.nav-sum){margin-left:1px!important;margin-right:1px!important;border-radius:12px!important}
+ #nav>button:not(.nav-sum)>i{font-size:23px!important}
+ #nav>button:not(.nav-sum)>.nav-label{font-size:11px!important}
+}
