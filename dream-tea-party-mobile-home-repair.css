@@ -163,3 +163,20 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--dt-ink)}
  box-shadow:inset 0 0 0 2px #fff4,0 5px 16px #080311bb!important;
 }
 #s-home .hero-art.on{visibility:visible!important;opacity:1!important;z-index:3!important}
+
+
+/* Team screen: royal portrait card hierarchy and non-overlapping labels */
+#s-team .slot.team-slot{position:relative;isolation:isolate;border:2px solid #f0d49b;border-radius:22px;background:linear-gradient(145deg,#5c3a78 0%,#251433 78%);box-shadow:0 0 0 1px #fff2,inset 0 0 0 2px #d6a8ff44,0 7px 18px #080311aa;overflow:hidden}
+#s-team .slot.team-slot:before{content:"";position:absolute;inset:5px;border:1px solid #f4d8a5aa;border-radius:16px;pointer-events:none;z-index:6}
+#s-team .slot .card{background:linear-gradient(180deg,#21132b00 55%,#170d25e8 100%);overflow:hidden}
+#s-team .slot .card-art{background-size:contain!important;background-position:center center!important;background-repeat:no-repeat!important;background-color:#21152f!important}
+#s-team .slot .card-face{opacity:0!important;pointer-events:none}
+#s-team .slot .card-lv{left:12px!important;right:auto!important;top:12px!important;z-index:8!important;padding:5px 9px!important;border:1px solid #f3d99e!important;border-radius:999px!important;background:linear-gradient(135deg,#281633ed,#54316eeF)!important;color:#fff3d2!important;font-size:clamp(10px,2.8vw,13px)!important;font-weight:900!important;box-shadow:0 2px 8px #09041199!important}
+#s-team .slot .team-in{right:12px!important;left:auto!important;top:12px!important;z-index:8!important;padding:5px 9px!important;border:1px solid #ffd9a2!important;border-radius:999px!important;background:linear-gradient(110deg,#f5a4c7,#d968a8)!important;color:#35152f!important;font-size:clamp(9px,2.5vw,12px)!important;white-space:nowrap!important}
+#s-team .slot .card-rar{right:12px!important;left:auto!important;top:48px!important;z-index:7!important;transform:none!important}
+#s-team .slot .card-name{bottom:29px!important;z-index:7!important;padding:18px 6px 3px!important;width:100%!important;background:linear-gradient(180deg,transparent,#160d24d9 38%)!important;color:#fff0d8!important;text-shadow:0 2px 5px #12091d!important;font-weight:900!important}
+#s-team .slot .card-stars{bottom:7px!important;z-index:8!important;color:#ffda70!important;text-shadow:0 1px 4px #12091d!important}
+#s-team .slot.slot-empty{position:relative;border:2px solid #e8ca92!important;border-radius:22px!important;background:radial-gradient(ellipse at 50% 35%,#79549a 0%,#412653 46%,#21132f 100%)!important;box-shadow:inset 0 0 0 4px #ffffff12,inset 0 0 18px #d6a8ff22,0 7px 18px #08031199!important;color:#f8dfac!important}
+#s-team .slot.slot-empty:before{content:"";position:absolute;inset:6px;border:1px solid #e9ce9a99;border-radius:15px;pointer-events:none}
+#s-team .slot-empty span{font-family:serif;font-size:clamp(42px,7vw,62px);font-weight:300;text-shadow:0 0 12px #e6b8ff,0 2px 5px #160b24}
+@media(max-width:520px){#s-team .slot .card-lv{left:8px!important;top:8px!important}#s-team .slot .team-in{right:8px!important;top:8px!important}#s-team .slot .card-rar{right:8px!important;top:42px!important}}
