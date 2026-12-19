@@ -143,19 +143,9 @@
    * This replaces, rather than stacks with, the legacy owned[].eq bonus path.
    */
   function bonusForCharacter(save, characterId) {
-    const out = { hp: 0, atk: 0, def: 0 };
-    const gear = save && save.gear;
-    const slots = gear && gear.equipped && gear.equipped[characterId];
-    if (!slots || !gear.items) return out;
-    Object.keys(slots).forEach(slot => {
-      const item = gear.items[slots[slot]];
-      if (!item || !item.mainStat || typeof item.mainStat !== 'object') return;
-      for (const key of ['hp', 'atk', 'def']) {
-        const value = Number(item.mainStat[key]);
-        if (Number.isFinite(value)) out[key] += value / 100;
-      }
-    });
-    return out;
+    // Keep the legacy combat bridge on the same strict UID/slot/value validation
+    // as the V2 stat preview; malformed or stale references grant no stats.
+    return statBonus(save && save.gear, characterId);
   }
   function rollEquipmentRarity(rng) {
     const r = (rng || Math.random)();
