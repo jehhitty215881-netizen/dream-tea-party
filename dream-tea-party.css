@@ -5435,26 +5435,26 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 }
 #s-home .home-team-preview .mini.ph{font-size:14px}
 #s-home .home-team-preview+.leader-line{margin-top:4px}
-#s-home #nav{
+#app:has(#s-home.on) #nav{
   height:calc(82px + var(--sab));padding:7px 8px calc(5px + var(--sab));
   background:url("./assets/dtp-nav-ornament.svg") center top/100% 100% no-repeat,
     linear-gradient(180deg,#39234fef,#1b1029 72%);
   border:0;backdrop-filter:none;
   filter:drop-shadow(0 -5px 12px #09030f88);
 }
-#s-home #nav button{color:#e7d7ed;font-family:"Noto Serif TC",serif;font-size:11px;text-shadow:0 2px 5px #170a22}
-#s-home #nav button i{font-size:23px;filter:none;text-shadow:0 0 8px #edc9ff88}
-#s-home #nav button.on{color:#fff0c9}
-#s-home #nav button.on:after{display:none}
-#s-home #nav .nav-sum{transform:translateY(-14px)}
-#s-home #nav .nav-sum .ns-ring{
+#app:has(#s-home.on) #nav button{color:#e7d7ed;font-family:"Noto Serif TC",serif;font-size:11px;text-shadow:0 2px 5px #170a22}
+#app:has(#s-home.on) #nav button i{font-size:23px;filter:none;text-shadow:0 0 8px #edc9ff88}
+#app:has(#s-home.on) #nav button.on{color:#fff0c9}
+#app:has(#s-home.on) #nav button.on:after{display:none}
+#app:has(#s-home.on) #nav .nav-sum{transform:translateY(-14px)}
+#app:has(#s-home.on) #nav .nav-sum .ns-ring{
   width:62px;height:62px;border:3px double #f4d79b;border-radius:50%;
   background:radial-gradient(circle at 35% 25%,#fff5d8,#c78be2 38%,#63377e 72%,#271337);
   box-shadow:0 0 0 4px #38214d,0 0 0 6px #e8c98a,0 0 20px #e2aaffaa,inset 0 0 14px #fff8;
 }
-#s-home #nav .nav-sum .ns-core{position:absolute;top:8px;left:0;right:0}
-#s-home #nav .nav-sum .ns-core i{font-style:normal;font-size:28px;color:#fff0c5;text-shadow:0 0 12px #fff}
-#s-home #nav .nav-sum .ns-t{margin-top:1px;padding:2px 14px;border:1px solid #f0d18d;border-radius:8px;background:linear-gradient(180deg,#68477e,#281438);color:#fff0d3}
+#app:has(#s-home.on) #nav .nav-sum .ns-core{position:absolute;top:8px;left:0;right:0}
+#app:has(#s-home.on) #nav .nav-sum .ns-core i{font-style:normal;font-size:28px;color:#fff0c5;text-shadow:0 0 12px #fff}
+#app:has(#s-home.on) #nav .nav-sum .ns-t{margin-top:1px;padding:2px 14px;border:1px solid #f0d18d;border-radius:8px;background:linear-gradient(180deg,#68477e,#281438);color:#fff0d3}
 @media(max-width:390px){
   #s-home .home-showcase{min-height:248px}
   #s-home .home-hero{height:242px}
