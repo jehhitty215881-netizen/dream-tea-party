@@ -22,4 +22,23 @@ for (const partial of [
   assert.strictEqual(result.err, 'inconsistent-migration-markers');
   assert.strictEqual(JSON.stringify(partial), snapshot);
 }
+// Gold cap: reject the entire migration instead of crediting a partial refund.
+s = { ...mk(), gold: 999999999 }; before = JSON.stringify(s);
+const capped = V.commit(s, items, { max: 5, gold: { R: 2000 } });
+assert.strictEqual(capped.ok, false);
+assert.strictEqual(capped.err, 'refund-exceeds-gold-cap');
+assert.strictEqual(JSON.stringify(s), before);
+// Exact-fit refund is valid and the ledger equals the amount actually credited.
+s = { ...mk(), gold: 999994000 };
+const exactFit = V.commit(s, items, { max: 5, gold: { R: 2000 } });
+assert.strictEqual(exactFit.ok, true);
+assert.strictEqual(s.gold, 1000000000);
+assert.strictEqual(s.eqRefund.gold, 6000);
+assert.strictEqual(s.gold - 999994000, s.eqRefund.gold);
+// Invalid balances also fail closed without touching the save.
+s = { ...mk(), gold: -1 }; before = JSON.stringify(s);
+const invalidGold = V.commit(s, items, { max: 5, gold: { R: 2000 } });
+assert.strictEqual(invalidGold.ok, false);
+assert.strictEqual(invalidGold.err, 'invalid-gold-balance');
+assert.strictEqual(JSON.stringify(s), before);
 console.log('atomic ok');
