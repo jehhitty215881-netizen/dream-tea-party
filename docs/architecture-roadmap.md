@@ -63,3 +63,12 @@ The GitHub language percentages are not a code-quality score. They mostly reflec
 
 - Extract the Web Audio sound effects and background music into a single audio/platform module, retaining `DC.SFX`, `DC.BGM` and existing event names exactly.
 - Then isolate the pure character-stat and battle-unit construction functions with table-driven tests before touching combat mechanics.
+
+
+## Hybrid renderer foundation (first implementation slice)
+
+- Added `#pixi-stage` with a transparent `#pixi-canvas` as the bottom visual layer inside `#app`.
+- Added `renderer-stage.js` as a backend-neutral bootstrap with a 480×800 logical design space, capped device-pixel ratio, ResizeObserver/window resize handling, contain scaling, and logical/screen coordinate conversion.
+- Existing `#screens`, `#nav`, `#layer`, buttons, forms, text, and accessibility remain in DOM above the canvas. The canvas is `aria-hidden` and `pointer-events:none`.
+- This slice intentionally draws no replacement artwork and does not yet load PixiJS. It validates the viewport, stacking, and coordinate contract before selecting and integrating a pinned PixiJS runtime in the next renderer slice.
+- The Service Worker precaches the bootstrap and uses a new cache version; release smoke checks verify stage placement, script existence, and precache coverage.
