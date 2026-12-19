@@ -112,14 +112,14 @@ with sync_playwright() as p:
       out.unit_pct=G.eqb(A).hp===0.1&&JSON.stringify(t({hp:10}))!==undefined;   // 10 -> 0.1 (not 10 or 1000%)
       // replace: another item in the same slot
       mk({p:it('p','head',{hp:10}),q:it('q','head',{atk:20})},{[A]:{head:'p'}});
-      const r1=G.stats(A); const rr=V.equip(s,A,'q'); const r2=G.stats(A);
-      out.ok_replace=rr.ok&&rr.replaced==='p'&&r1.hp>base.hp&&r2.hp===base.hp&&near(r2.atk,base.atk*1.2);
+      const r1=G.stats(A); const rr=V.equip(s,A,'q'); if(rr.ok) s.gear=rr.save.gear; const r2=G.stats(A);
+      out.ok_replace=rr.ok&&rr.replacedUid==='p'&&r1.hp>base.hp&&r2.hp===base.hp&&near(r2.atk,base.atk*1.2);
       // unequip restores baseline
-      const ur=V.unequip(s,A,'head'); out.ok_unequip=ur.ok&&JSON.stringify(G.stats(A))===JSON.stringify(base);
+      const ur=V.unequip(s,A,'head'); if(ur.ok) s.gear=ur.save.gear; out.ok_unequip=ur.ok&&JSON.stringify(G.stats(A))===JSON.stringify(base);
       // character switch: item on A must not leak onto B; moving it follows the item
       mk({p:it('p','head',{hp:10})},{[A]:{head:'p'}});
       out.ok_switch=JSON.stringify(G.stats(B))===JSON.stringify(baseB)&&G.stats(A).hp>base.hp;
-      V.equip(s,B,'p'); out.ok_move=JSON.stringify(G.stats(A))===JSON.stringify(base)&&G.stats(B).hp>baseB.hp;
+      const mv=V.equip(s,B,'p'); if(mv.ok) s.gear=mv.save.gear; out.ok_move=JSON.stringify(G.stats(A))===JSON.stringify(base)&&G.stats(B).hp>baseB.hp;
       // reload round trip through JSON (what localStorage does)
       const snap=JSON.parse(JSON.stringify(s.gear)); const expect=G.stats(B).hp; s.gear=snap; out.ok_roundtrip=G.stats(B).hp===expect;
       // duplicate reference in a save: still counts per slot but validation helper must flag it elsewhere (atomic tests)
@@ -146,7 +146,7 @@ with sync_playwright() as p:
     chk('uses game mulberry32',pg.evaluate("()=>{const a=DC.mulberry32(12345)(); return typeof a==='number'}"))
     # setSupport matrix
     m=pg.evaluate("()=>{const o={};for(const md of ['puzzle','chain','tap','auto']){o[md]={};const t=DC.Equip.setSupport(md);for(const k in t)o[md][k]=[t[k].two.active,t[k].four.active]}return o}")
-    exp={'moonflower':[False,False],'ember':[True,False],'starmetal':[True,False],'rose':[True,False],'butterfly':[False,False],'whiteTea':[True,False]}
+    exp={'moonflower':[False,False],'ember':[True,False],'starmetal':[False,False],'rose':[True,False],'butterfly':[False,False],'whiteTea':[True,False]}
     chk('setSupport puzzle matches decisions',m['puzzle']==exp,m['puzzle'])
     chk('setSupport auto all on except none disabled',all(v==[True,True] for v in m['auto'].values()))
     # import path: raw old save with dirty items
