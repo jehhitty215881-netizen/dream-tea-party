@@ -97,4 +97,47 @@ const statSave = {
 assert.deepStrictEqual(V.statBonus(statSave.gear, 'a'), { hp: 0.1, atk: 0.08, def: 0.06 });
 assert.deepStrictEqual(V.statBonus(statSave.gear, 'missing'), { hp: 0, atk: 0, def: 0 });
 
+
+const setGear = {
+  version: 2,
+  items: {
+    m1: { id: 'm1', slot: 'head', setId: 'moonflower' },
+    m2: { id: 'm2', slot: 'necklace', setId: 'moonflower' },
+    m3: { id: 'm3', slot: 'clothing', setId: 'moonflower' },
+    m4: { id: 'm4', slot: 'ring', setId: 'moonflower' },
+    e1: { id: 'e1', slot: 'earrings', setId: 'ember' },
+    e2: { id: 'e2', slot: 'relic', setId: 'ember' },
+    wrong: { id: 'wrong', slot: 'head', setId: 'moonflower' },
+    unknown: { id: 'unknown', slot: 'head', setId: 'not-a-set' }
+  },
+  equipped: {
+    a: { head: 'm1', necklace: 'm2', clothing: 'm3', ring: 'm4', earrings: 'e1', relic: 'e2' },
+    b: {}
+  }
+};
+const setSnapshot = JSON.stringify(setGear);
+assert.deepStrictEqual({ ...V.countEquippedSets(setGear, 'a') }, { moonflower: 4, ember: 2 });
+assert.deepStrictEqual({ ...V.countEquippedSets(setGear, 'missing') }, {});
+const autoSetEffects = V.equippedSetEffects(setGear, 'a', 'auto');
+assert.strictEqual(autoSetEffects.moonflower.pieceCount, 4);
+assert.deepStrictEqual(autoSetEffects.moonflower.effects.map(x => [x.threshold, x.active]), [[2, true], [4, true]]);
+assert.strictEqual(autoSetEffects.ember.pieceCount, 2);
+assert.deepStrictEqual(autoSetEffects.ember.effects.map(x => [x.threshold, x.active]), [[2, true]]);
+const puzzleSetEffects = V.equippedSetEffects(setGear, 'a', 'puzzle');
+assert.deepStrictEqual(puzzleSetEffects.moonflower.effects.map(x => [x.threshold, x.active]), [[2, false], [4, false]]);
+assert.deepStrictEqual(puzzleSetEffects.ember.effects.map(x => [x.threshold, x.active]), [[2, true]]);
+assert.deepStrictEqual(V.equippedSetEffects(setGear, 'a', 'unknown-mode').moonflower.effects.map(x => x.active), [false, false]);
+assert.strictEqual(JSON.stringify(setGear), setSnapshot); // set evaluation is pure and read-only
+
+// A corrupted item-to-slot reference and an unregistered set must not contribute to a set count.
+const malformedSetGear = {
+  version: 2,
+  items: {
+    item: { id: 'item', slot: 'head', setId: 'moonflower' },
+    alien: { id: 'alien', slot: 'necklace', setId: 'not-a-set' }
+  },
+  equipped: { a: { necklace: 'item', ring: 'alien' } }
+};
+assert.deepStrictEqual({ ...V.countEquippedSets(malformedSetGear, 'a') }, {});
+
 console.log('atomic ok');
