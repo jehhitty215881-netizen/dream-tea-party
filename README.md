@@ -38,6 +38,7 @@
 - `index.html`：遊戲頁面與互動邏輯。
 - `dream-tea-party.css`：遊戲視覺樣式。
 - `fight-stage-picker.js`：戰鬥關卡選擇器。
+- `feedback-effects.js`：戰鬥命中特效、升級／突破畫面回饋（第一個從內嵌腳本安全抽出的 UI 模組）。
 - `equipment-v2-draft.js`、`equipment-v2-ui.js`：裝備系統 V2 模組。
 - `manifest.webmanifest`、`sw.js`：PWA 安裝資訊與離線快取。
 - `img/`、`assets/`、`audio/`：角色、介面素材與音訊。
