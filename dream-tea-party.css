@@ -5283,8 +5283,8 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 /* ── Gothic violet home screen: illustration-first, DOM remains interactive ── */
 #app{
   background:
-    radial-gradient(ellipse at 50% 30%,#76518e55 0%,transparent 48%),
-    radial-gradient(ellipse at 50% 100%,#9b69bd42 0%,transparent 45%),
+    linear-gradient(180deg,#130b20a8 0%,#24133355 42%,#130b20a8 100%),
+    url("./img/ui/gothic-castle-bg.svg") center/cover no-repeat,
     linear-gradient(180deg,#170e27 0%,#251338 44%,#39204d 100%);
 }
 #s-home{background:transparent}
