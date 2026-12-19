@@ -256,9 +256,14 @@
    * refund + eqv=2 therefore always land in the same save. Old inv / eq / eqLv are kept in gear.migration.backup. */
   function commit(s, legacyItems, enh) {
     if (!s || typeof s !== 'object' || !s.owned) return { ok: false, err: 'invalid-save' };
-    if (s.eqv >= VERSION && s.gear && s.gear.version >= VERSION) return { ok: true, already: true };
+    const hasEqv = Number(s.eqv) >= VERSION;
+    const hasGear = !!(s.gear && Number(s.gear.version) >= VERSION);
+    if (hasEqv && hasGear) return { ok: true, already: true };
+    // A single migration marker means the save is inconsistent. Never retry and risk a second refund.
+    if (hasEqv !== hasGear) return { ok: false, err: 'inconsistent-migration-markers' };
     let r;
     try { r = migratePreview(s, legacyItems, enh); } catch (e) { return { ok: false, err: 'migrate-failed:' + (e && e.message) }; }
+    if (r.alreadyMigrated) return { ok: false, err: 'unexpected-already-migrated' };
     const n = r.save, gold = r.report.refund.gold | 0;
     const newGold = Math.min(1e9, (Number(s.gold) || 0) + gold);
     // legacy per-character eq: drop only the released references; everything else stays valid for the old UI
