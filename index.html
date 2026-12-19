@@ -1581,6 +1581,7 @@
       atk: Math.round(b.atk * (1 + CFG.lvAtk * (lv - 1)) * sm * (1 + (e.atk || 0))),
       def: Math.round(b.def * (1 + CFG.lvDef * (lv - 1)) * (1 + 0.04 * star) * bm * (1 + (e.def || 0))),
       spd: b.spd,
+      speed: Number(e.speed) || 0,
       critRate: Number(e.critRate) || 0,
       critDamage: Number(e.critDamage) || 0,
       healingBonus: Number(e.healingBonus) || 0
@@ -1615,7 +1616,7 @@
     if (set.rose2) s.hp = Math.round(s.hp * 1.12);
     return {
       id: c.id, cid: c.id, name: c.name, color: c.color, role: c.role, lv, star, bt: bt | 0, orb: G.DC.PZ && G.DC.PZ.orbOf ? G.DC.PZ.orbOf(c.id) : undefined,
-      maxHp: s.hp, atk: s.atk, def: s.def, spd: s.spd,
+      maxHp: s.hp, atk: s.atk, def: s.def, spd: Math.max(1, Math.round(s.spd * (1 + (s.speed || 0)))),
       crit: (s.crit != null ? s.crit : 0.08) + (s.critRate || 0) + (set.moonflower2 ? 0.05 : 0),
       critDamageMult: 1.5 + (s.critDamage || 0),
       healingBonus: s.healingBonus || 0,
