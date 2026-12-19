@@ -13,8 +13,12 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8765/index.html'); pg.wait_for_timeout(1500)
     chk('no page errors on load',not errs,errs)
     chk('module loaded',pg.evaluate("!!DC.EquipV2Draft && typeof DC.Equip.setSupport==='function'"))
-    # Dismiss the first-run tutorial overlay before exercising the primary navigation.
-    pg.evaluate("()=>{while(DC.UI.stack.length) DC.UI.closeTop(true)}")
+    # Wait for and dismiss the delayed first-run tutorial overlay before navigation.
+    pg.wait_for_timeout(2500)
+    if pg.locator('#layer [data-act="tutskip"]').count():
+        pg.locator('#layer [data-act="tutskip"]').click(); pg.wait_for_timeout(100)
+    else:
+        pg.evaluate("()=>{while(DC.UI.stack.length) DC.UI.closeTop(true)}")
     # Player-facing Equipment V2 hub is reachable from the primary navigation.
     pg.locator('#nav [data-to="gear"]').click(); pg.wait_for_timeout(100)
     chk('equipment hub navigation visible',pg.locator('#s-gear').evaluate("(e)=>e.classList.contains('on')"))
