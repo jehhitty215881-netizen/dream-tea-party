@@ -5265,3 +5265,16 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 @media(prefers-reduced-motion:reduce){
   .eq-effect-progress i{transition:none!important}
 }
+
+
+/* ── Hybrid renderer foundation: transparent canvas below existing DOM ── */
+#app{isolation:isolate}
+#pixi-stage{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  pointer-events:none;contain:strict;
+}
+#pixi-stage canvas{
+  position:absolute;left:50%;top:50%;display:block;
+  transform:translate(-50%,-50%);pointer-events:none;
+}
+#screens{z-index:1}

@@ -1,4 +1,4 @@
-const CACHE = 'dtp-20261219-prelaunch2-architecture1';
+const CACHE = 'dtp-20261219-renderer-shell1';
 const CORE = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const CORE = [
   './equipment-v2-draft.js?v=20261219-eqv2',
   './fight-stage-picker.js?v=20261217-petalboy-center1',
   './feedback-effects.js?v=20261219-architecture1',
+  './renderer-stage.js?v=20261219-renderer-shell1',
   './equipment-v2-ui.js?v=20261219-rpg-equipment2',
   './manifest.webmanifest',
   './img/icon/apple180.6228270e.png',
