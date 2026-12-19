@@ -541,10 +541,66 @@
       delta: Object.fromEntries(keys.map(k => [k, (sb[k] || 0) - (sa[k] || 0)])) };
   }
 
+  function countEquippedSets(gear, charId) {
+    const counts = Object.create(null);
+    if (!gear || Number(gear.version) !== VERSION || !gear.items || !gear.equipped) return counts;
+    const slots = gear.equipped[charId] || {};
+    const seen = Object.create(null);
+    Object.keys(slots).forEach(slot => {
+      const uid = slots[slot], item = gear.items[uid];
+      if (typeof uid !== 'string' || seen[uid]) return;
+      if (!item || item.id !== uid || item.slot !== slot || !SLOTS.some(x => x.id === slot)) return;
+      if (!Object.prototype.hasOwnProperty.call(SETS, item.setId)) return;
+      seen[uid] = true;
+      counts[item.setId] = (counts[item.setId] || 0) + 1;
+    });
+    return counts;
+  }
+
+  /* Return threshold definitions plus mode support for the character's currently equipped sets.
+   * Effects marked active:false are displayable but must not be applied by combat callers.
+   */
+  function equippedSetEffects(gear, charId, mode) {
+    const counts = countEquippedSets(gear, charId), result = {};
+    Object.keys(counts).sort().forEach(setId => {
+      result[setId] = {
+        pieceCount: counts[setId],
+        effects: activeSetEffects(setId, counts[setId], mode)
+      };
+    });
+    return result;
+  }
+
+  function statBonus(gear, charId) {
+    const out = { hp: 0, atk: 0, def: 0 };
+    if (!gear || Number(gear.version) !== VERSION || !gear.items || !gear.equipped) return out;
+    const slots = gear.equipped[charId] || {};
+    Object.keys(slots).forEach(slot => {
+      const uid = slots[slot], item = gear.items[uid];
+      if (!item || item.id !== uid || item.slot !== slot || !SLOTS.some(x => x.id === slot)) return;
+      const stats = item.mainStat || {};
+      ['hp', 'atk', 'def'].forEach(key => {
+        const value = Number(stats[key]);
+        if (Number.isFinite(value) && value > 0 && value <= 100) out[key] += value / 100;
+      });
+    });
+    return out;
+  }
+
+  function equippedIndex(gear) {
+    const out = Object.create(null);
+    if (!gear || !gear.equipped) return out;
+    Object.keys(gear.equipped).forEach(charId => Object.keys(gear.equipped[charId] || {}).forEach(slot => {
+      const uid = gear.equipped[charId][slot];
+      if (typeof uid === 'string' && !out[uid]) out[uid] = { charId, slot };
+    }));
+    return out;
+  }
+
   const API = Object.freeze({
     version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
-    substatCount, rollSubstats, setSupport, activeSetEffects, combatSetBonuses, bonusForCharacter,
+    substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
     validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, listItems,
     rollEquipmentRarity, rollSetId, calculateEnhancementRefund, migratePreview, commit,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
