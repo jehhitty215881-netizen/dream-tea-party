@@ -35,7 +35,7 @@
       name: '赤焰茶晶',
       two: { stat: 'dotDamage', value: 10, unit: '%' },
       four: { trigger: 'dotTick', chance: 20, effect: 'bonusDotHit', value: 1 },
-      support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
+      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, true] }   // 4pc extra DoT hit off until the real tick flow is checked
     },
     starmetal: {
       name: '星月秘銀',
@@ -73,10 +73,16 @@
     for (let i = 0; i < input.length; i++) { h ^= input.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
   }
-  function seeded(seed) {
-    let x = seed >>> 0;
-    return function () { x += 0x6D2B79F5; let t = x; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  /* Same algorithm as the game's own mulberry32 (index.html). Use DC.mulberry32 when present so there is a single source. */
+  function mulberry32Local(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
   }
+  function seeded(seed) { return (typeof DC.mulberry32 === 'function' ? DC.mulberry32 : mulberry32Local)(seed); }
   function substatCount(rarity) { return SUBSTAT_COUNT[rarity] || 0; }
   function rollSubstats(rarity, seed, exclude) {
     const pool = SUBSTAT_POOL.filter(k => !(exclude || []).includes(k));
@@ -117,14 +123,14 @@
   }
 
   /* Refund is a one-time reconstruction from the old enhancement formula:
-   * each level costs baseGold * level and consumes one duplicate copy.
+   * each level costs baseGold * level (cumulative base * L(L+1)/2).
    * eqLv is keyed by item ID, so refund once per ID, never once per instance.
    * Callers must pass the actual historical ENH constants and audited item definitions.
    */
   function calculateEnhancementRefund(eqLv, legacyItems, enh) {
     const goldByRarity = enh && enh.gold || {};
     const max = Math.max(0, Number(enh && enh.max) || 0);
-    const result = { gold: 0, duplicateCopies: {}, entries: [], warnings: [] };
+    const result = { gold: 0, entries: [], warnings: [] };   // gold only: duplicate items are NOT refunded (decision 2026-12-19)
     Object.keys(eqLv || {}).sort().forEach(id => {
       const level = Math.max(0, Math.min(max, Number(eqLv[id]) | 0));
       if (!level) return;
@@ -133,11 +139,9 @@
         result.warnings.push('missing-refund-definition:' + id);
         return;
       }
-      const copies = level;
       const gold = Number(goldByRarity[def.rar]) * level * (level + 1) / 2;
       result.gold += gold;
-      result.duplicateCopies[id] = copies;
-      result.entries.push({ legacyId: id, rarity: def.rar, level, gold, duplicateCopies: copies });
+      result.entries.push({ legacyId: id, rarity: def.rar, level, gold });
     });
     return result;
   }
@@ -150,12 +154,12 @@
   function migratePreview(oldSave, legacyItems, enh) {
     if (!oldSave || typeof oldSave !== 'object' || !oldSave.owned) throw new Error('invalid-save');
     const next = clone(oldSave);
-    if (next.eqv >= VERSION || (next.gearV2 && next.gearV2.version >= VERSION)) {
+    if (next.eqv >= VERSION || (next.gear && next.gear.version >= VERSION)) {
       return { save: next, alreadyMigrated: true, report: { created: 0, equipped: 0, warnings: [] } };
     }
     const defs = legacyItems || {};
     const inv = oldSave.inv && typeof oldSave.inv === 'object' ? oldSave.inv : {};
-    const warnings = [];
+    const warnings = [], released = [];
     const allocations = Object.create(null);
     const equippedByCharacter = Object.create(null);
     let created = 0, equipped = 0;
@@ -178,15 +182,15 @@
       OLD_SLOT_ORDER.forEach(oldSlot => {
         const oldId = oldEq[oldSlot], rec = allocations[oldId];
         if (!oldId) return;
-        if (!rec) { warnings.push('missing-equipped-item:' + charId + ':' + oldSlot + ':' + oldId); return; }
+        if (!rec) { warnings.push('missing-equipped-item:' + charId + ':' + oldSlot + ':' + oldId); released.push({ char: charId, slot: oldSlot, item: oldId, reason: 'missing-item' }); return; }
         const targetSlot = LEGACY_SLOT_MAP[oldSlot];
         if (oldSlot === 'r1' || oldSlot === 'r2') {
-          if (rec.def.slot !== 'rune') { warnings.push('equipped-slot-type-mismatch:' + charId + ':' + oldSlot); return; }
+          if (rec.def.slot !== 'rune') { warnings.push('equipped-slot-type-mismatch:' + charId + ':' + oldSlot); released.push({ char: charId, slot: oldSlot, item: oldId, reason: 'slot-type-mismatch' }); return; }
         } else if (rec.slot !== targetSlot) {
-          warnings.push('equipped-slot-type-mismatch:' + charId + ':' + oldSlot); return;
+          warnings.push('equipped-slot-type-mismatch:' + charId + ':' + oldSlot); released.push({ char: charId, slot: oldSlot, item: oldId, reason: 'slot-type-mismatch' }); return;
         }
         if (rec.assigned.length >= rec.count) {
-          warnings.push('over-equipped-unequipped:' + charId + ':' + oldSlot + ':' + oldId); return;
+          warnings.push('over-equipped-unequipped:' + charId + ':' + oldSlot + ':' + oldId); released.push({ char: charId, slot: oldSlot, item: oldId, reason: 'over-equipped' }); return;
         }
         const ordinal = rec.assigned.length + 1;
         const uid = 'legacy_' + oldId + '_' + String(ordinal).padStart(3, '0');
@@ -210,7 +214,7 @@
       }
     });
 
-    const gear = { version: VERSION, items: {}, migration: {} };
+    const gear = { version: VERSION, items: {}, equipped: {}, migration: {} };
     Object.keys(allocations).sort().forEach(id => {
       const rec = allocations[id];
       rec.assigned.forEach((a, index) => {
@@ -226,32 +230,52 @@
         created++;
       });
     });
-    Object.keys(equippedByCharacter).forEach(charId => {
-      next.owned[charId].eq2 = equippedByCharacter[charId];
-    });
+    gear.equipped = equippedByCharacter;   // lives in S.gear (cleanSave rebuilds owned[], so nothing V2 may live there)
 
     const refund = calculateEnhancementRefund(oldSave.eqLv || {}, defs, enh || { max: 5, gold: { R: 2000, SR: 5000, UR: 12000 } });
     gear.migration = {
-      version: VERSION, completed: false, previewOnly: true,
+      version: VERSION, completed: true,
       legacySlotMap: clone(LEGACY_SLOT_MAP),
       runeInventoryRule: 'sorted-id-alternating-earrings-relic',
       overEquipRule: 'keep-stable-first-references-within-owned-count; unequip-excess',
-      enhancementRefundPreview: refund,
+      refund: { gold: refund.gold, entries: refund.entries, warnings: refund.warnings, claimed: true },
+      released,
       backup: { inv: clone(oldSave.inv || {}), eqLv: clone(oldSave.eqLv || {}), equipped: clone(Object.fromEntries(Object.keys(oldSave.owned).map(id => [id, oldSave.owned[id].eq || {}]))) }
     };
-    next.gearV2 = gear;
+    next.gear = gear;
     next.eqv = VERSION;
     return {
       save: next, alreadyMigrated: false,
-      report: { created, equipped, warnings, refund }
+      report: { created, equipped, warnings, released, refund }
     };
+  }
+
+  /* Atomic in-place commit onto the live save object `s`.
+   * Everything (gear, eqv flag, gold refund, legacy eq release, eqLv clear) is built on a clone first and only
+   * copied onto `s` at the very end, so a throw leaves `s` completely untouched. The caller saves once afterwards:
+   * refund + eqv=2 therefore always land in the same save. Old inv / eq / eqLv are kept in gear.migration.backup. */
+  function commit(s, legacyItems, enh) {
+    if (!s || typeof s !== 'object' || !s.owned) return { ok: false, err: 'invalid-save' };
+    if (s.eqv >= VERSION && s.gear && s.gear.version >= VERSION) return { ok: true, already: true };
+    let r;
+    try { r = migratePreview(s, legacyItems, enh); } catch (e) { return { ok: false, err: 'migrate-failed:' + (e && e.message) }; }
+    const n = r.save, gold = r.report.refund.gold | 0;
+    const newGold = Math.min(1e9, (Number(s.gold) || 0) + gold);
+    // legacy per-character eq: drop only the released references; everything else stays valid for the old UI
+    r.report.released.forEach(x => { const o = n.owned[x.char]; if (o && o.eq) { delete o.eq[x.slot]; if (!Object.keys(o.eq).length) delete o.eq; } });
+    // --- point of no return: plain assignments, no throwing code below ---
+    for (const id of Object.keys(n.owned)) s.owned[id] = n.owned[id];
+    s.gear = n.gear; s.eqv = VERSION; s.gold = newGold; s.eqLv = {};
+    s.eqRefund = { gold, entries: r.report.refund.entries, claimed: true };
+    return { ok: true, report: r.report };
   }
 
   const API = Object.freeze({
     version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     substatCount, rollSubstats, setSupport, activeSetEffects,
-    rollEquipmentRarity, calculateEnhancementRefund, migratePreview
+    rollEquipmentRarity, calculateEnhancementRefund, migratePreview, commit,
+    flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
   });
   DC.EquipV2Draft = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
