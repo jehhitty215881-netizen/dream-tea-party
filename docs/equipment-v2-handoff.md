@@ -128,3 +128,10 @@ Implementation order should follow the mode support matrix and add deterministic
 - Puzzle / chain / tap builds still use their separate PZ unit path and receive no Moonflower bonus, consistent with the existing support matrix.
 - No 4pc trigger, other set bonus, substat, migration flag or live-save behavior was enabled by this change.
 - Browser E2E verifies both the generated spec and a constructed Battle unit receive 13% crit at 2 pieces, then verifies one piece returns to the 8% base. The test fixture is restored without saving.
+
+## Equipment combat-stat integration pass (2026-12-19)
+- V2 equipment aggregation already returns effectHit, effectResist and energyRegen as ratios; this pass now carries them through charStats and unitSpec into the live auto-battle Battle units.
+- Negative-status application chance is clamp(baseChance + source.effectHit - target.effectResist, 0, 1). Existing pchance remains the base chance; existing explicit status-resist effects and immunity checks remain in place. Guaranteed statuses remain RNG-neutral.
+- Positive auto-battle energy gains are scaled by 1 + energyRegen, with total equipment regeneration capped at +100%. This applies to basic attacks, skills, first damaging hit per action, explicit energy effects and wave-clear energy rewards. Spending / resetting energy is not scaled.
+- This integration is auto-battle only. Puzzle / chain / tap modes have no corresponding effect-hit / effect-resist status chance or fixed-point energy meter hook, so those stats remain informational there until those mode mechanics are separately audited.
+- Tests cover chance boundaries, energy scaling, live Battle status application / resistance and +50% energy gain. The V2 migration flag remains OFF; no save format or legacy inventory changes.
