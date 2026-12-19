@@ -3726,7 +3726,8 @@
     const owned = {};
     D.STARTERS.forEach(id => { owned[id] = { lv: 1, star: 0, sk: 1, bt: 0 }; });
     return {
-      v: 2, gems: D.CFG.startGems, gold: D.CFG.startGold, prog: { puzzle: { cleared: 0, sel: 1, stars: {} }, auto: { cleared: 0, sel: 1, stars: {} }, chain: { cleared: 0, sel: 1, stars: {} }, tap: { cleared: 0, sel: 1, stars: {} } },
+      v: 2, eqv: 2, gear: { version: 2, items: {}, equipped: {}, nextUid: 1 }, // 新帳號直接使用 V2 空裝備庫；既有舊存檔不會被自動遷移
+      gems: D.CFG.startGems, gold: D.CFG.startGold, prog: { puzzle: { cleared: 0, sel: 1, stars: {} }, auto: { cleared: 0, sel: 1, stars: {} }, chain: { cleared: 0, sel: 1, stars: {} }, tap: { cleared: 0, sel: 1, stars: {} } },
       team: D.STARTERS.slice(), owned, bgm: { on: true, vol: 0.5 }, sfx: { on: true, vol: 0.8 }, auto: false, tb: 1, sweep: { n: 12, t: Date.now() }, speed: 1, mode: 'puzzle', moveTime: 5, stats: { battles: 0, wins: 0, pulls: 0 }, pity: 0
     };
   }
