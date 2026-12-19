@@ -168,11 +168,17 @@
     catch (e) { UI.toast('目前無法產生裝備預覽'); return; }
     const r = p.report || {}, f = r.refund || {};
     const released = (r.released || []).length;
+    const warnings = (r.warnings || []).concat(f.warnings || []);
+    const canCommit = !p.alreadyMigrated && warnings.length === 0;
+    const warningHtml = warnings.length
+      ? '<div class="eqv2-preview-note"><b>目前不能安全轉換：</b><br>' + warnings.map(x => esc(x)).join('<br>') + '</div>'
+      : '<p class="eqv2-preview-note">正式轉換會先在存檔內保存舊背包、舊穿戴與強化紀錄備份，再一次寫入 V2。若資料檢查有警告，系統會阻止轉換。</p>';
     const html = '<div class="eqv2-preview"><span class="eqv2-kicker">SAFE MIGRATION PREVIEW</span><h3>裝備轉換預覽</h3>' +
-      '<p>這只是試算結果，尚未寫入存檔。關閉視窗不會改變任何資料。</p>' +
+      '<p>這是目前存檔的試算結果；尚未寫入任何資料。</p>' +
       '<div class="eqv2-preview-grid"><div><b>' + (r.created || 0) + '</b><small>預計建立裝備</small></div><div><b>' + (r.equipped || 0) + '</b><small>預計保留穿戴</small></div><div><b>' + released + '</b><small>需解除異常欄位</small></div><div><b>' + (f.gold || 0).toLocaleString() + '</b><small>預計補償金幣</small></div></div>' +
-      '<p class="eqv2-preview-note">舊背包、穿戴紀錄與強化等級會保留備份。正式轉換仍未啟用，這裡不會執行遷移。</p>' +
-      '<div class="row" style="justify-content:center"><button class="btn primary" data-act="closeov">知道了</button></div></div>';
+      warningHtml +
+      '<div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn" data-act="closeov">先不要</button>' +
+      (canCommit ? '<button class="btn gold" data-act="eqv2migrate">確認轉換並備份</button>' : '') + '</div></div>';
     UI.sheet(html);
   }
   function v2Live() { return !!(G.s.gear && G.s.gear.version >= V.version); }
@@ -211,6 +217,30 @@
     UI.ACT.eqv2pagetab = d => UI.go(d.page === 'gear' ? 'gear' : 'team');
     UI.ACT.gearchar = (d) => { selected = d.id; UI.go('gear', true); };
     UI.ACT.eqv2preview = showPreview;
+    UI.ACT.eqv2migrate = () => {
+      if (v2Live()) return UI.toast('這份存檔已經是 V2，無需重複轉換');
+      UI.dialog('確認轉換裝備存檔？', '系統會先檢查資料，並在同一份存檔內備份舊背包、穿戴紀錄與強化等級。轉換後裝備將改由 V2 管理；若檢查失敗，原存檔不會被修改。', [
+        { t: '取消' },
+        { t: '確認轉換', cls: 'danger', fn: () => {
+          const result = V.commit(G.s, EQ.ITEMS, EQ.ENH);
+          if (!result.ok) {
+            const messages = {
+              'invalid-gold-balance':'金幣資料異常，已阻止轉換。',
+              'refund-exceeds-gold-cap':'補償金幣超過存檔上限，已阻止轉換。',
+              'inconsistent-migration-markers':'存檔轉換標記不一致，需要先檢查存檔。',
+              'invalid-save':'存檔結構不完整，已阻止轉換。'
+            };
+            return UI.toast(messages[result.err] || ('轉換失敗：' + result.err));
+          }
+          G.save();
+          const layer = document.getElementById('layer'); if (layer) layer.classList.remove('on');
+          pendingGearId = null;
+          renderGear();
+          UI.updateRes && UI.updateRes();
+          UI.toast('裝備資料已安全轉換，舊資料備份已保留');
+        } }
+      ]);
+    };
     UI.ACT.eqv2pick = d => showGearPicker(d.slot);
     UI.ACT.eqv2inspect = d => inspectGearItem(d.uid);
     UI.ACT.eqv2confirm = () => {
