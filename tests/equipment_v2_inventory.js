@@ -106,4 +106,19 @@ assert.strictEqual(enhancedCompare.a.stats.critRate, undefined, 'null substats r
 assert.strictEqual(enhancedCompare.delta.atk, -7, 'delta compares enhanced A against unenhanced B');
 assert.strictEqual(enhancedCompare.delta.critRate, 2, 'numeric substats remain unchanged');
 
+// Combat conversion: effect hit improves application chance, resistance reduces it,
+// probabilities stay bounded, and energy regeneration scales positive gains only.
+assert.strictEqual(V.resolveEffectChance(undefined, 0, 0), 1);
+assert.ok(Math.abs(V.resolveEffectChance(0.7, 0.2, 0.1) - 0.8) < 1e-9);
+assert.strictEqual(V.resolveEffectChance(0.7, 0.5, 0), 1);
+assert.strictEqual(V.resolveEffectChance(0.7, 0, 0.9), 0);
+assert.strictEqual(V.resolveEffectChance(0.7, 2, 0), 1, 'effect hit is capped at +100 percentage points');
+assert.strictEqual(V.resolveEffectChance(0.7, 0, 2), 0, 'effect resistance is capped at -100 percentage points');
+assert.strictEqual(V.scaleEnergyGain(30, 0), 30);
+assert.strictEqual(V.scaleEnergyGain(30, 0.25), 37.5);
+assert.strictEqual(V.scaleEnergyGain(30, 1), 60);
+assert.strictEqual(V.scaleEnergyGain(30, 2), 60, 'energy regeneration is capped at +100%');
+assert.strictEqual(V.scaleEnergyGain(-20, 0.5), -20, 'energy costs are not increased by regeneration');
+assert.strictEqual(V.scaleEnergyGain(20, -1), 20, 'negative regeneration is ignored');
+
 console.log('inventory operations ok');
