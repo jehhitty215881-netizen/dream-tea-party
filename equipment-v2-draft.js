@@ -630,7 +630,9 @@
   }
 
   function statBonus(gear, charId) {
-    const out = { hp: 0, atk: 0, def: 0 };
+    // All returned values are ratios: 0.05 means +5%. Substats with null,
+    // non-numeric, zero or negative values are ignored rather than fabricated.
+    const out = { hp: 0, atk: 0, def: 0, critRate: 0, critDamage: 0, healingBonus: 0 };
     if (!gear || Number(gear.version) !== VERSION || !gear.items || !gear.equipped) return out;
     const slots = gear.equipped[charId] || {};
     Object.keys(slots).forEach(slot => {
@@ -642,6 +644,11 @@
       ['hp', 'atk', 'def'].forEach(key => {
         const value = Number(stats[key]) * multiplier;
         if (Number.isFinite(value) && value > 0 && value <= 100 * (1 + ENHANCEMENT.per * ENHANCEMENT.max)) out[key] += value / 100;
+      });
+      const subMap = { critRate: 'critRate', critDamage: 'critDamage', healingBonus: 'healingBonus' };
+      (Array.isArray(item.subStats) ? item.subStats : []).forEach(sub => {
+        const key = sub && subMap[sub.stat], value = sub && sub.value !== null && sub.value !== undefined ? Number(sub.value) : NaN;
+        if (key && Number.isFinite(value) && value > 0) out[key] += value / 100;
       });
     });
     return out;
