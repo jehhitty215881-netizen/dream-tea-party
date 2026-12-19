@@ -1580,7 +1580,10 @@
       hp: Math.round(b.hp * (1 + CFG.lvHp * (lv - 1)) * sm * (1 + (e.hp || 0))),
       atk: Math.round(b.atk * (1 + CFG.lvAtk * (lv - 1)) * sm * (1 + (e.atk || 0))),
       def: Math.round(b.def * (1 + CFG.lvDef * (lv - 1)) * (1 + 0.04 * star) * bm * (1 + (e.def || 0))),
-      spd: b.spd
+      spd: b.spd,
+      critRate: Number(e.critRate) || 0,
+      critDamage: Number(e.critDamage) || 0,
+      healingBonus: Number(e.healingBonus) || 0
     };
   }
 
@@ -1613,7 +1616,9 @@
     return {
       id: c.id, cid: c.id, name: c.name, color: c.color, role: c.role, lv, star, bt: bt | 0, orb: G.DC.PZ && G.DC.PZ.orbOf ? G.DC.PZ.orbOf(c.id) : undefined,
       maxHp: s.hp, atk: s.atk, def: s.def, spd: s.spd,
-      crit: (s.crit != null ? s.crit : 0.08) + (set.moonflower2 ? 0.05 : 0),
+      crit: (s.crit != null ? s.crit : 0.08) + (s.critRate || 0) + (set.moonflower2 ? 0.05 : 0),
+      critDamageMult: 1.5 + (s.critDamage || 0),
+      healingBonus: s.healingBonus || 0,
       setBonuses: set, passive: c.passive, ccResist: 0,
       kit: { basic: c.basic, skill: c.skill ? Object.assign({ color: c.color }, c.skill, { cd: Math.round(c.skill.cd * (1 - CFG.skAutoCd * ((skLv || 1) - 1)) * 10) / 10 }) : null, ult: c.ult ? Object.assign({ color: c.color }, c.ult) : null, onStart: c.onStart }
     };
@@ -2891,6 +2896,8 @@
       return {
         uid: side + i, side, spec: s, id: s.id, name: s.name, kit: k, passive: s.passive || {},
         maxHp: s.maxHp, hp: s.maxHp, atk: s.atk, def: s.def, spd: s.spd, critBase: s.crit != null ? s.crit : 0.08,
+        critDamageMult: Number.isFinite(Number(s.critDamageMult)) ? Number(s.critDamageMult) : 1.5,
+        healingBonus: Number.isFinite(Number(s.healingBonus)) ? Math.max(0, Number(s.healingBonus)) : 0,
         setBonuses: s.setBonuses || {},
         ccResist: s.ccResist || 0, energy: s.energy0 != null ? s.energy0 : 30,
         cdT: k.skill ? k.skill.cd * 0.55 : 0, hold: 0, _hitAct: -1,
@@ -3461,7 +3468,7 @@
       if (ctx && ctx.skill) raw *= this.skillPower(src);
       const crit = !e.noCrit && this.rng() < this.critOf(src);
       if (crit) {
-        raw *= 1.5;
+        raw *= Number.isFinite(src.critDamageMult) ? Math.max(1, src.critDamageMult) : 1.5;
         // Moonflower 4pc: critical hits grant the wearer +10% ATK for two rounds.
         if (src.side === 'A' && src.setBonuses && src.setBonuses.moonflower4) {
           this.applyStatus(src, src, { t: 'atkup', key: 'set_moonflower_4', val: 0.10, dur: ROUND_SEC * 2 + 0.01, name: '月影花冠' });
@@ -3523,6 +3530,7 @@
       if (!t.alive) return 0;
       amt *= 1 + this.mod(t.side, 'healTaken');
       if (src && src.setBonuses && src.setBonuses.whiteTea2) amt *= 1.10;
+      if (src && Number.isFinite(src.healingBonus) && src.healingBonus > 0) amt *= 1 + src.healingBonus;
       amt *= (G.DC.CFG && G.DC.CFG.autoHeal) || 1;          // 全域治療倍率(平衡用)
       const real = Math.min(t.maxHp - t.hp, Math.round(amt));
       if (real > 0) {
