@@ -131,18 +131,21 @@
       if (!v2Live()) return UI.toast('目前僅供安全預覽，尚未啟用正式遷移');
       const r = V.equip(G.s, selected, d.uid);
       if (!r.ok) return UI.toast('裝備失敗：' + r.err);
+      G.s.gear = r.save.gear;
       G.save(); renderGear(); UI.toast('已更新裝備');
     };
     UI.ACT.eqv2unequip = d => {
       if (!v2Live()) return UI.toast('目前僅供安全預覽');
       const r = V.unequip(G.s, selected, d.slot);
       if (!r.ok) return UI.toast('卸下失敗：' + r.err);
+      G.s.gear = r.save.gear;
       G.save(); renderGear(); UI.toast('已卸下裝備');
     };
     UI.ACT.eqv2lock = d => {
       if (!v2Live()) return UI.toast('目前僅供安全預覽');
       const r = V.setLocked(G.s, d.uid, d.locked === '1');
       if (!r.ok) return UI.toast('操作失敗：' + r.err);
+      G.s.gear = r.save.gear;
       G.save(); renderGear(); UI.toast(r.locked ? '已鎖定裝備' : '已解除鎖定');
     };
     UI.ACT.eqv2legacy = () => UI.sheet(UI.bagHTML());
