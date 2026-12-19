@@ -6,6 +6,7 @@
   const D = globalThis.DC, UI = D && D.UI, G = D && D.Game, EQ = D && D.Equip, V = D && D.EquipV2Draft;
   if (!D || !UI || !G || !EQ || !V) return;
   let selected = null;
+  let pendingGearId = null;
 
   const esc = UI.esc || (s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])));
   const slotName = id => (V.SLOTS.find(x => x.id === id) || {}).name || id;
@@ -16,6 +17,13 @@
     const rows = Object.entries(st).filter(x => x[1] != null).map(([k,v]) => (names[k] || k) + ' +' + v + '%');
     return rows.length ? rows.join(' ・ ') : '數值待校準';
   };
+  function subStatText(list) {
+    if (!Array.isArray(list) || !list.length) return '尚未設定副屬性';
+    return list.map(x => {
+      const name = SET_STAT_NAMES[x.stat] || ({critDamage:'暴擊傷害',speed:'速度',defPct:'防禦',hpPct:'生命',atkPct:'攻擊'}[x.stat] || x.stat || '未知屬性');
+      return name + (x.value == null ? '（待校準）' : ' +' + x.value + '%');
+    }).join(' ・ ');
+  }
   const SET_STAT_NAMES = { critRate: '暴擊率', dotDamage: '持續傷害', energyRegen: '能量回復', hpPct: '生命', effectHit: '效果命中', healingBonus: '治療加成' };
   const SET_TRIGGER_NAMES = { crit: '暴擊時', dotTick: '持續傷害結算時', ultimate: '施放必殺時', hitTaken: '受到攻擊時', controlSuccess: '控制成功時', healAlly: '治療隊友時' };
   const SET_EFFECT_NAMES = { attackUp: '攻擊提升', bonusDotHit: '追加持續傷害', speedUp: '速度提升', shield: '獲得護盾', teamSpeedUp: '全隊速度提升', targetDamageReduction: '目標受到傷害降低' };
@@ -57,13 +65,15 @@
         '<b class="eqv2-char-name">' + esc((c && c.name) || id) + '</b>' +
         '<small class="eqv2-char-level">Lv.' + esc(own.lv || 1) + '</small></button>';
     }).join('');
-    const slots = V.SLOTS.map(sl => {
+    const slots = V.SLOTS.map((sl, i) => {
       const uid = eq[sl.id], it = uid && items[uid];
-      return '<div class="eqv2-slot' + (it ? ' filled r-' + esc(it.rarity) : '') + '">' +
-        '<span class="eqv2-slot-icon">' + esc(sl.icon) + '</span><div class="eqv2-slot-copy"><b>' + esc(sl.name) + '</b>' +
-        (it ? '<strong>' + esc(it.name || it.legacyId || uid) + '</strong><small>' + rarityLabel(it.rarity) + ' ・ ' + statText(it.mainStat) + '</small>' + (v2On ? '<button class="eqv2-mini" data-act="eqv2unequip" data-slot="' + esc(sl.id) + '">卸下</button>' : '') :
-          '<small>尚未裝備</small>') + '</div><span class="eqv2-slot-mark">' + (it ? '✦' : '＋') + '</span></div>';
+      return '<button type="button" class="eqv2-orbit-slot pos-' + i + (it ? ' has-item r-' + esc(it.rarity) : ' is-empty') + '" data-act="eqv2pick" data-slot="' + esc(sl.id) + '">' +
+        '<span class="eqv2-slot-icon">' + esc(sl.icon) + '</span><span class="eqv2-orbit-copy"><b>' + esc(sl.name) + '</b>' +
+        (it ? '<strong>' + esc(it.name || it.legacyId || uid) + '</strong><small>' + rarityLabel(it.rarity) + ' ・ ' + esc(statText(it.mainStat)) + '</small>' : '<em>＋ 裝備</em>') +
+        '</span><span class="eqv2-slot-mark">' + (it ? '✦' : '＋') + '</span></button>';
     }).join('');
+    const artSrc = D.art && D.art[selected] && D.art[selected].src;
+    const artPos = D.art && D.art[selected] && D.art[selected].pos || 'center top';
     const inv = Object.values(items).filter(it => it && it.slot).sort((a,b) => (V.RARITY[b.rarity] || 0) - (V.RARITY[a.rarity] || 0));
     const setCounts = v2On ? EQ.setCounts(ps, selected) : {};
     const setAcqGuide = v2On
@@ -97,18 +107,58 @@
     }).join('') :
       '<div class="eqv2-empty"><span>✧</span><b>目前沒有可展示的裝備</b><small>舊裝備轉換預覽會列出可保留的裝備，不會改動你的存檔。</small></div>';
     screen.innerHTML = UI.top('🎒 裝備工坊') + '<div class="scroll eqv2-scroll">' +
-      '<section class="eqv2-hero"><div><span class="eqv2-kicker">EQUIPMENT ARCHIVE</span><h2>裝備工坊</h2><p>替角色整理裝備、查看六個部位與屬性。</p></div>' +
-      '<span class="eqv2-seal">✧</span></section>' +
+      '<section class="eqv2-hero"><div><span class="eqv2-kicker">CHARACTER EQUIPMENT</span><h2>角色裝備</h2><p>選擇角色，配置六個專屬裝備部位。</p></div><span class="eqv2-seal">✧</span></section>' +
       '<section class="eqv2-panel"><div class="eqv2-section-head"><b>選擇角色</b><span>' + ids.length + ' 位出戰角色</span></div><div class="eqv2-char-row">' + (tabs || '<span class="sub">尚無可選角色</span>') + '</div></section>' +
-      '<section class="eqv2-panel"><div class="eqv2-section-head"><b>' + (char ? esc(char.name) : '角色') + '・裝備欄位</b><span>6 SLOTS</span></div><div class="eqv2-slots">' + slots + '</div>' +
-      '<div class="eqv2-footnote">頭飾・項鍊・服飾・戒指・耳飾・聖物</div></section>' +
+      '<section class="eqv2-panel eqv2-character-panel"><div class="eqv2-section-head"><b>' + (char ? esc(char.name) : '角色') + '・裝備配置</b><span>6 SLOTS</span></div>' +
+      '<div class="eqv2-character-stage"><div class="eqv2-character-art" style="' + (artSrc ? 'background-image:url(&quot;' + esc(artSrc) + '&quot;);background-position:' + esc(artPos) : '') + '">' + (!artSrc ? '<span>' + esc((char && char.name || '✧').slice(0,1)) + '</span>' : '') + '</div>' +
+      '<div class="eqv2-character-aura"></div><div class="eqv2-orbit-slots">' + slots + '</div></div>' +
+      '<div class="eqv2-footnote">點擊角色周圍的裝備部位，即可查看可用裝備與屬性。</div></section>' +
       setProgress +
       '<section class="eqv2-panel"><div class="eqv2-section-head"><b>裝備收藏</b><span>' + inv.length + ' 件</span></div><div class="eqv2-inventory">' + inventory + '</div></section>' +
-      '<section class="eqv2-panel eqv2-migration"><div class="eqv2-section-head"><b>舊裝備資料</b><span class="eqv2-safe">安全預覽</span></div>' +
-      '<p>' + (v2On ? '此存檔已經有 V2 裝備資料。' : '目前保留舊存檔格式，先提供轉換預覽；不會自動遷移，也不會扣除或改寫任何裝備。') + '</p>' +
+      '<section class="eqv2-panel eqv2-migration"><div class="eqv2-section-head"><b>裝備資料狀態</b><span class="eqv2-safe">安全預覽</span></div>' +
+      '<p>' + (v2On ? '此存檔已經有 V2 裝備資料。' : '目前先以安全預覽呈現裝備資料；正式穿戴功能需待 V2 存檔遷移驗證完成後啟用。') + '</p>' +
       (err ? '<small class="eqv2-error">' + esc(err) + '</small>' : '') +
       '<div class="row"><button class="btn gold" data-act="eqv2preview">查看轉換預覽</button><button class="btn" data-act="eqv2legacy">舊版裝備庫</button></div></section>' +
       '</div>';
+  }
+  function showGearPicker(slotId) {
+    const slot = V.SLOTS.find(x => x.id === slotId);
+    if (!slot) return;
+    let ps;
+    try { ps = previewSave(); } catch (e) { return UI.toast('目前無法讀取裝備清單'); }
+    const gear = ps && ps.gear, items = gear && gear.items || {};
+    const equipped = V.equippedIndex(gear || {});
+    const choices = Object.values(items).filter(it => it && it.slot === slotId)
+      .sort((a,b) => (V.RARITY[b.rarity] || 0) - (V.RARITY[a.rarity] || 0));
+    pendingGearId = null;
+    const cards = choices.length ? choices.map(it => {
+      const where = equipped[it.id], owner = where && D.charById[where.charId];
+      const state = where ? '穿戴中・' + (owner ? owner.name : where.charId) : '背包可用';
+      return '<button type="button" class="eqv2-pick-card r-' + esc(it.rarity || 'R') + '" data-act="eqv2inspect" data-uid="' + esc(it.id) + '" data-slot="' + esc(slotId) + '">' +
+        '<span class="eqv2-pick-icon">' + esc(slot.icon) + '</span><i>' + rarityLabel(it.rarity) + '</i><b>' + esc(it.name || it.legacyId || it.id) + '</b>' +
+        '<small>' + esc(state) + '</small><small>' + esc(statText(it.mainStat)) + '</small>' +
+        (it.locked ? '<em>已鎖定</em>' : '<em>查看詳情 ›</em>') + '</button>';
+    }).join('') : '<div class="eqv2-pick-empty"><span>✧</span><b>目前沒有符合此部位的裝備</b><small>取得裝備後會顯示在這裡。</small></div>';
+    UI.sheet('<div class="eqv2-picker"><span class="eqv2-kicker">EQUIPMENT ARCHIVE</span><h3>選擇' + esc(slot.name) + '</h3><p>目前角色：' + esc((D.charById[selected] || {}).name || '角色') + '。選擇裝備查看詳細能力。</p>' +
+      '<div class="eqv2-picker-grid">' + cards + '</div><div id="eqv2-item-detail" class="eqv2-item-detail"><span>✧</span><b>尚未選擇裝備</b><small>點擊上方裝備卡片查看主屬性與穿戴狀態。</small></div>' +
+      '<div class="eqv2-picker-actions"><button class="btn" data-act="closeov">返回</button><button class="btn gold" data-act="eqv2confirm" disabled>確認穿戴</button></div></div>');
+  }
+  function inspectGearItem(uid) {
+    let ps;
+    try { ps = previewSave(); } catch (e) { return; }
+    const it = ps && ps.gear && ps.gear.items && ps.gear.items[uid];
+    if (!it) return;
+    pendingGearId = uid;
+    const where = V.equippedIndex(ps.gear)[uid], owner = where && D.charById[where.charId];
+    const detail = document.getElementById('eqv2-item-detail');
+    if (detail) detail.innerHTML = '<span class="eqv2-detail-rarity">' + rarityLabel(it.rarity) + '</span><b>' + esc(it.name || it.legacyId || it.id) + '</b>' +
+      '<small>部位：' + esc(slotName(it.slot)) + ' ・ ' + (where ? '目前穿戴：' + esc(owner && owner.name || where.charId) : '尚未穿戴') + '</small>' +
+      '<div class="eqv2-detail-stats"><div><small>主屬性</small><strong>' + esc(statText(it.mainStat)) + '</strong></div>' +
+      '<div><small>副屬性</small><strong>' + esc(subStatText(it.subStats || it.substats)) + '</strong></div></div>' +
+      (it.locked ? '<em>此裝備已鎖定，無法穿戴。</em>' : !v2Live() ? '<em>V2 存檔遷移尚未啟用；目前可查看資料，不能寫入穿戴。</em>' : '');
+    const confirm = document.querySelector('#layer [data-act="eqv2confirm"]');
+    if (confirm) confirm.disabled = !!it.locked || !v2Live();
+    document.querySelectorAll('#layer .eqv2-pick-card').forEach(card => card.classList.toggle('selected', card.getAttribute('data-uid') === uid));
   }
   function showPreview() {
     let p;
@@ -127,6 +177,9 @@
   function mount() {
     const style = document.createElement('style');
     style.textContent = '.eqv2-page-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 14px 3px;padding:4px;border:1px solid rgba(214,183,122,.25);border-radius:13px;background:linear-gradient(135deg,rgba(41,27,57,.96),rgba(20,14,31,.96));box-shadow:inset 0 1px rgba(255,255,255,.05)}.eqv2-page-tabs button{min-width:0;padding:10px 7px;border:1px solid transparent;border-radius:9px;color:#bfb1ce;font-size:12px;font-weight:800;letter-spacing:.04em;background:transparent}.eqv2-page-tabs button.on{color:#3c2944;border-color:rgba(255,241,208,.7);background:linear-gradient(180deg,#f4dfb5,#caa568);box-shadow:0 3px 10px rgba(206,171,111,.2)}#s-gear .eqv2-page-tabs{margin-top:7px}#s-gear .eqv2-scroll{padding:12px 14px 30px;box-sizing:border-box}#s-gear .eqv2-hero{display:flex;align-items:center;justify-content:space-between;padding:18px 18px;margin:8px 0 12px;border:1px solid rgba(216,181,112,.34);border-radius:18px;background:radial-gradient(circle at 88% 12%,rgba(161,117,207,.2),transparent 42%),linear-gradient(135deg,rgba(40,24,58,.96),rgba(18,13,29,.98));box-shadow:inset 0 1px rgba(255,255,255,.06),0 10px 28px rgba(0,0,0,.22)}#s-gear .eqv2-kicker{font-size:9px;letter-spacing:.2em;color:#d6b77a}#s-gear .eqv2-hero h2{margin:5px 0;font-size:22px;letter-spacing:.12em;color:#f2dfb4}#s-gear .eqv2-hero p,#s-gear .eqv2-migration p{margin:4px 0 0;color:#bcb0c9;font-size:12px}#s-gear .eqv2-seal{font-size:38px;color:#d9bd82;text-shadow:0 0 18px rgba(221,185,119,.5)}#s-gear .eqv2-panel{margin:10px 0;padding:14px;border:1px solid rgba(190,160,115,.2);border-radius:15px;background:linear-gradient(145deg,rgba(42,30,57,.88),rgba(23,18,34,.96));box-shadow:0 8px 20px rgba(0,0,0,.16)}#s-gear .eqv2-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;color:#eee1c5;font-size:13px}#s-gear .eqv2-section-head span{font-size:10px;color:#a99bb9;letter-spacing:.08em}#s-gear .eqv2-char-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;overflow:visible;padding:2px 0 4px}#s-gear .eqv2-char{min-width:0;width:100%;padding:4px 4px 7px;border:1px solid rgba(210,185,139,.3);border-radius:12px;background:linear-gradient(155deg,rgba(74,52,94,.86),rgba(22,15,34,.96));color:#f1e2c8;display:flex;flex-direction:column;align-items:stretch;gap:4px;overflow:hidden;box-shadow:inset 0 1px rgba(255,255,255,.08)}#s-gear .eqv2-char.on{border:2px solid #e8cb91;padding:3px 3px 6px;background:linear-gradient(160deg,rgba(131,91,157,.95),rgba(43,27,59,.98));box-shadow:0 0 0 1px rgba(255,238,198,.25),0 0 13px rgba(224,190,124,.28)}#s-gear .eqv2-char-art{position:relative;display:block;width:100%;aspect-ratio:3/4.15;border-radius:8px;overflow:hidden;background-color:#24182f;background-image:linear-gradient(145deg,#604b70,#21172d);background-size:cover;background-repeat:no-repeat;background-position:center top}#s-gear .eqv2-char-art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(17,10,26,.82));pointer-events:none}#s-gear .eqv2-char-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#e8d3a4;font-size:28px;font-weight:900}#s-gear .eqv2-char-rarity{position:absolute;z-index:2;left:4px;top:4px;padding:2px 4px;border-radius:5px;background:rgba(36,20,47,.88);border:1px solid rgba(236,208,151,.8);color:#ffe2a5;font-size:9px;font-style:normal;font-weight:900}#s-gear .eqv2-char-current{position:absolute;z-index:2;right:3px;top:4px;padding:2px 4px;border-radius:5px;background:#e9cf98;color:#382341;font-size:8px;font-style:normal;font-weight:900}#s-gear .eqv2-char-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(9px,2.5vw,12px);line-height:1.2;text-align:center;color:#fff0d7}#s-gear .eqv2-char-level{display:block;text-align:center;color:#c8b6d4;font-size:9px;line-height:1}#s-gear .eqv2-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#s-gear .eqv2-slot{min-width:0;display:flex;align-items:center;gap:9px;padding:10px 8px;border:1px solid rgba(190,170,210,.18);border-radius:12px;background:rgba(12,10,20,.48)}#s-gear .eqv2-slot.filled{border-color:rgba(211,179,118,.48)}#s-gear .eqv2-slot-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:rgba(154,119,187,.13);color:#e1c58d;font-size:19px}#s-gear .eqv2-slot-copy{min-width:0;display:flex;flex-direction:column;gap:3px}#s-gear .eqv2-slot-copy b{font-size:11px;color:#c8b8d9}#s-gear .eqv2-slot-copy strong{font-size:12px;color:#f3e5c5;overflow-wrap:anywhere}#s-gear .eqv2-slot-copy small{font-size:9px;line-height:1.4;color:#a99fb5;overflow-wrap:anywhere}#s-gear .eqv2-slot-mark{margin-left:auto;color:#b99c6b}#s-gear .eqv2-footnote{text-align:center;color:#9386a2;font-size:10px;margin-top:10px;letter-spacing:.08em}#s-gear .eqv2-set-note{margin:-3px 0 10px;color:#a99fb5;font-size:10px;line-height:1.5}#s-gear .eqv2-acq-guide{margin:0 0 12px;padding:10px;border:1px solid rgba(216,185,121,.28);border-radius:10px;background:linear-gradient(135deg,rgba(105,75,128,.2),rgba(20,14,30,.55))}#s-gear .eqv2-acq-guide>b{display:block;margin-bottom:6px;color:#e6cb91;font-size:11px}#s-gear .eqv2-acq-guide p{margin:4px 0;color:#c9bdd2;font-size:10px;line-height:1.55}#s-gear .eqv2-acq-guide small{display:block;margin-top:6px;color:#a99fb5;font-size:9px;line-height:1.5}#s-gear .eqv2-acq-guide.pending{border-color:rgba(224,174,116,.48);background:linear-gradient(135deg,rgba(124,82,62,.22),rgba(20,14,30,.6))}#s-gear .eqv2-acq-guide.pending>b{color:#f0c28d}#s-gear .eqv2-set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#s-gear .eqv2-set-card{min-width:0;padding:10px;border:1px solid rgba(190,170,210,.2);border-radius:11px;background:rgba(12,10,20,.48);display:flex;flex-direction:column;gap:7px}#s-gear .eqv2-set-title{display:flex;justify-content:space-between;gap:6px;align-items:center}#s-gear .eqv2-set-title b{font-size:11px;color:#f0e2c4}#s-gear .eqv2-set-title strong{font-size:10px;color:#d8b979}#s-gear .eqv2-set-dots{display:flex;gap:4px}#s-gear .eqv2-set-dots i{width:9px;height:5px;border-radius:5px;background:rgba(190,170,210,.2)}#s-gear .eqv2-set-dots i.filled{background:#d8b979;box-shadow:0 0 7px rgba(216,185,121,.35)}#s-gear .eqv2-set-card small{font-size:9px;line-height:1.45;color:#a99fb5}#s-gear .eqv2-set-card small.met{color:#d8c18f}#s-gear .eqv2-inventory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#s-gear .eqv2-item{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px;border:1px solid rgba(190,170,210,.18);border-radius:11px;background:rgba(12,10,20,.5)}#s-gear .eqv2-item b{font-size:12px;color:#f0e2c4}#s-gear .eqv2-item small{font-size:9px;line-height:1.35;color:#a99fb5;overflow-wrap:anywhere}#s-gear .eqv2-item-rar{align-self:flex-start;padding:2px 6px;border-radius:5px;background:rgba(199,168,113,.14);color:#d8b979;font-size:9px}#s-gear .eqv2-item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}#s-gear .eqv2-item-actions .btn{padding:6px 8px;font-size:10px;min-height:30px}#s-gear .eqv2-mini{align-self:flex-start;margin-top:4px;padding:4px 8px;border:1px solid rgba(214,183,122,.4);border-radius:7px;background:rgba(100,75,120,.3);color:#e8d6b8;font-size:10px}#s-gear .eqv2-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:22px 10px;color:#c8b9d7;text-align:center}#s-gear .eqv2-empty span{font-size:26px;color:#d7b978}#s-gear .eqv2-empty b{font-size:12px}#s-gear .eqv2-empty small{font-size:10px;color:#9f92ad}#s-gear .eqv2-safe{color:#b9d8bd!important}#s-gear .eqv2-migration .row{gap:8px;margin-top:12px;flex-wrap:wrap}#s-gear .eqv2-error{color:#ffb4a8}#layer .eqv2-preview{padding:6px 2px;color:#e7d9c3}#layer .eqv2-preview h3{margin:7px 0;font-size:18px;letter-spacing:.08em}#layer .eqv2-preview p{font-size:12px;line-height:1.65;color:#b9adca}#layer .eqv2-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}#layer .eqv2-preview-grid div{padding:12px;border:1px solid rgba(207,178,123,.24);border-radius:10px;background:rgba(26,19,38,.7);display:flex;flex-direction:column;gap:4px}#layer .eqv2-preview-grid b{font-size:20px;color:#e2c58a}#layer .eqv2-preview-grid small{font-size:10px;color:#b6a9c4}#layer .eqv2-preview-note{padding:10px;border-left:2px solid #c6a66e;background:rgba(177,139,81,.08)}@media(max-width:380px){#s-gear .eqv2-slots,#s-gear .eqv2-inventory,#s-gear .eqv2-set-grid{grid-template-columns:1fr}}';
+
+    style.textContent += '#s-gear .eqv2-slot-empty{width:100%;text-align:left;color:inherit;cursor:pointer;transition:border-color .16s,background .16s}#s-gear .eqv2-slot-empty:active{border-color:#e5c98f;background:rgba(114,82,139,.32)}#s-gear .eqv2-slot-cta{display:inline-flex;margin-top:3px;padding:4px 7px;border:1px solid rgba(216,185,121,.4);border-radius:7px;color:#e6cb91;font-size:10px;background:rgba(116,84,142,.18)}.eqv2-picker{color:#e9dcc6}.eqv2-picker h3{margin:7px 0;font-size:19px;letter-spacing:.08em;color:#f0dfb9}.eqv2-picker>p{margin:0 0 12px;color:#b9adca;font-size:11px}.eqv2-picker-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:min(58vh,520px);overflow:auto;padding:2px}.eqv2-pick-card{position:relative;display:flex;min-width:0;flex-direction:column;align-items:center;gap:5px;padding:9px 5px;border:1px solid rgba(210,185,139,.3);border-radius:11px;background:linear-gradient(155deg,rgba(74,52,94,.86),rgba(22,15,34,.96));color:#f1e2c8;text-align:center}.eqv2-pick-card:disabled{opacity:.52;filter:saturate(.65)}.eqv2-pick-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:rgba(154,119,187,.16);color:#e5c98f;font-size:22px}.eqv2-pick-card>i{font-size:9px;font-style:normal;color:#e5c98f}.eqv2-pick-card>b{width:100%;font-size:10px;line-height:1.35;overflow-wrap:anywhere;color:#fff0d7}.eqv2-pick-card>small{font-size:8px;line-height:1.35;color:#b9adca;overflow-wrap:anywhere}.eqv2-pick-card>em{font-size:8px;font-style:normal;color:#e6cb91}.eqv2-pick-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:24px 8px;text-align:center;color:#c8b9d7}.eqv2-pick-empty>span{font-size:26px;color:#d7b978}.eqv2-pick-empty>b{font-size:12px}.eqv2-pick-empty>small{font-size:10px;color:#9f92ad}@media(max-width:380px){.eqv2-picker-grid{gap:5px}.eqv2-pick-card{padding:7px 3px}}';
+    style.textContent += '#s-gear .eqv2-character-stage{position:relative;isolation:isolate;min-height:370px;overflow:hidden;border:1px solid rgba(210,181,124,.24);border-radius:16px;background:radial-gradient(ellipse at 50% 54%,rgba(116,82,145,.3),transparent 48%),linear-gradient(180deg,rgba(15,11,24,.75),rgba(30,20,43,.9))}#s-gear .eqv2-character-art{position:absolute;z-index:1;left:50%;bottom:0;transform:translateX(-50%);width:56%;height:94%;background-size:contain;background-repeat:no-repeat;background-position:center bottom;filter:drop-shadow(0 7px 18px rgba(0,0,0,.42))}#s-gear .eqv2-character-art>span{position:absolute;inset:15% 0 0;display:grid;place-items:center;font-size:84px;color:rgba(229,201,145,.35)}#s-gear .eqv2-character-aura{position:absolute;z-index:0;left:50%;bottom:8%;width:56%;height:48%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(175,132,204,.22),transparent 70%);box-shadow:0 0 30px rgba(176,130,205,.12)}#s-gear .eqv2-orbit-slots{position:absolute;z-index:2;inset:10px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;pointer-events:none}#s-gear .eqv2-orbit-slot{pointer-events:auto;display:flex;align-items:center;gap:7px;min-width:0;max-width:46%;padding:8px 7px;border:1px solid rgba(210,185,139,.34);border-radius:12px;background:linear-gradient(145deg,rgba(39,27,53,.94),rgba(13,10,21,.92));color:#f1e2c8;text-align:left;box-shadow:0 5px 15px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(5px)}#s-gear .eqv2-orbit-slot:nth-child(odd){justify-self:start}#s-gear .eqv2-orbit-slot:nth-child(even){justify-self:end}#s-gear .eqv2-orbit-slot.pos-0,#s-gear .eqv2-orbit-slot.pos-1{align-self:start}#s-gear .eqv2-orbit-slot.pos-2,#s-gear .eqv2-orbit-slot.pos-3{align-self:center}#s-gear .eqv2-orbit-slot.pos-4,#s-gear .eqv2-orbit-slot.pos-5{align-self:end}#s-gear .eqv2-orbit-slot.has-item{border-color:rgba(224,190,124,.68);background:linear-gradient(145deg,rgba(77,53,91,.96),rgba(22,15,32,.96))}#s-gear .eqv2-orbit-slot .eqv2-slot-icon{width:30px;height:30px;flex:0 0 30px;font-size:17px}#s-gear .eqv2-orbit-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px}#s-gear .eqv2-orbit-copy b{font-size:10px;color:#d9c9e8}#s-gear .eqv2-orbit-copy strong{font-size:10px;line-height:1.25;color:#ffe6b8;overflow-wrap:anywhere}#s-gear .eqv2-orbit-copy small{font-size:8px;line-height:1.3;color:#bdb0c9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#s-gear .eqv2-orbit-copy em{font-size:9px;font-style:normal;color:#e4c58b}#s-gear .eqv2-slot-mark{margin-left:auto;color:#e4c58b;font-size:13px}#layer .eqv2-picker{color:#e9dcc6}#layer .eqv2-picker h3{margin:7px 0;font-size:19px;letter-spacing:.08em;color:#f0dfb9}#layer .eqv2-picker>p{margin:0 0 12px;color:#b9adca;font-size:11px}#layer .eqv2-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:34vh;overflow:auto;padding:2px}#layer .eqv2-pick-card{display:flex;min-width:0;flex-direction:column;align-items:center;gap:5px;padding:9px 5px;border:1px solid rgba(210,185,139,.3);border-radius:11px;background:linear-gradient(155deg,rgba(74,52,94,.86),rgba(22,15,34,.96));color:#f1e2c8;text-align:center}#layer .eqv2-pick-card.selected{border-color:#f0d39a;box-shadow:0 0 0 1px rgba(240,211,154,.25),0 0 12px rgba(224,190,124,.2)}#layer .eqv2-pick-card>i{font-size:9px;font-style:normal;color:#e5c98f}#layer .eqv2-pick-card>b{font-size:10px;line-height:1.3;overflow-wrap:anywhere}#layer .eqv2-pick-card>small{font-size:8px;line-height:1.3;color:#b9adca;overflow-wrap:anywhere}#layer .eqv2-pick-card>em{font-size:8px;font-style:normal;color:#e6cb91}#layer .eqv2-item-detail{display:flex;flex-direction:column;gap:7px;margin-top:10px;padding:12px;border:1px solid rgba(216,185,121,.28);border-radius:12px;background:linear-gradient(145deg,rgba(45,31,60,.9),rgba(18,13,28,.96));color:#eee1c5}#layer .eqv2-item-detail>span{color:#e5c98f;font-size:10px}#layer .eqv2-item-detail>b{font-size:14px;color:#f3dfb6}#layer .eqv2-item-detail>small{font-size:10px;color:#b9adca}#layer .eqv2-detail-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}#layer .eqv2-detail-stats>div{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:8px;background:rgba(8,7,14,.36)}#layer .eqv2-detail-stats small{font-size:9px;color:#b9adca}#layer .eqv2-detail-stats strong{font-size:10px;line-height:1.4;color:#e8d5ac;overflow-wrap:anywhere}#layer .eqv2-item-detail>em{font-size:9px;color:#e5bd91;font-style:normal}#layer .eqv2-picker-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}#layer .eqv2-picker-actions button:disabled{opacity:.42}@media(max-width:390px){#s-gear .eqv2-character-stage{min-height:340px}#s-gear .eqv2-character-art{width:60%;height:90%}#s-gear .eqv2-orbit-slots{inset:7px;gap:6px}#s-gear .eqv2-orbit-slot{max-width:48%;padding:7px 5px;gap:5px}#s-gear .eqv2-orbit-slot .eqv2-slot-icon{width:25px;height:25px;flex-basis:25px;font-size:15px}#s-gear .eqv2-orbit-copy b{font-size:9px}#s-gear .eqv2-orbit-copy strong{font-size:9px}#layer .eqv2-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}';
     document.head.appendChild(style);
   
     const screens = document.getElementById('screens'), nav = document.getElementById('nav');
@@ -155,6 +208,28 @@
     UI.ACT.eqv2pagetab = d => UI.go(d.page === 'gear' ? 'gear' : 'team');
     UI.ACT.gearchar = (d) => { selected = d.id; UI.go('gear', true); };
     UI.ACT.eqv2preview = showPreview;
+    UI.ACT.eqv2pick = d => showGearPicker(d.slot);
+    UI.ACT.eqv2inspect = d => inspectGearItem(d.uid);
+    UI.ACT.eqv2confirm = () => {
+      if (!pendingGearId || !v2Live()) return UI.toast('目前僅供安全預覽，尚未啟用正式遷移');
+      const r = V.equip(G.s, selected, pendingGearId);
+      if (!r.ok) return UI.toast('裝備失敗：' + r.err);
+      G.s.gear = r.save.gear; G.save();
+      const layer = document.getElementById('layer'); if (layer) layer.classList.remove('on');
+      pendingGearId = null; renderGear(); UI.toast('已為目前角色穿戴裝備');
+    };
+    UI.ACT.eqv2pickitem = d => {
+      if (!v2Live()) return UI.toast('目前僅供安全預覽，尚未啟用正式遷移');
+      const r = V.equip(G.s, selected, d.uid);
+      if (!r.ok) return UI.toast('裝備失敗：' + r.err);
+      G.s.gear = r.save.gear;
+      G.save();
+      const layer = document.getElementById('layer');
+      if (layer) layer.classList.remove('on');
+      renderGear();
+      UI.toast('已為目前角色穿戴裝備');
+    };
+
     UI.ACT.eqv2equip = d => {
       if (!v2Live()) return UI.toast('目前僅供安全預覽，尚未啟用正式遷移');
       const r = V.equip(G.s, selected, d.uid);
