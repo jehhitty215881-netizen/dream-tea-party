@@ -24,9 +24,10 @@
     if (effect.stat) return (SET_STAT_NAMES[effect.stat] || effect.stat) + ' +' + effect.value + (effect.unit || '%');
     const trigger = SET_TRIGGER_NAMES[effect.trigger] || effect.trigger || '條件觸發';
     const name = SET_EFFECT_NAMES[effect.effect] || effect.effect || '特殊效果';
-    const value = effect.chance != null ? effect.chance + '% 機率' : (effect.value != null ? ' +' + effect.value + (effect.basis === 'maxHpPct' ? '% 最大生命' : '%') : '');
+    const chance = effect.chance != null ? ' ' + effect.chance + '% 機率' : '';
+    const value = effect.value != null ? ' +' + effect.value + (effect.basis === 'maxHpPct' ? '% 最大生命' : '%') : '';
     const turns = effect.turns ? '，持續 ' + effect.turns + ' 回合' : '';
-    return trigger + '：' + name + value + turns;
+    return trigger + '：' + name + chance + value + turns;
   }
   function previewSave() {
     if (G.s.gear && G.s.gear.version >= V.version) return G.s;
