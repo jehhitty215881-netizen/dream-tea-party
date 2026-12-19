@@ -39,7 +39,12 @@ assert.strictEqual(exactFit.ok, true);
 assert.strictEqual(s.gold, 1000000000);
 assert.strictEqual(s.eqRefund.gold, 6000);
 assert.strictEqual(s.gold - 999994000, s.eqRefund.gold);
-// Invalid balances also fail closed without touching the save.
+// Invalid balances also fail closed without touching the save, including malformed strings.
+s = { ...mk(), gold: 'not-a-number' }; before = JSON.stringify(s);
+const malformedGold = V.commit(s, items, { max: 5, gold: { R: 2000 } });
+assert.strictEqual(malformedGold.ok, false);
+assert.strictEqual(malformedGold.err, 'invalid-gold-balance');
+assert.strictEqual(JSON.stringify(s), before);
 s = { ...mk(), gold: -1 }; before = JSON.stringify(s);
 const invalidGold = V.commit(s, items, { max: 5, gold: { R: 2000 } });
 assert.strictEqual(invalidGold.ok, false);
