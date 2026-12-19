@@ -38,3 +38,52 @@ assert.strictEqual(V.listItems(second.save, { setId: 'ember' }).total, 1);
 assert.strictEqual(V.listItems(second.save, { slot: 'ring', equipped: false }).total, 2);
 assert.strictEqual(V.listItems({}).err, 'v2-save-not-ready');
 console.log('inventory grants and listing ok');
+
+
+// V2 enhancement and salvage reuse established economy values, validate copy ownership,
+// and never fabricate numeric substats from legacy null placeholders.
+const v2 = {
+  eqv: 2, gold: 50000, leaf: 0, owned: { c1: {} },
+  gear: { version: 2, items: {
+    target: { id: 'target', name: '月影戒指', slot: 'ring', rarity: 'UR', setId: 'moonflower', mainStat: { atk: 8 }, subStats: [{ stat: 'critRate', value: null }], locked: false },
+    copy: { id: 'copy', name: '月影戒指', slot: 'ring', rarity: 'UR', setId: 'moonflower', mainStat: { atk: 8 }, subStats: [{ stat: 'speed', value: null }], locked: false },
+    other: { id: 'other', name: '其他戒指', slot: 'ring', rarity: 'UR', setId: 'moonflower', mainStat: { atk: 8 }, subStats: [], locked: false },
+    worn: { id: 'worn', name: '月影戒指', slot: 'ring', rarity: 'UR', setId: 'moonflower', mainStat: { atk: 8 }, subStats: [], locked: false },
+    locked: { id: 'locked', name: '月影戒指', slot: 'ring', rarity: 'UR', setId: 'moonflower', mainStat: { atk: 8 }, subStats: [], locked: true },
+    sr: { id: 'sr', name: '星海項鍊', slot: 'necklace', rarity: 'SR', setId: 'ember', mainStat: { hp: 5 }, subStats: [], locked: false },
+    r: { id: 'r', name: '晨光頭飾', slot: 'head', rarity: 'R', setId: 'rose', mainStat: { def: 4 }, subStats: [], locked: false }
+  }, equipped: { c1: { ring: 'worn' } } }
+};
+let beforeV2 = JSON.stringify(v2);
+assert.strictEqual(V.enhanceItem(v2, 'target').err, 'copy', 'equipped and locked copies are not valid materials');
+assert.strictEqual(JSON.stringify(v2), beforeV2, 'failed enhancement must not mutate save');
+const enh1 = V.enhanceItem({ ...v2, gear: { ...v2.gear, equipped: {} } }, 'target');
+assert.strictEqual(enh1.ok, true);
+assert.strictEqual(enh1.level, 1);
+assert.strictEqual(enh1.gold, 12000);
+assert.strictEqual(enh1.save.gold, 38000);
+assert.strictEqual(enh1.save.gear.items.target.enhancementLevel, 1);
+assert.strictEqual(enh1.save.gear.items.copy, undefined, 'one matching spare copy is consumed');
+assert.strictEqual(enh1.save.gear.items.target.subStats[0].value, null, 'enhancement does not invent substat rolls');
+assert.strictEqual(V.statBonus({ ...enh1.save.gear, equipped: { c1: { ring: 'target' } } }, 'c1').atk, 0.096);
+assert.strictEqual(V.enhanceItem({ ...enh1.save, gold: 0 }, 'target').err, 'copy');
+const maxed = JSON.parse(JSON.stringify(enh1.save));
+maxed.gear.items.target.enhancementLevel = 5;
+assert.strictEqual(V.enhanceItem(maxed, 'target').err, 'max');
+
+const salvageBase = JSON.parse(JSON.stringify(v2));
+assert.strictEqual(V.salvageItem(salvageBase, 'worn').err, 'equipped');
+assert.strictEqual(V.salvageItem(salvageBase, 'locked').err, 'locked');
+const rSalvage = V.salvageItem(salvageBase, 'r');
+assert.strictEqual(rSalvage.ok, true);
+assert.strictEqual(rSalvage.gold, 800);
+assert.strictEqual(rSalvage.save.gold, 50800);
+assert.strictEqual(rSalvage.save.gear.items.r, undefined);
+const srSalvage = V.salvageItem(salvageBase, 'sr');
+assert.strictEqual(srSalvage.ok, true);
+assert.strictEqual(srSalvage.leaf, 1);
+assert.strictEqual(srSalvage.save.leaf, 1);
+assert.strictEqual(V.salvageItem(salvageBase, 'target').ok, true);
+assert.strictEqual(salvageBase.gear.items.target !== undefined, true, 'salvage is copy-on-write');
+assert.strictEqual(V.salvageItem(salvageBase, 'other').ok, true);
+console.log('V2 enhancement and salvage operations ok');
