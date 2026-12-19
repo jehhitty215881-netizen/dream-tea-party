@@ -121,3 +121,10 @@ Additional two-piece audit notes:
 - whiteTea healing bonus belongs in the source-aware heal() calculation and must not increase unrelated wave / passive heals unless intended.
 
 Implementation order should follow the mode support matrix and add deterministic unit tests for each trigger, including negative cases (enemy source, resisted control, blocked DoT, zero heal, and non-player damage). Do not activate any set in live combat until those tests pass.
+
+## First live set effect — Moonflower 2pc (2026-12-19)
+- Added Game.autoUnitSpec(id) as the shared unit-spec builder for the real auto-battle entry and the auto-battle team simulator.
+- When the selected character has at least two valid equipped moonflower items and setSupport('auto').moonflower.two.active is true, the generated unit spec receives +0.05 crit (the current 8% base becomes 13%, capped at 95%).
+- Puzzle / chain / tap builds still use their separate PZ unit path and receive no Moonflower bonus, consistent with the existing support matrix.
+- No 4pc trigger, other set bonus, substat, migration flag or live-save behavior was enabled by this change.
+- Browser E2E verifies both the generated spec and a constructed Battle unit receive 13% crit at 2 pieces, then verifies one piece returns to the 8% base. The test fixture is restored without saving.
