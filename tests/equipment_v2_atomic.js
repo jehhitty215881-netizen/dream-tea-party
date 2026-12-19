@@ -16,6 +16,31 @@ const v2Bonus = V.bonusForCharacter(s, 'a');
 assert.deepStrictEqual(v2Bonus, expectedBonus);
 s.owned.a.eq = {}; // V2 aggregation must not depend on legacy equipped fields.
 assert.deepStrictEqual(V.bonusForCharacter(s, 'a'), expectedBonus);
+// All supported percentage substats are aggregated, including the three percentage
+// main-stat aliases and the secondary combat attributes.
+const equippedUid = s.gear.equipped.a.ring;
+s.gear.items[equippedUid].subStats = [
+  { stat: 'hpPct', value: 4 }, { stat: 'atkPct', value: 5 },
+  { stat: 'defPct', value: 6 }, { stat: 'critRate', value: 2 },
+  { stat: 'critDamage', value: 7 }, { stat: 'speed', value: 3 },
+  { stat: 'effectHit', value: 8 }, { stat: 'effectResist', value: 9 },
+  { stat: 'energyRegen', value: 10 }, { stat: 'healingBonus', value: 11 }
+];
+assert.deepStrictEqual(V.statBonus(s.gear, 'a'), {
+  hp: 0.04, atk: 0.08, def: 0.06, speed: 0.03, critRate: 0.02,
+  critDamage: 0.07, effectHit: 0.08, effectResist: 0.09,
+  energyRegen: 0.10, healingBonus: 0.11
+});
+// Invalid or unrolled substats never create a bonus.
+s.gear.items[equippedUid].subStats.push(
+  { stat: 'speed', value: null }, { stat: 'unknown', value: 99 },
+  { stat: 'critRate', value: -5 }, { stat: 'critDamage', value: 101 }
+);
+assert.deepStrictEqual(V.statBonus(s.gear, 'a'), {
+  hp: 0.04, atk: 0.08, def: 0.06, speed: 0.03, critRate: 0.02,
+  critDamage: 0.07, effectHit: 0.08, effectResist: 0.09,
+  energyRegen: 0.10, healingBonus: 0.11
+});
 // A partial marker is corruption/partial migration: fail closed and never issue another refund.
 for (const partial of [
   { ...mk(), eqv: 2 },
