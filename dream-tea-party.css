@@ -5118,3 +5118,26 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
     min-width: 0;
   }
 }
+
+
+/* 裝備生效摘要：固定在角色立繪正下方，讓空間有明確用途 */
+.eq-effect-summary{position:relative;margin:10px 0 12px;padding:10px 12px;border:1px solid #c9a96a66;border-radius:14px;background:linear-gradient(135deg,#21142eeF,#352044d9 58%,#1b1329f2);box-shadow:inset 0 1px #fff1,0 6px 18px #08040d55;overflow:hidden}
+.eq-effect-summary:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#fff0bd,#b98b4d,#fff0bd);opacity:.9}
+.eq-effect-summary header{display:flex;align-items:center;gap:7px;margin-bottom:8px;color:#f5d99a}
+.eq-effect-summary header>span{font-size:17px;text-shadow:0 0 10px #f5d99a88}
+.eq-effect-summary header b{font-size:13px;letter-spacing:.14em}
+.eq-effect-summary header small{margin-left:auto;color:#c8b9d5;font-size:10px}
+.eq-effect-stats{display:flex;flex-wrap:wrap;gap:6px}
+.eq-effect-stat{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #d8bd8250;border-radius:8px;background:#100b1dbb;font-size:10.5px}
+.eq-effect-stat b{color:#c9bad8;font-weight:600}
+.eq-effect-stat strong{color:#ffe3a0;font-size:11px}
+.eq-effect-empty,.eq-effect-note{padding:5px 2px;color:#b9a9c9;font-size:10.5px;line-height:1.5}
+.eq-effect-sets{display:grid;gap:6px;margin-top:8px}
+.eq-effect-set{padding:7px 8px;border-radius:9px;background:#ffffff09;border:1px solid #ffffff15}
+.eq-effect-set>b{color:#f1d49a;font-size:11px}
+.eq-effect-set>small{float:right;color:#b9a9c9;font-size:10px}
+.eq-effect-set>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.eq-effect-tag{padding:3px 6px;border-radius:6px;font-size:9.5px;line-height:1.35}
+.eq-effect-tag.active{color:#d9f4d8;background:#47734a35;border:1px solid #85c78a55}
+.eq-effect-tag.inactive{color:#b8aebe;background:#ffffff08;border:1px solid #ffffff18}
+@media(max-width:420px){.eq-effect-summary{padding:9px 10px}.eq-effect-stat{padding:4px 6px;font-size:10px}.eq-effect-tag{font-size:9px}}
