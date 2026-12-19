@@ -80,4 +80,14 @@ assert.strictEqual(V.equip(s, 'not-owned', 'ringA').err, 'character-not-owned');
 assert.strictEqual(V.equip(s, 'c1', 'missing').err, 'item-not-owned');
 const notV2 = { owned: { c1: {} } };
 assert.strictEqual(V.equip(notV2, 'c1', 'ringA').err, 'v2-save-not-ready');
+// Item comparison reports effective main stats after enhancement, while substats stay unchanged.
+const enhancedCompareSave = fixture();
+enhancedCompareSave.gear.items.ringA.enhancementLevel = 5;
+const enhancedCompare = V.compareItems(enhancedCompareSave, 'ringA', 'ringB');
+assert.strictEqual(enhancedCompare.a.enhancementLevel, 5);
+assert.strictEqual(enhancedCompare.a.stats.atk, 10, 'main stat receives +100% at +5');
+assert.strictEqual(enhancedCompare.a.stats.critRate, undefined, 'null substats remain non-numeric');
+assert.strictEqual(enhancedCompare.delta.atk, -7, 'delta compares enhanced A against unenhanced B');
+assert.strictEqual(enhancedCompare.delta.critRate, 2, 'numeric substats remain unchanged');
+
 console.log('inventory operations ok');
