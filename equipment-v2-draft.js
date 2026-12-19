@@ -285,11 +285,76 @@
     return { ok: true, report: r.report };
   }
 
+  /* V2 live equipment management. All writes are copy-on-write so invalid actions leave the save untouched. */
+  function gearState(s) {
+    if (!s || !s.owned || !s.gear || Number(s.gear.version) !== VERSION ||
+        !s.gear.items || typeof s.gear.items !== 'object' ||
+        !s.gear.equipped || typeof s.gear.equipped !== 'object') return null;
+    return s.gear;
+  }
+  function locateEquipped(gear, uid) {
+    const found = [];
+    Object.keys(gear.equipped).sort().forEach(charId => {
+      const slots = gear.equipped[charId] || {};
+      Object.keys(slots).forEach(slot => { if (slots[slot] === uid) found.push({ charId, slot }); });
+    });
+    return found;
+  }
+  function equip(s, charId, uid) {
+    const gear = gearState(s), item = gear && gear.items[uid];
+    if (!gear) return { ok: false, err: 'v2-save-required' };
+    if (!Object.prototype.hasOwnProperty.call(s.owned, charId)) return { ok: false, err: 'character-not-owned' };
+    if (!item || item.id !== uid) return { ok: false, err: 'item-not-owned' };
+    if (!SLOTS.some(x => x.id === item.slot)) return { ok: false, err: 'invalid-item-slot' };
+    const refs = locateEquipped(gear, uid);
+    if (refs.length > 1) return { ok: false, err: 'duplicate-equipped-reference' };
+    const next = clone(gear), target = next.equipped[charId] || {};
+    // Moving an item first frees its previous slot; replacing the target slot returns that item to inventory.
+    refs.forEach(ref => { delete next.equipped[ref.charId][ref.slot]; if (!Object.keys(next.equipped[ref.charId]).length) delete next.equipped[ref.charId]; });
+    const slots = next.equipped[charId] || {};
+    slots[item.slot] = uid;
+    next.equipped[charId] = slots;
+    s.gear = next;
+    return { ok: true, replaced: target[item.slot] && target[item.slot] !== uid ? target[item.slot] : null, moved: refs[0] || null };
+  }
+  function unequip(s, charId, slot) {
+    const gear = gearState(s);
+    if (!gear) return { ok: false, err: 'v2-save-required' };
+    if (!Object.prototype.hasOwnProperty.call(s.owned, charId)) return { ok: false, err: 'character-not-owned' };
+    if (!SLOTS.some(x => x.id === slot)) return { ok: false, err: 'invalid-slot' };
+    const current = gear.equipped[charId] && gear.equipped[charId][slot];
+    if (!current) return { ok: false, err: 'slot-empty' };
+    const next = clone(gear);
+    delete next.equipped[charId][slot];
+    if (!Object.keys(next.equipped[charId]).length) delete next.equipped[charId];
+    s.gear = next;
+    return { ok: true, uid: current };
+  }
+  function setLocked(s, uid, locked) {
+    const gear = gearState(s), item = gear && gear.items[uid];
+    if (!gear) return { ok: false, err: 'v2-save-required' };
+    if (!item || item.id !== uid) return { ok: false, err: 'item-not-owned' };
+    const next = clone(gear);
+    next.items[uid].locked = !!locked;
+    s.gear = next;
+    return { ok: true, locked: !!locked };
+  }
+  function equippedIndex(gear) {
+    const out = Object.create(null);
+    if (!gear || !gear.equipped) return out;
+    Object.keys(gear.equipped).forEach(charId => Object.keys(gear.equipped[charId] || {}).forEach(slot => {
+      const uid = gear.equipped[charId][slot];
+      if (typeof uid === 'string' && !out[uid]) out[uid] = { charId, slot };
+    }));
+    return out;
+  }
+
   const API = Object.freeze({
     version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     substatCount, rollSubstats, setSupport, activeSetEffects,
     rollEquipmentRarity, calculateEnhancementRefund, migratePreview, commit,
+    equip, unequip, setLocked, equippedIndex,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
   });
   DC.EquipV2Draft = API;
