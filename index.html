@@ -3772,7 +3772,7 @@
     },
     owned(id) { return G.s.owned[id] || null; },
     ownedList() { return D.CHARS.filter(c => G.s.owned[c.id]); },
-    eqb(id) { const o = G.owned(id); return o && o.eq && D.Equip ? D.Equip.bonus(o.eq) : null; },   // 裝備加成(比例)
+    eqb(id) { const o = G.owned(id); if (S.gear && S.gear.version >= 2 && D.EquipV2Draft) return D.EquipV2Draft.statBonus(S.gear, id); return o && o.eq && D.Equip ? D.Equip.bonus(o.eq) : null; },   // V2 / 舊版裝備加成(比例)
     stats(id) { const o = G.owned(id) || { lv: 1, star: 0 }; return D.charStats(D.charById[id], o.lv, o.star, o.bt, G.eqb(id)); },
     lvCap(id) { const o = G.owned(id); return D.lvCap(o ? o.bt : 0); },
     power(id) { const st = G.stats(id); return Math.round(st.hp / 10 + st.atk * 2 + st.def); },
