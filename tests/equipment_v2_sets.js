@@ -1,0 +1,28 @@
+const V = require('../equipment-v2-draft.js');
+const assert = require('assert');
+const sets = ['moonflower','ember','starmetal','rose','butterfly','whiteTea'];
+for (const setId of sets) {
+  const save = { eqv:2, owned:{c1:{}}, gear:{version:2,items:{},equipped:{c1:{}}} };
+  ['head','necklace','clothing','ring'].forEach((slot,i) => {
+    const uid = 'set_' + i;
+    save.gear.items[uid] = { id:uid, slot, rarity:'UR', setId, mainStat:{}, subStats:[], locked:false };
+    save.gear.equipped.c1[slot] = uid;
+  });
+  const r = V.combatSetBonuses(save, 'c1', 'auto');
+  assert.strictEqual(r.counts[setId], 4, setId + ' count');
+  assert.strictEqual(r.active[setId + '4'], true, setId + ' four-piece active');
+}
+const twoPiece = {
+  eqv:2, owned:{c1:{}},
+  gear:{version:2,items:{
+    a:{id:'a',slot:'head',setId:'starmetal'}, b:{id:'b',slot:'ring',setId:'starmetal'},
+    c:{id:'c',slot:'necklace',setId:'butterfly'}, d:{id:'d',slot:'clothing',setId:'butterfly'}
+  },equipped:{c1:{head:'a',ring:'b',necklace:'c',clothing:'d'}}}
+};
+const unsupported = V.combatSetBonuses(twoPiece, 'c1', 'auto');
+assert.strictEqual(unsupported.active.starmetal2, false, 'energy regen remains unapplied');
+assert.strictEqual(unsupported.active.butterfly2, false, 'effect hit remains unapplied');
+assert.strictEqual(V.combatSetBonuses(twoPiece, 'missing', 'auto').counts.starmetal, undefined);
+assert.strictEqual(V.setSupport('auto').starmetal.two.active, false);
+assert.strictEqual(V.setSupport('auto').butterfly.two.active, false);
+console.log('equipment set resolver ok');
