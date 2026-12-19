@@ -4941,3 +4941,152 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
   #s-home .side-btns .sbtn{border-radius:16px!important}
   #s-home .side-btns .si{font-size:21px!important}
 }
+
+
+/* 20261219-release-visual-polish1
+   Release art direction: violet-black gothic tea salon with restrained champagne-gold details.
+   Visual-only layer. Preserve layout flow, gameplay handlers, artwork dimensions and save data. */
+:root{
+  --dt-ink:#160f22;
+  --dt-panel:#261a35;
+  --dt-panel-hi:#382649;
+  --dt-gold:#e8c995;
+  --dt-gold-soft:rgba(232,201,149,.42);
+  --dt-lilac:#cdb6e8;
+  --dt-rose:#d9a9c7;
+}
+#app{
+  background:
+    radial-gradient(110% 42% at 50% -5%,rgba(173,133,204,.24),transparent 68%),
+    radial-gradient(90% 55% at 50% 100%,rgba(104,67,128,.18),transparent 72%),
+    linear-gradient(165deg,#171020 0%,#281a38 48%,#1b1228 100%)!important;
+}
+.screen{background:transparent}
+.topbar{
+  padding:11px 15px 8px!important;
+  background:linear-gradient(180deg,rgba(19,12,29,.58),rgba(19,12,29,0))!important;
+}
+.topbar h1{
+  color:#fff4e6!important;
+  font-family:"Noto Serif TC","Songti TC",serif!important;
+  letter-spacing:.16em!important;
+  text-shadow:0 2px 9px rgba(8,3,15,.72),0 0 14px rgba(211,177,226,.22)!important;
+}
+.chip,.icon-btn{
+  background:linear-gradient(145deg,rgba(105,77,127,.48),rgba(37,25,51,.82))!important;
+  border:1px solid rgba(232,201,149,.34)!important;
+  color:#f7e9d8!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 9px rgba(5,2,10,.22)!important;
+}
+#nav{
+  background:linear-gradient(180deg,rgba(40,27,55,.88),rgba(18,12,27,.98))!important;
+  border-top:1px solid rgba(232,201,149,.38)!important;
+  box-shadow:0 -8px 24px rgba(7,3,13,.24)!important;
+  backdrop-filter:blur(16px)!important;
+}
+#nav button{
+  color:#bbaacb!important;
+  letter-spacing:.04em!important;
+  font-weight:600!important;
+}
+#nav button i{filter:grayscale(.2) opacity(.82)!important}
+#nav button.on{color:#fff0d7!important}
+#nav button.on i{filter:drop-shadow(0 0 7px rgba(239,207,158,.55))!important}
+#nav button.on::after{
+  width:34px!important;height:2px!important;
+  background:linear-gradient(90deg,transparent,#f0d29b,transparent)!important;
+  box-shadow:0 0 9px rgba(239,207,158,.5)!important;
+}
+.btn{
+  border:1px solid rgba(235,215,190,.25)!important;
+  border-radius:13px!important;
+  background:linear-gradient(155deg,rgba(115,88,137,.78),rgba(54,37,72,.96))!important;
+  color:#fff4e9!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 4px 11px rgba(8,3,15,.24)!important;
+  letter-spacing:.045em;
+}
+.btn.primary{
+  color:#321d35!important;
+  border-color:rgba(255,237,215,.86)!important;
+  background:linear-gradient(180deg,#f2d9df 0%,#d9a9c7 52%,#b77fa8 100%)!important;
+  box-shadow:inset 0 1px 0 #fff9,0 4px 13px rgba(183,127,168,.24)!important;
+}
+.btn.gold{
+  color:#392713!important;
+  border-color:rgba(255,239,205,.9)!important;
+  background:linear-gradient(180deg,#f5e5bd 0%,#dfc184 55%,#b99559 100%)!important;
+  box-shadow:inset 0 1px 0 #fff9,0 4px 13px rgba(185,149,89,.22)!important;
+}
+.btn:focus-visible,.pill:focus-visible,button:focus-visible{
+  outline:2px solid #f2d9a8!important;outline-offset:2px!important;
+}
+.sec-title{
+  color:#f2dfc5!important;
+  letter-spacing:.18em!important;
+}
+.sec-title::after{
+  background:linear-gradient(90deg,rgba(232,201,149,.42),transparent)!important;
+}
+.card{
+  border-width:1px!important;
+  border-color:rgba(232,201,149,.58)!important;
+  border-radius:13px!important;
+  box-shadow:0 7px 17px rgba(5,2,10,.34),inset 0 0 0 1px rgba(255,255,255,.13)!important;
+}
+.card.sel{
+  outline:2px solid #e8c995!important;
+  outline-offset:2px!important;
+  box-shadow:0 0 0 4px rgba(232,201,149,.13),0 8px 20px rgba(5,2,10,.42)!important;
+}
+.card-role{
+  box-shadow:0 2px 6px rgba(5,2,10,.3)!important;
+}
+.sheet{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(177,143,205,.16),transparent 58%),
+    linear-gradient(180deg,#382748 0%,#25192f 100%)!important;
+  border-top:1px solid rgba(239,213,175,.56)!important;
+  box-shadow:0 -12px 34px rgba(5,2,10,.30)!important;
+}
+.dialog,.result{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(187,151,211,.18),transparent 60%),
+    linear-gradient(160deg,#3a294b,#21172d)!important;
+  border:1px solid rgba(232,201,149,.48)!important;
+  box-shadow:0 14px 36px rgba(5,2,10,.42),inset 0 1px 0 rgba(255,255,255,.13)!important;
+}
+.skill,.stats div,.tag:not(.role),.warn{
+  border-color:rgba(232,201,149,.18)!important;
+}
+.skill{
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(13,8,21,.16))!important;
+}
+.stats div{
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(15,9,24,.18))!important;
+}
+.pill{
+  border-color:rgba(232,201,149,.26)!important;
+  background:rgba(28,18,40,.58)!important;
+}
+.pill.on{
+  background:linear-gradient(180deg,#f0d8dc,#d5a5c1)!important;
+  color:#321d35!important;
+  border-color:#fff0df!important;
+}
+.set-row{border-bottom-color:rgba(232,201,149,.15)!important}
+.toast{
+  background:linear-gradient(145deg,#3a294b,#1d1429)!important;
+  border-color:rgba(232,201,149,.58)!important;
+  color:#fff2df!important;
+  box-shadow:0 6px 18px rgba(5,2,10,.35)!important;
+}
+@media(max-width:390px){
+  .topbar{padding-left:12px!important;padding-right:12px!important}
+  .scroll{padding-left:12px!important;padding-right:12px!important}
+  .sheet{padding-left:14px!important;padding-right:14px!important}
+  #nav button{font-size:10px!important}
+  #nav button i{font-size:20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.card,#nav button i{transition:none!important}
+}

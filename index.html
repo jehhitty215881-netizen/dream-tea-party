@@ -8,7 +8,7 @@
 <title>夢境茶會 試玩版</title>
 <meta name="claude:search" content="A portrait mobile puzzle-RPG prototype in the style of Tower of Saviors: drag orbs on a 6x5 board to chain combos, build a team of four anime-style character cards, heal with heart orbs, cast character skills, and also play an auto-battle mode. Dreamy purple pastel look; gacha-style summoning and leveling.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261219-tower-next-mode-fix1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261219-release-visual-polish1">
 
 
 
@@ -3711,6 +3711,7 @@
   /* 還原時不信任內容:只收已知角色、數值夾在合理範圍,其餘欄位逐一複製(擋掉 __proto__ 之類) */
   function cleanSave(o) {
     if (!o || typeof o !== 'object' || Array.isArray(o) || !o.owned || typeof o.owned !== 'object') return null;
+    if (D.Equip && D.Equip.migrateV2) { o = JSON.parse(JSON.stringify(o)); D.Equip.migrateV2(o); }   // 匯入備份碼:先在原始資料上做裝備 V2 遷移(此時舊 eq / inv 還沒被清理),再往下清欄位
     const c = {};
     for (const k of Object.keys(o)) { if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue; c[k] = o[k]; }
     c.owned = {};
@@ -4081,6 +4082,11 @@
     SLOTS, TYPES, ITEMS, enabled: true, pct, ENH, SALVAGE,
     slotOf,
     item: id => ITEMS[id] || null,
+    /* ── V2 ── 介面與戰鬥共用的套裝適用判斷:setSupport('puzzle'|'chain'|'tap'|'auto') → { 套裝id: { two:{active,effect}, four:{…} } }。
+       一律委派給 DC.EquipV2Draft(equipment-v2-draft.js),沒載入時全部視為不適用 */
+    setSupport(mode) { const V = D.EquipV2Draft; return V ? V.setSupport(mode) : {}; },
+    /* 存檔遷移(開關 DC.EquipV2Draft.flags.enabled 預設關):原地改 s,s.eqv 已是 2 就略過;失敗時 s 完全不變 */
+    migrateV2(s) { const V = D.EquipV2Draft; if (!V || !V.flags.enabled) return null; return V.commit(s, ITEMS, ENH); },
     /* 某種類(或全部)的裝備清單,依稀有度 / 名稱排序 */
     itemsOf(type) {
       const ro = { UR: 0, SR: 1, R: 2 };
@@ -4497,6 +4503,7 @@
     { const t = obj(s.tower), fl = obj(t.fl), b = obj(t.best), out = {};   // 挑戰塔:四種模式各自的樓層(舊存檔:轉珠 / 自動用各自的最高紀錄)
       for (const m of (D.MODES || ['puzzle', 'auto', 'chain', 'tap'])) out[m] = int(t.fl ? fl[m] : b[m], 0, 100000, 0);
       s.tower = { fl: out }; }
+    if (D.Equip && D.Equip.migrateV2) D.Equip.migrateV2(s);   // 裝備 V2 遷移:一定要在 cleanInv / cleanEq 之前(關閉時什麼都不做)
     s.ev = evo; s.inv = D.Equip ? D.Equip.cleanInv(s.inv) : {};
     { const lv = obj(s.eqLv), o = {}; if (D.Equip) for (const id of Object.keys(lv)) if (Object.prototype.hasOwnProperty.call(D.Equip.ITEMS, id)) { const v = int(lv[id], 0, D.Equip.ENH.max, 0); if (v) o[id] = v; } s.eqLv = o; }
     for (const o of Object.values(s.owned)) { o.bt = int(o.bt, 0, CFG.btMax, 0); o.lv = Math.min(o.lv | 0 || 1, D.lvCap(o.bt)); const eq = D.Equip ? D.Equip.cleanEq(o.eq) : {}; if (Object.keys(eq).length) o.eq = eq; else delete o.eq; }
@@ -7756,6 +7763,7 @@
   D.BGM = B;
 })();
 </script>
+<script src="equipment-v2-draft.js?v=20261219-eqv2"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';

@@ -1,0 +1,297 @@
+/* Dream Tea Party — Equipment System V2 integration draft
+ * Isolated from the live game. No automatic save migration or combat hooks are installed.
+ * See docs/equipment-v2-handoff.md before integrating.
+ */
+(function (root) {
+  'use strict';
+  const DC = root.DC = root.DC || {};
+  if (DC.EquipV2Draft) return;
+
+  const VERSION = 2;
+  const SLOTS = Object.freeze([
+    { id: 'head', name: '頭飾', icon: '✧' },
+    { id: 'necklace', name: '項鍊', icon: '◈' },
+    { id: 'clothing', name: '服飾', icon: '♜' },
+    { id: 'ring', name: '戒指', icon: '◇' },
+    { id: 'earrings', name: '耳飾', icon: '❖' },
+    { id: 'relic', name: '聖物', icon: '☼' }
+  ]);
+  const RARITY = Object.freeze({ R: 1, SR: 2, SSR: 3, UR: 4 });
+  const SUBSTAT_COUNT = Object.freeze({ R: 1, SR: 2, SSR: 3, UR: 4 });
+  const SUBSTAT_POOL = Object.freeze([
+    'atkPct', 'hpPct', 'defPct', 'critRate', 'critDamage',
+    'speed', 'effectHit', 'effectResist', 'energyRegen', 'healingBonus'
+  ]);
+  // Equipment-only rarity table. Never merge this into character gacha CFG.rar / D.RAR.
+  const DROP_RATES = Object.freeze({ UR: 0.02, SR: 0.12, R: 0.36 });
+  const SETS = Object.freeze({
+    moonflower: {
+      name: '月影花冠',
+      two: { stat: 'critRate', value: 5, unit: '%' },
+      four: { trigger: 'crit', effect: 'attackUp', value: 10, turns: 2 },
+      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, true] }
+    },
+    ember: {
+      name: '赤焰茶晶',
+      two: { stat: 'dotDamage', value: 10, unit: '%' },
+      four: { trigger: 'dotTick', chance: 20, effect: 'bonusDotHit', value: 1 },
+      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, true] }   // 4pc extra DoT hit off until the real tick flow is checked
+    },
+    starmetal: {
+      name: '星月秘銀',
+      two: { stat: 'energyRegen', value: 10, unit: '%' },
+      four: { trigger: 'ultimate', effect: 'speedUp', value: 10, turns: 2 },
+      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, true] }
+    },
+    rose: {
+      name: '皇家薔薇',
+      two: { stat: 'hpPct', value: 12, unit: '%' },
+      four: { trigger: 'hitTaken', effect: 'shield', value: 8, basis: 'maxHpPct' },
+      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, true] }
+    },
+    butterfly: {
+      name: '幻蝶夢境',
+      two: { stat: 'effectHit', value: 10, unit: '%' },
+      four: { trigger: 'controlSuccess', effect: 'teamSpeedUp', value: 5, turns: 1 },
+      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, true] }
+    },
+    whiteTea: {
+      name: '聖潔白茶',
+      two: { stat: 'healingBonus', value: 10, unit: '%' },
+      four: { trigger: 'healAlly', effect: 'targetDamageReduction', value: 10, turns: 1 },
+      // Four-piece remains disabled in puzzle modes until the shared-health damage-reduction hook is verified.
+      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, true] }
+    }
+  });
+  const LEGACY_SLOT_MAP = Object.freeze({ w: 'ring', a: 'clothing', x: 'necklace', r1: 'earrings', r2: 'relic' });
+  const LEGACY_TYPE_MAP = Object.freeze({ w: 'ring', a: 'clothing', x: 'necklace' });
+  const OLD_SLOT_ORDER = Object.freeze(['w', 'a', 'x', 'r1', 'r2']);
+
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+  function hash32(input) {
+    let h = 2166136261;
+    for (let i = 0; i < input.length; i++) { h ^= input.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  /* Same algorithm as the game's own mulberry32 (index.html). Use DC.mulberry32 when present so there is a single source. */
+  function mulberry32Local(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function seeded(seed) { return (typeof DC.mulberry32 === 'function' ? DC.mulberry32 : mulberry32Local)(seed); }
+  function substatCount(rarity) { return SUBSTAT_COUNT[rarity] || 0; }
+  function rollSubstats(rarity, seed, exclude) {
+    const pool = SUBSTAT_POOL.filter(k => !(exclude || []).includes(k));
+    const rng = seeded(hash32(String(seed)));
+    const out = [];
+    while (out.length < Math.min(substatCount(rarity), pool.length)) {
+      const i = Math.floor(rng() * pool.length);
+      out.push({ stat: pool.splice(i, 1)[0], value: null });
+    }
+    return out;
+  }
+  function setSupport(mode) {
+    const result = {};
+    Object.keys(SETS).forEach(id => {
+      const s = SETS[id], flags = s.support[mode] || [false, false];
+      result[id] = {
+        two: { active: !!flags[0], effect: s.two },
+        four: { active: !!flags[1], effect: s.four }
+      };
+    });
+    return result;
+  }
+  function activeSetEffects(setId, pieceCount, mode) {
+    const set = SETS[setId];
+    if (!set) return [];
+    const support = set.support[mode] || [false, false];
+    const out = [];
+    if (pieceCount >= 2) out.push({ threshold: 2, effect: set.two, active: !!support[0] });
+    if (pieceCount >= 4) out.push({ threshold: 4, effect: set.four, active: !!support[1] });
+    return out;
+  }
+  function rollEquipmentRarity(rng) {
+    const r = (rng || Math.random)();
+    if (r < DROP_RATES.UR) return 'UR';
+    if (r < DROP_RATES.UR + DROP_RATES.SR) return 'SR';
+    if (r < DROP_RATES.UR + DROP_RATES.SR + DROP_RATES.R) return 'R';
+    return null;
+  }
+
+  /* Refund is a one-time reconstruction from the old enhancement formula:
+   * each level costs baseGold * level (cumulative base * L(L+1)/2).
+   * eqLv is keyed by item ID, so refund once per ID, never once per instance.
+   * Callers must pass the actual historical ENH constants and audited item definitions.
+   */
+  function calculateEnhancementRefund(eqLv, legacyItems, enh) {
+    const goldByRarity = enh && enh.gold || {};
+    const max = Math.max(0, Number(enh && enh.max) || 0);
+    const result = { gold: 0, entries: [], warnings: [] };   // gold only: duplicate items are NOT refunded (decision 2026-12-19)
+    Object.keys(eqLv || {}).sort().forEach(id => {
+      const level = Math.max(0, Math.min(max, Number(eqLv[id]) | 0));
+      if (!level) return;
+      const def = legacyItems && legacyItems[id];
+      if (!def || !Object.prototype.hasOwnProperty.call(goldByRarity, def.rar)) {
+        result.warnings.push('missing-refund-definition:' + id);
+        return;
+      }
+      const gold = Number(goldByRarity[def.rar]) * level * (level + 1) / 2;
+      result.gold += gold;
+      result.entries.push({ legacyId: id, rarity: def.rar, level, gold });
+    });
+    return result;
+  }
+
+  /* Pure migration preview: returns a cloned save; never writes storage.
+   * Existing equipped copies are assigned first in stable character/slot order.
+   * Any over-equipped references beyond the old inventory count are unequipped, not duplicated.
+   * Unworn runes are assigned in sorted item-ID order, alternating earrings then relic.
+   */
+  function migratePreview(oldSave, legacyItems, enh) {
+    if (!oldSave || typeof oldSave !== 'object' || !oldSave.owned) throw new Error('invalid-save');
+    const next = clone(oldSave);
+    if (next.eqv >= VERSION || (next.gear && next.gear.version >= VERSION)) {
+      return { save: next, alreadyMigrated: true, report: { created: 0, equipped: 0, warnings: [] } };
+    }
+    const defs = legacyItems || {};
+    const inv = oldSave.inv && typeof oldSave.inv === 'object' ? oldSave.inv : {};
+    const warnings = [], released = [];
+    const allocations = Object.create(null);
+    const equippedByCharacter = Object.create(null);
+    let created = 0, equipped = 0;
+
+    Object.keys(inv).sort().forEach(id => {
+      const def = defs[id], count = Math.max(0, Math.min(999, Number(inv[id]) | 0));
+      if (!count) return;
+      if (!def) { warnings.push('missing-legacy-definition:' + id); return; }
+      const validRarity = RARITY[def.rar] ? def.rar : 'R';
+      if (def.rar === 'SSR') warnings.push('legacy-SSR-preserved:' + id);
+      const slot = LEGACY_TYPE_MAP[def.slot] || (def.slot === 'rune' ? null : null);
+      if (def.slot !== 'rune' && !slot) { warnings.push('unmapped-legacy-slot:' + id); return; }
+      allocations[id] = { def, count, validRarity, slot, assigned: [] };
+    });
+
+    // Allocate equipped references first; r1/r2 have explicit target slots.
+    Object.keys(oldSave.owned).sort().forEach(charId => {
+      const oldEq = oldSave.owned[charId] && oldSave.owned[charId].eq || {};
+      const mapped = {};
+      OLD_SLOT_ORDER.forEach(oldSlot => {
+        const oldId = oldEq[oldSlot], rec = allocations[oldId];
+        if (!oldId) return;
+        if (!rec) { warnings.push('missing-equipped-item:' + charId + ':' + oldSlot + ':' + oldId); released.push({ char: charId, slot: oldSlot, item: oldId, reason: 'missing-item' }); return; }
+        const targetSlot = LEGACY_SLOT_MAP[oldSlot];
+        if (oldSlot === 'r1' || oldSlot === 'r2') {
+          if (rec.def.slot !== 'rune') { warnings.push('equipped-slot-type-mismatch:' + charId + ':' + oldSlot); released.push({ char: charId, slot: oldSlot, item: oldId, reason: 'slot-type-mismatch' }); return; }
+        } else if (rec.slot !== targetSlot) {
+          warnings.push('equipped-slot-type-mismatch:' + charId + ':' + oldSlot); released.push({ char: charId, slot: oldSlot, item: oldId, reason: 'slot-type-mismatch' }); return;
+        }
+        if (rec.assigned.length >= rec.count) {
+          warnings.push('over-equipped-unequipped:' + charId + ':' + oldSlot + ':' + oldId); released.push({ char: charId, slot: oldSlot, item: oldId, reason: 'over-equipped' }); return;
+        }
+        const ordinal = rec.assigned.length + 1;
+        const uid = 'legacy_' + oldId + '_' + String(ordinal).padStart(3, '0');
+        rec.assigned.push({ uid, slot: targetSlot, equippedBy: charId });
+        mapped[targetSlot] = uid;
+        equipped++;
+      });
+      if (Object.keys(mapped).length) equippedByCharacter[charId] = mapped;
+    });
+
+    // Allocate all remaining inventory copies; unassigned runes alternate earrings/relic.
+    let runeTurn = 0;
+    Object.keys(allocations).sort().forEach(id => {
+      const rec = allocations[id];
+      while (rec.assigned.length < rec.count) {
+        const ordinal = rec.assigned.length + 1;
+        const uid = 'legacy_' + id + '_' + String(ordinal).padStart(3, '0');
+        let slot = rec.slot;
+        if (rec.def.slot === 'rune') { slot = runeTurn % 2 === 0 ? 'earrings' : 'relic'; runeTurn++; }
+        rec.assigned.push({ uid, slot, equippedBy: null });
+      }
+    });
+
+    const gear = { version: VERSION, items: {}, equipped: {}, migration: {} };
+    Object.keys(allocations).sort().forEach(id => {
+      const rec = allocations[id];
+      rec.assigned.forEach((a, index) => {
+        const seed = id + ':' + (index + 1);
+        gear.items[a.uid] = {
+          id: a.uid, legacyId: id, name: rec.def.name || id, slot: a.slot,
+          rarity: rec.validRarity, setId: null,
+          // Preserve the old base stat only; never migrate the enhanced statOf() result.
+          mainStat: clone(rec.def.stat || {}), subStats: rollSubstats(rec.validRarity, seed),
+          locked: false, legacyEnhancementLevel: Math.max(0, Math.min(5, Number(oldSave.eqLv && oldSave.eqLv[id]) | 0)),
+          createdAt: 0, source: 'legacy-migration'
+        };
+        created++;
+      });
+    });
+    gear.equipped = equippedByCharacter;   // lives in S.gear (cleanSave rebuilds owned[], so nothing V2 may live there)
+
+    const refund = calculateEnhancementRefund(oldSave.eqLv || {}, defs, enh || { max: 5, gold: { R: 2000, SR: 5000, UR: 12000 } });
+    gear.migration = {
+      version: VERSION, completed: true,
+      legacySlotMap: clone(LEGACY_SLOT_MAP),
+      runeInventoryRule: 'sorted-id-alternating-earrings-relic',
+      overEquipRule: 'keep-stable-first-references-within-owned-count; unequip-excess',
+      refund: { gold: refund.gold, entries: refund.entries, warnings: refund.warnings, claimed: true },
+      released,
+      backup: { inv: clone(oldSave.inv || {}), eqLv: clone(oldSave.eqLv || {}), equipped: clone(Object.fromEntries(Object.keys(oldSave.owned).map(id => [id, oldSave.owned[id].eq || {}]))) }
+    };
+    next.gear = gear;
+    next.eqv = VERSION;
+    return {
+      save: next, alreadyMigrated: false,
+      report: { created, equipped, warnings, released, refund }
+    };
+  }
+
+  /* Atomic in-place commit onto the live save object `s`.
+   * Everything (gear, eqv flag, gold refund, legacy eq release, eqLv clear) is built on a clone first and only
+   * copied onto `s` at the very end, so a throw leaves `s` completely untouched. The caller saves once afterwards:
+   * refund + eqv=2 therefore always land in the same save. Old inv / eq / eqLv are kept in gear.migration.backup. */
+  function commit(s, legacyItems, enh) {
+    if (!s || typeof s !== 'object' || !s.owned) return { ok: false, err: 'invalid-save' };
+    const hasEqv = Number(s.eqv) >= VERSION;
+    const hasGear = !!(s.gear && Number(s.gear.version) >= VERSION);
+    if (hasEqv && hasGear) return { ok: true, already: true };
+    // A single migration marker means the save is inconsistent. Never retry and risk a second refund.
+    if (hasEqv !== hasGear) return { ok: false, err: 'inconsistent-migration-markers' };
+    let r;
+    try { r = migratePreview(s, legacyItems, enh); } catch (e) { return { ok: false, err: 'migrate-failed:' + (e && e.message) }; }
+    if (r.alreadyMigrated) return { ok: false, err: 'unexpected-already-migrated' };
+    const n = r.save, gold = Number(r.report.refund.gold) || 0;
+    const currentGold = Number(s.gold) || 0;
+    if (!Number.isFinite(currentGold) || currentGold < 0 || currentGold > 1e9) {
+      return { ok: false, err: 'invalid-gold-balance' };
+    }
+    // Never record a full refund when the gold cap would silently truncate it.
+    // Reject the whole migration so the user can spend gold or receive a separately
+    // reviewed overflow policy before trying again.
+    if (!Number.isSafeInteger(gold) || gold < 0 || gold > 1e9 - currentGold) {
+      return { ok: false, err: 'refund-exceeds-gold-cap', required: gold, available: 1e9 - currentGold };
+    }
+    const newGold = currentGold + gold;
+    // legacy per-character eq: drop only the released references; everything else stays valid for the old UI
+    r.report.released.forEach(x => { const o = n.owned[x.char]; if (o && o.eq) { delete o.eq[x.slot]; if (!Object.keys(o.eq).length) delete o.eq; } });
+    // --- point of no return: plain assignments, no throwing code below ---
+    for (const id of Object.keys(n.owned)) s.owned[id] = n.owned[id];
+    s.gear = n.gear; s.eqv = VERSION; s.gold = newGold; s.eqLv = {};
+    s.eqRefund = { gold, entries: r.report.refund.entries, claimed: true };
+    return { ok: true, report: r.report };
+  }
+
+  const API = Object.freeze({
+    version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL,
+    DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
+    substatCount, rollSubstats, setSupport, activeSetEffects,
+    rollEquipmentRarity, calculateEnhancementRefund, migratePreview, commit,
+    flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
+  });
+  DC.EquipV2Draft = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
