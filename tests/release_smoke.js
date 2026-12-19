@@ -64,8 +64,8 @@ assert.doesNotMatch(sw, /addAll\(CORE\)[\s\S]{0,80}catch\s*\(\s*\)\s*=>\s*\{\s*\
 
 assert.ok(scriptRefs.some(ref => ref.startsWith('./feedback-effects.js?')), 'feedback-effects module is not loaded externally');
 assert.ok(scriptRefs.some(ref => ref.startsWith('./renderer-stage.js?')), 'renderer stage module is not loaded externally');
-assert.match(html, /<div id="pixi-stage" aria-hidden="true"><canvas id="pixi-canvas"><\\/canvas><\\/div>/, 'hybrid renderer canvas host is missing');
-assert.match(html, /<div id="pixi-stage"[\\s\\S]*?<div id="screens">/, 'renderer stage must be mounted behind the existing screen DOM');
+assert.ok(html.includes('<div id="pixi-stage" aria-hidden="true"><canvas id="pixi-canvas"></canvas></div>'), 'hybrid renderer canvas host is missing');
+assert.ok(html.indexOf('id="pixi-stage"') < html.indexOf('id="screens"'), 'renderer stage must be mounted before the existing screen DOM');
 assert.ok(core.some(item => item.startsWith('./renderer-stage.js?')), 'renderer stage module is not precached');
 
 console.log(`release smoke ok: ${scriptRefs.length} scripts, ${styleRefs.length} stylesheet, ${core.length} precache entries, ${manifest.icons.length} icons`);
