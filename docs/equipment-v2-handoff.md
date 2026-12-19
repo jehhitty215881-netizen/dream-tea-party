@@ -48,6 +48,14 @@
 - Add UI for migration preview / compensation summary before enabling migration for players.
 - Expand fixtures for malformed saves and all edge cases; current browser fixture covers inventory accounting, rune mapping, duplicate references, idempotence and import/reload.
 
+## Equipment set counting pass (2026-12-19)
+- Existing six set definitions and their mode support matrix remain unchanged; this pass does not invent or rebalance any set effects.
+- Added pure read-only `countEquippedSets(gear, charId)`: counts only registered `setId` values on valid, distinct equipped item UIDs whose item slot matches the equipped slot.
+- Added pure read-only `equippedSetEffects(gear, charId, mode)`: returns each equipped set's piece count and 2pc/4pc threshold definitions with the existing per-mode `active` flags.
+- Exposed both through `DC.Equip.setCounts(save, charId)` and `DC.Equip.equippedSetEffects(save, charId, mode)`.
+- These functions are preview/data APIs only. They do not modify saves, apply stats, activate combat triggers, or change battle behaviour. Legacy migrated items have `setId: null` and therefore do not count toward a set.
+- Atomic tests cover 2pc/4pc thresholds, per-mode support, missing characters, invalid slot references, unknown set IDs, and read-only behaviour.
+
 ## Explicit non-goals
 - No character gacha probability changes.
 - No changes to character base stats, skill multipliers, stage progress or puzzle mechanics.
