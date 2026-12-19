@@ -5916,7 +5916,8 @@
     const save = g.s, V = D.EquipV2Draft;
     if (V && save.eqv >= 2 && save.gear) {
       const equipped = save.gear.equipped[c.id] || {}, b = V.bonusForCharacter(save, c.id);
-      const sum = ['hp','atk','def'].filter(k => b[k]).map(k => ({hp:'生命',atk:'攻擊',def:'防禦'}[k]) + ' +' + Math.round(b[k] * 100) + '%').join('・');
+      const statLabels = { hp:'生命', atk:'攻擊', def:'防禦', speed:'速度', critRate:'暴擊率', critDamage:'暴擊傷害', effectHit:'效果命中', effectResist:'效果抵抗', energyRegen:'能量回復', healingBonus:'治療加成' };
+      const sum = Object.keys(statLabels).filter(k => Number(b[k]) > 0).map(k => statLabels[k] + ' +' + (Math.round(b[k] * 1000) / 10) + '%').join('・');
       const cells = V.SLOTS.map(slot => {
         const uid = equipped[slot.id], it = uid && save.gear.items[uid];
         return `<button class="eq-slot${it ? ' has r-' + esc(it.rarity) : ''}" data-act="eqv2slot" data-id="${esc(c.id)}" data-k="${slot.id}"><span class="ic">${it ? '✦' : slot.icon}</span><span>${it ? esc(it.name) : slot.name}</span>${it ? '' : '<i>＋</i>'}</button>`;
