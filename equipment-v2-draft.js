@@ -438,6 +438,67 @@
     return { ok: true, save: next, uid, item: next.gear.items[uid] };
   }
 
+  // V2 enhancement/salvage deliberately reuses the live legacy economy values:
+  // +20% main-stat multiplier per level (max +5), same-rarity/slot/set/name spare copy,
+  // and existing R/SR/UR salvage returns. Null substats remain null and are never fabricated.
+  const ENHANCEMENT = Object.freeze({ max: 5, per: 0.2, gold: { R: 2000, SR: 5000, UR: 12000 } });
+  const SALVAGE = Object.freeze({ R: { gold: 800, leaf: 0 }, SR: { gold: 0, leaf: 1 }, UR: { gold: 0, leaf: 3 } });
+
+  function equippedUidSet(gear) {
+    const used = new Set();
+    Object.keys((gear && gear.equipped) || {}).forEach(charId => {
+      Object.keys(gear.equipped[charId] || {}).forEach(slot => used.add(gear.equipped[charId][slot]));
+    });
+    return used;
+  }
+  function sameEnhancementFamily(a, b) {
+    return !!a && !!b && a.id !== b.id && a.slot === b.slot && a.rarity === b.rarity &&
+      (a.setId || null) === (b.setId || null) && a.name === b.name;
+  }
+  function enhancementCost(item) {
+    const base = item && ENHANCEMENT.gold[item.rarity];
+    const level = Math.max(0, Math.min(ENHANCEMENT.max, Number(item && item.enhancementLevel) || 0));
+    return Number.isFinite(base) ? base * (level + 1) : null;
+  }
+  function enhanceItem(save, uid) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    const item = save.gear.items[uid];
+    if (!item || item.id !== uid) return { ok: false, err: 'item-not-owned' };
+    if (!Object.prototype.hasOwnProperty.call(ENHANCEMENT.gold, item.rarity)) return { ok: false, err: 'rarity-not-enhanceable' };
+    const level = Math.max(0, Math.min(ENHANCEMENT.max, Number(item.enhancementLevel) || 0));
+    if (level >= ENHANCEMENT.max) return { ok: false, err: 'max' };
+    const used = equippedUidSet(save.gear);
+    const material = Object.keys(save.gear.items).sort().map(id => save.gear.items[id]).find(other =>
+      !used.has(other.id) && other.locked !== true && sameEnhancementFamily(item, other));
+    if (!material) return { ok: false, err: 'copy' };
+    const cost = enhancementCost(item);
+    const gold = save.gold == null ? 0 : Number(save.gold);
+    if (!Number.isFinite(gold) || gold < 0) return { ok: false, err: 'invalid-gold-balance' };
+    if (gold < cost) return { ok: false, err: 'gold', need: cost };
+    const next = clone(save);
+    next.gold = gold - cost;
+    next.gear.items[uid].enhancementLevel = level + 1;
+    delete next.gear.items[material.id];
+    return { ok: true, save: next, uid, level: level + 1, consumedUid: material.id, gold: cost };
+  }
+  function salvageItem(save, uid) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    const item = save.gear.items[uid];
+    if (!item || item.id !== uid) return { ok: false, err: 'item-not-owned' };
+    if (item.locked === true) return { ok: false, err: 'locked' };
+    if (equippedUidSet(save.gear).has(uid)) return { ok: false, err: 'equipped' };
+    const reward = SALVAGE[item.rarity];
+    if (!reward) return { ok: false, err: 'rarity-not-salvageable' };
+    const gold = save.gold == null ? 0 : Number(save.gold);
+    const leaf = save.leaf == null ? 0 : Number(save.leaf);
+    if (!Number.isFinite(gold) || gold < 0 || !Number.isFinite(leaf) || leaf < 0) return { ok: false, err: 'invalid-resource-balance' };
+    const next = clone(save);
+    delete next.gear.items[uid];
+    next.gold = gold + reward.gold;
+    next.leaf = leaf + reward.leaf;
+    return { ok: true, save: next, uid, gold: reward.gold, leaf: reward.leaf };
+  }
+
   function rollSetId(rng) {
     const ids = Object.keys(SETS);
     const random = typeof rng === 'function' ? Number(rng()) : Math.random();
@@ -568,9 +629,11 @@
       const uid = slots[slot], item = gear.items[uid];
       if (!item || item.id !== uid || item.slot !== slot || !SLOTS.some(x => x.id === slot)) return;
       const stats = item.mainStat || {};
+      const level = Math.max(0, Math.min(ENHANCEMENT.max, Number(item.enhancementLevel) || 0));
+      const multiplier = 1 + ENHANCEMENT.per * level;
       ['hp', 'atk', 'def'].forEach(key => {
-        const value = Number(stats[key]);
-        if (Number.isFinite(value) && value > 0 && value <= 100) out[key] += value / 100;
+        const value = Number(stats[key]) * multiplier;
+        if (Number.isFinite(value) && value > 0 && value <= 100 * (1 + ENHANCEMENT.per * ENHANCEMENT.max)) out[key] += value / 100;
       });
     });
     return out;
@@ -591,7 +654,7 @@
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
     validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, listItems,
-    rollEquipmentRarity, rollSetId, calculateEnhancementRefund, migratePreview, commit,
+    rollEquipmentRarity, rollSetId, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
   });
   DC.EquipV2Draft = API;
