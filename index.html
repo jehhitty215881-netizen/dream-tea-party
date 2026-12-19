@@ -5976,7 +5976,8 @@
             (triggerNames[e.trigger] || e.trigger || '條件觸發') + '・' + (effectNames[e.effect] || e.effect || '套裝效果') + (e.value != null ? ' +' + e.value + (e.basis === 'maxHpPct' ? '%生命上限' : '%') : '') + (e.turns ? '・' + e.turns + '回合' : '') + (e.chance ? '・機率 ' + e.chance + '%' : '');
           return '<span class="eq-effect-tag' + (x.active ? ' active' : ' inactive') + '">' + x.threshold + '件 ' + esc(desc) + (x.active ? '・生效' : '・此模式未啟用') + '</span>';
         }).join('');
-        return '<div class="eq-effect-set"><b>' + esc(set.name) + '</b><small>' + row.pieceCount + ' / 6 件</small><div>' + thresholds + '</div></div>';
+        const pieceCount = Math.max(0, Math.min(6, Number(row.pieceCount) || 0));
+        return '<div class="eq-effect-set"><div class="eq-effect-set-head"><b>' + esc(set.name) + '</b><small>' + pieceCount + ' / 6 件</small></div><div class="eq-effect-progress" role="img" aria-label="已裝備 ' + pieceCount + ' 件"><i style="width:' + (pieceCount / 6 * 100) + '%"></i></div><div class="eq-effect-thresholds">' + thresholds + '</div></div>';
       }).join('');
     } else {
       const o = g.owned(c.id), old = o && EQ.cleanEq(o.eq);
