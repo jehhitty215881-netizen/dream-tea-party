@@ -5090,3 +5090,31 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 @media(prefers-reduced-motion:reduce){
   .btn,.card,#nav button i{transition:none!important}
 }
+
+
+/* 2026-12-19 MOBILE RELEASE HOTFIX
+   Keep the bottom dock clear of the final gallery cards and make the
+   equipment inventory sheet use the full safe viewport with its own scroll. */
+@media (max-width: 700px) {
+  #s-dex > .scroll,
+  #s-dex .scroll {
+    padding-bottom: calc(var(--nav) + var(--sab) + 42px) !important;
+    scroll-padding-bottom: calc(var(--nav) + var(--sab) + 42px) !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #layer .sheet:has(.bag-tabs) {
+    max-height: calc(100dvh - var(--sat) - var(--nav) - var(--sab) - 20px) !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #layer .sheet:has(.bag-tabs) .bag-grid,
+  #layer .sheet:has(.bag-tabs) .eq-slots {
+    min-width: 0;
+  }
+}
