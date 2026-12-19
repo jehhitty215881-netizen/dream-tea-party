@@ -145,6 +145,24 @@ with sync_playwright() as p:
     chk('white tea 2pc healing +10% and 4pc ally guard',sets['teaHeal'] and sets['teaGuard'],sets)
     chk('starmetal 4pc ultimate grants initiative speed',sets['starSpeed'],sets)
     chk('butterfly 4pc successful control grants team speed',sets['butterflySpeed'],sets)
+    # Equipment effect hit / resistance and energy regeneration must reach the live Battle engine.
+    combat_stats=pg.evaluate('''()=>{
+      const mk=(id,extra={})=>Object.assign({id,name:id,color:'#fff',maxHp:1000,atk:100,def:0,spd:100,crit:0,
+        kit:{basic:{mult:1},skill:{cd:100,fx:[]},ult:{name:'測試大招',fx:[]}}},extra);
+      const foe=mk('effect_target');
+      const make=(ally)=>new DC.Battle({allies:[ally],waves:[[foe]],seed:17,auto:true});
+      const hit=mk('effect_hit',{effectHit:0.2}), bh=make(hit);bh.enemies[0].effectResist=0.1;bh.rng=()=>0.55;
+      const hitApplied=!!bh.applyStatus(bh.allies[0],bh.enemies[0],{t:'sleep',dur:2,pchance:0.5});
+      const resist=mk('effect_resist',{effectHit:0}), br=make(resist);br.enemies[0].effectResist=0.2;br.rng=()=>0.55;
+      const resistBlocked=!br.applyStatus(br.allies[0],br.enemies[0],{t:'sleep',dur:2,pchance:0.5});
+      const regen=mk('energy_regen',{energyRegen:0.5}), be=make(regen);be.allies[0].energy=0;be.gainEnergy(be.allies[0],30);
+      return {hitApplied,resistBlocked,energy:be.allies[0].energy,
+        stored:be.allies[0].effectHit===0.2&&be.allies[0].energyRegen===0.5};
+    }''')
+    chk('effect hit raises debuff application chance',combat_stats['hitApplied'],combat_stats)
+    chk('effect resistance lowers incoming debuff chance',combat_stats['resistBlocked'],combat_stats)
+    chk('energy regeneration scales combat meter gains by +50%',combat_stats['energy']==45,combat_stats)
+    chk('battle units retain equipment combat stats',combat_stats['stored'],combat_stats)
     # V2 equipment resolver is consumed by the actual auto unit specification.
     spec=pg.evaluate('''()=>{const s=DC.Game.s,id=IDS[0],slots=['head','necklace'];s.gear.equipped[id]={};
       slots.forEach((slot,i)=>{const uid='set_moon_'+i;s.gear.items[uid]={id:uid,slot,rarity:'UR',setId:'moonflower',mainStat:{},subStats:[],locked:false};s.gear.equipped[id][slot]=uid;});
