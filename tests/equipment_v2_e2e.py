@@ -1,10 +1,13 @@
-import json
+import json, os, sys
 from playwright.sync_api import sync_playwright
 res=[]
 def chk(n,c,extra=''):
     res.append((n,bool(c))); print(('PASS ' if c else 'FAIL ')+n,extra)
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    launch_args={'args':['--no-sandbox']}
+    if os.environ.get('CHROMIUM_PATH'):
+        launch_args['executable_path']=os.environ['CHROMIUM_PATH']
+    b=p.chromium.launch(**launch_args)
     pg=b.new_page(); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('http://localhost:8765/index.html'); pg.wait_for_timeout(1500)
@@ -60,4 +63,8 @@ with sync_playwright() as p:
     chk('import path migrates raw data',ir['eqv']==2 and ir['gold']==5+12000 and ir['n']==5 and len(ir['rel'])==1,ir)
     chk('no page errors overall',not errs,errs)
     b.close()
+failed=[n for n,c in res if not c]
 print(sum(1 for _,c in res if c),'/',len(res))
+if failed:
+    print('FAILED:', ', '.join(failed))
+    sys.exit(1)
