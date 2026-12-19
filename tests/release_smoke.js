@@ -47,7 +47,7 @@ for (const icon of manifest.icons) assertLocalAsset(icon.src, 'manifest.webmanif
 
 // The service worker must precache every entry-point dependency before activation.
 const cacheName = sw.match(/const CACHE = ['"]([^'"]+)['"]/i)?.[1] || '';
-assert.ok(cacheName.includes('prelaunch2-architecture1'), 'service-worker cache version was not bumped');
+assert.ok(cacheName.includes('renderer-shell1'), 'service-worker cache version was not bumped');
 const coreMatch = sw.match(/const CORE = \[([\s\S]*?)\];/);
 assert.ok(coreMatch, 'service-worker CORE list is missing');
 const core = [...coreMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map(m => m[1]);
@@ -63,4 +63,9 @@ assert.match(sw, /c\.addAll\(CORE\)/, 'service worker must install all critical 
 assert.doesNotMatch(sw, /addAll\(CORE\)[\s\S]{0,80}catch\s*\(\s*\)\s*=>\s*\{\s*\}/, 'critical precache failures must not be silently ignored');
 
 assert.ok(scriptRefs.some(ref => ref.startsWith('./feedback-effects.js?')), 'feedback-effects module is not loaded externally');
+assert.ok(scriptRefs.some(ref => ref.startsWith('./renderer-stage.js?')), 'renderer stage module is not loaded externally');
+assert.match(html, /<div id="pixi-stage" aria-hidden="true"><canvas id="pixi-canvas"><\\/canvas><\\/div>/, 'hybrid renderer canvas host is missing');
+assert.match(html, /<div id="pixi-stage"[\\s\\S]*?<div id="screens">/, 'renderer stage must be mounted behind the existing screen DOM');
+assert.ok(core.some(item => item.startsWith('./renderer-stage.js?')), 'renderer stage module is not precached');
+
 console.log(`release smoke ok: ${scriptRefs.length} scripts, ${styleRefs.length} stylesheet, ${core.length} precache entries, ${manifest.icons.length} icons`);
