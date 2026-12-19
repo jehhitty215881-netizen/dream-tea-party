@@ -13,7 +13,7 @@
   const statText = st => {
     if (!st) return '尚未設定數值';
     const names = {hp:'生命',atk:'攻擊',def:'防禦',atkPct:'攻擊%',hpPct:'生命%',defPct:'防禦%',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'};
-    const rows = Object.entries(st).filter(x => x[1] != null).map(([k,v]) => (names[k] || k) + ' +' + v + (['hp','atk','def'].includes(k) ? '' : '%'));
+    const rows = Object.entries(st).filter(x => x[1] != null).map(([k,v]) => (names[k] || k) + ' +' + v + '%');
     return rows.length ? rows.join(' ・ ') : '數值待校準';
   };
   function previewSave() {
