@@ -13,6 +13,8 @@ const CORE = [
   './assets/dtp-button-frame.svg',
   './assets/dtp-content-frame.svg',
   './assets/dtp-nav-ornament.svg',
+  './img/ui/gothic-castle-bg.svg',
+  './img/ui/dream-garden-bg.svg',
   './equipment-v2-ui.js?v=20261219-rpg-equipment2',
   './manifest.webmanifest',
   './img/icon/apple180.6228270e.png',
