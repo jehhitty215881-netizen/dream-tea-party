@@ -339,6 +339,25 @@
     s.gear = next;
     return { ok: true, locked: !!locked };
   }
+  /* Aggregate migrated legacy main stats into the existing percentage-based character stat pipeline.
+   * Stored values retain the legacy item convention (e.g. atk: 8 means +8%); substats remain inactive until audited ranges exist.
+   */
+  function statBonus(gear, charId) {
+    const out = { hp: 0, atk: 0, def: 0 };
+    if (!gear || Number(gear.version) !== VERSION || !gear.items || !gear.equipped) return out;
+    const slots = gear.equipped[charId] || {};
+    Object.keys(slots).forEach(slot => {
+      const uid = slots[slot], item = gear.items[uid];
+      if (!item || item.id !== uid || item.slot !== slot || !SLOTS.some(x => x.id === slot)) return;
+      const stats = item.mainStat || {};
+      ['hp', 'atk', 'def'].forEach(key => {
+        const value = Number(stats[key]);
+        if (Number.isFinite(value) && value > 0 && value <= 100) out[key] += value / 100;
+      });
+    });
+    return out;
+  }
+
   function equippedIndex(gear) {
     const out = Object.create(null);
     if (!gear || !gear.equipped) return out;
@@ -354,7 +373,7 @@
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     substatCount, rollSubstats, setSupport, activeSetEffects,
     rollEquipmentRarity, calculateEnhancementRefund, migratePreview, commit,
-    equip, unequip, setLocked, equippedIndex,
+    equip, unequip, setLocked, equippedIndex, statBonus,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
   });
   DC.EquipV2Draft = API;
