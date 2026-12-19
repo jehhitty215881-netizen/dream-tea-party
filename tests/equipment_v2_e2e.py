@@ -13,6 +13,18 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8765/index.html'); pg.wait_for_timeout(1500)
     chk('no page errors on load',not errs,errs)
     chk('module loaded',pg.evaluate("!!DC.EquipV2Draft && typeof DC.Equip.setSupport==='function'"))
+    # Player-facing Equipment V2 hub is reachable from the primary navigation.
+    pg.locator('#nav [data-to="gear"]').click(); pg.wait_for_timeout(100)
+    chk('equipment hub navigation visible',pg.locator('#s-gear').evaluate("(e)=>e.classList.contains('on')"))
+    chk('six equipment slots visible',pg.locator('#s-gear .eqv2-slot').count()==6)
+    chk('equipment inventory section visible',pg.locator('#s-gear .eqv2-inventory').count()==1)
+    before_preview=pg.evaluate("()=>JSON.stringify({eqv:DC.Game.s.eqv||null,gear:DC.Game.s.gear||null,gold:DC.Game.s.gold,inv:DC.Game.s.inv})")
+    pg.locator('#s-gear [data-act="eqv2preview"]').click(); pg.wait_for_timeout(100)
+    chk('safe migration preview opens',pg.locator('#layer .eqv2-preview').count()==1)
+    pg.locator('#layer [data-act="closeov"]').click(); pg.wait_for_timeout(100)
+    after_preview=pg.evaluate("()=>JSON.stringify({eqv:DC.Game.s.eqv||null,gear:DC.Game.s.gear||null,gold:DC.Game.s.gold,inv:DC.Game.s.inv})")
+    chk('preview leaves live save untouched',before_preview==after_preview)
+    pg.locator('#nav [data-to="home"]').click(); pg.wait_for_timeout(100)
     # SSR isolation
     chk('SSR not in CFG.rar/RAR/DROP',pg.evaluate("""()=>{const s=JSON.stringify([DC.CFG.rar,DC.RAR||null,DC.Equip.DROP||null]);return !/SSR/.test(s)}"""))
     # setup save
