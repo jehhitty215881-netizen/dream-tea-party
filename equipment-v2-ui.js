@@ -85,6 +85,16 @@
       : '<div class="eqv2-acq-guide pending"><b>⚠ 套裝掉落尚未對目前存檔生效</b>' +
         '<p>目前這份存檔尚未完成 V2 裝備資料轉換。活動與挑戰塔的裝備獎勵仍會進入舊裝備庫，不會累積到這六套。</p>' +
         '<small>為保護既有裝備與存檔，V2 轉換目前保持關閉；完成備份、舊存檔驗證與安全轉換後，才會啟用套裝收集掉落。</small></div>';
+    const bonus = gear ? V.statBonus(gear, selected) : {};
+    const bonusLabels = {hp:'生命加成',atk:'攻擊加成',def:'防禦加成',speed:'速度',critRate:'暴擊率',critDamage:'暴擊傷害',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'};
+    const bonusRows = Object.keys(bonusLabels).filter(key => Number(bonus[key]) > 0).map(key =>
+      '<div class="eqv2-effect-stat"><span>' + bonusLabels[key] + '</span><b>+' + (Math.round(Number(bonus[key]) * 1000) / 10).toFixed(1) + '%</b></div>'
+    ).join('');
+    const equippedCount = Object.values(eq).filter(uid => uid && items[uid]).length;
+    const effectSummary = '<section class="eqv2-panel eqv2-effect-panel"><div class="eqv2-section-head"><b>✧ 裝備效果總覽</b><span>' + equippedCount + ' / 6 部位</span></div>' +
+      '<div class="eqv2-effect-caption">' + (v2On ? '目前穿戴屬性合計' : '安全轉換預覽・尚未寫入存檔') + '</div>' +
+      (bonusRows ? '<div class="eqv2-effect-grid">' + bonusRows + '</div>' : '<div class="eqv2-effect-empty">尚無可顯示的裝備加成。穿戴裝備後，計算結果會列在這裡。</div>') +
+      '<small class="eqv2-effect-footnote">' + (v2On ? '數值依目前六個部位的有效裝備資料加總；不同屬性的戰鬥支援範圍以實際戰鬥系統為準。' : '這些數值僅供轉換前檢視，不會改動目前存檔或直接套用到戰鬥。') + '</small></section>';
     const setProgress = '<section class="eqv2-panel eqv2-sets"><div class="eqv2-section-head"><b>套裝收集進度</b><span>' + Object.keys(setCounts).length + ' 種已穿戴</span></div>' +
       '<p class="eqv2-set-note">依目前角色的六個穿戴部位統計；達成件數僅代表門檻條件，不代表效果已套用戰鬥。</p>' + setAcqGuide +
       '<div class="eqv2-set-grid">' + Object.keys(V.SETS).map(id => {
@@ -113,6 +123,7 @@
       '<div class="eqv2-character-stage"><div class="eqv2-character-art" style="' + (artSrc ? 'background-image:url(&quot;' + esc(artSrc) + '&quot;);background-position:' + esc(artPos) : '') + '">' + (!artSrc ? '<span>' + esc((char && char.name || '✧').slice(0,1)) + '</span>' : '') + '</div>' +
       '<div class="eqv2-character-aura"></div><div class="eqv2-orbit-slots">' + slots + '</div></div>' +
       '<div class="eqv2-footnote">點擊角色周圍的裝備部位，即可查看可用裝備與屬性。</div></section>' +
+      effectSummary +
       setProgress +
       '<section class="eqv2-panel"><div class="eqv2-section-head"><b>裝備收藏</b><span>' + inv.length + ' 件</span></div><div class="eqv2-inventory">' + inventory + '</div></section>' +
       '<section class="eqv2-panel eqv2-migration"><div class="eqv2-section-head"><b>裝備資料狀態</b><span class="eqv2-safe">安全預覽</span></div>' +
