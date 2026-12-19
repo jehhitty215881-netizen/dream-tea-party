@@ -70,7 +70,7 @@ assert.strictEqual(enh1.save.gear.items.target.enhancementLevel, 1);
 assert.strictEqual(enh1.save.gear.items.copy, undefined, 'one matching spare copy is consumed');
 assert.strictEqual(enh1.save.gear.items.target.subStats[0].value, null, 'enhancement does not invent substat rolls');
 assert.strictEqual(V.statBonus({ ...enh1.save.gear, equipped: { c1: { ring: 'target' } } }, 'c1').atk, 0.096);
-assert.strictEqual(V.enhanceItem({ ...enh1.save, gold: 0 }, 'target').err, 'copy');
+assert.strictEqual(V.enhanceItem({ ...enh1.save, gold: 0 }, 'target').err, 'gold');
 const maxed = JSON.parse(JSON.stringify(enh1.save));
 maxed.gear.items.target.enhancementLevel = 5;
 assert.strictEqual(V.enhanceItem(maxed, 'target').err, 'max');
