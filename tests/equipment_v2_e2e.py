@@ -165,8 +165,7 @@ with sync_playwright() as p:
     ir=pg.evaluate("async c=>{const r=await DC.Game.importCode(c);const s=DC.Game.s;return {r,eqv:s.eqv,gold:s.gold,rel:s.gear&&s.gear.migration.released,n:s.gear&&Object.keys(s.gear.items).length}}",code)
     chk('import path migrates raw data',ir['eqv']==2 and ir['gold']==5+12000 and ir['n']==5 and len(ir['rel'])==1,ir)
     # Backup/restore round-trip: preserve currencies, team, owned characters and V2 gear.
-    backup=pg.evaluate("""async()=>{const s=DC.Game.s;
-      const pick=()=>({gems:s.gems,gold:s.gold,team:s.team,eqv:s.eqv,gear:s.gear,owned:s.owned});
+    backup=pg.evaluate("""async()=>{const pick=()=>{const s=DC.Game.s;return {gems:s.gems,gold:s.gold,team:s.team,eqv:s.eqv,gear:s.gear,owned:s.owned};};
       const stable=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,key)=>(o[key]=v[key],o),{}):v);
       const before=pick(),code=await DC.Game.exportCode();
       s.gold+=4321;s.gems=0;s.team=s.team.slice(0,1);DC.Game.save();
