@@ -64,6 +64,17 @@ assert.strictEqual(V.validateOwnership(corrupt).ok, false);
 assert.strictEqual(V.equip(corrupt, 'c1', 'ringB').err, 'equipment-ownership-corrupt');
 assert.strictEqual(V.unequip(corrupt, 'c1', 'ring').err, 'equipment-ownership-corrupt');
 
+// Combat stat bridge must share strict V2 UID/slot/value validation.
+const statSave = fixture();
+statSave.gear.items.badUid = { id: 'not-badUid', slot: 'head', mainStat: { atk: 90 } };
+statSave.gear.items.badSlot = { id: 'badSlot', slot: 'ring', mainStat: { hp: 90 } };
+statSave.gear.items.badValue = { id: 'badValue', slot: 'head', mainStat: { def: 101 } };
+statSave.gear.equipped.c1.head = 'badUid';
+statSave.gear.equipped.c1.necklace = 'badSlot';
+statSave.gear.equipped.c1.clothing = 'badValue';
+assert.deepStrictEqual(V.bonusForCharacter(statSave, 'c1'), { hp: 0, atk: 0.05, def: 0 });
+assert.deepStrictEqual(V.bonusForCharacter(statSave, 'missing'), { hp: 0, atk: 0, def: 0 });
+
 // Character ownership, item existence, slot validity and V2 readiness.
 assert.strictEqual(V.equip(s, 'not-owned', 'ringA').err, 'character-not-owned');
 assert.strictEqual(V.equip(s, 'c1', 'missing').err, 'item-not-owned');
