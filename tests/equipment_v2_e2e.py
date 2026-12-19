@@ -9,7 +9,7 @@ with sync_playwright() as p:
         launch_args['executable_path']=os.environ['CHROMIUM_PATH']
     b=p.chromium.launch(**launch_args)
     pg=b.new_page(); errs=[]
-    pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.on('pageerror',lambda e:errs.append(str(e)+' :: '+str(e.stack)))
     pg.goto('http://localhost:8765/index.html'); pg.wait_for_timeout(1500)
     chk('no page errors on load',not errs,errs)
     chk('module loaded',pg.evaluate("!!DC.EquipV2Draft && typeof DC.Equip.setSupport==='function'"))
