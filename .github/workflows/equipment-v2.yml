@@ -3,7 +3,7 @@ name: Equipment V2 tests
 on:
   push:
     branches:
-      - feature/equipment-system-v2-draft
+      - feature/equipment-system-v2-draft\n      - release/equipment-v2-integration-20261219
   pull_request:
     branches:
       - main
@@ -30,6 +30,14 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Run atomic migration tests
         run: node tests/equipment_v2_atomic.js
+      - name: Run inventory operation tests
+        run: node tests/equipment_v2_inventory.js
+      - name: Run inventory grant and filter tests
+        run: node tests/equipment_v2_inventory_grants.js
+      - name: Run legacy drop bridge tests
+        run: node tests/equipment_v2_drop_bridge.js
+      - name: Run equipment set resolver tests
+        run: node tests/equipment_v2_sets.js
       - name: Start local game server
         run: |
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/dream-tea-party-http.log 2>&1 &
