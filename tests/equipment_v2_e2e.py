@@ -37,6 +37,22 @@ with sync_playwright() as p:
     moon=pg.locator('#s-gear .eqv2-set-card').filter(has_text='月影花冠')
     chk('set count and 2-piece threshold shown',moon.locator('strong').inner_text()=='2 / 6' and '2 件門檻' in moon.inner_text() and '件數達成' in moon.inner_text(),moon.inner_text())
     chk('set UI warns effects are not in combat', '不代表效果已套用戰鬥' in pg.locator('#s-gear .eqv2-set-note').inner_text())
+    moon_crit=pg.evaluate("""()=>{
+      const id=document.querySelector('#s-gear .eqv2-char.on')?.dataset.id;
+      const spec=DC.Game.autoUnitSpec(id);
+      const battle=DC.Game.makeBattle(1).battle;
+      return {spec:spec.crit,battle:battle.allies.find(u=>u.id===id)?.critBase};
+    }""")
+    chk('Moonflower 2pc adds 5% crit in auto battle',abs(moon_crit['spec']-0.13)<1e-9 and abs(moon_crit['battle']-0.13)<1e-9,moon_crit)
+    pg.evaluate("""()=>{
+      const id=document.querySelector('#s-gear .eqv2-char.on')?.dataset.id;
+      delete DC.Game.s.gear.equipped[id].necklace;
+    }""")
+    chk('Moonflower below 2 pieces gives no crit bonus',abs(pg.evaluate("()=>DC.Game.autoUnitSpec(document.querySelector('#s-gear .eqv2-char.on')?.dataset.id).crit")-0.08)<1e-9)
+    pg.evaluate("""()=>{
+      const id=document.querySelector('#s-gear .eqv2-char.on')?.dataset.id;
+      DC.Game.s.gear.equipped[id].necklace='m2';
+    }""")
     pg.evaluate("()=>{DC.Game.s.gear=window.__gearRestore;DC.UI.RENDER.gear()}")
     chk('equipment inventory section visible',pg.locator('#s-gear .eqv2-inventory').count()==1)
     before_preview=pg.evaluate("()=>JSON.stringify({eqv:DC.Game.s.eqv||null,gear:DC.Game.s.gear||null,gold:DC.Game.s.gold,inv:DC.Game.s.inv})")
