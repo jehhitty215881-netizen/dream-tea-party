@@ -28,6 +28,17 @@
 
 此分支仍需 PR CI 通過及人工真機驗收，不能視為已部署到正式網站。
 
+## 隱私盤點結果（2026-12-19）
+
+已檢視 `main` 的 `index.html`、`dream-tea-party.css`、三個執行 JavaScript 模組及 Service Worker：
+
+- 遊戲進度使用瀏覽器 `localStorage`，存檔鍵為 `dreamcards_save_v1`；語言偏好為 `dc_lang`。
+- 問題回報在本機產生，不會自動送出；內容包含玩家輸入描述、時間、版本、User-Agent、螢幕尺寸／像素比例、語言、FPS、進度摘要、隊伍識別碼與最多 15 筆錯誤摘要。
+- 問題回報不含存檔備份碼；玩家需自行複製並自行選擇是否傳送。
+- 本次檢視的遊戲 HTML／JS／CSS 未發現常見第三方分析或錯誤追蹤 SDK，也未發現遊戲程式主動呼叫遠端 API 傳送存檔或回報。
+- GitHub 官方說明：GitHub Pages 訪客 IP 位址會為安全目的記錄與保存；保存期限等細節須依 GitHub 官方政策，不可宣稱網站「完全不收集任何資料」。來源：https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+- 隱私權政策草稿已新增至 `docs/privacy-policy-draft.md`，但營運者名稱、聯絡方式、目標年齡與法規審核仍未確認。草稿不得直接當成正式政策。
+
 ## 正式公開前必須完成
 
 ### P0 — 使用者存檔安全
