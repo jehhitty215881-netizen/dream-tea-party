@@ -8,6 +8,8 @@ const root = process.cwd();
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const html = read('index.html');
 const sw = read('sw.js');
+const css = read('dream-tea-party.css');
+const equipmentUi = read('equipment-v2-ui.js');
 const manifest = JSON.parse(read('manifest.webmanifest'));
 
 function assetPath(reference) {
@@ -47,7 +49,7 @@ for (const icon of manifest.icons) assertLocalAsset(icon.src, 'manifest.webmanif
 
 // The service worker must precache every entry-point dependency before activation.
 const cacheName = sw.match(/const CACHE = ['"]([^'"]+)['"]/i)?.[1] || '';
-assert.ok(cacheName.includes('gothic-home1'), 'service-worker cache version was not bumped');
+assert.ok(cacheName.includes('equipment-workshop1'), 'service-worker cache version was not bumped');
 const coreMatch = sw.match(/const CORE = \[([\s\S]*?)\];/);
 assert.ok(coreMatch, 'service-worker CORE list is missing');
 const core = [...coreMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map(m => m[1]);
@@ -89,3 +91,8 @@ assertLocalAsset('./img/ui/gothic-castle-bg.svg', 'gothic home background');
 assertLocalAsset('./img/ui/dream-garden-bg.svg', 'gothic garden background');
 assert.ok(core.includes('./img/ui/gothic-castle-bg.svg'), 'gothic castle background is not precached');
 assert.ok(core.includes('./img/ui/dream-garden-bg.svg'), 'dream garden background is not precached');
+
+assert.ok(equipmentUi.includes('eqv2-effect-panel'), 'equipment effect summary panel is missing');
+assert.ok(equipmentUi.includes('V.statBonus(gear, selected)'), 'equipment effect summary must use validated stat aggregation');
+assert.ok(css.includes('#s-gear .eqv2-effect-grid'), 'gothic equipment effect styles are missing');
+assert.ok(css.includes('#s-gear .eqv2-character-stage'), 'gothic equipment character stage styles are missing');

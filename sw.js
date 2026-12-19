@@ -1,8 +1,8 @@
-const CACHE = 'dtp-20261219-gothic-home1';
+const CACHE = 'dtp-20261219-equipment-workshop1';
 const CORE = [
   './',
   './index.html',
-  './dream-tea-party.css?v=20261219-gothic-home1',
+  './dream-tea-party.css?v=20261219-equipment-workshop1',
   './equipment-v2-draft.js?v=20261219-eqv2',
   './fight-stage-picker.js?v=20261217-petalboy-center1',
   './feedback-effects.js?v=20261219-architecture1',
