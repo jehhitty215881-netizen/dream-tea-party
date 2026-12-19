@@ -310,7 +310,8 @@
     try { r = migratePreview(s, legacyItems, enh); } catch (e) { return { ok: false, err: 'migrate-failed:' + (e && e.message) }; }
     if (r.alreadyMigrated) return { ok: false, err: 'unexpected-already-migrated' };
     const n = r.save, gold = Number(r.report.refund.gold) || 0;
-    const currentGold = Number(s.gold) || 0;
+    // Missing balances retain the legacy zero default; malformed non-empty values fail closed.
+    const currentGold = s.gold == null ? 0 : Number(s.gold);
     if (!Number.isFinite(currentGold) || currentGold < 0 || currentGold > 1e9) {
       return { ok: false, err: 'invalid-gold-balance' };
     }
