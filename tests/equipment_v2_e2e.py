@@ -157,7 +157,7 @@ with sync_playwright() as p:
       const resistBlocked=!br.applyStatus(br.allies[0],br.enemies[0],{t:'sleep',dur:2,pchance:0.5});
       const regen=mk('energy_regen',{energyRegen:0.5}), be=make(regen);be.allies[0].energy=0;be.gainEnergy(be.allies[0],30);
       return {hitApplied,resistBlocked,energy:be.allies[0].energy,
-        stored:be.allies[0].effectHit===0.2&&be.allies[0].energyRegen===0.5};
+        stored:bh.allies[0].effectHit===0.2&&be.allies[0].energyRegen===0.5};
     }''')
     chk('effect hit raises debuff application chance',combat_stats['hitApplied'],combat_stats)
     chk('effect resistance lowers incoming debuff chance',combat_stats['resistBlocked'],combat_stats)
