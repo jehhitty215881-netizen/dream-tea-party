@@ -62,7 +62,7 @@
       '<p class="eqv2-set-note">依目前角色的六個穿戴部位統計；達成件數僅代表門檻條件，不代表效果已套用戰鬥。</p>' +
       '<div class="eqv2-set-grid">' + Object.keys(V.SETS).map(id => {
         const set = V.SETS[id], count = setCounts[id] || 0;
-        const dots = [0,1,2,3].map(i => '<i class="' + (i < count ? 'filled' : '') + '"></i>').join('');
+        const dots = [0,1,2,3,4,5].map(i => '<i class="' + (i < count ? 'filled' : '') + '"></i>').join('');
         return '<article class="eqv2-set-card"><div class="eqv2-set-title"><b>' + esc(set.name) + '</b><strong>' + count + ' / 6</strong></div>' +
           '<div class="eqv2-set-dots" aria-label="' + count + ' 件已穿戴">' + dots + '</div>' +
           '<small class="' + (count >= 2 ? 'met' : '') + '">2 件門檻：' + esc(setEffectText(set.two)) + (count >= 2 ? ' ・ 件數達成' : '') + '</small>' +
