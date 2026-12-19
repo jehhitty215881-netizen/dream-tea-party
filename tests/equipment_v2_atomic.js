@@ -10,4 +10,16 @@ const r = V.commit(s, items, { max: 5, gold: { R: 2000 } }); assert(r.ok);
 assert.strictEqual(s.gold, 10 + 2000 * 3); assert.strictEqual(s.eqv, 2); assert.deepStrictEqual(s.eqLv, {});
 assert.deepStrictEqual(s.gear.migration.backup.eqLv, { spoon: 2 }); assert.strictEqual(s.inv.spoon, 1);
 assert(!('duplicateCopies' in s.eqRefund)); assert.strictEqual(V.commit(s, items, { max: 5, gold: { R: 2000 } }).already, true);
-assert.strictEqual(s.gold, 6010); console.log('atomic ok');
+assert.strictEqual(s.gold, 6010);
+// A partial marker is corruption/partial migration: fail closed and never issue another refund.
+for (const partial of [
+  { ...mk(), eqv: 2 },
+  { ...mk(), gear: { version: 2 } }
+]) {
+  const snapshot = JSON.stringify(partial);
+  const result = V.commit(partial, items, { max: 5, gold: { R: 2000 } });
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.err, 'inconsistent-migration-markers');
+  assert.strictEqual(JSON.stringify(partial), snapshot);
+}
+console.log('atomic ok');
