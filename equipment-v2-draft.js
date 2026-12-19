@@ -114,6 +114,39 @@
     if (pieceCount >= 4) out.push({ threshold: 4, effect: set.four, active: !!support[1] });
     return out;
   }
+
+  /* Count only distinct, valid equipped items with a registered setId.
+   * This is a read-only calculation: it does not activate combat hooks or mutate the save.
+   */
+  function countEquippedSets(gear, charId) {
+    const counts = Object.create(null);
+    if (!gear || Number(gear.version) !== VERSION || !gear.items || !gear.equipped) return counts;
+    const slots = gear.equipped[charId] || {};
+    const seen = Object.create(null);
+    Object.keys(slots).forEach(slot => {
+      const uid = slots[slot], item = gear.items[uid];
+      if (typeof uid !== 'string' || seen[uid]) return;
+      if (!item || item.id !== uid || item.slot !== slot || !SLOTS.some(x => x.id === slot)) return;
+      if (!Object.prototype.hasOwnProperty.call(SETS, item.setId)) return;
+      seen[uid] = true;
+      counts[item.setId] = (counts[item.setId] || 0) + 1;
+    });
+    return counts;
+  }
+
+  /* Return threshold definitions plus mode support for the character's currently equipped sets.
+   * Effects marked active:false are displayable but must not be applied by combat callers.
+   */
+  function equippedSetEffects(gear, charId, mode) {
+    const counts = countEquippedSets(gear, charId), result = {};
+    Object.keys(counts).sort().forEach(setId => {
+      result[setId] = {
+        pieceCount: counts[setId],
+        effects: activeSetEffects(setId, counts[setId], mode)
+      };
+    });
+    return result;
+  }
   function rollEquipmentRarity(rng) {
     const r = (rng || Math.random)();
     if (r < DROP_RATES.UR) return 'UR';
@@ -372,7 +405,7 @@
   const API = Object.freeze({
     version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
-    substatCount, rollSubstats, setSupport, activeSetEffects,
+    substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects,
     rollEquipmentRarity, calculateEnhancementRefund, migratePreview, commit,
     equip, unequip, setLocked, equippedIndex, statBonus,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
