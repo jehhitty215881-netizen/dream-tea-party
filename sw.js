@@ -1,4 +1,4 @@
-const CACHE = 'dtp-20261219-eqv2-draft1';
+const CACHE = 'dtp-20261219-eqv2-player-hub1';
 const CORE = ['./', './index.html', './dream-tea-party.css?v=20261219-tower-next-mode-fix1'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
