@@ -70,3 +70,20 @@ python tests/equipment_v2_e2e.py
 ## 發行狀態
 
 目前仍在網頁／PWA 預發布驗收階段。正式版本標籤、Release 說明、公開隱私權政策、使用條款、素材授權清單與 iOS／Android 真機驗收尚待完成。詳細狀態請見 [正式發行檢查表](docs/release-readiness.md)。
+
+
+## Zero-budget production toolchain
+
+The project targets a zero-software-subscription workflow. Recommended tools are optional authoring tools; exported assets are committed locally and the deployed game must not depend on paid SaaS at runtime.
+
+- Artwork and raster editing: Krita / GIMP.
+- Vector ornaments and icons: Inkscape.
+- UI layout and handoff: Penpot (self-hostable/open source) or local SVG/HTML prototypes.
+- Audio editing: Audacity.
+- Image optimization: Squoosh; prefer WebP where browser support and transparency quality are acceptable, otherwise optimized PNG.
+- Sprite atlases: FreeTexPacker or a reproducible local atlas script.
+- Runtime: locally hosted, version-pinned PixiJS and Howler.js only after license and asset-size checks.
+- 3D authoring (optional): Blender.
+- Font subset generation (optional): Fontmin, using fonts whose licenses explicitly permit web embedding and subsetting.
+
+No paid account, subscription, external runtime CDN, or unlicensed art/audio/font asset is required.
