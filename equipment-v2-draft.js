@@ -264,8 +264,18 @@
     let r;
     try { r = migratePreview(s, legacyItems, enh); } catch (e) { return { ok: false, err: 'migrate-failed:' + (e && e.message) }; }
     if (r.alreadyMigrated) return { ok: false, err: 'unexpected-already-migrated' };
-    const n = r.save, gold = r.report.refund.gold | 0;
-    const newGold = Math.min(1e9, (Number(s.gold) || 0) + gold);
+    const n = r.save, gold = Number(r.report.refund.gold) || 0;
+    const currentGold = Number(s.gold) || 0;
+    if (!Number.isFinite(currentGold) || currentGold < 0 || currentGold > 1e9) {
+      return { ok: false, err: 'invalid-gold-balance' };
+    }
+    // Never record a full refund when the gold cap would silently truncate it.
+    // Reject the whole migration so the user can spend gold or receive a separately
+    // reviewed overflow policy before trying again.
+    if (!Number.isSafeInteger(gold) || gold < 0 || gold > 1e9 - currentGold) {
+      return { ok: false, err: 'refund-exceeds-gold-cap', required: gold, available: 1e9 - currentGold };
+    }
+    const newGold = currentGold + gold;
     // legacy per-character eq: drop only the released references; everything else stays valid for the old UI
     r.report.released.forEach(x => { const o = n.owned[x.char]; if (o && o.eq) { delete o.eq[x.slot]; if (!Object.keys(o.eq).length) delete o.eq; } });
     // --- point of no return: plain assignments, no throwing code below ---
