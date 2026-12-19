@@ -69,3 +69,18 @@ assert.ok(html.indexOf('id="pixi-stage"') < html.indexOf('id="screens"'), 'rende
 assert.ok(core.some(item => item.startsWith('./renderer-stage.js?')), 'renderer stage module is not precached');
 
 console.log(`release smoke ok: ${scriptRefs.length} scripts, ${styleRefs.length} stylesheet, ${core.length} precache entries, ${manifest.icons.length} icons`);
+
+assert.ok(html.includes('class="home-showcase"'), 'gothic home showcase markup is missing');
+assert.ok(html.includes('class="home-stage-panel"'), 'home stage panel is missing');
+assert.ok(html.includes('data-act="stage"'), 'home stage navigation actions are missing');
+for (const asset of [
+  './assets/dtp-lace-curtain.svg',
+  './assets/dtp-moon-header.svg',
+  './assets/dtp-court-frame.svg',
+  './assets/dtp-button-frame.svg',
+  './assets/dtp-content-frame.svg',
+  './assets/dtp-nav-ornament.svg'
+]) {
+  assertLocalAsset(asset, 'gothic home screen');
+  assert.ok(core.includes(asset), `gothic home asset is not precached: ${asset}`);
+}
