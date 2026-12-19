@@ -464,6 +464,7 @@
     if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
     const item = save.gear.items[uid];
     if (!item || item.id !== uid) return { ok: false, err: 'item-not-owned' };
+    if (item.locked === true) return { ok: false, err: 'locked' };
     if (!Object.prototype.hasOwnProperty.call(ENHANCEMENT.gold, item.rarity)) return { ok: false, err: 'rarity-not-enhanceable' };
     const level = Math.max(0, Math.min(ENHANCEMENT.max, Number(item.enhancementLevel) || 0));
     if (level >= ENHANCEMENT.max) return { ok: false, err: 'max' };
