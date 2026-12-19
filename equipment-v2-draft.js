@@ -29,13 +29,13 @@
       name: '月影花冠',
       two: { stat: 'critRate', value: 5, unit: '%' },
       four: { trigger: 'crit', effect: 'attackUp', value: 10, turns: 2 },
-      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, true] }
+      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [false, true] }
     },
     ember: {
       name: '赤焰茶晶',
       two: { stat: 'dotDamage', value: 10, unit: '%' },
       four: { trigger: 'dotTick', chance: 20, effect: 'bonusDotHit', value: 1 },
-      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, true] }   // 4pc extra DoT hit off until the real tick flow is checked
+      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [false, true] }   // 4pc extra DoT hit off until the real tick flow is checked
     },
     starmetal: {
       name: '星月秘銀',
