@@ -77,3 +77,11 @@
 - Latest CI run: atomic Node suite passed; browser E2E passed **20/20**, including load errors, migration flag OFF/ON, backup, overflow unequip, idempotence, reload persistence, set support and import.
 - Atomic tests additionally cover over-cap rejection (no partial migration), exact-cap success and invalid negative balance.
 - Local E2E still expects a server on `localhost:8765`; CI starts it automatically.
+
+## Management integration pass (2026-12-19)
+- Work is isolated on `feature/equipment-v2-management`, PR #8 (draft); no merge to `main` has been performed.
+- Added copy-on-write `equip`, `unequip`, and `setLocked` APIs. They validate owned characters, item identity, six-slot membership, and duplicate equipped references. Replacing a slot returns the prior item to inventory (it remains in `gear.items`); moving a UID removes its old reference first.
+- The Equipment Workshop exposes these actions only when the live save already contains committed V2 data. The legacy migration preview remains read-only.
+- V2 legacy main stats now flow through `Game.eqb` into the existing `charStats` pipeline, so HP / ATK / DEF percentage main stats affect both auto and puzzle builds. The stored legacy item convention is preserved: `atk: 8` means +8%, converted to 0.08 at aggregation.
+- Substat values remain null and have no combat effect yet. Crit, speed, effect hit/resist, energy regeneration, healing, DoT and set triggers are deliberately not guessed or wired until their ranges and authoritative hooks are audited.
+- Migration flag remains OFF. No enhancement, salvage, drop-rate or character-gacha behaviour was changed.
