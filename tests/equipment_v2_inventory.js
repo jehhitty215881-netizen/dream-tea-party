@@ -72,8 +72,24 @@ statSave.gear.items.badValue = { id: 'badValue', slot: 'head', mainStat: { def: 
 statSave.gear.equipped.c1.head = 'badUid';
 statSave.gear.equipped.c1.necklace = 'badSlot';
 statSave.gear.equipped.c1.clothing = 'badValue';
-assert.deepStrictEqual(V.bonusForCharacter(statSave, 'c1'), { hp: 0, atk: 0.05, def: 0 });
-assert.deepStrictEqual(V.bonusForCharacter(statSave, 'missing'), { hp: 0, atk: 0, def: 0 });
+assert.deepStrictEqual(V.bonusForCharacter(statSave, 'c1'), { hp: 0, atk: 0.05, def: 0, critRate: 0, critDamage: 0, healingBonus: 0 });
+assert.deepStrictEqual(V.bonusForCharacter(statSave, 'missing'), { hp: 0, atk: 0, def: 0, critRate: 0, critDamage: 0, healingBonus: 0 });
+
+// Approved numeric combat substats are aggregated as percentage ratios; null values stay inert.
+const substatSave = fixture();
+substatSave.gear.items.ringA.subStats = [
+  { stat: 'critRate', value: 5 },
+  { stat: 'critDamage', value: 25 },
+  { stat: 'healingBonus', value: 10 },
+  { stat: 'speed', value: 12 },
+  { stat: 'effectHit', value: null }
+];
+const substatBonus = V.bonusForCharacter(substatSave, 'c1');
+assert.strictEqual(substatBonus.critRate, 0.05);
+assert.strictEqual(substatBonus.critDamage, 0.25);
+assert.strictEqual(substatBonus.healingBonus, 0.10);
+assert.strictEqual(substatBonus.speed, undefined, 'unwired stats are not silently applied');
+assert.strictEqual(substatBonus.effectHit, undefined, 'null effect stats remain inert');
 
 // Character ownership, item existence, slot validity and V2 readiness.
 assert.strictEqual(V.equip(s, 'not-owned', 'ringA').err, 'character-not-owned');
