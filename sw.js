@@ -1,4 +1,4 @@
-const CACHE = 'dtp-20261219-team-tabs1';
+const CACHE = 'dtp-20261219-prelaunch1-team-tabs1';
 const CORE = [
   './',
   './index.html',
