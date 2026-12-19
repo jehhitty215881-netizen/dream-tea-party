@@ -4255,9 +4255,9 @@
       const ev = stage.ev, out = { first: false, gold: 0, gems: 0, leaf: 0, items: [], all: false };
       if (!win) return out;
       const p = E.rec(ev.id), R = rng || Math.random, g = G();
-      const add = rw => { out.gold += rw.gold || 0; out.gems += rw.gems || 0; out.leaf += rw.leaf || 0; if (rw.item && D.Equip) { const id = D.Equip.drop(rw.item, R); if (id) { D.Equip.give(id); out.items.push(id); } } };
+      const grantDrop = id => { if (g.s.eqv >= 2 && g.s.gear && D.EquipV2Draft) { const definition = Object.assign({}, D.Equip.item(id), { setId: D.EquipV2Draft.rollSetId(R) }); const gr = D.EquipV2Draft.grantLegacyDrop(g.s, id, definition); if (gr.ok) { g.s.gear = gr.save.gear; out.items.push(gr.uids[0]); } else out.dropError = gr.err; } else { D.Equip.give(id); out.items.push(id); } };\n       const add = rw => { out.gold += rw.gold || 0; out.gems += rw.gems || 0; out.leaf += rw.leaf || 0; if (rw.item && D.Equip) { const id = D.Equip.drop(rw.item, R); if (id) grantDrop(id); } };
       if (ev.i === (p.cleared | 0) + 1) { out.first = true; p.cleared = ev.i; add(FIRST(ev.i)); if (p.cleared >= ev.n && !p.all) { p.all = 1; out.all = true; add(ALL); } }
-      else { out.gold += Math.round(600 + 60 * ev.i); if (D.Equip) { const id = D.Equip.drop(DROP, R); if (id) { D.Equip.give(id); out.items.push(id); } } }
+      else { out.gold += Math.round(600 + 60 * ev.i); if (D.Equip) { const id = D.Equip.drop(DROP, R); if (id) grantDrop(id); } }
       g.s.gold += out.gold; g.s.gems += out.gems; g.s.leaf = (g.s.leaf | 0) + out.leaf;
       return out;
     }
@@ -4303,11 +4303,11 @@
     settle(stage, win, mode, rng) {
       const f = stage.ev.i, out = { first: false, gold: 0, gems: 0, leaf: 0, items: [], all: false, tw: 1, f };
       if (!win) return out;
-      const p = T.rec(), g = G(), k = T.modeOf(mode || g.s.mode);
+      const p = T.rec(), g = G(), k = T.modeOf(mode || g.s.mode), R = rng || Math.random;\n       const grantDrop = id => { if (g.s.eqv >= 2 && g.s.gear && D.EquipV2Draft) { const definition = Object.assign({}, D.Equip.item(id), { setId: D.EquipV2Draft.rollSetId(R) }); const gr = D.EquipV2Draft.grantLegacyDrop(g.s, id, definition); if (gr.ok) { g.s.gear = gr.save.gear; out.items.push(gr.uids[0]); } else out.dropError = gr.err; } else { D.Equip.give(id); out.items.push(id); } };
       if (f === (p.fl[k] | 0) + 1) {
         p.fl[k] = f; out.first = true; const r = T.reward(f);
         out.gold = r.gold; out.gems = r.gems; out.leaf = r.leaf;
-        if (r.item && D.Equip) { const id = D.Equip.drop(r.item, rng || Math.random); if (id) { D.Equip.give(id); out.items.push(id); } }
+        if (r.item && D.Equip) { const id = D.Equip.drop(r.item, R); if (id) grantDrop(id); }
         g.s.gold += out.gold; g.s.gems += out.gems; g.s.leaf = (g.s.leaf | 0) + out.leaf;
       }
       return out;
