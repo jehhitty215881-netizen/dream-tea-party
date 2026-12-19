@@ -4085,6 +4085,9 @@
     /* ── V2 ── 介面與戰鬥共用的套裝適用判斷:setSupport('puzzle'|'chain'|'tap'|'auto') → { 套裝id: { two:{active,effect}, four:{…} } }。
        一律委派給 DC.EquipV2Draft(equipment-v2-draft.js),沒載入時全部視為不適用 */
     setSupport(mode) { const V = D.EquipV2Draft; return V ? V.setSupport(mode) : {}; },
+    /* 已穿戴套裝件數與模式效果預覽；只讀計算，不直接套用戰鬥效果 */
+    setCounts(s, charId) { const V = D.EquipV2Draft; return V ? V.countEquippedSets(s && s.gear, charId) : {}; },
+    equippedSetEffects(s, charId, mode) { const V = D.EquipV2Draft; return V ? V.equippedSetEffects(s && s.gear, charId, mode) : {}; },
     /* 存檔遷移(開關 DC.EquipV2Draft.flags.enabled 預設關):原地改 s,s.eqv 已是 2 就略過;失敗時 s 完全不變 */
     migrateV2(s) { const V = D.EquipV2Draft; if (!V || !V.flags.enabled) return null; return V.commit(s, ITEMS, ENH); },
     /* 某種類(或全部)的裝備清單,依稀有度 / 名稱排序 */
