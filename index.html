@@ -27,7 +27,7 @@
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
-<script>globalThis.DC=globalThis.DC||{};DC.BUILD='20261219-equipment-v2-player-hub1';</script>
+<script>globalThis.DC=globalThis.DC||{};DC.BUILD='20261219-tower-next-mode-fix1';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
  * 不含備份碼,也不會自動送出任何東西;要不要傳是玩家自己決定。這個檔案要最先載入,才收得到開場的錯誤。 */
@@ -1593,10 +1593,16 @@
   const specMul = (id, mode) => { const x = SPEC[id]; return x && x.m === mode ? { atk: x.atk || 1, hp: x.hp || 1 } : null; };
   function unitSpec(c, lv, star, skLv, bt, eq) {
     const s = Object.assign({}, charStats(c, lv, star, bt, eq)), sp = G.DC.SPEC_OFF ? null : specMul(c.id, 'auto');
+    const setInfo = G.DC.EquipV2Draft && G.DC.Game && G.DC.Game.s
+      ? G.DC.EquipV2Draft.combatSetBonuses(G.DC.Game.s, c.id, 'auto') : { active: {} };
+    const set = setInfo.active || {};
     if (sp) { s.atk = Math.round(s.atk * sp.atk); s.hp = Math.round(s.hp * sp.hp); }
+    if (set.rose2) s.hp = Math.round(s.hp * 1.12);
     return {
       id: c.id, cid: c.id, name: c.name, color: c.color, role: c.role, lv, star, bt: bt | 0, orb: G.DC.PZ && G.DC.PZ.orbOf ? G.DC.PZ.orbOf(c.id) : undefined,
-      maxHp: s.hp, atk: s.atk, def: s.def, spd: s.spd, passive: c.passive, ccResist: 0,
+      maxHp: s.hp, atk: s.atk, def: s.def, spd: s.spd,
+      crit: (s.crit != null ? s.crit : 0.08) + (set.moonflower2 ? 0.05 : 0),
+      setBonuses: set, passive: c.passive, ccResist: 0,
       kit: { basic: c.basic, skill: c.skill ? Object.assign({ color: c.color }, c.skill, { cd: Math.round(c.skill.cd * (1 - CFG.skAutoCd * ((skLv || 1) - 1)) * 10) / 10 }) : null, ult: c.ult ? Object.assign({ color: c.color }, c.ult) : null, onStart: c.onStart }
     };
   }
@@ -2123,12 +2129,17 @@
   function describeLeader(id) { const l = LS[id]; return l ? (EN() ? l.fx.map(describeLeaderFx).join('; ') + '.' : l.fx.map(describeLeaderFx).join(';') + '。') : ''; }
 
   /* ---------- 角色 / 敵人數值 ---------- */
-  function pzUnit(c, lv, star, skLv, bt, eq) {
+  function pzUnit(c, lv, star, skLv, bt, eq, mode) {
     const s = D.charStats(c, lv, star, bt, eq), k = c.role === '輔助' ? 1.35 : c.role === '特殊' ? 1.1 : 1;
+    const setInfo = D.EquipV2Draft && D.Game && D.Game.s
+      ? D.EquipV2Draft.combatSetBonuses(D.Game.s, c.id, mode || 'puzzle') : { active: {} };
+    const set = setInfo.active || {};
+    if (set.rose2) s.hp = Math.round(s.hp * 1.12);
+    const rec = Math.round((0.35 * s.atk + 0.05 * s.hp) * k * (set.whiteTea2 ? 1.10 : 1));
     const sk = SK[c.id] || { cd: 9, fx: [{ k: 'heal', pct: 0.3 }] };
     return {
       id: c.id, name: c.name, color: c.color, role: c.role, orb: orbOf(c.id), lv, star, warm: c.passive && c.passive.warmup || null,
-      maxHp: s.hp, atk: Math.round(s.atk * (PCFG.atkRole[c.role] || 1)), def: s.def, rec: Math.round((0.35 * s.atk + 0.05 * s.hp) * k),
+      maxHp: s.hp, atk: Math.round(s.atk * (PCFG.atkRole[c.role] || 1)), def: s.def, rec, setBonuses: set,
       skLv: Math.max(1, skLv || 1), skill: { name: c.ult.name, cd: skCd(c.id, skLv), fx: sk.fx }
     };
   }
@@ -2753,7 +2764,7 @@
         switch (f.k) {
           case 'dmgAll': { const d = this.atkOf(u) * f.mult * this.weakMul(); for (const e of this.alive) this._hit(ev, e, d, i); break; }
           case 'dmgOne': { const e = this._tgt(); if (e) this._hit(ev, e, this.atkOf(u) * f.mult * this.weakMul(), i); break; }
-          case 'dot': { const d = Math.round(this.atkOf(u) * f.mult); for (const e of this.alive) e.dots.push({ dmg: d, turns: f.turns, src: i }); ev.push({ t: 'status', what: 'dot', turns: f.turns }); break; }
+          case 'dot': { const d = Math.round(this.atkOf(u) * f.mult * (u.setBonuses && u.setBonuses.ember2 ? 1.10 : 1)); for (const e of this.alive) e.dots.push({ dmg: d, turns: f.turns, src: i }); ev.push({ t: 'status', what: 'dot', turns: f.turns }); break; }
           case 'detonate': {   // 引爆:目標(all = 全體)身上剩餘的持續傷害一次結算 × mult 並移除;leech = 造成傷害的 N% 回復隊伍
             const list = f.all ? this.alive.slice() : [this._tgt()].filter(Boolean); let total = 0;
             for (const t of list) {
@@ -2868,6 +2879,7 @@
       return {
         uid: side + i, side, spec: s, id: s.id, name: s.name, kit: k, passive: s.passive || {},
         maxHp: s.maxHp, hp: s.maxHp, atk: s.atk, def: s.def, spd: s.spd, critBase: s.crit != null ? s.crit : 0.08,
+        setBonuses: s.setBonuses || {},
         ccResist: s.ccResist || 0, energy: s.energy0 != null ? s.energy0 : 30,
         cdT: k.skill ? k.skill.cd * 0.55 : 0, hold: 0, _hitAct: -1,
         statuses: [], familiars: [], alive: true, dmgDone: 0, healDone: 0, taken: 0, ults: 0,
@@ -2958,7 +2970,7 @@
     /* 行動順序:雙方輪流(我1→敵1→我2→…),先手看雙方速度總和,同一方依站位;人數不同時多的一方排在最後 */
     order() {
       const A = this.allies.filter(u => u.alive), E = this.enemies.filter(u => u.alive);
-      const sp = L => L.reduce((a, u) => a + u.spd, 0), first = sp(A) >= sp(E) ? [A, E] : [E, A], q = [];
+      const sp = L => L.reduce((a, u) => a + u.spd * (1 + this.sum(u, 'spdUp')), 0), first = sp(A) >= sp(E) ? [A, E] : [E, A], q = [];
       for (let i = 0; i < Math.max(A.length, E.length); i++) { if (first[0][i]) q.push(first[0][i].uid); if (first[1][i]) q.push(first[1][i].uid); }
       return q;
     }
@@ -3015,7 +3027,13 @@
             s.tickT += 1;
             const v = s.val * (s.stacks || 1);
             if (s.t === 'hot') this.heal(this.unit(s.src) || u, u, v, { kind: 'hot' });
-            else this.hurt(u, Math.max(1, Math.round(v)), { src: this.unit(s.src), kind: 'dot' });
+            else {
+              const dotSrc = this.unit(s.src);
+              this.hurt(u, Math.max(1, Math.round(v)), { src: dotSrc, kind: 'dot' });
+              if (s.t === 'dot' && dotSrc && dotSrc.setBonuses && dotSrc.setBonuses.ember4 && this.rng() < 0.20) {
+                this.hurt(u, Math.max(1, Math.round(v)), { src: dotSrc, kind: 'dot', setBonus: 'ember4' });
+              }
+            }
           }
         }
         if (!u.alive) return;
@@ -3194,6 +3212,10 @@
       const ult = u.kit.ult;
       this.emit({ type: 'ult', src: u.uid, name: ult.name, color: ult.color || u.spec.color, id: u.id });
       this.run(u, ult.fx, this.primaryFor(u, ult), { skill: true, ult: true });
+      // Starmetal 4pc: ultimate grants +10% initiative speed for the next two rounds.
+      if (u.side === 'A' && u.setBonuses && u.setBonuses.starmetal4) {
+        this.applyStatus(u, u, { t: 'spdUp', key: 'set_starmetal_4', val: 0.10, dur: ROUND_SEC * 2 + 0.01, name: '星月秘銀' });
+      }
       return true;
     }
 
@@ -3324,7 +3346,7 @@
           break;
         }
         case 'purge': {      // 驅散:移除目標身上的增益(攻擊 / 防禦 / 加速 / 暴擊 / 技能威力 / 護盾值 / 持續回血 / 抗性)與反擊、屬性吸收。我方對敵人用 = 驅散;敵人對我方用 = 解除增益
-          const POS = ['atkup', 'defup', 'hasteup', 'critup', 'skillup', 'shield', 'hot', 'resist', 'reflect', 'absorb'];
+          const POS = ['atkup', 'defup', 'hasteup', 'critup', 'spdUp', 'dmgdown', 'skillup', 'shield', 'hot', 'resist', 'reflect', 'absorb'];
           for (const t of this.resolve(src, e.to || 'foes', primary, ctx)) {
             const n = t.statuses.length;
             t.statuses = t.statuses.filter(s => !(POS.includes(s.t) && s.key !== 'warm'));
@@ -3376,7 +3398,10 @@
       let dur = sp.dur;
       if (bad && src && src.passive && src.passive.debuffDurMult) dur *= src.passive.debuffDurMult;
       if (CC.has(sp.t)) dur *= (1 - (t.ccResist || 0));
-      const val = (sp.t === 'dot' || sp.t === 'curse' || sp.t === 'hot') ? this.atkOf(src) * sp.mult * (sp.t === 'hot' && src.side ? (this.mod(src.side, 'skillPower')) : 1) : (sp.val || 0);
+      const val = (sp.t === 'dot' || sp.t === 'curse' || sp.t === 'hot')
+        ? this.atkOf(src) * sp.mult * (sp.t === 'dot' && src && src.setBonuses && src.setBonuses.ember2 ? 1.10 : 1)
+          * (sp.t === 'hot' && src.side ? (this.mod(src.side, 'skillPower')) : 1)
+        : (sp.val || 0);
       const key = sp.key || sp.t;
       const turns = TURN_CC.has(sp.t) ? Math.max(1, Math.round(dur / ROUND_SEC)) : undefined;   // 沉睡/定身/混亂:失去幾次行動
       let s = t.statuses.find(x => x.key === key);
@@ -3389,6 +3414,12 @@
         t.statuses.push(s);
       }
       this.emit({ type: 'status', tgt: t.uid, t: sp.t, name: sp.name, bad, stacks: s.stacks });
+      // Butterfly 4pc: a successfully applied control effect grants the whole team a brief initiative boost.
+      if (CC.has(sp.t) && src && src.side === 'A' && src.setBonuses && src.setBonuses.butterfly4) {
+        for (const ally of this.friends(src)) this.applyStatus(src, ally, {
+          t: 'spdUp', key: 'set_butterfly_4', val: 0.05, dur: ROUND_SEC + 0.01, name: '幻蝶夢境'
+        });
+      }
       return s;
     }
 
@@ -3417,7 +3448,13 @@
       let raw = (e.flat != null ? e.flat : this.atkOf(src)) * mult;   // flat:引爆用,直接以剩餘的持續傷害總量當基底
       if (ctx && ctx.skill) raw *= this.skillPower(src);
       const crit = !e.noCrit && this.rng() < this.critOf(src);
-      if (crit) raw *= 1.5;
+      if (crit) {
+        raw *= 1.5;
+        // Moonflower 4pc: critical hits grant the wearer +10% ATK for two rounds.
+        if (src.side === 'A' && src.setBonuses && src.setBonuses.moonflower4) {
+          this.applyStatus(src, src, { t: 'atkup', key: 'set_moonflower_4', val: 0.10, dur: ROUND_SEC * 2 + 0.01, name: '月影花冠' });
+        }
+      }
       raw *= 0.95 + this.rng() * 0.1;
       if (!e.true) raw *= 100 / (100 + this.defOf(t));
       raw *= 1 + this.sum(t, 'mark');
@@ -3437,6 +3474,7 @@
       if (!t.alive) return 0;
       if (this.has(t, 'invuln')) { this.emit({ type: 'dmg', tgt: t.uid, src: info.src && info.src.uid, amount: 0, immune: true }); return 0; }
       if (info.kind === 'dot' && this.barrierUp(t)) { this.emit({ type: 'dmg', tgt: t.uid, amount: 0, blocked: true, barrier: t.barrier.left, kind: 'dot' }); return 0; }   // 盾沒破:持續傷害也被擋下(不削層)
+      dmg = Math.max(1, Math.round(dmg * Math.max(0.2, 1 - this.sum(t, 'dmgdown'))));
       let rem = dmg, absorbed = 0;
       for (const s of t.statuses) {
         if (s.t !== 'shield' || rem <= 0) continue;
@@ -3459,12 +3497,20 @@
           this.emit({ type: 'die', tgt: t.uid });
         }
       }
+      // Rose 4pc: after taking a damaging hit, gain a shield equal to 8% max HP.
+      if (t.alive && rem > 0 && info.src && info.src.side !== t.side && t.side === 'A' &&
+          t.setBonuses && t.setBonuses.rose4) {
+        const shield = Math.max(1, Math.round(t.maxHp * 0.08));
+        t.statuses.push({ t: 'shield', key: 'set_rose_4_' + this._shieldSeq++, amt: shield, dur: ROUND_SEC * 2, val: 0, stacks: 1, src: t.uid });
+        this.emit({ type: 'status', tgt: t.uid, t: 'shield', amt: shield, name: '皇家薔薇' });
+      }
       return rem + absorbed;
     }
 
     heal(src, t, amt, info) {
       if (!t.alive) return 0;
       amt *= 1 + this.mod(t.side, 'healTaken');
+      if (src && src.setBonuses && src.setBonuses.whiteTea2) amt *= 1.10;
       amt *= (G.DC.CFG && G.DC.CFG.autoHeal) || 1;          // 全域治療倍率(平衡用)
       const real = Math.min(t.maxHp - t.hp, Math.round(amt));
       if (real > 0) {
@@ -3472,6 +3518,11 @@
         if (src && !src.isSnap && src.alive !== undefined) src.healDone += real;
       }
       this.emit({ type: 'heal', tgt: t.uid, amount: Math.max(0, real), kind: info && info.kind, icon: info && info.icon });
+      // White Tea 4pc: healing another ally grants 10% damage reduction for one round.
+      if (real > 0 && src && src.side === 'A' && t.side === 'A' && src !== t &&
+          src.setBonuses && src.setBonuses.whiteTea4) {
+        this.applyStatus(src, t, { t: 'dmgdown', key: 'set_whiteTea_4', val: 0.10, dur: ROUND_SEC + 0.01, name: '聖潔白茶' });
+      }
       return real;
     }
   }
@@ -3481,7 +3532,7 @@
   const BARNAME = { hit: ['層盾', 'Layer Shield'], magic: ['法盾', 'Magic Shield'], phys: ['物盾', 'Physical Shield'] };
   const BARICON = { hit: '🛡', magic: '🔮', phys: '🧱' };
   const STNAME = {
-    slow: ['減速', 'Slow'], silence: ['沉默', 'Silence'], sleep: ['沉睡', 'Sleep'], confuse: ['混亂', 'Confuse'], stop: ['定身', 'Stun'],
+    slow: ['減速', 'Slow'], spdUp: ['速度提升', 'SPD up'], dmgdown: ['傷害減免', 'Damage reduction'], silence: ['沉默', 'Silence'], sleep: ['沉睡', 'Sleep'], confuse: ['混亂', 'Confuse'], stop: ['定身', 'Stun'],
     defdown: ['防禦下降', 'DEF down'], accdown: ['命中下降', 'Accuracy down'], dot: ['持續傷害', 'Damage over time'], atkdown: ['攻擊下降', 'ATK down'], mark: ['易傷', 'Vulnerable'], curse: ['詛咒', 'Curse']
   };
   function barrierText(b) {
@@ -3772,18 +3823,7 @@
     },
     owned(id) { return G.s.owned[id] || null; },
     ownedList() { return D.CHARS.filter(c => G.s.owned[c.id]); },
-    eqb(id) { const state = G.s, o = state.owned[id], gear = state.gear; if (gear && Number(gear.version) >= 2 && D.EquipV2Draft) return D.EquipV2Draft.statBonus(gear, id); return o && o.eq && D.Equip ? D.Equip.bonus(o.eq) : null; },   // V2 / 舊版裝備加成(比例)
-    /* 自動戰鬥專用單位規格：只套用已確認支援的套裝效果；轉珠/點消/連線不走這條路徑 */
-    autoUnitSpec(id) {
-      const o = G.owned(id); if (!o) return null;
-      const spec = D.unitSpec(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id));
-      const counts = D.Equip && D.Equip.setCounts ? D.Equip.setCounts(G.s, id) : {};
-      const support = D.Equip && D.Equip.setSupport ? D.Equip.setSupport('auto') : {};
-      if ((counts.moonflower || 0) >= 2 && support.moonflower && support.moonflower.two && support.moonflower.two.active) {
-        spec.crit = Math.min(0.95, (spec.crit == null ? 0.08 : spec.crit) + 0.05);
-      }
-      return spec;
-    },
+    eqb(id) { const s = G.s, o = G.owned(id), V = D.EquipV2Draft; if (s.eqv >= 2 && s.gear && V) return V.bonusForCharacter(s, id); return o && o.eq && D.Equip ? D.Equip.bonus(o.eq) : null; },   // V2 遷移後只讀 S.gear，避免舊 eq 重複計算
     stats(id) { const o = G.owned(id) || { lv: 1, star: 0 }; return D.charStats(D.charById[id], o.lv, o.star, o.bt, G.eqb(id)); },
     lvCap(id) { const o = G.owned(id); return D.lvCap(o ? o.bt : 0); },
     power(id) { const st = G.stats(id); return Math.round(st.hp / 10 + st.atk * 2 + st.def); },
@@ -3985,13 +4025,13 @@
     },
     makeBattle(n, ev) {
       const stage = ev ? Object.assign({}, ev.tw && D.Tower ? D.Tower.make(ev.i, 'auto') : D.makeStage(n), { ev }) : D.makeStage(n);
-      const allies = G.s.team.map(id => G.autoUnitSpec(id));
+      const allies = G.s.team.map(id => { const o = G.owned(id); return D.unitSpec(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id)); });
       const battle = new D.Battle({ allies, waves: stage.waves, auto: G.s.auto, tgt: G.s.tgt });
       return { stage, battle };
     },
     makePuzzle(n, ev, style) {
       const stage = ev ? Object.assign({}, ev.tw && D.Tower ? D.Tower.make(ev.i, 'puzzle') : D.PZ.makePuzzleStage(n), { ev }) : D.PZ.makePuzzleStage(n);
-      const allies = G.s.team.map(id => { const o = G.owned(id); return D.PZ.pzUnit(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id)); });
+      const allies = G.s.team.map(id => { const o = G.owned(id); return D.PZ.pzUnit(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id), style === 'drag' ? 'puzzle' : style); });
       const battle = new D.PZ.Puzzle({ allies, waves: stage.waves, seed: (Math.random() * 1e9) | 0, moveTime: G.s.moveTime, leader: G.s.team[0], style });
       return { stage, battle };
     },
@@ -4096,9 +4136,8 @@
     /* ── V2 ── 介面與戰鬥共用的套裝適用判斷:setSupport('puzzle'|'chain'|'tap'|'auto') → { 套裝id: { two:{active,effect}, four:{…} } }。
        一律委派給 DC.EquipV2Draft(equipment-v2-draft.js),沒載入時全部視為不適用 */
     setSupport(mode) { const V = D.EquipV2Draft; return V ? V.setSupport(mode) : {}; },
-    /* 已穿戴套裝件數與模式效果預覽；只讀計算，不直接套用戰鬥效果 */
-    setCounts(s, charId) { const V = D.EquipV2Draft; return V ? V.countEquippedSets(s && s.gear, charId) : {}; },
-    equippedSetEffects(s, charId, mode) { const V = D.EquipV2Draft; return V ? V.equippedSetEffects(s && s.gear, charId, mode) : {}; },
+     setCounts(s, charId) { const V = D.EquipV2Draft; return V ? V.countEquippedSets(s && s.gear, charId) : {}; },
+     equippedSetEffects(s, charId, mode) { const V = D.EquipV2Draft; return V ? V.equippedSetEffects(s && s.gear, charId, mode) : {}; },
     /* 存檔遷移(開關 DC.EquipV2Draft.flags.enabled 預設關):原地改 s,s.eqv 已是 2 就略過;失敗時 s 完全不變 */
     migrateV2(s) { const V = D.EquipV2Draft; if (!V || !V.flags.enabled) return null; return V.commit(s, ITEMS, ENH); },
     /* 某種類(或全部)的裝備清單,依稀有度 / 名稱排序 */
@@ -4255,7 +4294,14 @@
       const ev = stage.ev, out = { first: false, gold: 0, gems: 0, leaf: 0, items: [], all: false };
       if (!win) return out;
       const p = E.rec(ev.id), R = rng || Math.random, g = G();
-      const grantDrop = id => { if (g.s.eqv >= 2 && g.s.gear && D.EquipV2Draft) { const definition = Object.assign({}, D.Equip.item(id), { setId: D.EquipV2Draft.rollSetId(R) }); const gr = D.EquipV2Draft.grantLegacyDrop(g.s, id, definition); if (gr.ok) { g.s.gear = gr.save.gear; out.items.push(gr.uids[0]); } else out.dropError = gr.err; } else { D.Equip.give(id); out.items.push(id); } };\n       const add = rw => { out.gold += rw.gold || 0; out.gems += rw.gems || 0; out.leaf += rw.leaf || 0; if (rw.item && D.Equip) { const id = D.Equip.drop(rw.item, R); if (id) grantDrop(id); } };
+      const grantDrop = id => {
+        if (g.s.eqv >= 2 && g.s.gear && D.EquipV2Draft) {
+          const definition = Object.assign({}, D.Equip.item(id), { setId: D.EquipV2Draft.rollSetId(R) });
+          const gr = D.EquipV2Draft.grantLegacyDrop(g.s, id, definition);
+          if (gr.ok) { g.s.gear = gr.save.gear; out.items.push(gr.uids[0]); } else out.dropError = gr.err;
+        } else { D.Equip.give(id); out.items.push(id); }
+      };
+      const add = rw => { out.gold += rw.gold || 0; out.gems += rw.gems || 0; out.leaf += rw.leaf || 0; if (rw.item && D.Equip) { const id = D.Equip.drop(rw.item, R); if (id) grantDrop(id); } };
       if (ev.i === (p.cleared | 0) + 1) { out.first = true; p.cleared = ev.i; add(FIRST(ev.i)); if (p.cleared >= ev.n && !p.all) { p.all = 1; out.all = true; add(ALL); } }
       else { out.gold += Math.round(600 + 60 * ev.i); if (D.Equip) { const id = D.Equip.drop(DROP, R); if (id) grantDrop(id); } }
       g.s.gold += out.gold; g.s.gems += out.gems; g.s.leaf = (g.s.leaf | 0) + out.leaf;
@@ -4303,7 +4349,14 @@
     settle(stage, win, mode, rng) {
       const f = stage.ev.i, out = { first: false, gold: 0, gems: 0, leaf: 0, items: [], all: false, tw: 1, f };
       if (!win) return out;
-      const p = T.rec(), g = G(), k = T.modeOf(mode || g.s.mode), R = rng || Math.random;\n       const grantDrop = id => { if (g.s.eqv >= 2 && g.s.gear && D.EquipV2Draft) { const definition = Object.assign({}, D.Equip.item(id), { setId: D.EquipV2Draft.rollSetId(R) }); const gr = D.EquipV2Draft.grantLegacyDrop(g.s, id, definition); if (gr.ok) { g.s.gear = gr.save.gear; out.items.push(gr.uids[0]); } else out.dropError = gr.err; } else { D.Equip.give(id); out.items.push(id); } };
+      const p = T.rec(), g = G(), k = T.modeOf(mode || g.s.mode), R = rng || Math.random;
+      const grantDrop = id => {
+        if (g.s.eqv >= 2 && g.s.gear && D.EquipV2Draft) {
+          const definition = Object.assign({}, D.Equip.item(id), { setId: D.EquipV2Draft.rollSetId(R) });
+          const gr = D.EquipV2Draft.grantLegacyDrop(g.s, id, definition);
+          if (gr.ok) { g.s.gear = gr.save.gear; out.items.push(gr.uids[0]); } else out.dropError = gr.err;
+        } else { D.Equip.give(id); out.items.push(id); }
+      };
       if (f === (p.fl[k] | 0) + 1) {
         p.fl[k] = f; out.first = true; const r = T.reward(f);
         out.gold = r.gold; out.gems = r.gems; out.leaf = r.leaf;
@@ -5794,15 +5847,36 @@
   UI.evResultHTML = (stage, r) => {
     const e = r.ev || {}, ev = stage.ev, chips = [];
     if (e.gold) chips.push(`🪙 +${e.gold}`); if (e.gems) chips.push(`💎 +${e.gems}`); if (e.leaf) chips.push(`🍃 +${e.leaf}`);
-    const items = (e.items || []).map(id => EQ.item(id)).filter(Boolean);
+    const save = Gm().s, V = D.EquipV2Draft;
+    const items = (e.items || []).map(id => {
+      const v2 = V && save.eqv >= 2 && save.gear && save.gear.items && save.gear.items[id];
+      if (v2) { const main = Object.entries(v2.mainStat || {}).map(([k,v]) => ({hp:'生命',atk:'攻擊',def:'防禦'}[k] || k) + ' +' + v + '%').join('・'); return { rar: v2.rarity, icon: '✦', name: v2.name, stat: main }; }
+      const it = EQ.item(id); return it ? { rar: it.rar, icon: it.icon, name: it.name, stat: EQ.pct(it.stat) } : null;
+    }).filter(Boolean);
     const head = ev.tw ? D.L(`🗼 挑戰塔・第 ${ev.i} 層`, `🗼 Tower · Floor ${ev.i}`) + (e.first ? D.L('・新紀錄!', ' · New record!') : (r.win ? D.L('・練習(沒有獎勵)', ' · Practice (no rewards)') : '')) : D.L(`🎪 活動・第 ${ev.i} / ${ev.n} 關`, `🎪 Event · Stage ${ev.i} / ${ev.n}`) + (e.first ? D.L('・首通!', ' · First clear!') : '') + (e.all ? D.L('・全部通關!', ' · All cleared!') : '');
     return `<div class="ev-res"><div class="sub">${head}</div>
       <div class="rew">${chips.map(x => `<span class="chip">${x}</span>`).join('')}</div>
-      ${items.length ? `<div class="ev-drops">${items.map(it => `<div class="ev-drop r-${it.rar}"><span class="rar r${it.rar}">${it.rar}</span><span class="bi">${esc(it.icon)}</span><b>${esc(it.name)}</b><small>${EQ.pct(it.stat)}</small></div>`).join('')}</div>` : (r.win && !e.first && !ev.tw ? `<div class="sub">${D.L('這次沒有掉裝備', 'No gear this time')}</div>` : '')}</div>`;
+      ${items.length ? `<div class="ev-drops">${items.map(it => `<div class="ev-drop r-${it.rar}"><span class="rar r${it.rar}">${it.rar}</span><span class="bi">${esc(it.icon)}</span><b>${esc(it.name)}</b><small>${esc(it.stat || '')}</small></div>`).join('')}</div>` : (r.win && !e.first && !ev.tw ? `<div class="sub">${D.L('這次沒有掉裝備', 'No gear this time')}</div>` : '')}</div>`;
   };
 
   /* ---------- 裝備庫 ---------- */
   UI.bagHTML = () => {
+    const save = Gm().s, V = D.EquipV2Draft;
+    if (V && save.eqv >= 2 && save.gear) {
+      const tabs = [{ id: 'all', name: '全部' }].concat(V.SLOTS).map(t =>
+        `<button class="${bagTab === t.id ? 'on' : ''}" data-act="bagtab" data-k="${t.id}">${t.name}</button>`).join('');
+      const result = V.listItems(save, bagTab === 'all' ? {} : { slot: bagTab });
+      const items = result.ok ? result.items : [];
+      const body = !items.length
+        ? `<div class="ev-empty"><div class="ev-big">🎒</div><b>${result.ok ? '這個分類還沒有裝備' : '裝備資料暫時無法讀取'}</b><small>${result.ok ? '裝備可從活動與挑戰獎勵取得。' : '請先檢查 V2 存檔完整性。'}</small></div>`
+        : `<div class="bag-grid">${items.map(entry => {
+            const it = entry.item, main = Object.entries(it.mainStat || {}).map(([k,v]) => ({hp:'生命',atk:'攻擊',def:'防禦'}[k] || k) + ' +' + v + '%').join('・');
+            const sub = (it.subStats || []).map(x => ({atkPct:'攻擊%',hpPct:'生命%',defPct:'防禦%',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'}[x.stat] || x.stat) + (x.value == null ? '（待定）' : ' +' + x.value)).join('・');
+            return `<div class="bag-it r-${esc(it.rarity)}" data-act="eqv2info" data-i="${esc(entry.uid)}"><span class="rar r${esc(it.rarity)}">${esc(it.rarity)}</span><span class="bi">${esc(it.slot === 'relic' ? '☼' : it.slot === 'head' ? '✧' : '◇')}</span><b>${esc(it.name)}</b><small>${esc(main || sub || '屬性待確認')}${entry.equipped ? '・穿戴中' : ''}</small></div>`;
+          }).join('')}</div>`;
+      const slots = `<div class="ev-sec">六部位裝備欄位</div><div class="eq-slots ro">${V.SLOTS.map(x => `<div class="eq-slot"><span class="ic">${x.icon}</span><span>${x.name}</span></div>`).join('')}</div>`;
+      return `<h3 style="margin:0 0 8px;letter-spacing:.15em">🎒 裝備庫 · V2</h3><div class="bag-tabs">${tabs}</div>${body}${slots}`;
+    }
     const items = EQ.itemsOf(bagTab), inv = Gm().s.inv || {};
     const tabs = EQ.TYPES.map(t => `<button class="${bagTab === t[0] ? 'on' : ''}" data-act="bagtab" data-k="${t[0]}">${t[1]}</button>`).join('');
     let body;
@@ -5817,6 +5891,16 @@
   /* ---------- 角色詳情的裝備欄位 ---------- */
   UI.eqHTML = c => {
     const g = Gm(), o = g.owned(c.id); if (!o) return '';
+    const save = g.s, V = D.EquipV2Draft;
+    if (V && save.eqv >= 2 && save.gear) {
+      const equipped = save.gear.equipped[c.id] || {}, b = V.bonusForCharacter(save, c.id);
+      const sum = ['hp','atk','def'].filter(k => b[k]).map(k => ({hp:'生命',atk:'攻擊',def:'防禦'}[k]) + ' +' + Math.round(b[k] * 100) + '%').join('・');
+      const cells = V.SLOTS.map(slot => {
+        const uid = equipped[slot.id], it = uid && save.gear.items[uid];
+        return `<button class="eq-slot${it ? ' has r-' + esc(it.rarity) : ''}" data-act="eqv2slot" data-id="${esc(c.id)}" data-k="${slot.id}"><span class="ic">${it ? '✦' : slot.icon}</span><span>${it ? esc(it.name) : slot.name}</span>${it ? '' : '<i>＋</i>'}</button>`;
+      }).join('');
+      return `<div class="skill eq-box"><h4><em>裝備</em>V2 裝備 / 六部位${sum ? `<small>${esc(sum)}</small>` : ''}</h4><div class="eq-slots">${cells}</div></div>`;
+    }
     const eq = EQ.cleanEq(o.eq), b = EQ.bonus(eq), tot = { hp: Math.round(b.hp * 100), atk: Math.round(b.atk * 100), def: Math.round(b.def * 100) };
     const cells = EQ.SLOTS.map(s => { const it = EQ.item(eq[s.k]);
       return `<button class="eq-slot${it ? ' has r-' + it.rar : ''}" data-act="eqslot" data-id="${c.id}" data-k="${s.k}"><span class="ic">${it ? esc(it.icon || s.icon) : s.icon}</span><span>${it ? esc(it.name) : s.name}</span>${it ? '' : '<i>＋</i>'}</button>`; }).join('');
@@ -5826,6 +5910,20 @@
 
   /* 某角色某欄位的選單:可穿的裝備(同類),顯示剩幾件可用;最上面是目前穿的 + 卸下 */
   UI.eqPickHTML = (cid, k) => {
+    const save = Gm().s, V = D.EquipV2Draft;
+    if (V && save.eqv >= 2 && save.gear) {
+      const slot = V.SLOTS.find(x => x.id === k), c = D.charById[cid];
+      if (!slot || !c) return '';
+      const currentUid = (save.gear.equipped[cid] || {})[k], current = currentUid && save.gear.items[currentUid];
+      const entries = V.listItems(save, { slot: k });
+      let h = `<h3 style="margin:0 0 4px;letter-spacing:.1em">${slot.icon} ${slot.name}</h3><div class="sub" style="margin:0 0 10px">${esc(c.name)}</div>`;
+      if (!entries.ok) return h + '<div class="sub">裝備資料錯誤，暫時無法穿戴。</div>';
+      if (current) h += `<div class="eqp cur"><span class="bi">✦</span><div class="eqm"><b>${esc(current.name)} <span class="rar r${esc(current.rarity)}">${esc(current.rarity)}</span></b><small>目前穿戴</small></div><button class="btn sm" data-act="eqv2unq" data-id="${esc(cid)}" data-k="${k}">卸下</button></div>`;
+      const available = entries.items.filter(e => !currentUid || e.uid !== currentUid);
+      if (!available.length) return h + (current ? '' : '<div class="ev-empty"><b>目前沒有這個部位的裝備</b></div>');
+      h += available.map(e => `<div class="eqp r-${esc(e.item.rarity)}"><span class="bi">✦</span><div class="eqm"><b>${esc(e.item.name)} <span class="rar r${esc(e.item.rarity)}">${esc(e.item.rarity)}</span></b><small>${e.equipped ? '目前穿在其他角色身上，穿戴時會移轉' : '背包持有'}${e.item.locked ? '・已鎖定' : ''}</small></div><button class="btn gold sm" data-act="eqv2use" data-id="${esc(cid)}" data-u="${esc(e.uid)}">${current ? '換上' : '穿上'}</button></div>`).join('');
+      return h;
+    }
     const c = D.charById[cid], sl = EQ.slotOf(k), o = Gm().owned(cid), cur = EQ.item(o && o.eq && o.eq[k]);
     const L = EQ.itemsOf(sl.type).filter(it => (EQ.inv()[it.id] | 0) > 0);
     let h = `<h3 style="margin:0 0 4px;letter-spacing:.1em">${sl.icon} ${esc(sl.name)}</h3><div class="sub" style="margin:0 0 10px">${esc(c.name)}</div>`;
@@ -5836,8 +5934,22 @@
         <button class="btn gold sm ${f ? '' : 'dim'}" data-act="equse" data-id="${cid}" data-k="${k}" data-i="${it.id}">${cur ? '換上' : '穿上'}</button></div>`; }).join('');
     return h;
   };
+
   /* 單件裝備:數值、強化、分解 */
   UI.eqItemHTML = id => {
+    const save = Gm().s, V = D.EquipV2Draft;
+    if (V && save.eqv >= 2 && save.gear) {
+      const it = save.gear.items[id]; if (!it) return '';
+      const statName = {hp:'生命',atk:'攻擊',def:'防禦',atkPct:'攻擊%',hpPct:'生命%',defPct:'防禦%',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'};
+      const main = Object.entries(it.mainStat || {}).map(([k,v]) => (statName[k] || k) + ' +' + v + '%').join('・') || '主屬性待確認';
+      const subs = (it.subStats || []).map(x => (statName[x.stat] || x.stat) + (x.value == null ? '：數值待定' : ' +' + x.value)).join('・') || '無副屬性';
+      const holder = Object.entries(save.gear.equipped || {}).find(([,slots]) => Object.values(slots || {}).includes(id));
+      return `<div class="eqp cur r-${esc(it.rarity)}" style="margin-bottom:8px"><span class="bi" style="font-size:34px">✦</span><div class="eqm"><b style="font-size:17px">${esc(it.name)} <span class="rar r${esc(it.rarity)}">${esc(it.rarity)}</span></b><small>${esc(it.slot)} · ${it.setId ? esc((V.SETS[it.setId] || {}).name || it.setId) : '未設定套裝'}</small></div></div>
+        <div class="sub">主屬性：${esc(main)}</div><div class="sub">副屬性：${esc(subs)}</div>
+        <div class="sub">${holder ? '穿戴角色：' + esc((D.charById[holder[0]] || {}).name || holder[0]) : '目前在背包中'}${it.locked ? '・已鎖定' : ''}</div>
+        <div class="eqact"><b>🔒 裝備保護</b><span class="sub">鎖定可避免後續整理時誤操作；不會改變戰鬥屬性。</span><button class="btn sm" data-act="eqv2lock" data-u="${esc(id)}">${it.locked ? '解除鎖定' : '鎖定裝備'}</button></div>
+        <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-act="bag">← 裝備庫</button></div>`;
+    }
     const it = EQ.item(id); if (!it) return '';
     const g = Gm(), n = EQ.inv()[id] | 0, u = EQ.used(id), f = EQ.free(id), lv = EQ.lvOf(id), max = lv >= EQ.ENH.max, c = EQ.enhCost(id), sv = EQ.SALVAGE[it.rar];
     const canEnh = !max && f >= 1 && n >= 2 && g.s.gold >= c.gold;
@@ -5850,9 +5962,27 @@
       <p class="sub" style="margin-top:8px">${D.L('強化是整種裝備一起變強:同名的每一件(包含穿在身上的)都會用新的數值。', 'Enhancing upgrades the whole item type: every copy (including worn ones) uses the new stats.')}</p>
       <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-act="bag">← 裝備庫</button></div>`;
   };
+
   const refreshDetail = cid => { const sh = [...document.querySelectorAll('.sheet')].find(x => x.querySelector('.eq-box')); if (sh && UI.detailHTML) { const t = sh.scrollTop; sh.innerHTML = UI.detailHTML(D.charById[cid]); sh.scrollTop = t; } };
 
   Object.assign(ACT, {
+    eqv2info(d, el) { const sh = el.closest('.sheet'); if (sh) { sh.innerHTML = UI.eqItemHTML(d.i); sh.scrollTop = 0; } },
+    eqv2lock(d, el) {
+      const g = Gm(), V = D.EquipV2Draft, r = V.setLocked(g.s, d.u, !g.s.gear.items[d.u].locked);
+      if (!r.ok) { UI.toast('裝備鎖定操作失敗'); return; }
+      g.s.gear = r.save.gear; g.save(); const sh = el.closest('.sheet'); if (sh) sh.innerHTML = UI.eqItemHTML(d.u);
+    },
+    eqv2use(d, el) {
+      const g = Gm(), V = D.EquipV2Draft, r = V.equip(g.s, d.id, d.u);
+      if (!r.ok) { UI.toast(r.err === 'equipment-ownership-corrupt' ? '裝備資料異常，已阻止穿戴' : '穿戴失敗，請確認角色與裝備'); return; }
+      g.s.gear = r.save.gear; g.save(); D.sfx && D.sfx('armor'); UI.close(el.closest('.overlay')); refreshDetail(d.id);
+      UI.toast('已穿上裝備');
+    },
+    eqv2unq(d, el) {
+      const g = Gm(), V = D.EquipV2Draft, r = V.unequip(g.s, d.id, d.k);
+      if (!r.ok) { UI.toast('卸下失敗，請檢查裝備欄位'); return; }
+      g.s.gear = r.save.gear; g.save(); D.sfx && D.sfx('tap'); UI.close(el.closest('.overlay')); refreshDetail(d.id);
+    },
     eqinfo(d, el) { const it = EQ.item(d.i); if (!it) return; if (!(EQ.inv()[d.i] | 0)) { UI.toast(`${it.name}(${it.rar}):${EQ.pct(it.stat)}`); return; } const sh = el.closest('.sheet'); if (sh) { sh.innerHTML = UI.eqItemHTML(d.i); sh.scrollTop = 0; } },
     eqenh(d, el) {
       const r = EQ.enhance(d.i);
@@ -6037,10 +6167,10 @@
   function mySim(m, team, n, seed) {
     const G = Gm(), B = D.Bots;
     if (m === 'auto') {
-      const b = new D.Battle({ allies: team.map(id => G.autoUnitSpec(id)), waves: D.makeStage(n).waves, seed, auto: true });
+      const b = new D.Battle({ allies: team.map(id => { const o = G.owned(id); return D.unitSpec(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id)); }), waves: D.makeStage(n).waves, seed, auto: true });
       b.runToEnd(); return B.scoreOf(b, b.result === 'win', b.allies.reduce((a, u) => a + u.hp, 0) / b.allies.reduce((a, u) => a + u.maxHp, 0));
     }
-    const P = new D.PZ.Puzzle({ allies: team.map(id => { const o = G.owned(id); return D.PZ.pzUnit(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id)); }), waves: D.PZ.makePuzzleStage(n).waves, seed, leader: team[0], style: m === 'puzzle' ? 'drag' : m });
+    const P = new D.PZ.Puzzle({ allies: team.map(id => { const o = G.owned(id); return D.PZ.pzUnit(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id), m); }), waves: D.PZ.makePuzzleStage(n).waves, seed, leader: team[0], style: m === 'puzzle' ? 'drag' : m });
     B.playBoard(m, P, seed); return B.scoreOf(P, P.result === 'win', P.hp / P.maxHp);
   }
   function myRun(m) {
@@ -6197,10 +6327,10 @@
 
   const BADGE = {
     stop: '⏸', sleep: '💤', confuse: '💫', silence: '🤐', dot: '🩸', curse: '📖', slow: '🐌', defdown: '🔻', mark: '🎯', accdown: '🌀',
-    invuln: '✨', lastStand: '🕊', resist: '🌙', hot: '💚', atkup: '⚔', critup: '🎯', hasteup: '⏩', defup: '🔰', skillup: '⚙',
+    invuln: '✨', lastStand: '🕊', resist: '🌙', hot: '💚', atkup: '⚔', critup: '🎯', hasteup: '⏩', spdUp: '💨', dmgdown: '🛡', defup: '🔰', skillup: '⚙',
     atkdown: '📉', sealult: '🔒', reflect: '🪞', absorb: '🧲'
   };
-  const BAD_ORDER = ['stop', 'sleep', 'confuse', 'silence', 'sealult', 'atkdown', 'reflect', 'absorb', 'dot', 'curse', 'slow', 'defdown', 'mark', 'accdown', 'invuln', 'lastStand', 'resist', 'hot', 'atkup', 'critup', 'hasteup', 'defup', 'skillup'];
+  const BAD_ORDER = ['stop', 'sleep', 'confuse', 'silence', 'sealult', 'atkdown', 'reflect', 'absorb', 'dot', 'curse', 'slow', 'defdown', 'mark', 'accdown', 'invuln', 'lastStand', 'resist', 'hot', 'atkup', 'critup', 'hasteup', 'spdUp', 'dmgdown', 'defup', 'skillup'];
   const CCNAME = { stop: '定身', sleep: '沉睡', confuse: '混亂', silence: '沉默' };
 
   /* ---------- 夢魘(敵人)的向量圖 ---------- */
