@@ -3773,6 +3773,17 @@
     owned(id) { return G.s.owned[id] || null; },
     ownedList() { return D.CHARS.filter(c => G.s.owned[c.id]); },
     eqb(id) { const state = G.s, o = state.owned[id], gear = state.gear; if (gear && Number(gear.version) >= 2 && D.EquipV2Draft) return D.EquipV2Draft.statBonus(gear, id); return o && o.eq && D.Equip ? D.Equip.bonus(o.eq) : null; },   // V2 / 舊版裝備加成(比例)
+    /* 自動戰鬥專用單位規格：只套用已確認支援的套裝效果；轉珠/點消/連線不走這條路徑 */
+    autoUnitSpec(id) {
+      const o = G.owned(id); if (!o) return null;
+      const spec = D.unitSpec(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id));
+      const counts = D.Equip && D.Equip.setCounts ? D.Equip.setCounts(G.s, id) : {};
+      const support = D.Equip && D.Equip.setSupport ? D.Equip.setSupport('auto') : {};
+      if ((counts.moonflower || 0) >= 2 && support.moonflower && support.moonflower.two && support.moonflower.two.active) {
+        spec.crit = Math.min(0.95, (spec.crit == null ? 0.08 : spec.crit) + 0.05);
+      }
+      return spec;
+    },
     stats(id) { const o = G.owned(id) || { lv: 1, star: 0 }; return D.charStats(D.charById[id], o.lv, o.star, o.bt, G.eqb(id)); },
     lvCap(id) { const o = G.owned(id); return D.lvCap(o ? o.bt : 0); },
     power(id) { const st = G.stats(id); return Math.round(st.hp / 10 + st.atk * 2 + st.def); },
@@ -3974,7 +3985,7 @@
     },
     makeBattle(n, ev) {
       const stage = ev ? Object.assign({}, ev.tw && D.Tower ? D.Tower.make(ev.i, 'auto') : D.makeStage(n), { ev }) : D.makeStage(n);
-      const allies = G.s.team.map(id => { const o = G.owned(id); return D.unitSpec(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id)); });
+      const allies = G.s.team.map(id => G.autoUnitSpec(id));
       const battle = new D.Battle({ allies, waves: stage.waves, auto: G.s.auto, tgt: G.s.tgt });
       return { stage, battle };
     },
@@ -6026,7 +6037,7 @@
   function mySim(m, team, n, seed) {
     const G = Gm(), B = D.Bots;
     if (m === 'auto') {
-      const b = new D.Battle({ allies: team.map(id => { const o = G.owned(id); return D.unitSpec(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id)); }), waves: D.makeStage(n).waves, seed, auto: true });
+      const b = new D.Battle({ allies: team.map(id => G.autoUnitSpec(id)), waves: D.makeStage(n).waves, seed, auto: true });
       b.runToEnd(); return B.scoreOf(b, b.result === 'win', b.allies.reduce((a, u) => a + u.hp, 0) / b.allies.reduce((a, u) => a + u.maxHp, 0));
     }
     const P = new D.PZ.Puzzle({ allies: team.map(id => { const o = G.owned(id); return D.PZ.pzUnit(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id)); }), waves: D.PZ.makePuzzleStage(n).waves, seed, leader: team[0], style: m === 'puzzle' ? 'drag' : m });
