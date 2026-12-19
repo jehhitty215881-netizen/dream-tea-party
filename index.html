@@ -3425,13 +3425,16 @@
     applyStatus(src, t, sp) {
       if (!t.alive) return null;
       const bad = BAD.has(sp.t);
+      if (bad && this.has(t, 'invuln')) return null;
+      const V = G.DC.EquipV2Draft;
+      const chance = bad && V && V.resolveEffectChance
+        ? V.resolveEffectChance(sp.pchance, src && src.effectHit, t.effectResist)
+        : (sp.pchance == null ? 1 : Math.max(0, Math.min(1, Number(sp.pchance) || 0)));
+      // Keep guaranteed effects RNG-neutral; probabilistic effects still consume one roll.
+      if (chance < 1 && this.rng() >= chance) {
+        this.emit({ type: 'text', tgt: t.uid, text: bad ? '效果抵抗' : '未命中' }); return null;
+      }
       if (bad) {
-        const V = G.DC.EquipV2Draft;
-        const chance = V && V.resolveEffectChance
-          ? V.resolveEffectChance(sp.pchance, src && src.effectHit, t.effectResist)
-          : (sp.pchance == null ? 1 : Math.max(0, Math.min(1, Number(sp.pchance) || 0)));
-        if (this.rng() >= chance) { this.emit({ type: 'text', tgt: t.uid, text: '效果抵抗' }); return null; }
-        if (this.has(t, 'invuln')) return null;
         const rs = this.find(t, 'resist');
         if (rs && this.rng() < rs.val) { this.emit({ type: 'text', tgt: t.uid, text: '抵抗' }); return null; }
       }
