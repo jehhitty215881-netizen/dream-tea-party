@@ -16,6 +16,10 @@
 | GitHub Release | 尚未建立 | Repository 目前沒有正式 Release／版本標籤。 |
 | 原生商店套件 | 尚不存在 | Repository 是靜態網站／PWA；未發現 Android 或 iOS 原生專案。 |
 
+## 素材權利盤點
+
+已新增 `docs/asset-rights-inventory.md`，依發布分支實際檔案列出 164 個圖像／音訊素材（含角色立繪、角色頭像、敵人、介面、音樂與音效）。目前只完成檔案清點，來源、作者、授權範圍與商用權仍全部待專案負責人核實；不得將此清單視為授權證明。
+
 ## 本次預發布分支內容
 
 分支：`release/web-pwa-prelaunch-20261219`
