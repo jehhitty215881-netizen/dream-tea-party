@@ -23,6 +23,21 @@ with sync_playwright() as p:
     pg.locator('#nav [data-to="gear"]').click(); pg.wait_for_timeout(100)
     chk('equipment hub navigation visible',pg.locator('#s-gear').evaluate("(e)=>e.classList.contains('on')"))
     chk('six equipment slots visible',pg.locator('#s-gear .eqv2-slot').count()==6)
+    # Render a temporary V2 fixture and verify the set progress UI without persisting it.
+    pg.evaluate("""()=>{
+      const s=DC.Game.s,id=document.querySelector('#s-gear .eqv2-char.on')?.dataset.id;
+      window.__gearRestore=s.gear;
+      s.gear={version:2,items:{
+        m1:{id:'m1',slot:'head',setId:'moonflower'},m2:{id:'m2',slot:'necklace',setId:'moonflower'},
+        e1:{id:'e1',slot:'ring',setId:'ember'}
+      },equipped:{[id]:{head:'m1',necklace:'m2',ring:'e1'}}};
+      DC.UI.RENDER.gear();
+    }""")
+    chk('six set progress cards visible',pg.locator('#s-gear .eqv2-set-card').count()==6)
+    moon=pg.locator('#s-gear .eqv2-set-card').filter(has_text='月影花冠')
+    chk('set count and 2-piece threshold shown',moon.locator('strong').inner_text()=='2 / 6' and '2 件門檻' in moon.inner_text() and '件數達成' in moon.inner_text(),moon.inner_text())
+    chk('set UI warns effects are not in combat', '不代表效果已套用戰鬥' in pg.locator('#s-gear .eqv2-set-note').inner_text())
+    pg.evaluate("()=>{DC.Game.s.gear=window.__gearRestore;DC.UI.RENDER.gear()}")
     chk('equipment inventory section visible',pg.locator('#s-gear .eqv2-inventory').count()==1)
     before_preview=pg.evaluate("()=>JSON.stringify({eqv:DC.Game.s.eqv||null,gear:DC.Game.s.gear||null,gold:DC.Game.s.gold,inv:DC.Game.s.inv})")
     pg.locator('#s-gear [data-act="eqv2preview"]').click(); pg.wait_for_timeout(100)
