@@ -47,7 +47,7 @@ for (const icon of manifest.icons) assertLocalAsset(icon.src, 'manifest.webmanif
 
 // The service worker must precache every entry-point dependency before activation.
 const cacheName = sw.match(/const CACHE = ['"]([^'"]+)['"]/i)?.[1] || '';
-assert.ok(cacheName.includes('renderer-shell1'), 'service-worker cache version was not bumped');
+assert.ok(cacheName.includes('gothic-home1'), 'service-worker cache version was not bumped');
 const coreMatch = sw.match(/const CORE = \[([\s\S]*?)\];/);
 assert.ok(coreMatch, 'service-worker CORE list is missing');
 const core = [...coreMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map(m => m[1]);
@@ -69,3 +69,23 @@ assert.ok(html.indexOf('id="pixi-stage"') < html.indexOf('id="screens"'), 'rende
 assert.ok(core.some(item => item.startsWith('./renderer-stage.js?')), 'renderer stage module is not precached');
 
 console.log(`release smoke ok: ${scriptRefs.length} scripts, ${styleRefs.length} stylesheet, ${core.length} precache entries, ${manifest.icons.length} icons`);
+
+assert.ok(html.includes('class="home-showcase"'), 'gothic home showcase markup is missing');
+assert.ok(html.includes('class="home-stage-panel"'), 'home stage panel is missing');
+assert.ok(html.includes('data-act="stage"'), 'home stage navigation actions are missing');
+for (const asset of [
+  './assets/dtp-lace-curtain.svg',
+  './assets/dtp-moon-header.svg',
+  './assets/dtp-court-frame.svg',
+  './assets/dtp-button-frame.svg',
+  './assets/dtp-content-frame.svg',
+  './assets/dtp-nav-ornament.svg'
+]) {
+  assertLocalAsset(asset, 'gothic home screen');
+  assert.ok(core.includes(asset), `gothic home asset is not precached: ${asset}`);
+}
+
+assertLocalAsset('./img/ui/gothic-castle-bg.svg', 'gothic home background');
+assertLocalAsset('./img/ui/dream-garden-bg.svg', 'gothic garden background');
+assert.ok(core.includes('./img/ui/gothic-castle-bg.svg'), 'gothic castle background is not precached');
+assert.ok(core.includes('./img/ui/dream-garden-bg.svg'), 'dream garden background is not precached');

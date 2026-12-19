@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261219-release-visual-polish1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261219-gothic-home1">
 
 
 
@@ -5028,15 +5028,26 @@
       const team = s.team.map(id => D.charById[id]);
       const avg = team.reduce((a, c) => a + g.owned(c.id).lv, 0) / team.length;
       const ok = avg >= rec;
-      $('#s-home').innerHTML = UI.top('') + `<div class="scroll">
-        <div class="title"><b>夢境茶會</b><small>DREAM TEA PARTY</small></div>
-        <div class="mt2"></div>
-        <div class="hero-wrap">${team.map((c, i) => `<div class="hero-art${hasArt(c) ? '' : ' ph'}${i === 0 ? ' on' : ''}" style="${artStyle(c)}">${hasArt(c) ? '' : '♠♥♣♦'}<span class="hero-name">${esc(c.name)}</span></div>`).join('')}${UI.homeChips ? UI.homeChips() : ''}</div>
-        <div class="row" style="justify-content:center;gap:10px"><button class="btn primary big" data-act="fight">出 戰</button>
-          <button class="btn gold sweep-btn ${g.canSweep(n) ? '' : 'dim'}" data-act="sweep">🧹 掃蕩<small>${g.sweepInfo().n}/${g.sweepInfo().max}</small></button></div>
-        <div class="team-strip">${team.map(c => `<div class="mini${hasArt(c) ? '' : ' ph'}" style="--rc:${rc(c)};${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:linear-gradient(145deg,#f2c4dc,#72517f)'}">${hasArt(c) ? '' : esc(String(c.name || '角').slice(0,1))}</div>`).join('')}</div>
+      $('#s-home').innerHTML = UI.top('') + `<div class="scroll home-scroll">
+        <div class="title home-title"><b>夢境茶會</b><small>DREAM TEA PARTY</small></div>
+        <section class="home-showcase" aria-label="主視覺與快捷入口">
+          <div class="hero-wrap home-hero">${team.map((c, i) => `<div class="hero-art${hasArt(c) ? '' : ' ph'}${i === 0 ? ' on' : ''}" style="${artStyle(c)}">${hasArt(c) ? '' : '♠♥♣♦'}<span class="hero-name">${esc(c.name)}</span></div>`).join('')}</div>
+          ${UI.homeChips ? UI.homeChips() : ''}
+        </section>
+        <section class="home-stage-panel" aria-label="目前關卡">
+          <div class="home-stage-heading"><span class="home-crown" aria-hidden="true">♛</span><div><b>第 ${n} 關</b><small>${s.mode === 'auto' ? '自動戰鬥' : '轉珠戰鬥'}・建議 Lv.${rec}</small></div></div>
+          <div class="home-stage-nav">
+            <button class="home-stage-arrow" data-act="stage" data-d="-1" aria-label="上一關">‹</button>
+            <div class="home-stage-meta"><b>目前關卡</b><span>隊伍平均 Lv.${avg.toFixed(1)}・<i class="${ok ? 'ready' : 'warn'}">${ok ? '戰力充足' : '建議先提升角色'}</i></span></div>
+            <button class="home-stage-arrow" data-act="stage" data-d="1" aria-label="下一關">›</button>
+          </div>
+          <div class="home-stage-actions">
+            <button class="btn primary big" data-act="fight">✦ 出 戰</button>
+            <button class="btn gold sweep-btn ${g.canSweep(n) ? '' : 'dim'}" data-act="sweep">掃蕩 <small>${g.sweepInfo().n}/${g.sweepInfo().max}</small></button>
+          </div>
+        </section>
+        <div class="home-team-preview"><span>出戰編隊</span><div class="team-strip">${team.map(c => `<div class="mini${hasArt(c) ? '' : ' ph'}" style="--rc:${rc(c)};${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:linear-gradient(145deg,#f2c4dc,#72517f)'}">${hasArt(c) ? '' : esc(String(c.name || '角').slice(0,1))}</div>`).join('')}</div></div>
         ${leadLine(team[0])}
-        <div class="sub" style="text-align:center">隊伍平均 Lv.${avg.toFixed(1)}・<span style="color:${ok ? '#8fffa8' : '#ffb35a'}">${ok ? '戰力充足' : '建議先升級角色'}</span></div>
       </div>`;
       if (s.seenProgNote === false) { // 舊存檔第一次進來:說明這次的改動(只跳一次)
         s.seenProgNote = true; g.save();

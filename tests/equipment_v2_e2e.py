@@ -12,6 +12,18 @@ with sync_playwright() as p:
     pg.on('pageerror',lambda e:errs.append(str(e)+' :: '+str(e.stack)))
     pg.goto('http://localhost:8765/index.html'); pg.wait_for_timeout(1500)
     chk('no page errors on load',not errs,errs)
+    # Gothic home composition: key interactive areas remain mounted in the DOM.
+    home=pg.evaluate("""()=>({
+      showcase:!!document.querySelector('#s-home .home-showcase'),
+      stage:!!document.querySelector('#s-home .home-stage-panel'),
+      side:document.querySelectorAll('#s-home .side-btns [data-act]').length,
+      stageArrows:document.querySelectorAll('#s-home .home-stage-arrow[data-act="stage"]').length,
+      nav:document.querySelectorAll('#nav button[data-act="nav"]').length,
+      horizontalOverflow:document.querySelector('#s-home .scroll').scrollWidth>document.querySelector('#s-home .scroll').clientWidth
+    })""")
+    chk('gothic home showcase and stage panel render',home['showcase'] and home['stage'],home)
+    chk('event/equipment/tower and stage navigation remain interactive',home['side']>=2 and home['stageArrows']==2 and home['nav']==5,home)
+    chk('home screen has no horizontal overflow',not home['horizontalOverflow'],home)
     chk('module loaded',pg.evaluate("!!DC.EquipV2Draft && typeof DC.Equip.setSupport==='function'"))
     fresh=pg.evaluate("()=>({eqv:DC.Game.s.eqv,gear:DC.Game.s.gear})")
     chk('new accounts start with empty V2 equipment inventory',
