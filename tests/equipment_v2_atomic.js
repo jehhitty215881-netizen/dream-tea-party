@@ -41,4 +41,42 @@ const invalidGold = V.commit(s, items, { max: 5, gold: { R: 2000 } });
 assert.strictEqual(invalidGold.ok, false);
 assert.strictEqual(invalidGold.err, 'invalid-gold-balance');
 assert.strictEqual(JSON.stringify(s), before);
+
+const gearSave = {
+  owned: { a: {}, b: {} },
+  gear: {
+    version: 2,
+    items: {
+      sword: { id: 'sword', slot: 'ring', rarity: 'SR', locked: false },
+      ring2: { id: 'ring2', slot: 'ring', rarity: 'R', locked: false },
+      crown: { id: 'crown', slot: 'head', rarity: 'UR', locked: false }
+    },
+    equipped: { a: { ring: 'sword' } }
+  }
+};
+assert.deepStrictEqual(V.equip(gearSave, 'b', 'crown').ok, true);
+assert.deepStrictEqual(gearSave.gear.equipped.b.head, 'crown');
+assert.deepStrictEqual(V.equip(gearSave, 'b', 'sword').ok, true);
+assert.strictEqual(gearSave.gear.equipped.a, undefined);
+assert.strictEqual(gearSave.gear.equipped.b.ring, 'sword');
+const swap = V.equip(gearSave, 'a', 'ring2');
+assert.strictEqual(swap.ok, true);
+assert.strictEqual(swap.replaced, 'sword');
+assert.strictEqual(gearSave.gear.equipped.a.ring, 'ring2');
+assert.strictEqual(gearSave.gear.equipped.b.ring, undefined);
+assert.strictEqual(V.unequip(gearSave, 'a', 'ring').uid, 'ring2');
+assert.strictEqual(gearSave.gear.equipped.a, undefined);
+assert.strictEqual(V.setLocked(gearSave, 'crown', true).locked, true);
+assert.strictEqual(gearSave.gear.items.crown.locked, true);
+const invalidSnapshot = JSON.stringify(gearSave);
+assert.strictEqual(V.equip(gearSave, 'missing', 'crown').err, 'character-not-owned');
+assert.strictEqual(V.equip(gearSave, 'a', 'missing').err, 'item-not-owned');
+assert.strictEqual(V.unequip(gearSave, 'a', 'head').err, 'slot-empty');
+assert.strictEqual(JSON.stringify(gearSave), invalidSnapshot);
+const corruptGear = {
+  owned: { a: {}, b: {} },
+  gear: { version: 2, items: { sword: { id: 'sword', slot: 'ring' } }, equipped: { a: { ring: 'sword' }, b: { ring: 'sword' } } }
+};
+assert.strictEqual(V.equip(corruptGear, 'a', 'sword').err, 'duplicate-equipped-reference');
+
 console.log('atomic ok');
