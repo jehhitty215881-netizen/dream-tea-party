@@ -1,5 +1,5 @@
-const CACHE = 'dtp-20261219-home-art-direction-polish1';
-const CORE = ['./', './index.html', './dream-tea-party.css?v=20261219-home-art-direction-polish1'];
+const CACHE = 'dtp-20261219-tower-next-mode-fix1';
+const CORE = ['./', './index.html', './dream-tea-party.css?v=20261219-tower-next-mode-fix1'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
   self.skipWaiting();
