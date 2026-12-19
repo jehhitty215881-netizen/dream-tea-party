@@ -88,7 +88,7 @@ const substatBonus = V.bonusForCharacter(substatSave, 'c1');
 assert.strictEqual(substatBonus.critRate, 0.05);
 assert.strictEqual(substatBonus.critDamage, 0.25);
 assert.strictEqual(substatBonus.healingBonus, 0.10);
-assert.strictEqual(substatBonus.speed, undefined, 'unwired stats are not silently applied');
+assert.strictEqual(substatBonus.speed, 0.12, 'speed substats are exposed as a ratio');
 assert.strictEqual(substatBonus.effectHit, undefined, 'null effect stats remain inert');
 
 // Character ownership, item existence, slot validity and V2 readiness.
