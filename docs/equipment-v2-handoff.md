@@ -128,3 +128,14 @@ Implementation order should follow the mode support matrix and add deterministic
 - Puzzle / chain / tap builds still use their separate PZ unit path and receive no Moonflower bonus, consistent with the existing support matrix.
 - No 4pc trigger, other set bonus, substat, migration flag or live-save behavior was enabled by this change.
 - Browser E2E verifies both the generated spec and a constructed Battle unit receive 13% crit at 2 pieces, then verifies one piece returns to the 8% base. The test fixture is restored without saving.
+
+
+## Verified release status (2026-12-19, supersedes stale draft notes above)
+- Integrated baseline is on `main` at merge commit `19aec24bf4f7cae5b97dfe002d89ddf51acedd39` (PR #9). This supersedes earlier statements that the integration had not been merged.
+- Migration remains disabled by default. Keep `DC.EquipV2Draft.flags.enabled` OFF in production until a sanitized real-player save fixture has passed the migration / rollback review.
+- The live code has a management UI and equip / unequip / lock APIs for saves already marked `eqv: 2`; legacy saves remain on the legacy equipment path while migration is disabled. Do not describe the workshop as preview-only for already-migrated V2 saves.
+- Stage and tower drop bridges, main-stat aggregation, and the verified auto / puzzle set hooks are covered by the current browser suite. Substat values remain null and are not applied.
+- CI run `50474815535` for PR #10 passed: atomic migration, inventory operations, inventory grants, drop bridge, set tests, and browser E2E **42/42**, with no page errors.
+- PR #10 (`fix/equipment-v2-invalid-gold-guard-20261219`) adds fail-closed handling for malformed non-empty gold balances. Missing / null balances retain the legacy zero default; malformed strings and negative balances reject migration without mutating the save. This change is a draft PR and is not on `main`.
+- The earlier sections in this file are historical implementation notes. Where they conflict with this release-status section or current source/tests, prefer the latter.
+- Remaining release blocker: validate a sanitized real-player save backup, including legacy slot mapping, equipped-copy accounting, refund correctness, duplicate import, save reload, and stat parity. Do not enable migration before that review.
