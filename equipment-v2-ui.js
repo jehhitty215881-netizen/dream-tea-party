@@ -85,7 +85,7 @@
     const liveEffectRows = Object.keys(liveEffectNames).map(key => {
       const value = Number(liveBonus[key]) || 0;
       if (!value) return '';
-      const amount = (Math.round(value * 1000) / 10).toFixed(1).replace(/\\.0$/, '');
+      const amount = (Math.round(value * 1000) / 10).toFixed(1).replace(/\.0$/, '');
       return '<span class="eqv2-live-effect"><small>' + liveEffectNames[key] + '</small><b>+' + amount + '%</b></span>';
     }).filter(Boolean).join('');
     const effectSummary = '<section class="eqv2-live-effects" aria-label="目前裝備生效數值">' +
