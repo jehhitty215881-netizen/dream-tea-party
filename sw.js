@@ -5,7 +5,7 @@ const CORE = [
   './dream-tea-party.css?v=20261219-release-visual-polish1',
   './equipment-v2-draft.js?v=20261219-eqv2',
   './fight-stage-picker.js?v=20261217-petalboy-center1',
-  './equipment-v2-ui.js?v=20261219-eqv2-player-hub1',
+  './equipment-v2-ui.js?v=20261219-eqv2-portrait-grid1',
   './manifest.webmanifest',
   './img/icon/apple180.6228270e.png',
   './img/icon/icon192.acf8dace.png',
