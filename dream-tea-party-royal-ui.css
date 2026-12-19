@@ -1,0 +1,282 @@
+/* Dream Tea Party — Royal Violet UI refinement
+   Visual-only layer: keeps existing screen markup, actions, game state and save schema intact. */
+:root{
+  --royal-ink:#170d25;
+  --royal-plum:#2b183f;
+  --royal-violet:#694784;
+  --royal-lilac:#cba6e8;
+  --royal-gold:#efd39a;
+  --royal-gold-deep:#a97843;
+  --royal-ivory:#fff2df;
+}
+#app{
+  background:
+    radial-gradient(ellipse at 50% 38%,#8d63ad38,transparent 48%),
+    linear-gradient(180deg,#170d25 0%,#28163b 48%,#160d25 100%);
+}
+#pixi-stage{pointer-events:none}
+.screen:not(#s-battle):not(#s-puzzle){
+  background:
+    linear-gradient(180deg,#170d25e8 0%,#28173bd9 52%,#170d25f2 100%),
+    url("./img/ui/gothic-castle-bg.svg") center/cover no-repeat;
+  background-blend-mode:normal,screen;
+}
+.topbar{
+  position:relative;
+  z-index:6;
+  min-height:56px;
+  padding:9px 10px 8px;
+  gap:7px;
+  background:linear-gradient(180deg,#170d25f5,#321d48eF);
+  border-bottom:1px solid #efd39a72;
+  box-shadow:0 5px 18px #08030d88,inset 0 1px #fff2;
+}
+.topbar:after{
+  content:"";
+  position:absolute;
+  left:12px;right:12px;bottom:-2px;height:1px;
+  background:linear-gradient(90deg,transparent,#fff0cb,#c18a55,#fff0cb,transparent);
+  pointer-events:none;
+}
+.topbar h1,.topbar .chip,.topbar .icon-btn{
+  color:var(--royal-ivory);
+  text-shadow:0 1px 5px #160a22;
+}
+.topbar .chip,.topbar .icon-btn{
+  border:1px solid #e8c98d9c;
+  background:linear-gradient(180deg,#75518beF,#2a183cf5);
+  box-shadow:inset 0 1px #fff7,0 3px 8px #09030e99;
+}
+.topbar .icon-btn{border-radius:50%;}
+
+/* Home: illustrated showcase, gilded frame and stage plaque */
+#s-home{
+  background:
+    radial-gradient(ellipse at 50% 45%,#8f65b14a,transparent 56%),
+    linear-gradient(180deg,#170d25,#39224f 65%,#180e28);
+}
+#s-home .home-scroll{
+  padding:0 12px 30px;
+  background:
+    radial-gradient(ellipse at 50% 20%,#c99be82b,transparent 48%),
+    linear-gradient(180deg,#1b102a40,#2b183b22 58%,#170d25c9);
+}
+#s-home .home-scroll:before{
+  opacity:.95;
+  background:
+    url("./assets/dtp-lace-curtain.svg") top center/100% auto no-repeat,
+    radial-gradient(ellipse at 7% 67%,#d7a5f04a,transparent 25%),
+    radial-gradient(ellipse at 94% 67%,#d7a5f04a,transparent 25%);
+}
+#s-home .home-scroll:after{
+  height:55%;
+  opacity:.34;
+  background:url("./img/ui/dream-garden-bg.svg") bottom center/100% auto no-repeat;
+  mix-blend-mode:screen;
+}
+#s-home .home-title{
+  min-height:92px;
+  margin:0 -12px 2px;
+  padding:17px 0 13px;
+  filter:drop-shadow(0 4px 9px #09030e88);
+}
+#s-home .home-title b{
+  font-size:clamp(27px,7vw,34px);
+  letter-spacing:.25em;
+  text-shadow:0 0 15px #f4c8ff88;
+}
+#s-home .home-showcase{
+  min-height:clamp(252px,37vh,310px);
+  max-width:440px;
+  margin:0 auto 7px;
+  align-items:center;
+}
+#s-home .home-hero{
+  width:76%;
+  height:clamp(246px,36vh,300px);
+}
+#s-home .home-hero:before{
+  inset:7% 0 0;
+  background:
+    radial-gradient(ellipse at 50% 45%,#e3c2ff77 0%,#9b6fc955 45%,transparent 74%),
+    radial-gradient(ellipse at 50% 100%,#f4c9ff2b,transparent 55%);
+}
+#s-home .home-hero:after{
+  inset:-5% -4% -8%;
+  filter:drop-shadow(0 5px 10px #09030fcc) drop-shadow(0 0 10px #f2d5ff55);
+}
+#s-home .home-hero .hero-art{
+  inset:6% 8% 3%;
+  background-position:center 18%;
+  box-shadow:0 10px 28px #07020eaa,0 0 30px #d9b4ff77;
+}
+#s-home .side-btns{
+  right:0;
+  top:11%;
+  width:25%;
+  gap:9px;
+}
+#s-home .side-btns .sbtn{
+  min-height:clamp(56px,8vh,70px);
+  color:#fff1df;
+  text-shadow:0 1px 5px #170b22,0 0 10px #f4d8ff55;
+  filter:drop-shadow(0 4px 7px #09040f99);
+  transition:transform .18s ease,filter .18s ease;
+}
+#s-home .side-btns .sbtn:active{
+  transform:scale(.96);
+  filter:brightness(1.22) drop-shadow(0 0 10px #f4d39b99);
+}
+#s-home .side-btns .sbtn .si{
+  font-size:23px;
+  filter:drop-shadow(0 0 7px #f2d5ffcc);
+}
+#s-home .side-btns .sbtn small{
+  font-size:14px;
+  text-shadow:0 1px 5px #09030e;
+}
+#s-home .home-stage-panel{
+  max-width:430px;
+  min-height:174px;
+  margin:4px auto 12px;
+  padding:21px 20px 17px;
+  filter:drop-shadow(0 8px 12px #09030ecc) drop-shadow(0 0 10px #d4a4e933);
+}
+#s-home .home-stage-heading b{
+  font-size:clamp(21px,5.8vw,25px);
+  color:#fff0d4;
+  text-shadow:0 2px 7px #170b22,0 0 12px #f5d79a44;
+}
+#s-home .home-stage-heading small{
+  color:#e9d8f1;
+  font-size:11px;
+}
+#s-home .home-stage-arrow{
+  border:1px solid #ffe4ae;
+  background:radial-gradient(circle at 35% 25%,#9d72b5,#2b173f 72%);
+  box-shadow:inset 0 1px #fff9,0 0 0 2px #3a234c,0 0 0 3px #d8b67d,0 3px 9px #08030d99;
+}
+#s-home .home-stage-actions .btn{
+  border:1px solid #ffe7b8;
+  box-shadow:inset 0 1px #fff9,0 3px 10px #08030d99,0 0 12px #e4bded44;
+}
+#s-home .home-stage-actions .btn.primary{
+  color:#3d244a;
+  background:linear-gradient(180deg,#fff0d4,#e9b6df 48%,#a979b4);
+}
+#s-home .home-stage-actions .btn.gold{
+  color:#4b3213;
+  background:linear-gradient(180deg,#fff1c9,#e6c078 55%,#aa7944);
+}
+#s-home .home-team-preview{
+  padding:9px 12px 11px;
+  border:1px solid #e3c58c66;
+  border-radius:13px;
+  background:linear-gradient(145deg,#271538b8,#130b20cc);
+  box-shadow:inset 0 1px #fff3,0 5px 15px #08030d66;
+}
+#s-home .home-team-preview>span{
+  color:#f3dba8;
+  font-family:"Noto Serif TC",serif;
+  letter-spacing:.15em;
+}
+#s-home .team-strip .mini{
+  border-color:#e9cf9c;
+  box-shadow:0 0 0 2px #3a244e,0 0 0 3px #d9b77d,0 4px 10px #08030d99;
+}
+
+/* Bottom navigation: dark enamel with rose-gold filigree */
+#nav{
+  z-index:20;
+  height:calc(var(--nav) + var(--sab) + 8px);
+  padding:7px 7px var(--sab);
+  border-top:1px solid #e8c98b99;
+  background:
+    radial-gradient(ellipse at 50% 0%,#9b70b255,transparent 55%),
+    linear-gradient(180deg,#4b2e62f2 0%,#241333f8 45%,#140b20 100%);
+  box-shadow:0 -7px 24px #08030dbb,inset 0 1px #fff5;
+}
+#nav:before{
+  content:"";
+  position:absolute;left:0;right:0;top:-5px;height:9px;
+  background:linear-gradient(90deg,transparent,#f5d9a7 10%,#b27d52 50%,#f5d9a7 90%,transparent);
+  opacity:.9;
+  pointer-events:none;
+}
+#nav button{
+  color:#e8d7f0;
+  text-shadow:0 2px 5px #100719;
+  font-family:"Noto Serif TC","Songti TC",serif;
+  font-size:12px;
+  letter-spacing:.08em;
+}
+#nav button i{
+  font-size:24px;
+  filter:drop-shadow(0 0 5px #e5c2ff99);
+}
+#nav button.on{color:#fff1c9}
+#nav button.on i{filter:drop-shadow(0 0 8px #ffe6b8)}
+#nav .nav-sum .ns-ring{
+  border-color:#ffe9b5;
+  background:radial-gradient(circle at 32% 25%,#fff8dc,#d7a0ee 35%,#74458e 68%,#21112f);
+  box-shadow:0 0 0 4px #38214d,0 0 0 6px #e8c98a,0 0 22px #e2aaffcc,inset 0 0 16px #fff9;
+}
+#nav .nav-sum .ns-t{
+  border-color:#f4d69a;
+  background:linear-gradient(180deg,#79558e,#281438);
+  box-shadow:inset 0 1px #fff8,0 2px 8px #09030e99;
+}
+
+/* Shared ornate panel language for all non-battle screens */
+.screen:not(#s-home):not(#s-battle):not(#s-puzzle) .topbar h1{
+  color:#fff0d6;
+  font-family:"Noto Serif TC","Songti TC",serif;
+  letter-spacing:.16em;
+}
+.screen:not(#s-home):not(#s-battle):not(#s-puzzle) .sec-title{
+  color:#f0d5a0;
+  text-shadow:0 1px 5px #100719;
+}
+.screen:not(#s-battle):not(#s-puzzle) .btn{
+  border-color:#e7c98b88;
+  box-shadow:inset 0 1px #fff5,0 3px 9px #08030d66;
+}
+.screen:not(#s-battle):not(#s-puzzle) .card{
+  border-color:#e3c48b99;
+  box-shadow:inset 0 0 0 1px #fff4,0 7px 16px #09030e99;
+}
+#s-gear .eqv2-effect-stat,
+#s-gear .eqv2-panel,
+#s-gear .eqv2-hero{
+  box-shadow:inset 0 1px #fff4,0 8px 22px #09040e77,0 0 14px #d4a5e522;
+}
+@keyframes royal-glimmer{
+  0%,100%{opacity:.22;transform:scale(.92)}
+  50%{opacity:.72;transform:scale(1.08)}
+}
+#s-home .home-title:after{
+  content:"✦";
+  position:absolute;
+  left:calc(50% - 7px);
+  top:8px;
+  color:#fff0c7;
+  font-size:12px;
+  text-shadow:0 0 9px #fff,0 0 18px #e6b5ff;
+  animation:royal-glimmer 3.4s ease-in-out infinite;
+  pointer-events:none;
+}
+#s-home .home-title{position:relative}
+@media(max-width:390px){
+  #s-home .home-showcase{min-height:248px}
+  #s-home .home-hero{height:242px}
+  #s-home .home-stage-panel{padding:18px 16px 14px}
+  #s-home .side-btns{gap:6px}
+}
+@media(min-height:850px){
+  #s-home .home-showcase{min-height:clamp(286px,39vh,340px)}
+  #s-home .home-hero{height:clamp(278px,38vh,330px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #s-home .home-title:after{animation:none}
+  #s-home .side-btns .sbtn{transition:none}
+}
