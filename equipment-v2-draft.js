@@ -41,7 +41,7 @@
       name: '星月秘銀',
       two: { stat: 'energyRegen', value: 10, unit: '%' },
       four: { trigger: 'ultimate', effect: 'speedUp', value: 10, turns: 2 },
-      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, true] }
+      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [false, true] }
     },
     rose: {
       name: '皇家薔薇',
@@ -53,7 +53,7 @@
       name: '幻蝶夢境',
       two: { stat: 'effectHit', value: 10, unit: '%' },
       four: { trigger: 'controlSuccess', effect: 'teamSpeedUp', value: 5, turns: 1 },
-      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, true] }
+      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [false, true] }
     },
     whiteTea: {
       name: '聖潔白茶',
@@ -115,37 +115,49 @@
     return out;
   }
 
-  /* Count only distinct, valid equipped items with a registered setId.
-   * This is a read-only calculation: it does not activate combat hooks or mutate the save.
-   */
-  function countEquippedSets(gear, charId) {
-    const counts = Object.create(null);
-    if (!gear || Number(gear.version) !== VERSION || !gear.items || !gear.equipped) return counts;
-    const slots = gear.equipped[charId] || {};
-    const seen = Object.create(null);
-    Object.keys(slots).forEach(slot => {
-      const uid = slots[slot], item = gear.items[uid];
-      if (typeof uid !== 'string' || seen[uid]) return;
-      if (!item || item.id !== uid || item.slot !== slot || !SLOTS.some(x => x.id === slot)) return;
-      if (!Object.prototype.hasOwnProperty.call(SETS, item.setId)) return;
-      seen[uid] = true;
-      counts[item.setId] = (counts[item.setId] || 0) + 1;
+  /* Resolve equipped set counts for a character. This is runtime-only battle data;
+   * it is never written back into the save. Unsupported stats stay inactive rather
+   * than being aliased to a superficially similar mechanic. */
+  function combatSetBonuses(save, characterId, mode) {
+    const counts = Object.create(null), equipped = save && save.gear && save.gear.equipped &&
+      save.gear.equipped[characterId] || {}, items = save && save.gear && save.gear.items || {};
+    Object.keys(equipped).forEach(slot => {
+      const item = items[equipped[slot]];
+      if (item && SETS[item.setId]) counts[item.setId] = (counts[item.setId] || 0) + 1;
     });
-    return counts;
+    const active = {};
+    Object.keys(SETS).forEach(id => {
+      const flags = (SETS[id].support[mode] || [false, false]);
+      const n = counts[id] || 0;
+      active[id + '2'] = n >= 2 && !!flags[0];
+      active[id + '4'] = n >= 4 && !!flags[1];
+    });
+    // energyRegen has no conversion into the game's fixed-point energy meter;
+    // effectHit has no attacker-side hit/resist formula. Neither is exposed here.
+    active.starmetal2 = false;
+    active.butterfly2 = false;
+    return { counts: Object.assign({}, counts), active };
   }
 
-  /* Return threshold definitions plus mode support for the character's currently equipped sets.
-   * Effects marked active:false are displayable but must not be applied by combat callers.
+  /* V2 combat bridge for migrated legacy gear.
+   * Legacy main stats are stored as percentage points (e.g. atk: 3 = +3%).
+   * Substat values are intentionally ignored until their balance ranges are approved.
+   * This replaces, rather than stacks with, the legacy owned[].eq bonus path.
    */
-  function equippedSetEffects(gear, charId, mode) {
-    const counts = countEquippedSets(gear, charId), result = {};
-    Object.keys(counts).sort().forEach(setId => {
-      result[setId] = {
-        pieceCount: counts[setId],
-        effects: activeSetEffects(setId, counts[setId], mode)
-      };
+  function bonusForCharacter(save, characterId) {
+    const out = { hp: 0, atk: 0, def: 0 };
+    const gear = save && save.gear;
+    const slots = gear && gear.equipped && gear.equipped[characterId];
+    if (!slots || !gear.items) return out;
+    Object.keys(slots).forEach(slot => {
+      const item = gear.items[slots[slot]];
+      if (!item || !item.mainStat || typeof item.mainStat !== 'object') return;
+      for (const key of ['hp', 'atk', 'def']) {
+        const value = Number(item.mainStat[key]);
+        if (Number.isFinite(value)) out[key] += value / 100;
+      }
     });
-    return result;
+    return out;
   }
   function rollEquipmentRarity(rng) {
     const r = (rng || Math.random)();
@@ -318,96 +330,223 @@
     return { ok: true, report: r.report };
   }
 
-  /* V2 live equipment management. All writes are copy-on-write so invalid actions leave the save untouched. */
-  function gearState(s) {
-    if (!s || !s.owned || !s.gear || Number(s.gear.version) !== VERSION ||
-        !s.gear.items || typeof s.gear.items !== 'object' ||
-        !s.gear.equipped || typeof s.gear.equipped !== 'object') return null;
-    return s.gear;
+
+  const SLOT_IDS = new Set(SLOTS.map(x => x.id));
+  function v2Ready(save) {
+    return !!(save && Number(save.eqv) >= VERSION && save.gear && Number(save.gear.version) >= VERSION &&
+      save.gear.items && typeof save.gear.items === 'object' &&
+      save.gear.equipped && typeof save.gear.equipped === 'object');
   }
-  function locateEquipped(gear, uid) {
+  function locateUid(equipped, uid) {
     const found = [];
-    Object.keys(gear.equipped).sort().forEach(charId => {
-      const slots = gear.equipped[charId] || {};
-      Object.keys(slots).forEach(slot => { if (slots[slot] === uid) found.push({ charId, slot }); });
+    Object.keys(equipped || {}).sort().forEach(charId => {
+      const slots = equipped[charId] || {};
+      Object.keys(slots).sort().forEach(slot => {
+        if (slots[slot] === uid) found.push({ characterId: charId, slot });
+      });
     });
     return found;
   }
-  function equip(s, charId, uid) {
-    const gear = gearState(s), item = gear && gear.items[uid];
-    if (!gear) return { ok: false, err: 'v2-save-required' };
-    if (!Object.prototype.hasOwnProperty.call(s.owned, charId)) return { ok: false, err: 'character-not-owned' };
-    if (!item || item.id !== uid) return { ok: false, err: 'item-not-owned' };
-    if (!SLOTS.some(x => x.id === item.slot)) return { ok: false, err: 'invalid-item-slot' };
-    const refs = locateEquipped(gear, uid);
-    if (refs.length > 1) return { ok: false, err: 'duplicate-equipped-reference' };
-    const previousAtTarget = (gear.equipped[charId] || {})[item.slot] || null;
-    const next = clone(gear);
-    // Moving an item first frees its previous slot; replacing the target slot returns that item to inventory.
-    refs.forEach(ref => { delete next.equipped[ref.charId][ref.slot]; if (!Object.keys(next.equipped[ref.charId]).length) delete next.equipped[ref.charId]; });
-    const slots = next.equipped[charId] || {};
-    slots[item.slot] = uid;
-    next.equipped[charId] = slots;
-    s.gear = next;
-    return { ok: true, replaced: previousAtTarget && previousAtTarget !== uid ? previousAtTarget : null, moved: refs[0] || null };
-  }
-  function unequip(s, charId, slot) {
-    const gear = gearState(s);
-    if (!gear) return { ok: false, err: 'v2-save-required' };
-    if (!Object.prototype.hasOwnProperty.call(s.owned, charId)) return { ok: false, err: 'character-not-owned' };
-    if (!SLOTS.some(x => x.id === slot)) return { ok: false, err: 'invalid-slot' };
-    const current = gear.equipped[charId] && gear.equipped[charId][slot];
-    if (!current) return { ok: false, err: 'slot-empty' };
-    const next = clone(gear);
-    delete next.equipped[charId][slot];
-    if (!Object.keys(next.equipped[charId]).length) delete next.equipped[charId];
-    s.gear = next;
-    return { ok: true, uid: current };
-  }
-  function setLocked(s, uid, locked) {
-    const gear = gearState(s), item = gear && gear.items[uid];
-    if (!gear) return { ok: false, err: 'v2-save-required' };
-    if (!item || item.id !== uid) return { ok: false, err: 'item-not-owned' };
-    const next = clone(gear);
-    next.items[uid].locked = !!locked;
-    s.gear = next;
-    return { ok: true, locked: !!locked };
-  }
-  /* Aggregate migrated legacy main stats into the existing percentage-based character stat pipeline.
-   * Stored values retain the legacy item convention (e.g. atk: 8 means +8%); substats remain inactive until audited ranges exist.
-   */
-  function statBonus(gear, charId) {
-    const out = { hp: 0, atk: 0, def: 0 };
-    if (!gear || Number(gear.version) !== VERSION || !gear.items || !gear.equipped) return out;
-    const slots = gear.equipped[charId] || {};
-    Object.keys(slots).forEach(slot => {
-      const uid = slots[slot], item = gear.items[uid];
-      if (!item || item.id !== uid || item.slot !== slot || !SLOTS.some(x => x.id === slot)) return;
-      const stats = item.mainStat || {};
-      ['hp', 'atk', 'def'].forEach(key => {
-        const value = Number(stats[key]);
-        if (Number.isFinite(value) && value > 0 && value <= 100) out[key] += value / 100;
+  function validateOwnership(save) {
+    const errors = [], refs = Object.create(null);
+    if (!v2Ready(save)) return { ok: false, errors: ['v2-save-not-ready'] };
+    Object.keys(save.gear.equipped).sort().forEach(charId => {
+      const slots = save.gear.equipped[charId] || {};
+      if (!save.owned || !Object.prototype.hasOwnProperty.call(save.owned, charId)) {
+        errors.push('unknown-character:' + charId);
+      }
+      Object.keys(slots).sort().forEach(slot => {
+        const uid = slots[slot], item = save.gear.items[uid];
+        if (!SLOT_IDS.has(slot)) errors.push('invalid-equipped-slot:' + charId + ':' + slot);
+        if (!item) errors.push('missing-equipped-item:' + charId + ':' + slot + ':' + uid);
+        else if (item.slot !== slot) errors.push('equipped-slot-mismatch:' + charId + ':' + slot + ':' + uid);
+        (refs[uid] = refs[uid] || []).push(charId + ':' + slot);
       });
     });
-    return out;
+    Object.keys(refs).forEach(uid => {
+      if (refs[uid].length > 1) errors.push('duplicate-equipped-reference:' + uid);
+    });
+    return { ok: errors.length === 0, errors };
+  }
+  function equip(save, characterId, uid) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    if (!save.owned || !Object.prototype.hasOwnProperty.call(save.owned, characterId)) return { ok: false, err: 'character-not-owned' };
+    const item = save.gear.items[uid];
+    if (!item) return { ok: false, err: 'item-not-owned' };
+    if (!SLOT_IDS.has(item.slot)) return { ok: false, err: 'invalid-item-slot' };
+    const audit = validateOwnership(save);
+    if (!audit.ok) return { ok: false, err: 'equipment-ownership-corrupt', details: audit.errors };
+    const next = clone(save), slot = item.slot;
+    let movedFrom = null;
+    Object.keys(next.gear.equipped).forEach(cid => {
+      const slots = next.gear.equipped[cid] || {};
+      Object.keys(slots).forEach(s => {
+        if (slots[s] === uid) { delete slots[s]; movedFrom = { characterId: cid, slot: s }; }
+      });
+      if (!Object.keys(slots).length) delete next.gear.equipped[cid];
+    });
+    next.gear.equipped[characterId] = next.gear.equipped[characterId] || {};
+    const replacedUid = next.gear.equipped[characterId][slot] || null;
+    next.gear.equipped[characterId][slot] = uid;
+    return { ok: true, save: next, slot, uid, replacedUid, movedFrom };
+  }
+  function unequip(save, characterId, slot) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    if (!save.owned || !Object.prototype.hasOwnProperty.call(save.owned, characterId)) return { ok: false, err: 'character-not-owned' };
+    if (!SLOT_IDS.has(slot)) return { ok: false, err: 'invalid-slot' };
+    const audit = validateOwnership(save);
+    if (!audit.ok) return { ok: false, err: 'equipment-ownership-corrupt', details: audit.errors };
+    const current = save.gear.equipped[characterId] || {};
+    const uid = current[slot];
+    if (!uid) return { ok: false, err: 'slot-empty' };
+    const next = clone(save);
+    delete next.gear.equipped[characterId][slot];
+    if (!Object.keys(next.gear.equipped[characterId]).length) delete next.gear.equipped[characterId];
+    return { ok: true, save: next, characterId, slot, uid };
+  }
+  function setLocked(save, uid, locked) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    if (!Object.prototype.hasOwnProperty.call(save.gear.items, uid)) return { ok: false, err: 'item-not-owned' };
+    if (typeof locked !== 'boolean') return { ok: false, err: 'invalid-lock-value' };
+    const next = clone(save);
+    next.gear.items[uid].locked = locked;
+    return { ok: true, save: next, uid, locked };
   }
 
-  function equippedIndex(gear) {
-    const out = Object.create(null);
-    if (!gear || !gear.equipped) return out;
-    Object.keys(gear.equipped).forEach(charId => Object.keys(gear.equipped[charId] || {}).forEach(slot => {
-      const uid = gear.equipped[charId][slot];
-      if (typeof uid === 'string' && !out[uid]) out[uid] = { charId, slot };
-    }));
-    return out;
+  function grantItem(save, definition, uid) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    if (!definition || typeof definition !== 'object' || Array.isArray(definition)) return { ok: false, err: 'invalid-item-definition' };
+    if (typeof uid !== 'string' || !uid.trim() || uid.length > 120) return { ok: false, err: 'invalid-item-uid' };
+    if (Object.prototype.hasOwnProperty.call(save.gear.items, uid)) return { ok: false, err: 'duplicate-item-uid' };
+    if (!SLOT_IDS.has(definition.slot)) return { ok: false, err: 'invalid-item-slot' };
+    if (!Object.prototype.hasOwnProperty.call(RARITY, definition.rarity)) return { ok: false, err: 'invalid-item-rarity' };
+    if (definition.setId != null && !Object.prototype.hasOwnProperty.call(SETS, definition.setId)) return { ok: false, err: 'invalid-set-id' };
+    const mainStat = definition.mainStat && typeof definition.mainStat === 'object' && !Array.isArray(definition.mainStat) ? definition.mainStat : {};
+    const subStats = Array.isArray(definition.subStats) ? definition.subStats : [];
+    if (subStats.length > substatCount(definition.rarity)) return { ok: false, err: 'too-many-substats' };
+    const seen = new Set();
+    for (const s of subStats) {
+      if (!s || !SUBSTAT_POOL.includes(s.stat) || seen.has(s.stat)) return { ok: false, err: 'invalid-substat' };
+      seen.add(s.stat);
+      if (s.value !== null && s.value !== undefined && !Number.isFinite(Number(s.value))) return { ok: false, err: 'invalid-substat-value' };
+    }
+    for (const key of Object.keys(mainStat)) {
+      if (!Number.isFinite(Number(mainStat[key]))) return { ok: false, err: 'invalid-main-stat' };
+    }
+    const next = clone(save);
+    next.gear.items[uid] = {
+      id: uid,
+      name: String(definition.name || '未命名裝備').slice(0, 80),
+      slot: definition.slot,
+      rarity: definition.rarity,
+      setId: definition.setId || null,
+      mainStat: clone(mainStat),
+      subStats: clone(subStats).map(s => ({ stat: s.stat, value: s.value == null ? null : Number(s.value) })),
+      locked: false,
+      createdAt: Number.isFinite(Number(definition.createdAt)) ? Number(definition.createdAt) : 0,
+      source: String(definition.source || 'unknown').slice(0, 40)
+    };
+    return { ok: true, save: next, uid, item: next.gear.items[uid] };
+  }
+
+  function rollSetId(rng) {
+    const ids = Object.keys(SETS);
+    const random = typeof rng === 'function' ? Number(rng()) : Math.random();
+    const value = Number.isFinite(random) ? Math.max(0, Math.min(0.999999999999, random)) : 0;
+    return ids[Math.floor(value * ids.length)];
+  }
+
+  function grantLegacyDrop(save, legacyId, definition, count) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    if (typeof legacyId !== 'string' || !legacyId.trim() || !definition || typeof definition !== 'object') {
+      return { ok: false, err: 'invalid-legacy-drop' };
+    }
+    count = count == null ? 1 : Number(count);
+    if (!Number.isInteger(count) || count < 1 || count > 999) return { ok: false, err: 'invalid-drop-count' };
+    const slotMap = { w: 'ring', a: 'clothing', x: 'necklace' };
+    const rarity = definition.rar;
+    if (!Object.prototype.hasOwnProperty.call(RARITY, rarity)) return { ok: false, err: 'invalid-legacy-rarity' };
+    const setId = definition.setId == null ? null : definition.setId;
+    if (setId !== null && !Object.prototype.hasOwnProperty.call(SETS, setId)) return { ok: false, err: 'invalid-set-id' };
+    if (definition.slot !== 'rune' && !slotMap[definition.slot]) return { ok: false, err: 'unmapped-legacy-slot' };
+    const stat = definition.stat && typeof definition.stat === 'object' && !Array.isArray(definition.stat) ? definition.stat : {};
+    for (const key of Object.keys(stat)) {
+      if (!['hp', 'atk', 'def'].includes(key) || !Number.isFinite(Number(stat[key]))) return { ok: false, err: 'invalid-legacy-main-stat' };
+    }
+    const next = clone(save);
+    let seq = Math.max(1, Number(next.gear.nextUid) | 0);
+    const granted = [];
+    for (let i = 0; i < count; i++) {
+      let uid, ordinal;
+      do { ordinal = seq++; uid = 'drop_' + String(ordinal).padStart(8, '0'); }
+      while (Object.prototype.hasOwnProperty.call(next.gear.items, uid));
+      const slot = definition.slot === 'rune' ? ((ordinal % 2) ? 'earrings' : 'relic') : slotMap[definition.slot];
+      const excluded = Object.keys(stat).map(k => ({ hp: 'hpPct', atk: 'atkPct', def: 'defPct' })[k]);
+      const subStats = rollSubstats(rarity, uid, excluded);
+      next.gear.items[uid] = {
+        id: uid, legacyId, name: String(definition.name || legacyId).slice(0, 80),
+        slot, rarity, setId, mainStat: clone(stat), subStats,
+        locked: false, createdAt: 0, source: 'stage-drop'
+      };
+      granted.push(uid);
+    }
+    next.gear.nextUid = seq;
+    return { ok: true, save: next, uids: granted, count: granted.length };
+  }
+
+  function listItems(save, filter) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    const f = filter && typeof filter === 'object' ? filter : {};
+    const equipped = Object.create(null);
+    Object.keys(save.gear.equipped).forEach(characterId => {
+      Object.keys(save.gear.equipped[characterId] || {}).forEach(slot => {
+        const uid = save.gear.equipped[characterId][slot];
+        equipped[uid] = { characterId, slot };
+      });
+    });
+    const items = Object.keys(save.gear.items).sort().map(uid => ({
+      uid, item: save.gear.items[uid], equipped: equipped[uid] || null
+    })).filter(entry => {
+      const item = entry.item;
+      if (f.slot && item.slot !== f.slot) return false;
+      if (f.rarity && item.rarity !== f.rarity) return false;
+      if (f.setId && item.setId !== f.setId) return false;
+      if (f.locked !== undefined && !!item.locked !== !!f.locked) return false;
+      if (f.equipped === true && !entry.equipped) return false;
+      if (f.equipped === false && entry.equipped) return false;
+      return true;
+    });
+    return { ok: true, total: items.length, items };
+  }
+
+  function compareItems(save, uidA, uidB) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    const a = save.gear.items[uidA], b = save.gear.items[uidB];
+    if (!a || !b) return { ok: false, err: 'item-not-owned' };
+    if (a.slot !== b.slot) return { ok: false, err: 'slot-mismatch' };
+    function stats(item) {
+      const out = {};
+      Object.keys(item.mainStat || {}).sort().forEach(k => {
+        const n = Number(item.mainStat[k]); if (Number.isFinite(n)) out[k] = n;
+      });
+      (item.subStats || []).forEach(s => {
+        if (s && s.stat && s.value !== null && s.value !== undefined && Number.isFinite(Number(s.value))) {
+          out[s.stat] = (out[s.stat] || 0) + Number(s.value);
+        }
+      });
+      return out;
+    }
+    const sa = stats(a), sb = stats(b), keys = Array.from(new Set(Object.keys(sa).concat(Object.keys(sb)))).sort();
+    return { ok: true, slot: a.slot, a: { uid: uidA, rarity: a.rarity, stats: sa }, b: { uid: uidB, rarity: b.rarity, stats: sb },
+      delta: Object.fromEntries(keys.map(k => [k, (sb[k] || 0) - (sa[k] || 0)])) };
   }
 
   const API = Object.freeze({
     version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
-    substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects,
-    rollEquipmentRarity, calculateEnhancementRefund, migratePreview, commit,
-    equip, unequip, setLocked, equippedIndex, statBonus,
+    substatCount, rollSubstats, setSupport, activeSetEffects, combatSetBonuses, bonusForCharacter,
+    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, listItems,
+    rollEquipmentRarity, rollSetId, calculateEnhancementRefund, migratePreview, commit,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
   });
   DC.EquipV2Draft = API;
