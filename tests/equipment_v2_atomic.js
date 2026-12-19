@@ -79,4 +79,21 @@ const corruptGear = {
 };
 assert.strictEqual(V.equip(corruptGear, 'a', 'sword').err, 'duplicate-equipped-reference');
 
+
+const statSave = {
+  owned: { a: {} },
+  gear: {
+    version: 2,
+    items: {
+      weapon: { id: 'weapon', slot: 'ring', mainStat: { atk: 8 } },
+      coat: { id: 'coat', slot: 'clothing', mainStat: { hp: 10, def: 6 } },
+      wrongSlot: { id: 'wrongSlot', slot: 'head', mainStat: { atk: 99 } },
+      invalid: { id: 'invalid', slot: 'head', mainStat: { atk: 1000 } }
+    },
+    equipped: { a: { ring: 'weapon', clothing: 'coat', necklace: 'wrongSlot', head: 'invalid' } }
+  }
+};
+assert.deepStrictEqual(V.statBonus(statSave.gear, 'a'), { hp: 0.1, atk: 0.08, def: 0.06 });
+assert.deepStrictEqual(V.statBonus(statSave.gear, 'missing'), { hp: 0, atk: 0, def: 0 });
+
 console.log('atomic ok');
