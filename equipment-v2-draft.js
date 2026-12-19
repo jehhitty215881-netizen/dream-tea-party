@@ -630,9 +630,12 @@
   }
 
   function statBonus(gear, charId) {
-    // All returned values are ratios: 0.05 means +5%. Substats with null,
-    // non-numeric, zero or negative values are ignored rather than fabricated.
-    const out = { hp: 0, atk: 0, def: 0, critRate: 0, critDamage: 0, healingBonus: 0, speed: 0 };
+    // Values are ratios: 0.05 means +5%. Percentage substats are converted
+    // here once, then consumed by charStats / the battle unit constructors.
+    const out = {
+      hp: 0, atk: 0, def: 0, speed: 0, critRate: 0, critDamage: 0,
+      effectHit: 0, effectResist: 0, energyRegen: 0, healingBonus: 0
+    };
     if (!gear || Number(gear.version) !== VERSION || !gear.items || !gear.equipped) return out;
     const slots = gear.equipped[charId] || {};
     Object.keys(slots).forEach(slot => {
@@ -643,12 +646,18 @@
       const multiplier = 1 + ENHANCEMENT.per * level;
       ['hp', 'atk', 'def'].forEach(key => {
         const value = Number(stats[key]) * multiplier;
-        if (Number.isFinite(value) && value > 0 && value <= 100 * (1 + ENHANCEMENT.per * ENHANCEMENT.max)) out[key] += value / 100;
+        if (Number.isFinite(value) && value > 0 && value <= 100 * multiplier) out[key] += value / 100;
       });
-      const subMap = { critRate: 'critRate', critDamage: 'critDamage', healingBonus: 'healingBonus', speed: 'speed' };
+      const subMap = {
+        hpPct: 'hp', atkPct: 'atk', defPct: 'def',
+        critRate: 'critRate', critDamage: 'critDamage', speed: 'speed',
+        effectHit: 'effectHit', effectResist: 'effectResist',
+        energyRegen: 'energyRegen', healingBonus: 'healingBonus'
+      };
       (Array.isArray(item.subStats) ? item.subStats : []).forEach(sub => {
-        const key = sub && subMap[sub.stat], value = sub && sub.value !== null && sub.value !== undefined ? Number(sub.value) : NaN;
-        if (key && Number.isFinite(value) && value > 0) out[key] += value / 100;
+        const key = sub && subMap[sub.stat];
+        const value = sub && sub.value !== null && sub.value !== undefined ? Number(sub.value) : NaN;
+        if (key && Number.isFinite(value) && value > 0 && value <= 100) out[key] += value / 100;
       });
     });
     return out;
