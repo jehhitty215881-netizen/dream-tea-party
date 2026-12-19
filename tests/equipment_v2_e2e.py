@@ -13,10 +13,16 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8765/index.html'); pg.wait_for_timeout(1500)
     chk('no page errors on load',not errs,errs)
     chk('module loaded',pg.evaluate("!!DC.EquipV2Draft && typeof DC.Equip.setSupport==='function'"))
+    fresh=pg.evaluate("()=>({eqv:DC.Game.s.eqv,gear:DC.Game.s.gear})")
+    chk('new accounts start with empty V2 equipment inventory',
+        fresh['eqv']==2 and fresh['gear']['version']==2 and fresh['gear']['items']=={} and fresh['gear']['equipped']=={},
+        fresh)
     # SSR isolation
     chk('SSR not in CFG.rar/RAR/DROP',pg.evaluate("""()=>{const s=JSON.stringify([DC.CFG.rar,DC.RAR||null,DC.Equip.DROP||null]);return !/SSR/.test(s)}"""))
     # setup save
     pg.evaluate("""()=>{const G=DC.Game,s=G.s;const ids=Object.keys(s.owned);window.__ids=ids;
+      // Replace the fresh-account fixture with a genuine legacy save for migration safety tests.
+      delete s.eqv; delete s.gear;
       const [a,b]=ids; s.inv={r_rose:2,r_star:1,r_moon:2,spoon:1,fork:1}; s.eqLv={r_moon:2,spoon:3};
       const [A,B]=[a,b].sort(); s.owned[A].eq={r1:'r_moon',r2:'r_rose',w:'spoon'}; s.owned[B].eq={r1:'r_moon',r2:'r_moon',w:'spoon'}; s.gold=1000; G.save();}""")
     ids=sorted(pg.evaluate("__ids")[:2])  # migration priority = sorted char id
