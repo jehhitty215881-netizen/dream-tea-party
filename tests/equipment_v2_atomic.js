@@ -5,7 +5,6 @@ const mk = () => ({ gold: 10, inv: { spoon: 1 }, eqLv: { spoon: 2 }, owned: { a:
 let s = mk(), before = JSON.stringify(s);
 const bad = Object.defineProperty(mk(), 'inv', { get() { throw new Error('boom'); }, enumerable: true });
 const r0 = V.commit(bad, items, { max: 5, gold: { R: 2000 } }); assert(!r0.ok);
-assert.strictEqual(JSON.stringify(Object.assign({}, bad, { inv: null })), JSON.stringify(Object.assign({}, bad, { inv: null })));
 assert.strictEqual(bad.eqv, undefined); assert.strictEqual(bad.gold, 10); assert.strictEqual(bad.gear, undefined);
 const r = V.commit(s, items, { max: 5, gold: { R: 2000 } }); assert(r.ok);
 assert.strictEqual(s.gold, 10 + 2000 * 3); assert.strictEqual(s.eqv, 2); assert.deepStrictEqual(s.eqLv, {});

@@ -64,3 +64,11 @@
 - Refund is once per item ID: gold = base × L(L+1)/2, copies = L.
 - Legacy drop probabilities remain unchanged; SSR is not rolled by the old drop table.
 - UI and battle callers receive the same mode applicability from `setSupport`.
+
+## Integration status (2026-12-19, second pass)
+- `index.html` loads `equipment-v2-draft.js`; `D.Equip.setSupport(mode)` and `D.Equip.migrateV2(s)` delegate to it.
+- Migration runs in `hubNorm` before `cleanInv`/`cleanEq`, and at the top of `cleanSave` on the raw import. **Gated by `DC.EquipV2Draft.flags.enabled` (default false)**: live game behaviour is unchanged until the flag is turned on.
+- Commit is atomic on the live object (clone, then plain assignments): `S.gear`, `S.eqv=2`, gold refund, `S.eqRefund` and cleared `S.eqLv` land in one save. Old inv/eq/eqLv are in `S.gear.migration.backup`; released references in `S.gear.migration.released`.
+- V2 equipment assignments live in `S.gear.equipped` (cleanSave rebuilds `owned[]`, so nothing V2 may live there).
+- Refund is gold only. Ember 4pc is off in puzzle/chain/tap; whiteTea 2pc on (heal goes to one shared pool via `_heal`), 4pc off. No combat hook is wired yet.
+- Tests: `node tests/equipment_v2_atomic.js`, `python3 tests/equipment_v2_e2e.py` (needs a local http.server on 8765).
