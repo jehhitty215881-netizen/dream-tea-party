@@ -4,8 +4,9 @@
 - Branch: `feature/equipment-system-v2-draft`
 - Module: `equipment-v2-draft.js`
 - Namespace: `DC.EquipV2Draft`
-- Latest implementation commit: `7a1ff31ba02c07ad414e101af8fa8cca23fba224`
-- Isolated draft only: not imported by `index.html`, does not write localStorage, replace `DC.Equip`, or alter combat calculations.
+- `index.html` loads the module and delegates migration / set-support calls to it.
+- Migration is still disabled by default (`DC.EquipV2Draft.flags.enabled === false`); no automatic live-save migration occurs unless explicitly enabled.
+- The draft does not replace `DC.Equip` or install new combat hooks.
 
 ## Existing-code facts checked
 - Existing save fields: `owned[characterId].eq`, `inv`, `eqLv`.
@@ -27,25 +28,25 @@
 8. SSR is equipment-only. Existing drop rates remain UR 2% / SR 12% / R 36%; SSR is excluded from the legacy drop table. Never add equipment SSR to character gacha `CFG.rar` or `D.RAR`.
 9. `setSupport(mode)` is the shared draft applicability matrix:
    - moonflower: auto only; puzzle crit effects disabled.
-   - ember: both thresholds enabled in all four modes, pending confirmation of the real DoT tick hook.
+   - ember: 2-piece DoT bonus is enabled in all four modes; 4-piece extra DoT hit is enabled only in auto until the real DoT tick hook is verified.
    - starmetal: 2-piece energy regen enabled in puzzle/chain/tap; 4-piece speed disabled there.
    - rose: 2-piece HP enabled in puzzle/chain/tap; 4-piece personal shield disabled there.
    - butterfly: both thresholds disabled in puzzle/chain/tap because no verified control/effect-hit hooks exist.
    - whiteTea: 2-piece healing bonus enabled in puzzle/chain/tap; 4-piece damage reduction disabled there until shared-health mitigation is verified.
-10. Refund preview uses old ENH constants and counts once per legacy item ID. It reports gold and duplicate copies but does not grant either. Verify historical formulas before production use.
+10. Refund preview uses old ENH constants and counts once per legacy item ID. Only gold is refunded; duplicate copies are not granted. The commit records the refund in the same migration transaction.
 
 ## Required integration work
 - Test migration against real save fixtures: rune assignment, equipped-copy accounting, malformed saves, idempotence.
 - Do not treat the preview marker as a production migration commit until backup, rollback, validation and import/export compatibility are implemented.
-- Grant refunds atomically with migration flags in one save operation. Use existing gold and item inventory only.
+- Decide the user-facing release process for enabling migration; keep the feature flag OFF until all remaining release checks are complete.
 - Decide how refunded duplicate copies become individual gear instances with stable UIDs.
 - Define fixed main-stat values and substat ranges centrally from actual combat scales.
 - Connect every substat through one authoritative stat aggregation function; verify crit, crit damage, speed, effect hit/resist, energy, healing and DoT against actual combat formulas.
 - Keep `ENH` / `ENH.max` compatibility until all normalizers stop referencing it.
 - Validate every set effect against actual trigger hooks. The support matrix is a conservative contract, not proof hooks exist.
 - Implement equip, unequip, lock, salvage, compare and ownership validation.
-- Add migration preview and compensation summary before committing migration.
-- Add tests with real old-save fixtures, all four modes, duplicate IDs and repeat imports.
+- Add UI for migration preview / compensation summary before enabling migration for players.
+- Expand fixtures for malformed saves and all edge cases; current browser fixture covers inventory accounting, rune mapping, duplicate references, idempotence and import/reload.
 
 ## Explicit non-goals
 - No character gacha probability changes.
@@ -55,13 +56,14 @@
 - No merge to `main` by this draft.
 
 ## Smoke-test expectations
-- Current game behavior is unchanged while the draft module is not imported.
+- Current game behavior is unchanged while the migration flag is disabled.
 - Migration preview does not mutate its input.
 - Repeated previews produce identical UIDs, rune slots and substat selections.
 - Equipped references never exceed old inventory quantities; excess references are removed and reported.
 - Unworn runes alternate earrings/relic deterministically.
 - Old inventory, eq and eqLv remain in the backup.
-- Refund is once per item ID: gold = base × L(L+1)/2, copies = L.
+- Refund is gold-only and once per legacy item ID: gold = base × L(L+1)/2; duplicate copies are not refunded.
+- If the refund would exceed the 1,000,000,000 gold cap, the entire migration is rejected without changing the save.
 - Legacy drop probabilities remain unchanged; SSR is not rolled by the old drop table.
 - UI and battle callers receive the same mode applicability from `setSupport`.
 
@@ -71,4 +73,7 @@
 - Commit is atomic on the live object (clone, then plain assignments): `S.gear`, `S.eqv=2`, gold refund, `S.eqRefund` and cleared `S.eqLv` land in one save. Old inv/eq/eqLv are in `S.gear.migration.backup`; released references in `S.gear.migration.released`.
 - V2 equipment assignments live in `S.gear.equipped` (cleanSave rebuilds `owned[]`, so nothing V2 may live there).
 - Refund is gold only. Ember 4pc is off in puzzle/chain/tap; whiteTea 2pc on (heal goes to one shared pool via `_heal`), 4pc off. No combat hook is wired yet.
-- Tests: `node tests/equipment_v2_atomic.js`, `python3 tests/equipment_v2_e2e.py` (needs a local http.server on 8765).
+- Tests run in GitHub Actions via `.github/workflows/equipment-v2.yml`.
+- Latest CI run: atomic Node suite passed; browser E2E passed **20/20**, including load errors, migration flag OFF/ON, backup, overflow unequip, idempotence, reload persistence, set support and import.
+- Atomic tests additionally cover over-cap rejection (no partial migration), exact-cap success and invalid negative balance.
+- Local E2E still expects a server on `localhost:8765`; CI starts it automatically.
