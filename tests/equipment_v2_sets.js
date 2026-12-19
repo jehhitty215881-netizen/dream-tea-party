@@ -25,4 +25,17 @@ assert.strictEqual(unsupported.active.butterfly2, false, 'effect hit remains una
 assert.strictEqual(V.combatSetBonuses(twoPiece, 'missing', 'auto').counts.starmetal, undefined);
 assert.strictEqual(V.setSupport('auto').starmetal.two.active, false);
 assert.strictEqual(V.setSupport('auto').butterfly.two.active, false);
+// Corrupt equipped references must not produce set bonuses in combat.
+const corruptRefs = {
+  eqv: 2, owned: { c1: {} },
+  gear: { version: 2, items: {
+    wrongId: { id: 'different-id', slot: 'head', setId: 'rose' },
+    wrongSlot: { id: 'wrongSlot', slot: 'ring', setId: 'rose' },
+    valid: { id: 'valid', slot: 'clothing', setId: 'rose' }
+  }, equipped: { c1: { head: 'wrongId', necklace: 'wrongSlot', clothing: 'valid' } } }
+};
+const safe = V.combatSetBonuses(corruptRefs, 'c1', 'auto');
+assert.deepStrictEqual(safe.counts, { rose: 1 });
+assert.strictEqual(safe.active.rose2, false);
+assert.strictEqual(safe.active.rose4, false);
 console.log('equipment set resolver ok');
