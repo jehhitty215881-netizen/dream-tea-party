@@ -47,7 +47,7 @@ for (const icon of manifest.icons) assertLocalAsset(icon.src, 'manifest.webmanif
 
 // The service worker must precache every entry-point dependency before activation.
 const cacheName = sw.match(/const CACHE = ['"]([^'"]+)['"]/i)?.[1] || '';
-assert.ok(cacheName.includes('prelaunch1'), 'service-worker cache version was not bumped');
+assert.ok(cacheName.includes('prelaunch2-architecture1'), 'service-worker cache version was not bumped');
 const coreMatch = sw.match(/const CORE = \[([\s\S]*?)\];/);
 assert.ok(coreMatch, 'service-worker CORE list is missing');
 const core = [...coreMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map(m => m[1]);
@@ -62,4 +62,5 @@ assert.ok(core.includes(htmlCss), 'cached CSS URL/version must exactly match ind
 assert.match(sw, /c\.addAll\(CORE\)/, 'service worker must install all critical assets as one cache operation');
 assert.doesNotMatch(sw, /addAll\(CORE\)[\s\S]{0,80}catch\s*\(\s*\)\s*=>\s*\{\s*\}/, 'critical precache failures must not be silently ignored');
 
+assert.ok(scriptRefs.some(ref => ref.startsWith('./feedback-effects.js?')), 'feedback-effects module is not loaded externally');
 console.log(`release smoke ok: ${scriptRefs.length} scripts, ${styleRefs.length} stylesheet, ${core.length} precache entries, ${manifest.icons.length} icons`);
