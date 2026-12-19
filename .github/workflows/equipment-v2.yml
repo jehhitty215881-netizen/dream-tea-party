@@ -3,7 +3,8 @@ name: Equipment V2 tests
 on:
   push:
     branches:
-      - feature/equipment-system-v2-draft\n      - release/equipment-v2-integration-20261219
+      - feature/equipment-system-v2-draft
+      - release/equipment-v2-integration-20261219
   pull_request:
     branches:
       - main
