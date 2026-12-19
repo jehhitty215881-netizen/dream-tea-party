@@ -74,6 +74,9 @@ assert.strictEqual(V.enhanceItem({ ...enh1.save, gold: 0 }, 'target').err, 'gold
 const maxed = JSON.parse(JSON.stringify(enh1.save));
 maxed.gear.items.target.enhancementLevel = 5;
 assert.strictEqual(V.enhanceItem(maxed, 'target').err, 'max');
+const lockedTarget = JSON.parse(JSON.stringify(v2));
+lockedTarget.gear.items.target.locked = true;
+assert.strictEqual(V.enhanceItem(lockedTarget, 'target').err, 'locked', 'locked target cannot be enhanced');
 
 const salvageBase = JSON.parse(JSON.stringify(v2));
 assert.strictEqual(V.salvageItem(salvageBase, 'worn').err, 'equipped');
