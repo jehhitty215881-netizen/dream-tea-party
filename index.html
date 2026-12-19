@@ -5957,10 +5957,19 @@
       const main = Object.entries(it.mainStat || {}).map(([k,v]) => (statName[k] || k) + ' +' + v + '%').join('・') || '主屬性待確認';
       const subs = (it.subStats || []).map(x => (statName[x.stat] || x.stat) + (x.value == null ? '：數值待定' : ' +' + x.value)).join('・') || '無副屬性';
       const holder = Object.entries(save.gear.equipped || {}).find(([,slots]) => Object.values(slots || {}).includes(id));
-      return `<div class="eqp cur r-${esc(it.rarity)}" style="margin-bottom:8px"><span class="bi" style="font-size:34px">✦</span><div class="eqm"><b style="font-size:17px">${esc(it.name)} <span class="rar r${esc(it.rarity)}">${esc(it.rarity)}</span></b><small>${esc(it.slot)} · ${it.setId ? esc((V.SETS[it.setId] || {}).name || it.setId) : '未設定套裝'}</small></div></div>
+      const level = Math.max(0, Math.min(V.ENHANCEMENT.max, Number(it.enhancementLevel) || 0));
+      const cost = V.enhancementCost(it);
+      const used = V.equippedIndex(save.gear);
+      const copies = Object.values(save.gear.items).filter(x => x && x.id !== id && x.name === it.name && x.slot === it.slot && x.rarity === it.rarity && (x.setId || null) === (it.setId || null) && !used[x.id] && x.locked !== true).length;
+      const canEnhance = level < V.ENHANCEMENT.max && copies > 0 && Number(save.gold || 0) >= cost && !it.locked;
+      const salvage = V.SALVAGE[it.rarity];
+      const canSalvage = !!salvage && !holder && !it.locked;
+      return `<div class="eqp cur r-${esc(it.rarity)}" style="margin-bottom:8px"><span class="bi" style="font-size:34px">✦</span><div class="eqm"><b style="font-size:17px">${esc(it.name)} <span class="rar r${esc(it.rarity)}">${esc(it.rarity)}</span> <i class="eqlv">+${level}</i></b><small>${esc(it.slot)} · ${it.setId ? esc((V.SETS[it.setId] || {}).name || it.setId) : '未設定套裝'}</small></div></div>
         <div class="sub">主屬性：${esc(main)}</div><div class="sub">副屬性：${esc(subs)}</div>
         <div class="sub">${holder ? '穿戴角色：' + esc((D.charById[holder[0]] || {}).name || holder[0]) : '目前在背包中'}${it.locked ? '・已鎖定' : ''}</div>
-        <div class="eqact"><b>🔒 裝備保護</b><span class="sub">鎖定可避免後續整理時誤操作；不會改變戰鬥屬性。</span><button class="btn sm" data-act="eqv2lock" data-u="${esc(id)}">${it.locked ? '解除鎖定' : '鎖定裝備'}</button></div>
+        <div class="eqact"><b>⬆ 裝備強化</b><span class="sub">${level >= V.ENHANCEMENT.max ? '已達最高 +5' : '下一級：+' + (level + 1) + ' ・ 金幣 ' + Number(cost).toLocaleString() + ' ・ 可用同款材料 ' + copies + ' 件'}</span><button class="btn gold sm" data-act="eqv2enh" data-u="${esc(id)}" ${canEnhance ? '' : 'disabled'}>${level >= V.ENHANCEMENT.max ? '已滿級' : '強化至 +' + (level + 1)}</button></div>
+        <div class="eqact"><b>♻ 裝備分解</b><span class="sub">${salvage ? '回收：' + (salvage.gold ? '🪙 ' + salvage.gold : '') + (salvage.leaf ? ' 🍃 ' + salvage.leaf : '') : '此稀有度暫不支援分解'} ・僅限未穿戴、未鎖定裝備</span><button class="btn sm" data-act="eqv2sal" data-u="${esc(id)}" ${canSalvage ? '' : 'disabled'}>分解此裝備</button></div>
+        <div class="eqact"><b>🔒 裝備保護</b><span class="sub">鎖定可避免強化材料或分解時誤操作；不會改變戰鬥屬性。</span><button class="btn sm" data-act="eqv2lock" data-u="${esc(id)}">${it.locked ? '解除鎖定' : '鎖定裝備'}</button></div>
         <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-act="bag">← 裝備庫</button></div>`;
     }
     const it = EQ.item(id); if (!it) return '';
@@ -5984,6 +5993,37 @@
       const g = Gm(), V = D.EquipV2Draft, r = V.setLocked(g.s, d.u, !g.s.gear.items[d.u].locked);
       if (!r.ok) { UI.toast('裝備鎖定操作失敗'); return; }
       g.s.gear = r.save.gear; g.save(); const sh = el.closest('.sheet'); if (sh) sh.innerHTML = UI.eqItemHTML(d.u);
+    },
+    eqv2enh(d, el) {
+      const g = Gm(), V = D.EquipV2Draft, item = g.s.gear && g.s.gear.items[d.u];
+      if (!item) return UI.toast('找不到這件裝備');
+      const r = V.enhanceItem(g.s, d.u);
+      if (!r.ok) {
+        const msg = { 'copy':'需要一件同款、未穿戴且未鎖定的裝備作為材料', 'gold':'金幣不足', 'max':'已達最高強化等級', 'locked':'請先解除裝備鎖定' }[r.err] || '強化失敗：' + r.err;
+        return UI.toast(msg);
+      }
+      g.s.gear = r.save.gear; g.s.gold = r.save.gold; g.save();
+      D.sfx && D.sfx('starup'); UI.updateRes && UI.updateRes();
+      const sh = el.closest('.sheet'); if (sh) sh.innerHTML = UI.eqItemHTML(d.u);
+      UI.toast(item.name + ' 已強化至 +' + r.level);
+    },
+    eqv2sal(d, el) {
+      const g = Gm(), V = D.EquipV2Draft, item = g.s.gear && g.s.gear.items[d.u];
+      if (!item) return UI.toast('找不到這件裝備');
+      const reward = V.SALVAGE[item.rarity];
+      if (!reward) return UI.toast('此稀有度暫不支援分解');
+      const perform = () => {
+        const r = V.salvageItem(g.s, d.u);
+        if (!r.ok) {
+          const msg = { 'equipped':'穿戴中的裝備不能分解', 'locked':'請先解除裝備鎖定' }[r.err] || '分解失敗：' + r.err;
+          return UI.toast(msg);
+        }
+        g.s.gear = r.save.gear; g.s.gold = r.save.gold; g.s.leaf = r.save.leaf; g.save();
+        D.sfx && D.sfx('coin'); UI.updateRes && UI.updateRes();
+        const sh = el.closest('.sheet'); if (sh) sh.innerHTML = UI.bagHTML();
+        UI.toast('已分解裝備，回收 ' + (r.gold ? '🪙 ' + r.gold : '') + (r.leaf ? ' 🍃 ' + r.leaf : ''));
+      };
+      UI.dialog('確認分解裝備？', item.name + ' 將永久消失，回收 ' + (reward.gold ? '🪙 ' + reward.gold : '') + (reward.leaf ? ' 🍃 ' + reward.leaf : '') + '。', [{ t:'取消' }, { t:'確認分解', cls:'danger', fn:perform }]);
     },
     eqv2use(d, el) {
       const g = Gm(), V = D.EquipV2Draft, r = V.equip(g.s, d.id, d.u);
