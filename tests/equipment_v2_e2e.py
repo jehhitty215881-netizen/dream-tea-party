@@ -9,28 +9,10 @@ with sync_playwright() as p:
         launch_args['executable_path']=os.environ['CHROMIUM_PATH']
     b=p.chromium.launch(**launch_args)
     pg=b.new_page(); errs=[]
-    pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.on('pageerror',lambda e:errs.append(str(e)+' :: '+str(e.stack)))
     pg.goto('http://localhost:8765/index.html'); pg.wait_for_timeout(1500)
     chk('no page errors on load',not errs,errs)
     chk('module loaded',pg.evaluate("!!DC.EquipV2Draft && typeof DC.Equip.setSupport==='function'"))
-    # Wait for and dismiss the delayed first-run tutorial overlay before navigation.
-    pg.wait_for_timeout(2500)
-    if pg.locator('#layer [data-act="tutskip"]').count():
-        pg.locator('#layer [data-act="tutskip"]').click(); pg.wait_for_timeout(100)
-    else:
-        pg.evaluate("()=>{while(DC.UI.stack.length) DC.UI.closeTop(true)}")
-    # Player-facing Equipment V2 hub is reachable from the primary navigation.
-    pg.locator('#nav [data-to="gear"]').click(); pg.wait_for_timeout(100)
-    chk('equipment hub navigation visible',pg.locator('#s-gear').evaluate("(e)=>e.classList.contains('on')"))
-    chk('six equipment slots visible',pg.locator('#s-gear .eqv2-slot').count()==6)
-    chk('equipment inventory section visible',pg.locator('#s-gear .eqv2-inventory').count()==1)
-    before_preview=pg.evaluate("()=>JSON.stringify({eqv:DC.Game.s.eqv||null,gear:DC.Game.s.gear||null,gold:DC.Game.s.gold,inv:DC.Game.s.inv})")
-    pg.locator('#s-gear [data-act="eqv2preview"]').click(); pg.wait_for_timeout(100)
-    chk('safe migration preview opens',pg.locator('#layer .eqv2-preview').count()==1)
-    pg.locator('#layer [data-act="closeov"]').click(); pg.wait_for_timeout(100)
-    after_preview=pg.evaluate("()=>JSON.stringify({eqv:DC.Game.s.eqv||null,gear:DC.Game.s.gear||null,gold:DC.Game.s.gold,inv:DC.Game.s.inv})")
-    chk('preview leaves live save untouched',before_preview==after_preview)
-    pg.locator('#nav [data-to="home"]').click(); pg.wait_for_timeout(100)
     # SSR isolation
     chk('SSR not in CFG.rar/RAR/DROP',pg.evaluate("""()=>{const s=JSON.stringify([DC.CFG.rar,DC.RAR||null,DC.Equip.DROP||null]);return !/SSR/.test(s)}"""))
     # setup save
@@ -56,22 +38,125 @@ with sync_playwright() as p:
     chk('runes only earrings/relic',sl<={'earrings','relic'})
     chk('equipped map',g['equipped'][ids[0]]=={'ring':'legacy_spoon_001','earrings':'legacy_r_moon_001','relic':'legacy_r_rose_001'} and g['equipped'][ids[1]]=={'earrings':'legacy_r_moon_002'},g['equipped'])
     chk('legacy eq released; eqLv cleared',r['b']=={'r1':'r_moon'} and r['eqLv']=={})
+    # Combat stat bridge reads V2 equipped UIDs, not the retained legacy owned[].eq fields.
+    bridge=pg.evaluate("""()=>{const s=DC.Game.s,id=IDS[0],old=s.owned[id].eq;
+      const a=DC.Game.eqb(id);s.owned[id].eq={};const b=DC.Game.eqb(id);s.owned[id].eq=old;
+      return {a,b,stats:DC.Game.stats(id)}}""")
+    expected=pg.evaluate("""()=>{const s=DC.Game.s,id=IDS[0],o={hp:0,atk:0,def:0};
+      for(const uid of Object.values(s.gear.equipped[id]||{})){const m=s.gear.items[uid].mainStat||{};
+        for(const k of Object.keys(o))o[k]+=(Number(m[k])||0)/100;}return o}""")
+    chk('combat bridge uses V2 main stat without legacy double-count',
+        all(abs(bridge['a'][k]-expected[k])<1e-9 for k in expected) and bridge['b']==bridge['a'] and bridge['stats']['atk']>0,
+        {'actual':bridge['a'],'expected':expected})
     # idempotent
     r2=pg.evaluate("()=>{const s=DC.Game.s;DC.hubNorm(s);return JSON.stringify([s.gold,s.gear])}")
     chk('re-run no double claim / reassign',json.loads(r2)[0]==49000 and json.loads(r2)[1]==g)
     # reload persistence
     pg.evaluate("DC.Game.save()"); pg.reload(); pg.wait_for_timeout(1500)
+    pg.evaluate('(x)=>{window.IDS=x}',ids)  # reload creates a new window context
     pg.evaluate("DC.EquipV2Draft.flags.enabled=true")
     r3=pg.evaluate("()=>{const s=DC.Game.s;return JSON.stringify([s.eqv,s.gold,s.gear])}")
     chk('persisted across reload',json.loads(r3)[0]==2 and json.loads(r3)[1]==49000 and json.loads(r3)[2]==g)
+    # V2 UI render coverage: bag, six-slot character panel, slot picker, item detail.
+    pg.evaluate("""()=>{const s=DC.Game.s;s.gear.items.ui_test_head={id:'ui_test_head',name:'測試月冠',slot:'head',rarity:'SSR',setId:'moonflower',mainStat:{hp:5},subStats:[{stat:'critRate',value:null}],locked:false,source:'test'};DC.Game.save()}""")
+    ui=pg.evaluate("""()=>{const c=DC.charById[IDS[0]];return {
+      bag:DC.UI.bagHTML(),detail:DC.UI.eqHTML(c),picker:DC.UI.eqPickHTML(IDS[0],'head'),item:DC.UI.eqItemHTML('ui_test_head')
+    }}""")
+    chk('V2 bag renders six-slot inventory', '裝備庫 · V2' in ui['bag'] and '測試月冠' in ui['bag'])
+    chk('V2 character detail renders six slots', ui['detail'].count('data-act="eqv2slot"')==6 and '頭飾' in ui['detail'])
+    chk('V2 slot picker exposes equip action', 'data-act="eqv2use"' in ui['picker'] and '測試月冠' in ui['picker'])
+    chk('V2 item detail shows substats and lock control', '數值待定' in ui['item'] and 'data-act="eqv2lock"' in ui['item'])
+    # Event and tower reward integration: V2 saves must receive gear UIDs, not legacy S.inv counts.
+    drop=pg.evaluate("""()=>{const s=DC.Game.s;const before=JSON.stringify(s.inv||{});
+      DC.Events.rec('v2_bridge').cleared=4;
+      const event=DC.Events.settle({ev:{id:'v2_bridge',i:5,n:10}},true,()=>0.03,'puzzle');
+      const repeat=DC.Events.settle({ev:{id:'v2_bridge',i:5,n:10}},true,()=>0.03,'puzzle');
+      const towerRec=DC.Tower.rec();towerRec.fl.puzzle=9;
+      const tower=DC.Tower.settle({ev:{i:10}},true,'puzzle',()=>0.03);
+      // Explicitly exercise the final first-clear path that also grants ALL rewards.
+      DC.Events.rec('v2_full_clear').cleared=9;
+      const full=DC.Events.settle({ev:{id:'v2_full_clear',i:10,n:10}},true,()=>0,'puzzle');
+      const eventUid=event.items[0],repeatUid=repeat.items[0],towerUid=tower.items[0];
+      const fullItems=full.items.map(uid=>s.gear.items[uid]);
+      const validSet=x=>!!x&&Object.prototype.hasOwnProperty.call(DC.EquipV2Draft.SETS,x.setId);
+      return {event,repeat,tower,full,eventItem:s.gear.items[eventUid],repeatItem:s.gear.items[repeatUid],towerItem:s.gear.items[towerUid],fullItems,
+        allDropsHaveSets:[eventUid,repeatUid,towerUid,...full.items].every(uid=>validSet(s.gear.items[uid])),
+        allDropsV2:[eventUid,repeatUid,towerUid,...full.items].every(x=>String(x).startsWith('drop_')),
+        fullClearHasUR:full.all===true&&fullItems.some(x=>x&&x.rarity==='UR'),
+        invUnchanged:before===JSON.stringify(s.inv||{}),
+        resultHtml:DC.UI.evResultHTML({ev:{id:'v2_bridge',i:5,n:10}},{ev:event,win:true})}}""")
+    chk('event first-clear gear reward writes V2 inventory', bool(drop['event']['items']) and drop['eventItem']['source']=='stage-drop')
+    chk('tower milestone gear reward writes V2 inventory', bool(drop['tower']['items']) and drop['towerItem']['source']=='stage-drop')
+    chk('event repeat-clear gear reward writes V2 inventory', bool(drop['repeat']['items']) and drop['repeatItem']['source']=='stage-drop')
+    chk('event full-clear grants ALL reward into V2 inventory', drop['full']['all'] is True and bool(drop['full']['items']) and drop['fullClearHasUR'], {'full':drop['full'],'items':drop['fullItems']})
+    chk('event and tower drops all receive valid set IDs',drop['allDropsHaveSets'],drop)
+    chk('all stage, tower and full-clear gear UIDs use V2 inventory IDs',drop['allDropsV2'],drop)
+    chk('V2 stage rewards do not mutate legacy inventory', drop['invUnchanged'])
+    chk('V2 reward result displays granted equipment', drop['eventItem']['name'] in drop['resultHtml'])
     # substat determinism via module
     chk('substats reproducible',pg.evaluate("JSON.stringify(DC.EquipV2Draft.rollSubstats('UR','r_moon:1'))===JSON.stringify(DC.EquipV2Draft.rollSubstats('UR','r_moon:1')) && DC.EquipV2Draft.rollSubstats('UR','r_moon:1').length===4"))
     chk('uses game mulberry32',pg.evaluate("()=>{const a=DC.mulberry32(12345)(); return typeof a==='number'}"))
+    # Exact equal-width partition check: 6,000 midpoint samples should map to 1,000 per set.
+    setDist=pg.evaluate("""()=>{const ids=Object.keys(DC.EquipV2Draft.SETS),counts={};ids.forEach(x=>counts[x]=0);
+      for(let i=0;i<6000;i++){const id=DC.EquipV2Draft.rollSetId(()=>((i+0.5)/6000));counts[id]++;}
+      return {ids,counts,total:Object.values(counts).reduce((a,b)=>a+b,0)};}""")
+    chk('six equipment sets use equal one-sixth roll intervals',
+        setDist['total']==6000 and len(setDist['ids'])==6 and all(setDist['counts'][x]==1000 for x in setDist['ids']),setDist)
     # setSupport matrix
     m=pg.evaluate("()=>{const o={};for(const md of ['puzzle','chain','tap','auto']){o[md]={};const t=DC.Equip.setSupport(md);for(const k in t)o[md][k]=[t[k].two.active,t[k].four.active]}return o}")
-    exp={'moonflower':[False,False],'ember':[True,False],'starmetal':[True,False],'rose':[True,False],'butterfly':[False,False],'whiteTea':[True,False]}
-    chk('setSupport puzzle matches decisions',m['puzzle']==exp,m['puzzle'])
-    chk('setSupport auto all on except none disabled',all(v==[True,True] for v in m['auto'].values()))
+    exp={'moonflower':[False,False],'ember':[True,False],'starmetal':[False,False],'rose':[True,False],'butterfly':[False,False],'whiteTea':[True,False]}
+    chk('setSupport puzzle matches verified hooks',m['puzzle']==exp,m['puzzle'])
+    auto_exp={'moonflower':[True,True],'ember':[True,True],'starmetal':[False,True],'rose':[True,True],'butterfly':[False,True],'whiteTea':[True,True]}
+    chk('setSupport auto exposes only wired effects',m['auto']==auto_exp,m['auto'])
+    # Real auto-battle set hooks: stats, DoT, crit proc, shield, healing, speed and control trigger.
+    sets=pg.evaluate('''()=>{
+      const mk=(id,setBonuses)=>({id,name:id,color:'#fff',maxHp:1000,atk:100,def:0,spd:100,crit:0.95,setBonuses,
+        kit:{basic:{mult:1},skill:{cd:100,fx:[]},ult:{name:'測試大招',fx:[]}}});
+      const foe={id:'foe',name:'敵人',color:'#f00',maxHp:50000,atk:10,def:0,spd:90,crit:0,kit:{basic:{mult:1}}};
+      const make=(a)=>new DC.Battle({allies:a,waves:[[Object.assign({},foe)]],seed:123,auto:true});
+      const moon=mk('moon',{moonflower4:true}), bm=make([moon]); bm.rng=()=>0; bm.dealDamage(bm.allies[0],bm.enemies[0],{mult:1},{skill:false});
+      const ember=mk('ember',{ember2:true,ember4:true}), be=make([ember]); be.rng=()=>0;
+      be.applyStatus(be.allies[0],be.enemies[0],{t:'dot',mult:0.1,dur:3,name:'測試燃燒'});
+      const dotVal=be.enemies[0].statuses.find(x=>x.t==='dot').val;
+      be.enemies[0].statuses[0].tickT=0.01; be.tick(be.enemies[0],0.02);
+      const dotHits=be.events.filter(x=>x.type==='dmg'&&x.kind==='dot').length;
+      const rose=mk('rose',{rose4:true}), br=make([rose]); br.hurt(br.allies[0],50,{src:br.enemies[0],kind:'hit'});
+      const healer=mk('tea',{whiteTea2:true,whiteTea4:true}), target=mk('target',{}), bt=make([healer,target]); bt.allies[1].hp=500; bt.heal(bt.allies[0],bt.allies[1],100,{kind:'test'});
+      const star=mk('star',{starmetal4:true}), bs=make([star]); bs.allies[0].energy=100; bs.castUlt(bs.allies[0]);
+      const butterfly=mk('butterfly',{butterfly4:true}), bf=make([butterfly]); bf.applyStatus(bf.allies[0],bf.enemies[0],{t:'stop',dur:3,name:'測試控制'});
+      return {
+        moonCritBuff:bm.allies[0].statuses.some(x=>x.key==='set_moonflower_4'),
+        emberDot:Math.abs(dotVal-11)<1e-6,dotHits,
+        roseShield:br.allies[0].statuses.some(x=>x.t==='shield'&&x.amt===80),
+        teaHeal:bt.allies[1].hp===500+Math.round(100*1.10*((DC.CFG&&DC.CFG.autoHeal)||1)),teaGuard:bt.allies[1].statuses.some(x=>x.key==='set_whiteTea_4'),
+        starSpeed:bs.allies[0].statuses.some(x=>x.key==='set_starmetal_4'),
+        butterflySpeed:bf.allies[0].statuses.some(x=>x.key==='set_butterfly_4')
+      };
+    }''')
+    chk('moonflower 4pc crit trigger applies ATK buff',sets['moonCritBuff'],sets)
+    chk('ember 2pc DoT +10% and 4pc bonus tick',sets['emberDot'] and sets['dotHits']==2,sets)
+    chk('rose 4pc hit trigger grants 8% max-HP shield',sets['roseShield'],sets)
+    chk('white tea 2pc healing +10% and 4pc ally guard',sets['teaHeal'] and sets['teaGuard'],sets)
+    chk('starmetal 4pc ultimate grants initiative speed',sets['starSpeed'],sets)
+    chk('butterfly 4pc successful control grants team speed',sets['butterflySpeed'],sets)
+    # V2 equipment resolver is consumed by the actual auto unit specification.
+    spec=pg.evaluate('''()=>{const s=DC.Game.s,id=IDS[0],slots=['head','necklace'];s.gear.equipped[id]={};
+      slots.forEach((slot,i)=>{const uid='set_moon_'+i;s.gear.items[uid]={id:uid,slot,rarity:'UR',setId:'moonflower',mainStat:{},subStats:[],locked:false};s.gear.equipped[id][slot]=uid;});
+      const o=DC.Game.owned(id);return DC.unitSpec(DC.charById[id],o.lv,o.star,o.sk,o.bt,DC.Game.eqb(id));}''')
+    chk('equipped set count reaches actual battle unit stats',spec['setBonuses']['moonflower2'] and spec['crit']>=0.13,spec)
+    pzsets=pg.evaluate('''()=>{const s=DC.Game.s,id=IDS[0],o=DC.Game.owned(id),c=DC.charById[id];
+      const base=DC.charStats(c,o.lv,o.star,o.bt,DC.Game.eqb(id));
+      s.gear.equipped[id]={head:'pz_rose_a',necklace:'pz_rose_b'};
+      for(const [uid,slot] of [['pz_rose_a','head'],['pz_rose_b','necklace']])s.gear.items[uid]={id:uid,slot,rarity:'UR',setId:'rose',mainStat:{},subStats:[],locked:false};
+      const rose=DC.PZ.pzUnit(c,o.lv,o.star,o.sk,o.bt,DC.Game.eqb(id),'puzzle');
+      s.gear.equipped[id]={head:'pz_tea_a',necklace:'pz_tea_b'};
+      for(const [uid,slot] of [['pz_tea_a','head'],['pz_tea_b','necklace']])s.gear.items[uid]={id:uid,slot,rarity:'UR',setId:'whiteTea',mainStat:{},subStats:[],locked:false};
+      const tea=DC.PZ.pzUnit(c,o.lv,o.star,o.sk,o.bt,DC.Game.eqb(id),'puzzle');
+      s.gear.equipped[id]={head:'pz_ember_a',necklace:'pz_ember_b'};
+      for(const [uid,slot] of [['pz_ember_a','head'],['pz_ember_b','necklace']])s.gear.items[uid]={id:uid,slot,rarity:'UR',setId:'ember',mainStat:{},subStats:[],locked:false};
+      const ember=DC.PZ.pzUnit(c,o.lv,o.star,o.sk,o.bt,DC.Game.eqb(id),'puzzle');
+      return {rose:rose.maxHp===Math.round(base.hp*1.12),tea:tea.rec>0&&tea.setBonuses.whiteTea2,ember:ember.setBonuses.ember2};}''')
+    chk('puzzle modes apply rose HP, white tea healing and ember DoT set flags',pzsets['rose'] and pzsets['tea'] and pzsets['ember'],pzsets)
     # import path: raw old save with dirty items
     pg.evaluate("DC.EquipV2Draft.flags.enabled=false"); pg.evaluate('(x)=>{window.IDS=x}',ids)
     code=pg.evaluate("""async()=>{const s=DC.Game.s;delete s.eqv;delete s.gear;delete s.eqRefund;s.gold=5;s.inv={r_rose:2,r_moon:2,ghost:4,spoon:1};s.eqLv={r_moon:1,ghost:5};

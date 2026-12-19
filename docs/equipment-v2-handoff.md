@@ -48,6 +48,14 @@
 - Add UI for migration preview / compensation summary before enabling migration for players.
 - Expand fixtures for malformed saves and all edge cases; current browser fixture covers inventory accounting, rune mapping, duplicate references, idempotence and import/reload.
 
+## Equipment set counting pass (2026-12-19)
+- Existing six set definitions and their mode support matrix remain unchanged; this pass does not invent or rebalance any set effects.
+- Added pure read-only `countEquippedSets(gear, charId)`: counts only registered `setId` values on valid, distinct equipped item UIDs whose item slot matches the equipped slot.
+- Added pure read-only `equippedSetEffects(gear, charId, mode)`: returns each equipped set's piece count and 2pc/4pc threshold definitions with the existing per-mode `active` flags.
+- Exposed both through `DC.Equip.setCounts(save, charId)` and `DC.Equip.equippedSetEffects(save, charId, mode)`.
+- These functions are preview/data APIs only. They do not modify saves, apply stats, activate combat triggers, or change battle behaviour. Legacy migrated items have `setId: null` and therefore do not count toward a set.
+- Atomic tests cover 2pc/4pc thresholds, per-mode support, missing characters, invalid slot references, unknown set IDs, and read-only behaviour.
+
 ## Explicit non-goals
 - No character gacha probability changes.
 - No changes to character base stats, skill multipliers, stage progress or puzzle mechanics.
@@ -77,3 +85,46 @@
 - Latest CI run: atomic Node suite passed; browser E2E passed **20/20**, including load errors, migration flag OFF/ON, backup, overflow unequip, idempotence, reload persistence, set support and import.
 - Atomic tests additionally cover over-cap rejection (no partial migration), exact-cap success and invalid negative balance.
 - Local E2E still expects a server on `localhost:8765`; CI starts it automatically.
+
+## Management integration pass (2026-12-19)
+- Work is isolated on `feature/equipment-v2-management`, PR #8 (draft); no merge to `main` has been performed.
+- Added copy-on-write `equip`, `unequip`, and `setLocked` APIs. They validate owned characters, item identity, six-slot membership, and duplicate equipped references. Replacing a slot returns the prior item to inventory (it remains in `gear.items`); moving a UID removes its old reference first.
+- The Equipment Workshop exposes these actions only when the live save already contains committed V2 data. The legacy migration preview remains read-only.
+- V2 legacy main stats now flow through `Game.eqb` into the existing `charStats` pipeline, so HP / ATK / DEF percentage main stats affect both auto and puzzle builds. The stored legacy item convention is preserved: `atk: 8` means +8%, converted to 0.08 at aggregation.
+- Substat values remain null and have no combat effect yet. Crit, speed, effect hit/resist, energy regeneration, healing, DoT and set triggers are deliberately not guessed or wired until their ranges and authoritative hooks are audited.
+- Migration flag remains OFF. No enhancement, salvage, drop-rate or character-gacha behaviour was changed.
+
+## Equipment workshop set progress UI (2026-12-19)
+- Added six set cards to the Equipment Workshop using the existing V.SETS definitions; each card shows the equipped count out of six, six slot markers, and the 2pc / 4pc effect descriptions.
+- Counts are based on the currently selected character's equipped V2 gear. Legacy preview items have no registered setId, so they remain at zero.
+- The UI labels threshold completion as a piece-count milestone only and explicitly warns that set effects are not yet applied in combat.
+- Browser E2E adds a temporary in-memory V2 fixture, checks all six cards and the 2pc progress state, then restores the original save object without calling G.save().
+
+## Auto-battle trigger audit (2026-12-19)
+Audited the current Battle engine in index.html; this is a source-level hook map, not an implementation. No battle code was changed in this pass.
+
+| Set trigger / effect | Existing candidate location | Integration notes / blocker |
+| --- | --- | --- |
+| Crit → attack up (moonflower 4pc) | dealDamage() after its crit roll | Must be player-side only; decide whether each critical hit refreshes duration, and avoid applying to enemy / familiar / reflected damage. |
+| DoT tick → bonus hit (ember 4pc) | tick() where dot / curse calls hurt() | The DoT source UID is stored on the status. Must preserve source ownership, shield blocking, and avoid recursively triggering another DoT tick. |
+| Ultimate → speed up (starmetal 4pc) | castUlt() after a successful ultimate | Must apply only after the ultimate is actually cast, not merely when energy reaches 100. |
+| Hit taken → shield (rose 4pc) | hurt() after damage is accepted | Must distinguish an enemy direct hit from DoT, reflect, self-cost and other indirect damage; define whether a fully absorbed hit triggers it. |
+| Control success → team speed (butterfly 4pc) | applyStatus() after a control status is actually applied | The method already returns null on immunity / resistance and returns the applied status on success; trigger only for player-caused control on enemies. |
+| Heal ally → target damage reduction (whiteTea 4pc) | heal() after a real heal | There is no dedicated damage-reduction status / mitigation field. Do not approximate it with DEF-up; a separate damage-reduction mechanic and expiry rules are required. |
+
+Additional two-piece audit notes:
+- moonflower crit rate belongs in the unit's initial crit stat (mk() / battle unit construction), not as a post-hit patch.
+- ember DoT damage must be included when applyStatus() calculates the stored DoT value.
+- starmetal energy regeneration must cover the existing basic / skill / received-hit energy grants without double-counting.
+- rose HP% must affect the unit's max-HP construction before current HP is initialized.
+- butterfly effect hit needs a defined formula against target resistance; no authoritative effectHit stat currently exists in the inspected path.
+- whiteTea healing bonus belongs in the source-aware heal() calculation and must not increase unrelated wave / passive heals unless intended.
+
+Implementation order should follow the mode support matrix and add deterministic unit tests for each trigger, including negative cases (enemy source, resisted control, blocked DoT, zero heal, and non-player damage). Do not activate any set in live combat until those tests pass.
+
+## First live set effect — Moonflower 2pc (2026-12-19)
+- Added Game.autoUnitSpec(id) as the shared unit-spec builder for the real auto-battle entry and the auto-battle team simulator.
+- When the selected character has at least two valid equipped moonflower items and setSupport('auto').moonflower.two.active is true, the generated unit spec receives +0.05 crit (the current 8% base becomes 13%, capped at 95%).
+- Puzzle / chain / tap builds still use their separate PZ unit path and receive no Moonflower bonus, consistent with the existing support matrix.
+- No 4pc trigger, other set bonus, substat, migration flag or live-save behavior was enabled by this change.
+- Browser E2E verifies both the generated spec and a constructed Battle unit receive 13% crit at 2 pieces, then verifies one piece returns to the 8% base. The test fixture is restored without saving.

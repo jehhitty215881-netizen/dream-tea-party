@@ -1,0 +1,72 @@
+// node tests/equipment_v2_inventory.js
+const V = require('../equipment-v2-draft.js');
+const assert = require('assert');
+const fixture = () => ({
+  eqv: 2,
+  owned: { c1: {}, c2: {} },
+  gear: {
+    version: 2,
+    items: {
+      ringA: { id: 'ringA', slot: 'ring', rarity: 'UR', mainStat: { atk: 5 }, subStats: [{ stat: 'critRate', value: null }], locked: false },
+      ringB: { id: 'ringB', slot: 'ring', rarity: 'SR', mainStat: { atk: 3 }, subStats: [{ stat: 'critRate', value: 2 }], locked: false },
+      helm: { id: 'helm', slot: 'head', rarity: 'R', mainStat: { hp: 4 }, subStats: [], locked: false }
+    },
+    equipped: { c1: { ring: 'ringA' } }
+  }
+});
+let s = fixture(), before = JSON.stringify(s);
+assert.deepStrictEqual(V.validateOwnership(s), { ok: true, errors: [] });
+
+// Equipping an item replaces the occupied slot, keeps both items in inventory,
+// and does not mutate the caller's save.
+let r = V.equip(s, 'c1', 'ringB');
+assert.strictEqual(r.ok, true);
+assert.strictEqual(r.replacedUid, 'ringA');
+assert.strictEqual(r.save.gear.equipped.c1.ring, 'ringB');
+assert.ok(r.save.gear.items.ringA && r.save.gear.items.ringB);
+assert.strictEqual(JSON.stringify(s), before);
+
+// The same UID can be moved to another owned character, never duplicated.
+r = V.equip(r.save, 'c2', 'ringB');
+assert.strictEqual(r.ok, true);
+assert.deepStrictEqual(r.movedFrom, { characterId: 'c1', slot: 'ring' });
+assert.strictEqual(r.save.gear.equipped.c1, undefined);
+assert.strictEqual(r.save.gear.equipped.c2.ring, 'ringB');
+assert.deepStrictEqual(V.validateOwnership(r.save), { ok: true, errors: [] });
+
+// Unequip returns the item to inventory (items remain in the owned item map).
+let u = V.unequip(r.save, 'c2', 'ring');
+assert.strictEqual(u.ok, true);
+assert.strictEqual(u.uid, 'ringB');
+assert.strictEqual(u.save.gear.equipped.c2, undefined);
+assert.ok(u.save.gear.items.ringB);
+assert.strictEqual(V.unequip(u.save, 'c2', 'ring').err, 'slot-empty');
+
+// Lock/unlock is copy-on-write and rejects unknown UIDs or non-boolean values.
+let l = V.setLocked(u.save, 'ringA', true);
+assert.strictEqual(l.ok, true);
+assert.strictEqual(l.save.gear.items.ringA.locked, true);
+assert.strictEqual(u.save.gear.items.ringA.locked, false);
+assert.strictEqual(V.setLocked(l.save, 'ringA', false).save.gear.items.ringA.locked, false);
+assert.strictEqual(V.setLocked(l.save, 'ghost', true).err, 'item-not-owned');
+assert.strictEqual(V.setLocked(l.save, 'ringA', 1).err, 'invalid-lock-value');
+
+// Comparison only accepts same-slot equipment; null substats are not fabricated.
+const cmp = V.compareItems(s, 'ringA', 'ringB');
+assert.strictEqual(cmp.ok, true);
+assert.deepStrictEqual(cmp.delta, { atk: -2, critRate: 2 });
+assert.strictEqual(V.compareItems(s, 'ringA', 'helm').err, 'slot-mismatch');
+
+// Corrupt duplicate references fail closed before any operation.
+const corrupt = fixture();
+corrupt.gear.equipped.c2 = { ring: 'ringA' };
+assert.strictEqual(V.validateOwnership(corrupt).ok, false);
+assert.strictEqual(V.equip(corrupt, 'c1', 'ringB').err, 'equipment-ownership-corrupt');
+assert.strictEqual(V.unequip(corrupt, 'c1', 'ring').err, 'equipment-ownership-corrupt');
+
+// Character ownership, item existence, slot validity and V2 readiness.
+assert.strictEqual(V.equip(s, 'not-owned', 'ringA').err, 'character-not-owned');
+assert.strictEqual(V.equip(s, 'c1', 'missing').err, 'item-not-owned');
+const notV2 = { owned: { c1: {} } };
+assert.strictEqual(V.equip(notV2, 'c1', 'ringA').err, 'v2-save-not-ready');
+console.log('inventory operations ok');
