@@ -11,7 +11,7 @@ assert.strictEqual(s.gold, 10 + 2000 * 3); assert.strictEqual(s.eqv, 2); assert.
 assert.deepStrictEqual(s.gear.migration.backup.eqLv, { spoon: 2 }); assert.strictEqual(s.inv.spoon, 1);
 assert(!('duplicateCopies' in s.eqRefund)); assert.strictEqual(V.commit(s, items, { max: 5, gold: { R: 2000 } }).already, true);
 assert.strictEqual(s.gold, 6010);
-const expectedBonus = { hp: 0, atk: 0.03, def: 0, critRate: 0, critDamage: 0, healingBonus: 0, speed: 0 };
+const expectedBonus = { hp: 0, atk: 0.03, def: 0, speed: 0, critRate: 0, critDamage: 0, effectHit: 0, effectResist: 0, energyRegen: 0, healingBonus: 0 };
 const v2Bonus = V.bonusForCharacter(s, 'a');
 assert.deepStrictEqual(v2Bonus, expectedBonus);
 s.owned.a.eq = {}; // V2 aggregation must not depend on legacy equipped fields.
