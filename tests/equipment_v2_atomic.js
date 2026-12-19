@@ -59,6 +59,7 @@ assert.deepStrictEqual(gearSave.gear.equipped.b.head, 'crown');
 assert.deepStrictEqual(V.equip(gearSave, 'b', 'sword').ok, true);
 assert.strictEqual(gearSave.gear.equipped.a, undefined);
 assert.strictEqual(gearSave.gear.equipped.b.ring, 'sword');
+assert.strictEqual(V.equip(gearSave, 'a', 'sword').ok, true);
 const swap = V.equip(gearSave, 'a', 'ring2');
 assert.strictEqual(swap.ok, true);
 assert.strictEqual(swap.replaced, 'sword');
