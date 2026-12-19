@@ -109,7 +109,7 @@ assert.strictEqual(enhancedCompare.delta.critRate, 2, 'numeric substats remain u
 // Combat conversion: effect hit improves application chance, resistance reduces it,
 // probabilities stay bounded, and energy regeneration scales positive gains only.
 assert.strictEqual(V.resolveEffectChance(undefined, 0, 0), 1);
-assert.strictEqual(V.resolveEffectChance(0.7, 0.2, 0.1), 0.8);
+assert.ok(Math.abs(V.resolveEffectChance(0.7, 0.2, 0.1) - 0.8) < 1e-9);
 assert.strictEqual(V.resolveEffectChance(0.7, 0.5, 0), 1);
 assert.strictEqual(V.resolveEffectChance(0.7, 0, 0.9), 0);
 assert.strictEqual(V.resolveEffectChance(0.7, 2, 0), 1, 'effect hit is capped at +100 percentage points');
