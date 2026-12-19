@@ -56,15 +56,47 @@ with sync_playwright() as p:
     chk('runes only earrings/relic',sl<={'earrings','relic'})
     chk('equipped map',g['equipped'][ids[0]]=={'ring':'legacy_spoon_001','earrings':'legacy_r_moon_001','relic':'legacy_r_rose_001'} and g['equipped'][ids[1]]=={'earrings':'legacy_r_moon_002'},g['equipped'])
     chk('legacy eq released; eqLv cleared',r['b']=={'r1':'r_moon'} and r['eqLv']=={})
-    # V2 percentage main stats must pass through Game.eqb into the shared charStats path.
-    stat_result=pg.evaluate("""id=>{const G=DC.Game,s=G.s,original=s.gear,base=G.stats(id);
-      s.gear={version:2,items:{probe:{id:'probe',slot:'head',mainStat:{hp:10,atk:10,def:10}}},equipped:{[id]:{head:'probe'}}};
-      const rawBonus=DC.EquipV2Draft.statBonus(s.gear,id), gameBonus=G.eqb(id);
-      const boosted=G.stats(id);s.gear=original;
-      return {hp:boosted.hp===Math.round(base.hp*1.1),atk:boosted.atk===Math.round(base.atk*1.1),def:boosted.def===Math.round(base.def*1.1),
-        debug:{base,boosted,rawBonus,gameBonus,version:2,item:{id:'probe',slot:'head',mainStat:{hp:10,atk:10,def:10}}}};
-    }""",ids[0])
-    chk('V2 main stats affect shared character stats',all(stat_result.values()),stat_result)
+    # V2 percentage main stats through Game.eqb -> charStats. Baseline MUST be "no equipment": the migrated save above
+    # already equips legacy gear on this character, so using G.stats(id) as the baseline silently includes ~+7% atk / hp.
+    stat_result=pg.evaluate("""([A,B])=>{
+      const G=DC.Game,s=G.s,V=DC.EquipV2Draft,orig=s.gear,out={};
+      const near=(x,y)=>Math.abs(x-y)<=1;
+      const mk=(items,eqmap)=>{s.gear={version:2,items,equipped:eqmap};};
+      const it=(id,slot,ms)=>({id,slot,mainStat:ms,rarity:'R',subStats:[],locked:false});
+      mk({},{}); const base=G.stats(A), baseB=G.stats(B); out.base=base; out.noGearBonus=G.eqb(A);
+      const c=DC.charById[A], o=G.owned(A);
+      const oracle=(e)=>DC.charStats(c,o.lv,o.star,o.bt,e);
+      const t=(ms)=>{mk({p:it('p','head',ms)},{[A]:{head:'p'}});return G.stats(A);};
+      const h=t({hp:10}), a=t({atk:10}), d=t({def:10}), all=t({hp:10,atk:10,def:10});
+      out.hp=[base.hp,h.hp,oracle({hp:.1}).hp]; out.atk=[base.atk,a.atk,oracle({atk:.1}).atk]; out.def=[base.def,d.def,oracle({def:.1}).def];
+      out.ok_hp=h.hp===oracle({hp:.1}).hp&&near(h.hp,base.hp*1.1)&&h.atk===base.atk&&h.def===base.def;
+      out.ok_atk=a.atk===oracle({atk:.1}).atk&&near(a.atk,base.atk*1.1)&&a.hp===base.hp&&a.def===base.def;
+      out.ok_def=d.def===oracle({def:.1}).def&&near(d.def,base.def*1.1)&&d.hp===base.hp&&d.atk===base.atk;
+      out.ok_all=all.hp===h.hp&&all.atk===a.atk&&all.def===d.def;
+      out.unit_pct=G.eqb(A).hp===0.1&&JSON.stringify(t({hp:10}))!==undefined;   // 10 -> 0.1 (not 10 or 1000%)
+      // replace: another item in the same slot
+      mk({p:it('p','head',{hp:10}),q:it('q','head',{atk:20})},{[A]:{head:'p'}});
+      const r1=G.stats(A); const rr=V.equip(s,A,'q'); const r2=G.stats(A);
+      out.ok_replace=rr.ok&&rr.replaced==='p'&&r1.hp>base.hp&&r2.hp===base.hp&&near(r2.atk,base.atk*1.2);
+      // unequip restores baseline
+      const ur=V.unequip(s,A,'head'); out.ok_unequip=ur.ok&&JSON.stringify(G.stats(A))===JSON.stringify(base);
+      // character switch: item on A must not leak onto B; moving it follows the item
+      mk({p:it('p','head',{hp:10})},{[A]:{head:'p'}});
+      out.ok_switch=JSON.stringify(G.stats(B))===JSON.stringify(baseB)&&G.stats(A).hp>base.hp;
+      V.equip(s,B,'p'); out.ok_move=JSON.stringify(G.stats(A))===JSON.stringify(base)&&G.stats(B).hp>baseB.hp;
+      // reload round trip through JSON (what localStorage does)
+      const snap=JSON.parse(JSON.stringify(s.gear)); const expect=G.stats(B).hp; s.gear=snap; out.ok_roundtrip=G.stats(B).hp===expect;
+      // duplicate reference in a save: still counts per slot but validation helper must flag it elsewhere (atomic tests)
+      // wrong-slot / out-of-range entries ignored
+      mk({p:it('p','ring',{hp:10}),z:it('z','head',{hp:999})},{[A]:{head:'z',ring:'p'}}); out.ok_guard=G.eqb(A).hp===0.1 && G.eqb(A).atk===0;   // valid ring +10% counts; out-of-range head +999% ignored
+      // legacy (V1) save path still works: no gear -> legacy eq bonus
+      s.gear=undefined; const saveEq=s.owned[A].eq; s.owned[A].eq={w:'scepter'};
+      out.ok_legacy=near(G.stats(A).atk,base.atk*1.08)&&G.eqb(A).atk===0.08; s.owned[A].eq=saveEq;
+      s.gear=orig; return out;}""",ids)
+    chk('V2 baseline (no gear) is exact',stat_result['noGearBonus']=={'hp':0,'atk':0,'def':0},stat_result['base'])
+    for k in ['ok_hp','ok_atk','ok_def','ok_all','unit_pct','ok_replace','ok_unequip','ok_switch','ok_move','ok_roundtrip','ok_guard','ok_legacy']:
+        chk('stat: '+k,stat_result[k],stat_result if not stat_result[k] else '')
+    print('STAT DATA',{k:stat_result[k] for k in ['base','hp','atk','def']})
     # idempotent
     r2=pg.evaluate("()=>{const s=DC.Game.s;DC.hubNorm(s);return JSON.stringify([s.gold,s.gear])}")
     chk('re-run no double claim / reassign',json.loads(r2)[0]==49000 and json.loads(r2)[1]==g)
