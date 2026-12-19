@@ -5189,6 +5189,7 @@
     let h = `<div style="--rc:${rc(c)}">
       <div class="d-art${hasArt(c) ? '' : ' ph'}"><div class="d-img" style="${artStyle(c)}">${hasArt(c) ? '' : '♠♥♣♦'}</div>
         <div class="nm"><b>${esc(c.name)}</b><span class="sub">${esc(c.sub)}</span></div></div>
+      ${UI.eqEffectHTML ? UI.eqEffectHTML(c) : ''}
       <div class="tags">${rarTag(c, 'tag rar')}${c.limited ? '<span class="tag lim">期間限定</span>' : ''}<span class="tag role" style="background:${rc(c)}">${roleLong(c)}</span><span class="tag">${c.tag}</span><span class="tag">${c.elem}</span>
         ${o ? `<span class="tag lvtag">Lv.${lv}${o.bt ? ' ' + '◆'.repeat(o.bt) : ''}</span><span class="stars-big">${'★'.repeat(st)}${'☆'.repeat(D.CFG.maxStar - st)}</span>` : '<span class="tag">未獲得</span>'}</div>
       <div class="stats"><div><b>${s.hp}</b><span>生命</span></div><div><b>${s.atk}</b><span>攻擊</span></div><div><b>${s.def}</b><span>防禦</span></div><div><b>${s.spd}</b><span>速度</span></div></div>
@@ -5952,6 +5953,44 @@
       return `<button class="eq-slot${it ? ' has r-' + it.rar : ''}" data-act="eqslot" data-id="${c.id}" data-k="${s.k}"><span class="ic">${it ? esc(it.icon || s.icon) : s.icon}</span><span>${it ? esc(it.name) : s.name}</span>${it ? '' : '<i>＋</i>'}</button>`; }).join('');
     const sum = EQ.pct(tot);
     return `<div class="skill eq-box"><h4><em>裝備</em>裝備 / 符文${EQ.enabled ? (sum ? `<small>${sum}</small>` : '') : '<small>準備中</small>'}</h4><div class="eq-slots">${cells}</div></div>`;
+  };
+
+  /* 角色立繪下方：裝備實際生效摘要（與戰鬥取值使用同一份 V2 聚合資料） */
+  UI.eqEffectHTML = c => {
+    const g = Gm(), save = g.s, V = D.EquipV2Draft, labels = {
+      hp:'生命', atk:'攻擊', def:'防禦', speed:'速度', critRate:'暴擊率',
+      critDamage:'暴擊傷害', effectHit:'效果命中', effectResist:'效果抵抗',
+      energyRegen:'能量回復', healingBonus:'治療加成'
+    };
+    let bonus, setRows = '';
+    if (V && save.eqv >= 2 && save.gear) {
+      bonus = V.bonusForCharacter(save, c.id);
+      const sets = V.equippedSetEffects(save.gear, c.id, save.mode || 'puzzle');
+      const triggerNames = { crit:'暴擊時', dotTick:'持續傷害觸發時', ultimate:'施放大招時', hitTaken:'受到攻擊時', controlSuccess:'控制成功時', healAlly:'治療隊友時' };
+      const effectNames = { attackUp:'攻擊提升', bonusDotHit:'追加持續傷害', speedUp:'速度提升', shield:'獲得護盾', teamSpeedUp:'全隊速度提升', targetDamageReduction:'目標受到傷害降低' };
+      const statNames = Object.assign({}, labels, { hpPct:'生命', atkPct:'攻擊', defPct:'防禦', dotDamage:'持續傷害' });
+      setRows = Object.keys(sets).map(id => {
+        const set = V.SETS[id], row = sets[id], thresholds = row.effects.map(x => {
+          const e = x.effect || {};
+          let desc = e.stat ? (statNames[e.stat] || e.stat) + ' +' + e.value + (e.unit || '%') :
+            (triggerNames[e.trigger] || e.trigger || '條件觸發') + '・' + (effectNames[e.effect] || e.effect || '套裝效果') + (e.value != null ? ' +' + e.value + (e.basis === 'maxHpPct' ? '%生命上限' : '%') : '') + (e.turns ? '・' + e.turns + '回合' : '') + (e.chance ? '・機率 ' + e.chance + '%' : '');
+          return '<span class="eq-effect-tag' + (x.active ? ' active' : ' inactive') + '">' + x.threshold + '件 ' + esc(desc) + (x.active ? '・生效' : '・此模式未啟用') + '</span>';
+        }).join('');
+        return '<div class="eq-effect-set"><b>' + esc(set.name) + '</b><small>' + row.pieceCount + ' / 6 件</small><div>' + thresholds + '</div></div>';
+      }).join('');
+    } else {
+      const o = g.owned(c.id), old = o && EQ.cleanEq(o.eq);
+      const b = old ? EQ.bonus(old) : { hp:0, atk:0, def:0 };
+      bonus = { hp:b.hp, atk:b.atk, def:b.def };
+      const n = old ? Object.keys(old).filter(k => old[k]).length : 0;
+      if (n) setRows = '<div class="eq-effect-note">舊版裝備已穿戴；套裝效果摘要會在裝備資料完成 V2 對應後顯示。</div>';
+    }
+    const stats = Object.keys(labels).filter(k => Number(bonus && bonus[k]) > 0)
+      .map(k => '<span class="eq-effect-stat"><b>' + esc(labels[k]) + '</b><strong>+' + (Math.round(Number(bonus[k]) * 1000) / 10) + '%</strong></span>').join('');
+    const hasAny = !!stats || !!setRows;
+    return '<section class="eq-effect-summary"><header><span>✧</span><b>裝備生效</b><small>' + (hasAny ? '依目前穿戴計算' : '等待裝備') + '</small></header>' +
+      (stats ? '<div class="eq-effect-stats">' + stats + '</div>' : '<div class="eq-effect-empty">尚未有裝備屬性加成，穿戴後會在這裡顯示。</div>') +
+      (setRows ? '<div class="eq-effect-sets">' + setRows + '</div>' : '') + '</section>';
   };
 
   /* 某角色某欄位的選單:可穿的裝備(同類),顯示剩幾件可用;最上面是目前穿的 + 卸下 */
