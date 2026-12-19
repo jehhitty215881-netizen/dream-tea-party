@@ -57,8 +57,9 @@ const v2 = {
 let beforeV2 = JSON.stringify(v2);
 const blocked = JSON.parse(JSON.stringify(v2));
 blocked.gear.items.copy.locked = true;
+const blockedBefore = JSON.stringify(blocked);
 assert.strictEqual(V.enhanceItem(blocked, 'target').err, 'copy', 'equipped and locked copies are not valid materials');
-assert.strictEqual(JSON.stringify(blocked), JSON.stringify({ ...blocked }), 'blocked fixture remains a valid save object');
+assert.strictEqual(JSON.stringify(blocked), blockedBefore, 'failed enhancement must not mutate blocked save');
 assert.strictEqual(JSON.stringify(v2), beforeV2, 'failed enhancement must not mutate source save');
 const enh1 = V.enhanceItem({ ...v2, gear: { ...v2.gear, equipped: {} } }, 'target');
 assert.strictEqual(enh1.ok, true);
