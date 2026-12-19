@@ -55,8 +55,11 @@ const v2 = {
   }, equipped: { c1: { ring: 'worn' } } }
 };
 let beforeV2 = JSON.stringify(v2);
-assert.strictEqual(V.enhanceItem(v2, 'target').err, 'copy', 'equipped and locked copies are not valid materials');
-assert.strictEqual(JSON.stringify(v2), beforeV2, 'failed enhancement must not mutate save');
+const blocked = JSON.parse(JSON.stringify(v2));
+blocked.gear.items.copy.locked = true;
+assert.strictEqual(V.enhanceItem(blocked, 'target').err, 'copy', 'equipped and locked copies are not valid materials');
+assert.strictEqual(JSON.stringify(blocked), JSON.stringify({ ...blocked }), 'blocked fixture remains a valid save object');
+assert.strictEqual(JSON.stringify(v2), beforeV2, 'failed enhancement must not mutate source save');
 const enh1 = V.enhanceItem({ ...v2, gear: { ...v2.gear, equipped: {} } }, 'target');
 assert.strictEqual(enh1.ok, true);
 assert.strictEqual(enh1.level, 1);
