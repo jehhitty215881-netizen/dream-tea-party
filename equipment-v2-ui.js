@@ -17,6 +17,13 @@
     const rows = Object.entries(st).filter(x => x[1] != null).map(([k,v]) => (names[k] || k) + ' +' + v + '%');
     return rows.length ? rows.join(' ・ ') : '數值待校準';
   };
+  function subStatText(list) {
+    if (!Array.isArray(list) || !list.length) return '尚未設定副屬性';
+    return list.map(x => {
+      const name = SET_STAT_NAMES[x.stat] || ({critDamage:'暴擊傷害',speed:'速度',defPct:'防禦',hpPct:'生命',atkPct:'攻擊'}[x.stat] || x.stat || '未知屬性');
+      return name + (x.value == null ? '（待校準）' : ' +' + x.value + '%');
+    }).join(' ・ ');
+  }
   const SET_STAT_NAMES = { critRate: '暴擊率', dotDamage: '持續傷害', energyRegen: '能量回復', hpPct: '生命', effectHit: '效果命中', healingBonus: '治療加成' };
   const SET_TRIGGER_NAMES = { crit: '暴擊時', dotTick: '持續傷害結算時', ultimate: '施放必殺時', hitTaken: '受到攻擊時', controlSuccess: '控制成功時', healAlly: '治療隊友時' };
   const SET_EFFECT_NAMES = { attackUp: '攻擊提升', bonusDotHit: '追加持續傷害', speedUp: '速度提升', shield: '獲得護盾', teamSpeedUp: '全隊速度提升', targetDamageReduction: '目標受到傷害降低' };
@@ -147,11 +154,24 @@
     if (detail) detail.innerHTML = '<span class="eqv2-detail-rarity">' + rarityLabel(it.rarity) + '</span><b>' + esc(it.name || it.legacyId || it.id) + '</b>' +
       '<small>部位：' + esc(slotName(it.slot)) + ' ・ ' + (where ? '目前穿戴：' + esc(owner && owner.name || where.charId) : '尚未穿戴') + '</small>' +
       '<div class="eqv2-detail-stats"><div><small>主屬性</small><strong>' + esc(statText(it.mainStat)) + '</strong></div>' +
-      '<div><small>副屬性</small><strong>' + esc(statText(it.subStats || it.substats)) + '</strong></div></div>' +
+      '<div><small>副屬性</small><strong>' + esc(subStatText(it.subStats || it.substats)) + '</strong></div></div>' +
       (it.locked ? '<em>此裝備已鎖定，無法穿戴。</em>' : !v2Live() ? '<em>V2 存檔遷移尚未啟用；目前可查看資料，不能寫入穿戴。</em>' : '');
     const confirm = document.querySelector('#layer [data-act="eqv2confirm"]');
     if (confirm) confirm.disabled = !!it.locked || !v2Live();
     document.querySelectorAll('#layer .eqv2-pick-card').forEach(card => card.classList.toggle('selected', card.getAttribute('data-uid') === uid));
+  }
+  function showPreview() {
+    let p;
+    try { p = V.migratePreview(G.s, EQ.ITEMS, EQ.ENH); }
+    catch (e) { UI.toast('目前無法產生裝備預覽'); return; }
+    const r = p.report || {}, f = r.refund || {};
+    const released = (r.released || []).length;
+    const html = '<div class="eqv2-preview"><span class="eqv2-kicker">SAFE MIGRATION PREVIEW</span><h3>裝備轉換預覽</h3>' +
+      '<p>這只是試算結果，尚未寫入存檔。關閉視窗不會改變任何資料。</p>' +
+      '<div class="eqv2-preview-grid"><div><b>' + (r.created || 0) + '</b><small>預計建立裝備</small></div><div><b>' + (r.equipped || 0) + '</b><small>預計保留穿戴</small></div><div><b>' + released + '</b><small>需解除異常欄位</small></div><div><b>' + (f.gold || 0).toLocaleString() + '</b><small>預計補償金幣</small></div></div>' +
+      '<p class="eqv2-preview-note">舊背包、穿戴紀錄與強化等級會保留備份。正式轉換仍未啟用，這裡不會執行遷移。</p>' +
+      '<div class="row" style="justify-content:center"><button class="btn primary" data-act="closeov">知道了</button></div></div>';
+    UI.sheet(html);
   }
   function v2Live() { return !!(G.s.gear && G.s.gear.version >= V.version); }
   function mount() {
