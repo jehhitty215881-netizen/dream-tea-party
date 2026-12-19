@@ -114,7 +114,9 @@
         const targetSlot = LEGACY_SLOT_MAP[oldSlot];
         const oldId = oldEq[oldSlot];
         const list = records[oldId];
-        if (!targetSlot || !list || !list.length) { warnings.push('unmapped-equipped-item:' + charId + ':' + oldSlot); return; }
+        const legacyDef = defs[oldId];
+        const expectedSlot = legacyDef && LEGACY_TYPE_MAP[legacyDef.slot];
+        if (!targetSlot || !expectedSlot || targetSlot !== expectedSlot || !list || !list.length) { warnings.push('unmapped-equipped-item:' + charId + ':' + oldSlot); return; }
         const instanceId = list.shift();
         if (!instanceId) { warnings.push('duplicate-equipped-over-inventory:' + charId + ':' + oldId); return; }
         mapped[targetSlot] = instanceId; equipped++;
