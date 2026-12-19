@@ -56,6 +56,13 @@ with sync_playwright() as p:
     chk('runes only earrings/relic',sl<={'earrings','relic'})
     chk('equipped map',g['equipped'][ids[0]]=={'ring':'legacy_spoon_001','earrings':'legacy_r_moon_001','relic':'legacy_r_rose_001'} and g['equipped'][ids[1]]=={'earrings':'legacy_r_moon_002'},g['equipped'])
     chk('legacy eq released; eqLv cleared',r['b']=={'r1':'r_moon'} and r['eqLv']=={})
+    # V2 percentage main stats must pass through Game.eqb into the shared charStats path.
+    stat_result=pg.evaluate("""id=>{const G=DC.Game,s=G.s,original=s.gear,base=G.stats(id);
+      s.gear={version:2,items:{probe:{id:'probe',slot:'head',mainStat:{hp:10,atk:10,def:10}}},equipped:{[id]:{head:'probe'}}};
+      const boosted=G.stats(id);s.gear=original;
+      return {hp:boosted.hp===Math.round(base.hp*1.1),atk:boosted.atk===Math.round(base.atk*1.1),def:boosted.def===Math.round(base.def*1.1)};
+    }""",ids[0])
+    chk('V2 main stats affect shared character stats',all(stat_result.values()),stat_result)
     # idempotent
     r2=pg.evaluate("()=>{const s=DC.Game.s;DC.hubNorm(s);return JSON.stringify([s.gold,s.gear])}")
     chk('re-run no double claim / reassign',json.loads(r2)[0]==49000 and json.loads(r2)[1]==g)
