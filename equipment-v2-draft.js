@@ -119,12 +119,10 @@
    * it is never written back into the save. Unsupported stats stay inactive rather
    * than being aliased to a superficially similar mechanic. */
   function combatSetBonuses(save, characterId, mode) {
-    const counts = Object.create(null), equipped = save && save.gear && save.gear.equipped &&
-      save.gear.equipped[characterId] || {}, items = save && save.gear && save.gear.items || {};
-    Object.keys(equipped).forEach(slot => {
-      const item = items[equipped[slot]];
-      if (item && SETS[item.setId]) counts[item.setId] = (counts[item.setId] || 0) + 1;
-    });
+    // Use the same ownership/slot/UID validation as inventory and set previews.
+    // A stale or malformed equipped reference must never grant a combat bonus.
+    const gear = save && save.gear;
+    const counts = countEquippedSets(gear, characterId);
     const active = {};
     Object.keys(SETS).forEach(id => {
       const flags = (SETS[id].support[mode] || [false, false]);
