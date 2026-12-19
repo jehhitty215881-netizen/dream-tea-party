@@ -164,6 +164,25 @@ with sync_playwright() as p:
     pg.evaluate("DC.EquipV2Draft.flags.enabled=true")
     ir=pg.evaluate("async c=>{const r=await DC.Game.importCode(c);const s=DC.Game.s;return {r,eqv:s.eqv,gold:s.gold,rel:s.gear&&s.gear.migration.released,n:s.gear&&Object.keys(s.gear.items).length}}",code)
     chk('import path migrates raw data',ir['eqv']==2 and ir['gold']==5+12000 and ir['n']==5 and len(ir['rel'])==1,ir)
+    # Backup/restore round-trip: preserve currencies, team, owned characters and V2 gear.
+    backup=pg.evaluate("""async()=>{const s=DC.Game.s;
+      const pick=()=>JSON.stringify({gems:s.gems,gold:s.gold,team:s.team,eqv:s.eqv,gear:s.gear,owned:s.owned});
+      const before=pick(),code=await DC.Game.exportCode();
+      s.gold+=4321;s.gems=0;s.team=s.team.slice(0,1);DC.Game.save();
+      const result=await DC.Game.importCode(code);
+      return {result,same:before===pick(),codeLength:code.length,eqv:s.eqv,gearItems:Object.keys(s.gear.items).length};}""")
+    chk('backup restore round-trip preserves V2 gear and player progress',
+        backup['result']['ok'] and backup['same'] and backup['eqv']==2 and backup['gearItems']>=1,backup)
+    # Corrupting the payload without updating CRC must be rejected atomically.
+    tamper=pg.evaluate("""async()=>{const s=DC.Game.s;
+      const before=JSON.stringify({gems:s.gems,gold:s.gold,team:s.team,eqv:s.eqv,gear:s.gear,owned:s.owned});
+      const code=await DC.Game.exportCode(),parts=code.split('.');
+      parts[1]=(parts[1][0]==='A'?'B':'A')+parts[1].slice(1);
+      const result=await DC.Game.importCode(parts.join('.'));
+      const after=JSON.stringify({gems:s.gems,gold:s.gold,team:s.team,eqv:s.eqv,gear:s.gear,owned:s.owned});
+      return {result,unchanged:before===after};}""")
+    chk('corrupted backup is rejected without changing current save',
+        not tamper['result']['ok'] and tamper['result']['err']=='crc' and tamper['unchanged'],tamper)
     chk('no page errors overall',not errs,errs)
     b.close()
 failed=[n for n,c in res if not c]
