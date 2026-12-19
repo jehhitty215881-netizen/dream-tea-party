@@ -577,8 +577,13 @@
     if (a.slot !== b.slot) return { ok: false, err: 'slot-mismatch' };
     function stats(item) {
       const out = {};
+      // Main stats scale with enhancement; substats do not. Compare effective values,
+      // otherwise a +5 item is displayed as if it still had its unenhanced main stat.
+      const level = Math.max(0, Math.min(ENHANCEMENT.max, Number(item.enhancementLevel) || 0));
+      const mainMultiplier = 1 + ENHANCEMENT.per * level;
       Object.keys(item.mainStat || {}).sort().forEach(k => {
-        const n = Number(item.mainStat[k]); if (Number.isFinite(n)) out[k] = n;
+        const n = Number(item.mainStat[k]) * mainMultiplier;
+        if (Number.isFinite(n)) out[k] = n;
       });
       (item.subStats || []).forEach(s => {
         if (s && s.stat && s.value !== null && s.value !== undefined && Number.isFinite(Number(s.value))) {
@@ -588,7 +593,9 @@
       return out;
     }
     const sa = stats(a), sb = stats(b), keys = Array.from(new Set(Object.keys(sa).concat(Object.keys(sb)))).sort();
-    return { ok: true, slot: a.slot, a: { uid: uidA, rarity: a.rarity, stats: sa }, b: { uid: uidB, rarity: b.rarity, stats: sb },
+    return { ok: true, slot: a.slot,
+      a: { uid: uidA, rarity: a.rarity, enhancementLevel: Math.max(0, Math.min(ENHANCEMENT.max, Number(a.enhancementLevel) || 0)), stats: sa },
+      b: { uid: uidB, rarity: b.rarity, enhancementLevel: Math.max(0, Math.min(ENHANCEMENT.max, Number(b.enhancementLevel) || 0)), stats: sb },
       delta: Object.fromEntries(keys.map(k => [k, (sb[k] || 0) - (sa[k] || 0)])) };
   }
 
