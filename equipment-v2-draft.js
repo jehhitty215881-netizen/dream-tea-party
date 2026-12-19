@@ -308,14 +308,15 @@
     if (!SLOTS.some(x => x.id === item.slot)) return { ok: false, err: 'invalid-item-slot' };
     const refs = locateEquipped(gear, uid);
     if (refs.length > 1) return { ok: false, err: 'duplicate-equipped-reference' };
-    const next = clone(gear), target = next.equipped[charId] || {};
+    const previousAtTarget = (gear.equipped[charId] || {})[item.slot] || null;
+    const next = clone(gear);
     // Moving an item first frees its previous slot; replacing the target slot returns that item to inventory.
     refs.forEach(ref => { delete next.equipped[ref.charId][ref.slot]; if (!Object.keys(next.equipped[ref.charId]).length) delete next.equipped[ref.charId]; });
     const slots = next.equipped[charId] || {};
     slots[item.slot] = uid;
     next.equipped[charId] = slots;
     s.gear = next;
-    return { ok: true, replaced: target[item.slot] && target[item.slot] !== uid ? target[item.slot] : null, moved: refs[0] || null };
+    return { ok: true, replaced: previousAtTarget && previousAtTarget !== uid ? previousAtTarget : null, moved: refs[0] || null };
   }
   function unequip(s, charId, slot) {
     const gear = gearState(s);
