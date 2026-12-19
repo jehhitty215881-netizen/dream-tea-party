@@ -84,3 +84,8 @@ for (const asset of [
   assertLocalAsset(asset, 'gothic home screen');
   assert.ok(core.includes(asset), `gothic home asset is not precached: ${asset}`);
 }
+
+assertLocalAsset('./img/ui/gothic-castle-bg.svg', 'gothic home background');
+assertLocalAsset('./img/ui/dream-garden-bg.svg', 'gothic garden background');
+assert.ok(core.includes('./img/ui/gothic-castle-bg.svg'), 'gothic castle background is not precached');
+assert.ok(core.includes('./img/ui/dream-garden-bg.svg'), 'dream garden background is not precached');
