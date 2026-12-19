@@ -663,6 +663,22 @@
     return out;
   }
 
+  // Combat conversion helpers shared by the live battle engine and deterministic tests.
+  // Chance is a probability in [0,1]; equipment hit/resist are ratios (0.10 = 10%).
+  function resolveEffectChance(baseChance, effectHit, effectResist) {
+    const base = baseChance == null ? 1 : Number(baseChance);
+    const hit = Number(effectHit) || 0, resist = Number(effectResist) || 0;
+    return Math.max(0, Math.min(1, (Number.isFinite(base) ? base : 1) +
+      Math.max(0, Math.min(1, hit)) - Math.max(0, Math.min(1, resist))));
+  }
+  // The fixed 0–100 energy meter treats +100% as the maximum useful regeneration bonus.
+  function scaleEnergyGain(amount, energyRegen) {
+    const n = Number(amount);
+    if (!Number.isFinite(n) || n <= 0) return Number.isFinite(n) ? n : 0;
+    const bonus = Number(energyRegen) || 0;
+    return n * (1 + Math.max(0, Math.min(1, bonus)));
+  }
+
   function equippedIndex(gear) {
     const out = Object.create(null);
     if (!gear || !gear.equipped) return out;
@@ -678,7 +694,7 @@
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
     validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, listItems,
-    rollEquipmentRarity, rollSetId, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit,
+    rollEquipmentRarity, rollSetId, resolveEffectChance, scaleEnergyGain, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
   });
   DC.EquipV2Draft = API;
