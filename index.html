@@ -6032,7 +6032,8 @@
     },
     bag() { bagTab = 'all'; UI.sheet(UI.bagHTML()); },
     bagtab(d, el) { bagTab = d.k; const s = el.closest('.sheet'); if (s) s.innerHTML = UI.bagHTML(); },
-    eqslot(d) { UI.sheet(UI.eqPickHTML(d.id, d.k)); }
+    eqslot(d) { UI.sheet(UI.eqPickHTML(d.id, d.k)); },
+    eqv2slot(d) { UI.sheet(UI.eqPickHTML(d.id, d.k)); }
   });
 })();
 </script>
