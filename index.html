@@ -1584,7 +1584,10 @@
       speed: Number(e.speed) || 0,
       critRate: Number(e.critRate) || 0,
       critDamage: Number(e.critDamage) || 0,
-      healingBonus: Number(e.healingBonus) || 0
+      healingBonus: Number(e.healingBonus) || 0,
+      effectHit: Number(e.effectHit) || 0,
+      effectResist: Number(e.effectResist) || 0,
+      energyRegen: Number(e.energyRegen) || 0
     };
   }
 
@@ -1620,6 +1623,7 @@
       crit: (s.crit != null ? s.crit : 0.08) + (s.critRate || 0) + (set.moonflower2 ? 0.05 : 0),
       critDamageMult: 1.5 + (s.critDamage || 0),
       healingBonus: s.healingBonus || 0,
+      effectHit: s.effectHit || 0, effectResist: s.effectResist || 0, energyRegen: s.energyRegen || 0,
       setBonuses: set, passive: c.passive, ccResist: 0,
       kit: { basic: c.basic, skill: c.skill ? Object.assign({ color: c.color }, c.skill, { cd: Math.round(c.skill.cd * (1 - CFG.skAutoCd * ((skLv || 1) - 1)) * 10) / 10 }) : null, ult: c.ult ? Object.assign({ color: c.color }, c.ult) : null, onStart: c.onStart }
     };
@@ -2899,6 +2903,9 @@
         maxHp: s.maxHp, hp: s.maxHp, atk: s.atk, def: s.def, spd: s.spd, critBase: s.crit != null ? s.crit : 0.08,
         critDamageMult: Number.isFinite(Number(s.critDamageMult)) ? Number(s.critDamageMult) : 1.5,
         healingBonus: Number.isFinite(Number(s.healingBonus)) ? Math.max(0, Number(s.healingBonus)) : 0,
+        effectHit: Number.isFinite(Number(s.effectHit)) ? Math.max(0, Math.min(1, Number(s.effectHit))) : 0,
+        effectResist: Number.isFinite(Number(s.effectResist)) ? Math.max(0, Math.min(1, Number(s.effectResist))) : 0,
+        energyRegen: Number.isFinite(Number(s.energyRegen)) ? Math.max(0, Math.min(1, Number(s.energyRegen))) : 0,
         setBonuses: s.setBonuses || {},
         ccResist: s.ccResist || 0, energy: s.energy0 != null ? s.energy0 : 30,
         cdT: k.skill ? k.skill.cd * 0.55 : 0, hold: 0, _hitAct: -1,
@@ -2918,6 +2925,14 @@
     has(u, t) { return u.statuses.some(s => s.t === t); }
     find(u, t) { return u.statuses.find(s => s.t === t); }
     sum(u, t) { let v = 0; for (const s of u.statuses) if (s.t === t) v += s.val * (s.stacks || 1); return v; }
+    gainEnergy(u, amount) {
+      if (!u) return 0;
+      const V = G.DC.EquipV2Draft;
+      const scaled = amount > 0 && V && V.scaleEnergyGain ? V.scaleEnergyGain(amount, u.energyRegen) : amount;
+      const before = u.energy;
+      u.energy = Math.max(0, Math.min(100, u.energy + scaled));
+      return u.energy - before;
+    }
     ratio(u) { return u.hp / u.maxHp; }
     mod(side, key) {
       let v = key === 'healTaken' ? 0 : 1;
@@ -3028,7 +3043,7 @@
         this.emit({ type: 'waveClear', idx: this.waveIdx });
         for (const a of this.allies) if (a.alive) {
           this.heal(a, a, a.maxHp * 0.12, { kind: 'wave' });
-          a.energy = Math.min(100, a.energy + 20);
+          this.gainEnergy(a, 20);
         }
         this.queue = [];
         this.spawnWave();
@@ -3191,14 +3206,14 @@
       if (!tgt) return;
       this.emit({ type: 'basic', src: u.uid, tgt: tgt.uid });
       this.dealDamage(u, tgt, { mult: b.mult }, { skill: false });
-      u.energy = Math.min(100, u.energy + ENERGY.basic);
+      this.gainEnergy(u, ENERGY.basic);
       if (b.fx && u.alive) this.run(u, b.fx, tgt, { skill: false });
     }
 
     castSkill(u) {
       const sk = u.kit.skill;
       u.cdT = sk.cd;
-      u.energy = Math.min(100, u.energy + ENERGY.skill);
+      this.gainEnergy(u, ENERGY.skill);
       this.emit({ type: 'skill', src: u.uid, name: sk.name, color: sk.color || u.spec.color });
       this.run(u, sk.fx, this.primaryFor(u, sk), { skill: true });
     }
@@ -3312,7 +3327,7 @@
           }
           break;
         case 'status':
-          for (const t of this.resolve(src, e.to || 'foe', primary, ctx)) { if (e.pchance != null && this.rng() > e.pchance) continue; this.applyStatus(src, t, e); }
+          for (const t of this.resolve(src, e.to || 'foe', primary, ctx)) this.applyStatus(src, t, e);
           break;
         case 'cleanse':
           for (const t of this.resolve(src, e.to || 'allies', primary)) {
@@ -3335,7 +3350,7 @@
           break;
         }
         case 'energy':
-          for (const t of this.resolve(src, e.to || 'allies', primary)) t.energy = Math.max(0, Math.min(100, t.energy + e.amt));
+          for (const t of this.resolve(src, e.to || 'allies', primary)) this.gainEnergy(t, e.amt);
           break;
         case 'extend':
           for (const t of this.resolve(src, e.to || 'foes', primary)) for (const s of t.statuses) if (BAD.has(s.t)) { if (s.turns !== undefined) s.turns += Math.max(1, Math.round(e.sec / ROUND_SEC)); else s.dur += e.sec; }
@@ -3411,6 +3426,11 @@
       if (!t.alive) return null;
       const bad = BAD.has(sp.t);
       if (bad) {
+        const V = G.DC.EquipV2Draft;
+        const chance = V && V.resolveEffectChance
+          ? V.resolveEffectChance(sp.pchance, src && src.effectHit, t.effectResist)
+          : (sp.pchance == null ? 1 : Math.max(0, Math.min(1, Number(sp.pchance) || 0)));
+        if (this.rng() >= chance) { this.emit({ type: 'text', tgt: t.uid, text: '效果抵抗' }); return null; }
         if (this.has(t, 'invuln')) return null;
         const rs = this.find(t, 'resist');
         if (rs && this.rng() < rs.val) { this.emit({ type: 'text', tgt: t.uid, text: '抵抗' }); return null; }
@@ -3502,7 +3522,7 @@
       }
       t.hp -= rem; t.taken += rem;
       if (info.src && info.src.alive !== undefined && !info.src.isSnap) info.src.dmgDone += rem;
-      if (rem > 0 && info.kind !== 'dot' && t._hitAct !== this._act) { t._hitAct = this._act; t.energy = Math.min(100, t.energy + ENERGY.hit); }   // 一次行動內被打多下,只算一次(多段傷害不會爆氣)
+      if (rem > 0 && info.kind !== 'dot' && t._hitAct !== this._act) { t._hitAct = this._act; this.gainEnergy(t, ENERGY.hit); }   // 一次行動內被打多下,只算一次(多段傷害不會爆氣)
       this.emit({ type: 'dmg', tgt: t.uid, src: info.src && info.src.uid, amount: rem, absorbed, crit: !!info.crit, true: !!info.true, kind: info.kind || 'hit', fam: info.fam });
       if (t.hp <= 0) {
         const ls = this.find(t, 'lastStand');
