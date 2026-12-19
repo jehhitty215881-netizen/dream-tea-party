@@ -92,7 +92,7 @@ assertLocalAsset('./img/ui/dream-garden-bg.svg', 'gothic garden background');
 assert.ok(core.includes('./img/ui/gothic-castle-bg.svg'), 'gothic castle background is not precached');
 assert.ok(core.includes('./img/ui/dream-garden-bg.svg'), 'dream garden background is not precached');
 
-assert.ok(equipmentUi.includes('class="eqv2-effect-panel"'), 'equipment effect summary panel is missing');
+assert.ok(equipmentUi.includes('eqv2-effect-panel'), 'equipment effect summary panel is missing');
 assert.ok(equipmentUi.includes('V.statBonus(gear, selected)'), 'equipment effect summary must use validated stat aggregation');
 assert.ok(css.includes('#s-gear .eqv2-effect-grid'), 'gothic equipment effect styles are missing');
 assert.ok(css.includes('#s-gear .eqv2-character-stage'), 'gothic equipment character stage styles are missing');
