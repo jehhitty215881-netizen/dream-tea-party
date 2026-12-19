@@ -39,6 +39,8 @@ jobs:
         run: node tests/equipment_v2_drop_bridge.js
       - name: Run equipment set resolver tests
         run: node tests/equipment_v2_sets.js
+      - name: Run production PWA smoke checks
+        run: node tests/release_smoke.js
       - name: Start local game server
         run: |
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/dream-tea-party-http.log 2>&1 &

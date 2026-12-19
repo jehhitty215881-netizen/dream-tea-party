@@ -1,12 +1,70 @@
 # 夢境茶會 Dream Tea Party
 
-網頁卡牌遊戲(純靜態網頁,直接開 index.html 或用 GitHub Pages 發布)。
+**夢境茶會**是一款以日系奇幻風格呈現的網頁 RPG，包含角色編隊、角色養成、轉珠關卡、自動戰鬥、召喚與活動挑戰。
 
-## 樣式與專案結構
+- **遊戲網址：** https://jehhitty215881-netizen.github.io/dream-tea-party/
+- **發行形式：** 靜態網站 / Progressive Web App（PWA）
+- **語言：** 繁體中文、英文
+- **目前狀態：** 網頁公開測試；正式發行版本與商店上架尚未宣告。
+
+## 開始遊玩
+
+使用最新版 Safari、Chrome 或其他現代瀏覽器開啟遊戲網址。支援的瀏覽器可透過「加入主畫面」或「安裝應用程式」將遊戲放到裝置桌面。
+
+首次開啟請保持網路連線。Service Worker 會快取應用程式主畫面與已載入的同源資源；大型音訊與影片不會被自動快取，未載入過的素材仍可能需要網路。
+
+## 存檔與備份
+
+遊戲進度保存在目前瀏覽器與網址的本機儲存空間，不會自動同步到其他裝置。清除網站資料、換瀏覽器或換裝置前，請先在遊戲的「設定 → 存檔備份碼／備份／還原」產生備份碼，並自行保存。還原備份會覆蓋該裝置目前的進度。
+
+## 隱私與使用條款
+
+目前文件仍是發布前草稿，尚未取得營運者核准，不應視為正式法律文件：
+
+- [隱私權政策草稿](docs/privacy-policy-draft.md)
+- [使用條款草稿](docs/terms-of-use-draft.md)
+- [正式發行檢查表](docs/release-readiness.md)
+
+正式公開前會補上營運者資訊、聯絡方式、生效日期，並完成素材授權與法律審核。
+
+## 問題回報
+
+遊戲內「設定 → 回報問題」可在本機產生診斷文字，供玩家自行複製與傳送。內容可能包含遊戲版本、裝置與瀏覽器資訊、螢幕尺寸、語言、近期錯誤、簡要進度與流暢度估算；不會自動送出，也不包含存檔備份碼。傳送前請先自行檢查內容。
+
+也可透過 [GitHub Issues](https://github.com/jehhitty215881-netizen/dream-tea-party/issues) 回報問題。
+
+## 專案結構
 
 - `index.html`：遊戲頁面與互動邏輯。
-- `dream-tea-party.css`：唯一載入的樣式表，已按原本順序整合基礎樣式、紫金宮廷主題與手機版修正。
+- `dream-tea-party.css`：遊戲視覺樣式。
 - `fight-stage-picker.js`：戰鬥關卡選擇器。
+- `equipment-v2-draft.js`、`equipment-v2-ui.js`：裝備系統 V2 模組。
+- `manifest.webmanifest`、`sw.js`：PWA 安裝資訊與離線快取。
 - `img/`、`assets/`、`audio/`：角色、介面素材與音訊。
-- `sw.js`：Service Worker 快取設定。
-- `archive/css-legacy.css`：舊版 CSS 補丁合併成單一檔案（每段標明原檔名），不會被遊戲載入；保留作為回溯資料。
+- `tests/`：自動化測試。
+
+這是純靜態網頁專案，不需要建置伺服器即可直接以靜態主機發布；目前儲存庫沒有原生 Android／iOS App 專案。
+
+## 開發與測試
+
+PWA 上架前置檢查：
+
+```sh
+node tests/release_smoke.js
+```
+
+裝備 V2 測試（需要 Node.js、Python 3.12、Playwright 與 Chromium）：
+
+```sh
+node tests/equipment_v2_atomic.js
+node tests/equipment_v2_inventory.js
+node tests/equipment_v2_inventory_grants.js
+node tests/equipment_v2_drop_bridge.js
+node tests/equipment_v2_sets.js
+python -m http.server 8765
+python tests/equipment_v2_e2e.py
+```
+
+## 發行狀態
+
+目前仍在網頁／PWA 預發布驗收階段。正式版本標籤、Release 說明、公開隱私權政策、使用條款、素材授權清單與 iOS／Android 真機驗收尚待完成。詳細狀態請見 [正式發行檢查表](docs/release-readiness.md)。

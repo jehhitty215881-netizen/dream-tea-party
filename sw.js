@@ -1,8 +1,24 @@
-const CACHE = 'dtp-20261219-eqv2-draft1';
-const CORE = ['./', './index.html', './dream-tea-party.css?v=20261219-tower-next-mode-fix1'];
+const CACHE = 'dtp-20261219-prelaunch1';
+const CORE = [
+  './',
+  './index.html',
+  './dream-tea-party.css?v=20261219-release-visual-polish1',
+  './equipment-v2-draft.js?v=20261219-eqv2',
+  './fight-stage-picker.js?v=20261217-petalboy-center1',
+  './equipment-v2-ui.js?v=20261219-eqv2-player-hub1',
+  './manifest.webmanifest',
+  './img/icon/apple180.6228270e.png',
+  './img/icon/icon192.acf8dace.png',
+  './img/icon/icon512.2122ce68.png',
+  './img/icon/mask512.888c01a5.png'
+];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
-  self.skipWaiting();
+  // Install the new worker only when every required app-shell asset is cached.
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => c.addAll(CORE))
+      .then(() => self.skipWaiting())
+  );
 });
 self.addEventListener('activate', e => {
   e.waitUntil(
@@ -16,7 +32,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin !== location.origin) return;
-  // Character music is large and should not silently fill the offline cache.
+  // Character music and video are large; do not silently fill the offline cache.
   const path = u.pathname.toLowerCase();
   const largeMedia = ['.mp3','.m4a','.ogg','.wav','.mp4','.webm'].some(ext => path.endsWith(ext));
   if (r.destination === 'audio' || path.includes('/audio/') || largeMedia) return;
