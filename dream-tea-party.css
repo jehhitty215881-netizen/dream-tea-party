@@ -5324,6 +5324,11 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
     radial-gradient(ellipse at 94% 68%,#d6a6f02a,transparent 22%);
   opacity:.76;
 }
+#s-home .home-scroll:after{
+  content:"";position:absolute;z-index:0;pointer-events:none;left:0;right:0;bottom:0;height:48%;
+  background:url("./img/ui/dream-garden-bg.svg") bottom center/100% auto no-repeat;
+  opacity:.2;mix-blend-mode:screen;
+}
 #s-home .home-scroll>*{position:relative;z-index:1}
 #s-home .home-title{
   min-height:86px;margin:0 -12px 2px;padding:17px 0 12px;
