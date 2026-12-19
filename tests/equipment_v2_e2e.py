@@ -48,7 +48,12 @@ with sync_playwright() as p:
       const id=document.querySelector('#s-gear .eqv2-char.on')?.dataset.id;
       delete DC.Game.s.gear.equipped[id].necklace;
     }""")
-    chk('Moonflower below 2 pieces gives no crit bonus',abs(pg.evaluate("()=>DC.Game.autoUnitSpec(document.querySelector('#s-gear .eqv2-char.on')?.dataset.id).crit")-0.08)<1e-9)
+    base_crit=pg.evaluate("""()=>{
+      const id=document.querySelector('#s-gear .eqv2-char.on')?.dataset.id;
+      const spec=DC.Game.autoUnitSpec(id), battle=DC.Game.makeBattle(1).battle;
+      return {spec:spec.crit??null,battle:battle.allies.find(u=>u.id===id)?.critBase};
+    }""")
+    chk('Moonflower below 2 pieces keeps 8% battle base crit',base_crit['spec'] is None and abs(base_crit['battle']-0.08)<1e-9,base_crit)
     pg.evaluate("""()=>{
       const id=document.querySelector('#s-gear .eqv2-char.on')?.dataset.id;
       DC.Game.s.gear.equipped[id].necklace='m2';
