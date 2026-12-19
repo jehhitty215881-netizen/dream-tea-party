@@ -59,8 +59,10 @@ with sync_playwright() as p:
     # V2 percentage main stats must pass through Game.eqb into the shared charStats path.
     stat_result=pg.evaluate("""id=>{const G=DC.Game,s=G.s,original=s.gear,base=G.stats(id);
       s.gear={version:2,items:{probe:{id:'probe',slot:'head',mainStat:{hp:10,atk:10,def:10}}},equipped:{[id]:{head:'probe'}}};
+      const rawBonus=DC.EquipV2Draft.statBonus(s.gear,id), gameBonus=G.eqb(id);
       const boosted=G.stats(id);s.gear=original;
-      return {hp:boosted.hp===Math.round(base.hp*1.1),atk:boosted.atk===Math.round(base.atk*1.1),def:boosted.def===Math.round(base.def*1.1)};
+      return {hp:boosted.hp===Math.round(base.hp*1.1),atk:boosted.atk===Math.round(base.atk*1.1),def:boosted.def===Math.round(base.def*1.1),
+        debug:{base,boosted,rawBonus,gameBonus,version:2,item:{id:'probe',slot:'head',mainStat:{hp:10,atk:10,def:10}}}};
     }""",ids[0])
     chk('V2 main stats affect shared character stats',all(stat_result.values()),stat_result)
     # idempotent
