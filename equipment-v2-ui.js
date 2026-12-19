@@ -1,0 +1,102 @@
+/* Dream Tea Party — Equipment V2 player-facing entry and safe preview.
+ * Read-only preview only: this file never commits a save migration or enables the V2 flag.
+ */
+(function () {
+  'use strict';
+  const D = globalThis.DC, UI = D && D.UI, G = D && D.Game, EQ = D && D.Equip, V = D && D.EquipV2Draft;
+  if (!D || !UI || !G || !EQ || !V) return;
+  let selected = null;
+
+  const esc = UI.esc || (s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])));
+  const slotName = id => (V.SLOTS.find(x => x.id === id) || {}).name || id;
+  const rarityLabel = r => ({UR:'UR',SSR:'SSR',SR:'SR',R:'R'}[r] || r || '—');
+  const statText = st => {
+    if (!st) return '尚未設定數值';
+    const names = {hp:'生命',atk:'攻擊',def:'防禦',atkPct:'攻擊%',hpPct:'生命%',defPct:'防禦%',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'};
+    const rows = Object.entries(st).filter(x => x[1] != null).map(([k,v]) => (names[k] || k) + ' +' + v + (['hp','atk','def'].includes(k) ? '' : '%'));
+    return rows.length ? rows.join(' ・ ') : '數值待校準';
+  };
+  function previewSave() {
+    if (G.s.gear && G.s.gear.version >= V.version) return G.s;
+    return V.migratePreview(G.s, EQ.ITEMS, EQ.ENH).save;
+  }
+  function renderGear() {
+    const screen = document.getElementById('s-gear');
+    if (!screen) return;
+    const s = G.s, ids = (s.team || []).filter(id => G.owned(id));
+    if (!selected || !ids.includes(selected)) selected = ids[0] || Object.keys(s.owned || {})[0] || null;
+    let ps = null, err = '';
+    try { ps = previewSave(); } catch (e) { err = e && e.message ? e.message : '預覽暫時無法產生'; }
+    const gear = ps && ps.gear, eq = gear && gear.equipped && gear.equipped[selected] || {};
+    const items = gear && gear.items || {};
+    const char = selected && D.charById[selected];
+    const tabs = ids.map(id => {
+      const c = D.charById[id], on = id === selected;
+      return '<button class="eqv2-char' + (on ? ' on' : '') + '" data-act="gearchar" data-id="' + esc(id) + '">' +
+        (c ? esc(c.name) : esc(id)) + (on ? '<i>目前角色</i>' : '') + '</button>';
+    }).join('');
+    const slots = V.SLOTS.map(sl => {
+      const uid = eq[sl.id], it = uid && items[uid];
+      return '<div class="eqv2-slot' + (it ? ' filled r-' + esc(it.rarity) : '') + '">' +
+        '<span class="eqv2-slot-icon">' + esc(sl.icon) + '</span><div class="eqv2-slot-copy"><b>' + esc(sl.name) + '</b>' +
+        (it ? '<strong>' + esc(it.name || it.legacyId || uid) + '</strong><small>' + rarityLabel(it.rarity) + ' ・ ' + statText(it.mainStat) + '</small>' :
+          '<small>尚未裝備</small>') + '</div><span class="eqv2-slot-mark">' + (it ? '✦' : '＋') + '</span></div>';
+    }).join('');
+    const inv = Object.values(items).filter(it => it && it.slot).sort((a,b) => (V.RARITY[b.rarity] || 0) - (V.RARITY[a.rarity] || 0));
+    const inventory = inv.length ? inv.map(it => '<div class="eqv2-item r-' + esc(it.rarity) + '">' +
+      '<span class="eqv2-item-rar">' + rarityLabel(it.rarity) + '</span><b>' + esc(it.name || it.legacyId || it.id) + '</b>' +
+      '<small>' + esc(slotName(it.slot)) + ' ・ ' + (it.equippedBy ? '已穿戴' : '背包') + '</small>' +
+      '<small>' + statText(it.mainStat) + '</small></div>').join('') :
+      '<div class="eqv2-empty"><span>✧</span><b>目前沒有可展示的裝備</b><small>舊裝備轉換預覽會列出可保留的裝備，不會改動你的存檔。</small></div>';
+    const v2On = !!(s.gear && s.gear.version >= V.version);
+    screen.innerHTML = UI.top('🎒 裝備工坊') + '<div class="scroll eqv2-scroll">' +
+      '<section class="eqv2-hero"><div><span class="eqv2-kicker">EQUIPMENT ARCHIVE</span><h2>裝備工坊</h2><p>替角色整理裝備、查看六個部位與屬性。</p></div>' +
+      '<span class="eqv2-seal">✧</span></section>' +
+      '<section class="eqv2-panel"><div class="eqv2-section-head"><b>選擇角色</b><span>' + ids.length + ' 位出戰角色</span></div><div class="eqv2-char-row">' + (tabs || '<span class="sub">尚無可選角色</span>') + '</div></section>' +
+      '<section class="eqv2-panel"><div class="eqv2-section-head"><b>' + (char ? esc(char.name) : '角色') + '・裝備欄位</b><span>6 SLOTS</span></div><div class="eqv2-slots">' + slots + '</div>' +
+      '<div class="eqv2-footnote">頭飾・項鍊・服飾・戒指・耳飾・聖物</div></section>' +
+      '<section class="eqv2-panel"><div class="eqv2-section-head"><b>裝備收藏</b><span>' + inv.length + ' 件</span></div><div class="eqv2-inventory">' + inventory + '</div></section>' +
+      '<section class="eqv2-panel eqv2-migration"><div class="eqv2-section-head"><b>舊裝備資料</b><span class="eqv2-safe">安全預覽</span></div>' +
+      '<p>' + (v2On ? '此存檔已經有 V2 裝備資料。' : '目前保留舊存檔格式，先提供轉換預覽；不會自動遷移，也不會扣除或改寫任何裝備。') + '</p>' +
+      (err ? '<small class="eqv2-error">' + esc(err) + '</small>' : '') +
+      '<div class="row"><button class="btn gold" data-act="eqv2preview">查看轉換預覽</button><button class="btn" data-act="eqv2legacy">舊版裝備庫</button></div></section>' +
+      '</div>';
+  }
+  function showPreview() {
+    let p;
+    try { p = V.migratePreview(G.s, EQ.ITEMS, EQ.ENH); }
+    catch (e) { UI.toast('目前無法產生裝備預覽'); return; }
+    const r = p.report || {}, f = r.refund || {};
+    const released = (r.released || []).length;
+    const html = '<div class="eqv2-preview"><span class="eqv2-kicker">SAFE MIGRATION PREVIEW</span><h3>裝備轉換預覽</h3>' +
+      '<p>這只是試算結果，尚未寫入存檔。關閉視窗不會改變任何資料。</p>' +
+      '<div class="eqv2-preview-grid"><div><b>' + (r.created || 0) + '</b><small>預計建立裝備</small></div><div><b>' + (r.equipped || 0) + '</b><small>預計保留穿戴</small></div><div><b>' + released + '</b><small>需解除異常欄位</small></div><div><b>' + (f.gold || 0).toLocaleString() + '</b><small>預計補償金幣</small></div></div>' +
+      '<p class="eqv2-preview-note">舊背包、穿戴紀錄與強化等級會保留備份。正式轉換仍未啟用，這裡不會執行遷移。</p>' +
+      '<div class="row" style="justify-content:center"><button class="btn primary" data-act="closeov">知道了</button></div></div>';
+    UI.sheet(html);
+  }
+  function mount() {
+    const style = document.createElement('style');
+    style.textContent = '#s-gear .eqv2-scroll{padding:12px 14px 30px;box-sizing:border-box}#s-gear .eqv2-hero{display:flex;align-items:center;justify-content:space-between;padding:18px 18px;margin:8px 0 12px;border:1px solid rgba(216,181,112,.34);border-radius:18px;background:radial-gradient(circle at 88% 12%,rgba(161,117,207,.2),transparent 42%),linear-gradient(135deg,rgba(40,24,58,.96),rgba(18,13,29,.98));box-shadow:inset 0 1px rgba(255,255,255,.06),0 10px 28px rgba(0,0,0,.22)}#s-gear .eqv2-kicker{font-size:9px;letter-spacing:.2em;color:#d6b77a}#s-gear .eqv2-hero h2{margin:5px 0;font-size:22px;letter-spacing:.12em;color:#f2dfb4}#s-gear .eqv2-hero p,#s-gear .eqv2-migration p{margin:4px 0 0;color:#bcb0c9;font-size:12px}#s-gear .eqv2-seal{font-size:38px;color:#d9bd82;text-shadow:0 0 18px rgba(221,185,119,.5)}#s-gear .eqv2-panel{margin:10px 0;padding:14px;border:1px solid rgba(190,160,115,.2);border-radius:15px;background:linear-gradient(145deg,rgba(42,30,57,.88),rgba(23,18,34,.96));box-shadow:0 8px 20px rgba(0,0,0,.16)}#s-gear .eqv2-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;color:#eee1c5;font-size:13px}#s-gear .eqv2-section-head span{font-size:10px;color:#a99bb9;letter-spacing:.08em}#s-gear .eqv2-char-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px}#s-gear .eqv2-char{flex:0 0 auto;min-width:74px;padding:8px 12px;border:1px solid rgba(210,185,139,.25);border-radius:10px;background:rgba(15,12,24,.7);color:#d8cde3;font-size:12px}#s-gear .eqv2-char.on{border-color:#d6b77a;background:linear-gradient(135deg,rgba(114,76,145,.55),rgba(63,42,83,.8));color:#ffe9b7;box-shadow:0 0 12px rgba(214,183,122,.12)}#s-gear .eqv2-char i{display:block;font-size:9px;font-style:normal;color:#e0c78f;margin-top:3px}#s-gear .eqv2-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#s-gear .eqv2-slot{min-width:0;display:flex;align-items:center;gap:9px;padding:10px 8px;border:1px solid rgba(190,170,210,.18);border-radius:12px;background:rgba(12,10,20,.48)}#s-gear .eqv2-slot.filled{border-color:rgba(211,179,118,.48)}#s-gear .eqv2-slot-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:rgba(154,119,187,.13);color:#e1c58d;font-size:19px}#s-gear .eqv2-slot-copy{min-width:0;display:flex;flex-direction:column;gap:3px}#s-gear .eqv2-slot-copy b{font-size:11px;color:#c8b8d9}#s-gear .eqv2-slot-copy strong{font-size:12px;color:#f3e5c5;overflow-wrap:anywhere}#s-gear .eqv2-slot-copy small{font-size:9px;line-height:1.4;color:#a99fb5;overflow-wrap:anywhere}#s-gear .eqv2-slot-mark{margin-left:auto;color:#b99c6b}#s-gear .eqv2-footnote{text-align:center;color:#9386a2;font-size:10px;margin-top:10px;letter-spacing:.08em}#s-gear .eqv2-inventory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#s-gear .eqv2-item{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px;border:1px solid rgba(190,170,210,.18);border-radius:11px;background:rgba(12,10,20,.5)}#s-gear .eqv2-item b{font-size:12px;color:#f0e2c4}#s-gear .eqv2-item small{font-size:9px;line-height:1.35;color:#a99fb5;overflow-wrap:anywhere}#s-gear .eqv2-item-rar{align-self:flex-start;padding:2px 6px;border-radius:5px;background:rgba(199,168,113,.14);color:#d8b979;font-size:9px}#s-gear .eqv2-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:22px 10px;color:#c8b9d7;text-align:center}#s-gear .eqv2-empty span{font-size:26px;color:#d7b978}#s-gear .eqv2-empty b{font-size:12px}#s-gear .eqv2-empty small{font-size:10px;color:#9f92ad}#s-gear .eqv2-safe{color:#b9d8bd!important}#s-gear .eqv2-migration .row{gap:8px;margin-top:12px;flex-wrap:wrap}#s-gear .eqv2-error{color:#ffb4a8}#layer .eqv2-preview{padding:6px 2px;color:#e7d9c3}#layer .eqv2-preview h3{margin:7px 0;font-size:18px;letter-spacing:.08em}#layer .eqv2-preview p{font-size:12px;line-height:1.65;color:#b9adca}#layer .eqv2-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}#layer .eqv2-preview-grid div{padding:12px;border:1px solid rgba(207,178,123,.24);border-radius:10px;background:rgba(26,19,38,.7);display:flex;flex-direction:column;gap:4px}#layer .eqv2-preview-grid b{font-size:20px;color:#e2c58a}#layer .eqv2-preview-grid small{font-size:10px;color:#b6a9c4}#layer .eqv2-preview-note{padding:10px;border-left:2px solid #c6a66e;background:rgba(177,139,81,.08)}@media(max-width:380px){#s-gear .eqv2-slots,#s-gear .eqv2-inventory{grid-template-columns:1fr}}';
+    document.head.appendChild(style);
+  
+    const screens = document.getElementById('screens'), nav = document.getElementById('nav');
+    if (screens && !document.getElementById('s-gear')) {
+      const section = document.createElement('section');
+      section.className = 'screen has-nav'; section.id = 's-gear'; screens.appendChild(section);
+    }
+    if (nav && !nav.querySelector('[data-to="gear"]')) {
+      const button = document.createElement('button');
+      button.dataset.act = 'nav'; button.dataset.to = 'gear';
+      button.innerHTML = '<i>🎒</i><span class="nav-label">裝備</span><span class="dot" hidden></span>';
+      nav.appendChild(button);
+    }
+    UI.RENDER.gear = renderGear;
+    UI.ACT.gearchar = (d) => { selected = d.id; UI.go('gear', true); };
+    UI.ACT.eqv2preview = showPreview;
+    UI.ACT.eqv2legacy = () => UI.sheet(UI.bagHTML());
+    if (UI.updateBadges) UI.updateBadges();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
+  else mount();
+})();
