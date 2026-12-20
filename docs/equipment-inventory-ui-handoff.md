@@ -23,13 +23,13 @@
 
 | Key | 元件 | 建議輸出 | 切片初值 | 用途 |
 |---|---|---|---|---|
-| panel-main | 主面板框 | PNG 透明底 | 四邊 48 px | 裝備／背包主視窗 |
-| panel-sub | 子面板框 | PNG 透明底 | 四邊 36 px | 屬性、套裝、篩選面板 |
-| card-stat | 詞條卡片底 | PNG 透明底 | 四邊 24 px | 數值詞條卡片 |
-| slot-equipped | 已裝備槽位框 | PNG 透明底 | 四邊 24 px | 已裝備物品 |
-| slot-empty | 空槽位框 | PNG 透明底 | 四邊 24 px | 空槽 |
-| slot-selected | 選中槽位框 | PNG 透明底 | 四邊 28 px | 選取／焦點 |
-| slot-locked | 鎖定覆蓋框 | PNG 透明底 | 四邊 20 px | 鎖定狀態 |
+| panel-main | 主面板框 | 512×384 RGBA PNG | 四邊 64 px | 裝備／背包主視窗 |
+| panel-sub | 子面板框 | 384×256 RGBA PNG | 四邊 48 px | 屬性、套裝、篩選面板 |
+| card-stat | 詞條卡片底 | 320×128 RGBA PNG | 四邊 32 px | 數值詞條卡片 |
+| slot-equipped | 已裝備槽位框 | 192×192 RGBA PNG | 四邊 32 px | 已裝備物品 |
+| slot-empty | 空槽位框 | 192×192 RGBA PNG | 四邊 32 px | 空槽 |
+| slot-selected | 選中槽位框 | 192×192 RGBA PNG | 四邊 36 px | 選取／焦點 |
+| slot-locked | 鎖定覆蓋框 | 192×192 RGBA PNG | 四邊 28 px | 鎖定狀態 |
 
 切片初值是**設計起始值**，不是已量測的最終像素；正式素材尺寸確定後須重新標定。四角雕花不得被拉伸，邊緣只沿單軸延展，中央允許平鋪或拉伸。
 
@@ -63,16 +63,14 @@
 
 先以六個視覺 key 占位，避免在尚未核對資料模型前擅自決定遊戲槽位 ID：
 
-| Visual key | 示意外觀 | 正式 slot ID |
+| Visual key | 正式部位 | 正式 slot ID |
 |---|---|---|
-| slot-icon-01 | 武器／羽飾 | 待總工程師對照 |
-| slot-icon-02 | 紫玫瑰 | 待總工程師對照 |
-| slot-icon-03 | 懷錶 | 待總工程師對照 |
-| slot-icon-04 | 茶杯 | 待總工程師對照 |
-| slot-icon-05 | 寶石戒指 | 待總工程師對照 |
-| slot-icon-06 | 頭冠 | 待總工程師對照 |
-
-建議單圖 128×128 與 256×256 兩種輸出；透明背景、圖像視覺中心錨點 `(0.5, 0.5)`。實際槽位語意以現有裝備系統定義為準，不得因示意外觀變更資料欄位。
+| slot-head | 頭飾 | head |
+| slot-necklace | 項鍊 | necklace |
+| slot-clothing | 服裝 | clothing |
+| slot-ring | 戒指 | ring |
+| slot-earrings | 耳環 | earrings |
+| slot-relic | 聖物 | relic |
 
 ## E. 星級、元素與通用圖示
 
@@ -119,3 +117,13 @@
 - `npm run typecheck` — passed.
 - `npm run build:engine` — passed, including the separate `equipment-ui-lab.html` entry.
 - Physical device verification (Android/iOS touch testing and screenshots) remains pending and is not represented as passed.
+
+
+## 最新驗收補強（2026-12-20）
+- 最新 PR head（本次擴充前）：`f12c40da85ce52aed9c91459040ed14015b520fa`；此 SHA 的三組 CI（Equipment UI assets、PixiJS engine foundation、Equipment V2 tests）均成功。
+- Manifest SHA：`a0e0cc945b8798b961e5a4fbb56bdac65c4222fb`；Atlas JSON SHA：`29b2a4c8c9a1ca2c949ffea71cb4203c222d2053`。
+- Atlas JSON 實際 42 frames，與 manifest 宣告 42 sprites 一致；frame key 集合逐項一致，meta.image 指向 `equipment-ui-atlas.webp`。
+- 已補強 build verifier：比對 manifest 中全部 PNG 路徑、Atlas frame key、spriteCount、9-slice 邊界、PNG signature 與 RGBA alpha color type。
+- PixiJS 預覽現展示六槽位、七種 9-slice、四個操作按鈕各四態、六元素、五種星級與鎖定／解鎖素材。
+- 新增 Playwright 桌面 1440px 與手機 390px viewport 截圖／runtime smoke test；這是瀏覽器尺寸模擬，不等同實體 Android/iOS 真機驗收。CI 截圖會上傳為 workflow artifact。
+- 最新補強提交後的 CI 尚待執行完成；不得沿用前一個 SHA 的 CI 作為最新版本通過證明。
