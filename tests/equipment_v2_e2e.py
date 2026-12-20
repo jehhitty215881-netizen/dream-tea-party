@@ -123,8 +123,8 @@ with sync_playwright() as p:
         setDist['total']==6000 and len(setDist['ids'])==6 and all(setDist['counts'][x]==1000 for x in setDist['ids']),setDist)
     # setSupport matrix
     m=pg.evaluate("()=>{const o={};for(const md of ['puzzle','chain','tap','auto']){o[md]={};const t=DC.Equip.setSupport(md);for(const k in t)o[md][k]=[t[k].two.active,t[k].four.active]}return o}")
-    exp={'moonflower':[False,False],'ember':[True,False],'starmetal':[False,False],'rose':[True,False],'butterfly':[False,False],'whiteTea':[True,False]}
-    chk('setSupport puzzle matches verified hooks',m['puzzle']==exp,m['puzzle'])
+    exp={k:[True,True] for k in ['moonflower','ember','starmetal','rose','butterfly','whiteTea']}
+    chk('setSupport puzzle matches verified hooks (all on since 2026-12-20, see equipment_pz_gear.py)',m['puzzle']==exp and m['chain']==exp and m['tap']==exp,m)
     auto_exp={'moonflower':[True,True],'ember':[True,True],'starmetal':[True,True],'rose':[True,True],'butterfly':[True,True],'whiteTea':[True,True]}
     chk('setSupport auto exposes only wired effects',m['auto']==auto_exp,m['auto'])
     # Real auto-battle set hooks: each test obtains its four-piece flags from the production equipment resolver.

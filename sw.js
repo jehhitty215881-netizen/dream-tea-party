@@ -1,12 +1,12 @@
-const CACHE = 'dtp-20261220-dexfix1';
+const CACHE = 'dtp-20261220-pzgear1';
 const CORE = [
   './',
   './index.html',
-  './dream-tea-party.css?v=20261220-dexfix1',
+  './dream-tea-party.css?v=20261220-pzgear1',
   './dream-tea-party-royal-ui.css?v=20261219-royal-violet1',
   './dream-tea-party-pages-polish.css?v=20261219-pages-polish1',
-  './dream-tea-party-global-refinement.css?v=20261220-dexfix1',
-  './equipment-v2-draft.js?v=20261220-dexfix1',
+  './dream-tea-party-global-refinement.css?v=20261220-pzgear1',
+  './equipment-v2-draft.js?v=20261220-pzgear1',
   './fight-stage-picker.js?v=20261217-petalboy-center1',
   './feedback-effects.js?v=20261219-architecture1',
   './renderer-stage.js?v=20261219-renderer-shell1',

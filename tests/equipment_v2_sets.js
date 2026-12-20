@@ -44,14 +44,10 @@ console.log('equipment set resolver ok');
 // Full six-set combat matrix: verify 2-piece and 4-piece thresholds in every
 // supported battle mode, not just the auto-battle path.
 const modes = ['puzzle', 'chain', 'tap', 'auto'];
-const modeExpectations = {
-  moonflower: { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,true] },
-  ember:      { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,true] },
-  starmetal:  { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,true] },
-  rose:       { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,true] },
-  butterfly:  { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,true] },
-  whiteTea:   { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,true] }
-};
+// 2026-12-20: every set works in every mode (puzzle / chain / tap hooks live in the Puzzle engine;
+// behaviour is covered by tests/equipment_pz_gear.py).
+const ALL_ON = { puzzle:[true,true], chain:[true,true], tap:[true,true], auto:[true,true] };
+const modeExpectations = Object.fromEntries(sets.map(id => [id, ALL_ON]));
 for (const setId of sets) {
   const twoSave = { eqv:2, owned:{c1:{}}, gear:{version:2,items:{
     a:{id:'a',slot:'head',rarity:'UR',setId}, b:{id:'b',slot:'ring',rarity:'UR',setId}
@@ -77,10 +73,10 @@ for (const setId of sets) {
 }
 console.log('six-set combat mode matrix ok');
 
-// Four-piece effects are available only in auto battle; other modes remain fail-closed.
+// Four-piece effects are available in all four modes.
 for (const setId of sets) {
   for (const mode of modes) {
-    const expected = mode === 'auto';
+    const expected = true;
     assert.strictEqual(V.setSupport(mode)[setId].four.active, expected, setId + ' ' + mode + ' four-piece support');
     const effects = V.activeSetEffects(setId, 4, mode);
     assert.strictEqual(effects.find(x => x.threshold === 4).active, expected, setId + ' ' + mode + ' UI/runtime status');

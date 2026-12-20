@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-dexfix1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-pzgear1">
 <link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261219-royal-violet1">
 <link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261219-pages-polish1">
 
@@ -34,7 +34,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-dexfix1">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-pzgear1">
 </head>
 <body>
 <div id="app">
@@ -2164,11 +2164,20 @@
       ? D.EquipV2Draft.combatSetBonuses(D.Game.s, c.id, mode || 'puzzle') : { active: {} };
     const set = setInfo.active || {};
     if (set.rose2) s.hp = Math.round(s.hp * 1.12);
-    const rec = Math.round((0.35 * s.atk + 0.05 * s.hp) * k * (set.whiteTea2 ? 1.10 : 1));
+    /* 裝備副屬性 + 2 件套數值(轉珠 / 連線 / 點消,2026-12-20):沒有裝備時全部是 0,戰鬥結果與亂數序列和以前完全一樣 */
+    const gear = {
+      critRate: Math.min(0.95, (s.critRate || 0) + (set.moonflower2 ? 0.05 : 0)),
+      critDamage: s.critDamage || 0,
+      charge: Math.min(1, (s.speed || 0) + (s.energyRegen || 0) + (set.starmetal2 ? 0.10 : 0)),   // 速度 + 能量回復 → 技能冷卻額外縮短
+      effectHit: (s.effectHit || 0) + (set.butterfly2 ? 0.10 : 0),
+      effectResist: s.effectResist || 0,
+      healingBonus: (s.healingBonus || 0) + (set.whiteTea2 ? 0.10 : 0)
+    };
+    const rec = Math.round((0.35 * s.atk + 0.05 * s.hp) * k * (1 + gear.healingBonus));
     const sk = SK[c.id] || { cd: 9, fx: [{ k: 'heal', pct: 0.3 }] };
     return {
       id: c.id, name: c.name, color: c.color, role: c.role, orb: orbOf(c.id), lv, star, warm: c.passive && c.passive.warmup || null,
-      maxHp: s.hp, atk: Math.round(s.atk * (PCFG.atkRole[c.role] || 1)), def: s.def, rec, setBonuses: set,
+      maxHp: s.hp, atk: Math.round(s.atk * (PCFG.atkRole[c.role] || 1)), def: s.def, rec, setBonuses: set, gear,
       skLv: Math.max(1, skLv || 1), skill: { name: c.ult.name, cd: skCd(c.id, skLv), fx: sk.fx }
     };
   }
@@ -2418,6 +2427,8 @@
         }
       }
       this.maxHp = this.units.reduce((a, u) => a + u.maxHp, 0); this.hp = this.maxHp;
+      this.teamResist = this.units.reduce((a, u) => a + ((u.gear && u.gear.effectResist) || 0), 0) / Math.max(1, this.units.length);   // 效果抵抗:全隊平均
+      this.gshield = 0;   // 皇家薔薇 4 件:隊伍護盾(先吸收敵人的直接攻擊)
       this.def = this.units.reduce((a, u) => a + u.def, 0) / this.units.length;
       this.waves = opt.waves; this.waveIdx = 0; this.turn = 0; this.result = null; this.buffs = []; this.target = 0;
       this.baseTime = opt.moveTime != null ? opt.moveTime : this.cfg.moveTime;
@@ -2440,6 +2451,42 @@
     atkOf(u) { return u.atk * Math.max(0.2, 1 + this.buffs.filter(b => b.k === 'atk' && (b.who === 'team' || b.who === u.idx)).reduce((a, b) => a + b.val, 0) + (u.warm ? u.warm.start + u.warm.per * Math.min(u.warm.max, this.turn + 1) : 0)); }
     weakMul() { return 1 + this.buffs.filter(b => b.k === 'weak').reduce((a, b) => a + b.val, 0); }
     guardMul() { return Math.max(0, 1 - this.buffs.filter(b => b.k === 'guard').reduce((a, b) => a + b.pct, 0)) * (1 - this.reduce); }
+    /* ---- 裝備(轉珠 / 連線 / 點消)。每個效果只在有對應裝備時才擲骰,沒有裝備 = 不碰亂數 ---- */
+    _gearOf(u) { return (u && u.gear) || {}; }
+    _set(u, k) { return !!(u && u.setBonuses && u.setBonuses[k]); }
+    /* 爆擊:倍率 1.5 + 爆擊傷害。月影花冠 4 件:爆擊後自身攻擊 +10%,持續 2 回合(重複觸發只刷新時間) */
+    _crit(ev, u, amount) {
+      const g = this._gearOf(u); if (!(g.critRate > 0) || amount <= 0) return amount;
+      if (this.rng.next() >= g.critRate) return amount;
+      ev.push({ t: 'crit', u: u.idx });
+      if (this._set(u, 'moonflower4')) {
+        this.buffs = this.buffs.filter(b => !(b.tag === 'mf4' && b.who === u.idx));
+        this.buffs.push({ k: 'atk', who: u.idx, val: 0.10, turns: 2, tag: 'mf4' }); ev.push({ t: 'gearfx', u: u.idx, set: 'moonflower', what: 'atk' });
+      }
+      return amount * (1.5 + (g.critDamage || 0));
+    }
+    /* 效果抵抗:敵人的負面效果有機率被全隊抵抗 */
+    _resisted(ev, what) {
+      if (!(this.teamResist > 0) || this.rng.next() >= Math.min(0.6, this.teamResist)) return false;
+      ev.push({ t: 'status', what: 'resist', of: what }); return true;
+    }
+    /* 敵人直接攻擊打到隊伍:先扣護盾。真的掉血才會觸發皇家薔薇 4 件(每位持有者給護盾 8% 自身最大生命,護盾上限 30% 隊伍最大生命) */
+    _teamHit(ev, dmg) {
+      let left = dmg;
+      if (this.gshield > 0 && left > 0) { const a = Math.min(this.gshield, left); this.gshield -= a; left -= a; ev.push({ t: 'gshield', absorb: a, left: Math.round(this.gshield) }); }
+      this.hp = Math.max(0, this.hp - left);
+      if (left > 0 && this.hp > 0) {
+        let add = 0; for (const u of this.units) if (this._set(u, 'rose4')) add += u.maxHp * 0.08;
+        if (add > 0) { this.gshield = Math.min(this.maxHp * 0.3, this.gshield + add); ev.push({ t: 'gearfx', set: 'rose', what: 'shield', shield: Math.round(this.gshield) }); }
+      }
+      return left;
+    }
+    /* 聖潔白茶 4 件:隊伍回血時,下一次敵人行動傷害 -10%(本回合,不疊加) */
+    _whiteTea(ev) {
+      if (!this.units.some(u => this._set(u, 'whiteTea4'))) return;
+      this.buffs = this.buffs.filter(b => b.tag !== 'wt4');
+      this.buffs.push({ k: 'guard', pct: 0.10, turns: 1, tag: 'wt4' }); ev.push({ t: 'gearfx', set: 'whiteTea', what: 'guard' });
+    }
 
     /* 一次消除結果可帶來的傷害與回復(預估與實際共用) */
     yieldOf(groups, combos) {
@@ -2600,8 +2647,9 @@
       this._okMap = okMap;   // 這一手的盾判定:_hit 依它決定擋不擋
       // 攻擊
       this.units.forEach(u => {
-        const d = y.dmg[u.idx]; if (d <= 0) return;
+        let d = y.dmg[u.idx]; if (d <= 0) return;
         const e = this._tgt(); if (!e) return;
+        d = this._crit(ev, u, d);
         ev.push({ t: 'atk', u: u.idx, dmg: Math.round(d) });
         this._hit(ev, e, d, u.idx);
       });
@@ -2625,7 +2673,7 @@
       this._flushReflect(ev); if (this.result) return ev;
       for (const b of this.buffs) if (b.k === 'regen' && this.hp > 0) this._heal(ev, this.maxHp * b.pct, b.src);   // 玩偶陪伴:每手回血(不管有沒有消到珠)
       if (y.heal > 0) {
-        this._heal(ev, y.heal, null);
+        this._heal(ev, y.heal, null); this._whiteTea(ev);
         const tr = this.units.reduce((a, u) => a + u.rec, 0) || 1;
         this.units.forEach(u => { u.healDone += y.heal * u.rec / tr; });
       }
@@ -2642,11 +2690,24 @@
     _endTurn(ev, skipEnemies) {
       this.turn++;
       this.units.forEach(u => { if (u.cd > 0) u.cd--; });
+      /* 速度 + 能量回復(+ 星月秘銀 4 件 / 幻蝶夢境 4 件的暫時加速):累積滿 1 再多減 1 回合冷卻,最快每回合多 1 */
+      this.units.forEach(u => {
+        const rate = Math.min(1, (this._gearOf(u).charge || 0) + (u.smTurns > 0 ? 0.10 : 0) + (this.bfTurns > 0 ? 0.05 : 0));
+        if (u.smTurns > 0) u.smTurns--;
+        if (!(rate > 0)) return;
+        u.charge = (u.charge || 0) + rate;
+        if (u.charge >= 1) { u.charge -= 1; if (u.cd > 0) u.cd--; }
+      });
+      if (this.bfTurns > 0) this.bfTurns--;
       let st = skipEnemies ? 'wave' : false;
       if (!skipEnemies) {
         // 持續傷害
         for (const e of this.alive) {
-          for (const d of e.dots) { if (!e.alive) break; this._hit(ev, e, d.dmg, d.src, true); d.turns--; }
+          for (const d of e.dots) {
+            if (!e.alive) break; this._hit(ev, e, d.dmg, d.src, true); d.turns--;
+            const su = d.src != null ? this.units[d.src] : null;   // 赤焰茶晶 4 件:持續傷害結算時 20% 機率再追加一次
+            if (e.alive && this._set(su, 'ember4') && this.rng.next() < 0.2) { ev.push({ t: 'gearfx', u: su.idx, set: 'ember', what: 'dot' }); this._hit(ev, e, d.dmg, d.src, true); }
+          }
           e.dots = e.dots.filter(d => d.turns > 0);
         }
         this._flushReflect(ev); if (this.result) return;
@@ -2682,7 +2743,7 @@
 
     _boom(ev, e) {   // 自爆:對隊伍造成 atk × mult 的傷害,然後它自己離場
       const gm = this.guardMul(), mult = e.fuse.mult, dmg = gm <= 0 ? 0 : Math.max(1, Math.round(e.atk * mult * gm * this.cfg.defK / (this.cfg.defK + this.def)));
-      e.fuse = null; e.alive = false; this.hp = Math.max(0, this.hp - dmg);
+      e.fuse = null; e.alive = false; this._teamHit(ev, dmg);
       ev.push({ t: 'eboom', e: e.idx, dmg, hp: this.hp }); ev.push({ t: 'kill', e: e.idx });
       if (this.hp <= 0) { this.result = 'lose'; ev.push({ t: 'end', result: 'lose' }); }
     }
@@ -2697,7 +2758,7 @@
           case 'atk': {
             const gm = this.guardMul(), dmg = Math.max(1, Math.round(e.atk * f.mult * gm * this.cfg.defK / (this.cfg.defK + this.def) * (this.style === 'chain' ? this.cfg.tapEnemyAtk : 1)));
             if (gm <= 0) ev.push({ t: 'eact', e: e.idx, dmg: 0, hp: this.hp, blocked: true });
-            else { this.hp = Math.max(0, this.hp - dmg); ev.push({ t: 'eact', e: e.idx, dmg, hp: this.hp }); }
+            else { this._teamHit(ev, dmg); ev.push({ t: 'eact', e: e.idx, dmg, hp: this.hp }); }
             if (this.hp <= 0) { this.result = 'lose'; ev.push({ t: 'end', result: 'lose' }); return; }
             break;
           }
@@ -2709,13 +2770,14 @@
             break;
           case 'armor': e.armor = { pct: f.pct, turns: f.turns }; ev.push({ t: 'earmor', e: e.idx, on: true }); break;
           case 'poison': {
+            if (this._resisted(ev, 'poison')) break;
             const cur = this.poison;
             this.poison = { pct: Math.max(f.pct, cur ? cur.pct : 0), turns: Math.max(f.turns, cur ? cur.turns : 0) };
             ev.push({ t: 'status', what: 'poison', pct: f.pct, turns: f.turns }); break;
           }
-          case 'delayCd': this.units.forEach(u => { u.cd = Math.min(u.maxCd + 2, u.cd + f.n); }); ev.push({ t: 'status', what: 'cdup', n: f.n }); break;
-          case 'timeCut': this.buffs.push({ k: 'time', sec: -f.sec, turns: f.turns + 1 }); ev.push({ t: 'status', what: 'timecut', sec: f.sec }); break;
-          case 'healCut': this.buffs.push({ k: 'healcut', pct: f.pct, turns: f.turns + 1 }); ev.push({ t: 'status', what: 'healcut', pct: f.pct }); break;
+          case 'delayCd': if (this._resisted(ev, 'cdup')) break; this.units.forEach(u => { u.cd = Math.min(u.maxCd + 2, u.cd + f.n); }); ev.push({ t: 'status', what: 'cdup', n: f.n }); break;
+          case 'timeCut': if (this._resisted(ev, 'timecut')) break; this.buffs.push({ k: 'time', sec: -f.sec, turns: f.turns + 1 }); ev.push({ t: 'status', what: 'timecut', sec: f.sec }); break;
+          case 'healCut': if (this._resisted(ev, 'healcut')) break; this.buffs.push({ k: 'healcut', pct: f.pct, turns: f.turns + 1 }); ev.push({ t: 'status', what: 'healcut', pct: f.pct }); break;
           case 'corrupt': {
             const hearts = [], rest = [];
             for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
@@ -2757,6 +2819,7 @@
           }
           case 'fuse': if (!e.fuse) { e.fuse = { n: f.turns, mult: f.mult }; ev.push({ t: 'ebuff', e: e.idx, what: 'fuse', n: f.turns }); } break;   // 自爆倒數
           case 'seal': { // 技封:隨機 n 位角色的大招被封印 turns 回合
+            if (this._resisted(ev, 'seal')) break;
             const pool = this.units.filter(u => !(u.seal > 0)), hit = [];
             while (hit.length < f.n && pool.length) { const j = Math.floor(this.rng.next() * pool.length); const u = pool.splice(j, 1)[0]; u.seal = f.turns + 1; hit.push(u.idx); }
             if (hit.length) ev.push({ t: 'status', what: 'seal', us: hit, turns: f.turns }); break;
@@ -2766,7 +2829,7 @@
             this.buffs = this.buffs.filter(b => b.k === 'healcut' || (b.k === 'time' && b.sec < 0) || (b.k === 'atk' && b.val < 0));
             ev.push({ t: 'status', what: 'dispel', n: before - this.buffs.length }); break;
           }
-          case 'atkDown': this.buffs.push({ k: 'atk', who: 'team', val: -f.pct, turns: f.turns + 1 }); ev.push({ t: 'status', what: 'atkdown', pct: f.pct, turns: f.turns }); break;   // 減攻
+          case 'atkDown': if (this._resisted(ev, 'atkdown')) break; this.buffs.push({ k: 'atk', who: 'team', val: -f.pct, turns: f.turns + 1 }); ev.push({ t: 'status', what: 'atkdown', pct: f.pct, turns: f.turns }); break;   // 減攻
           case 'flood': { // 洗版:n 顆珠子變成指定的幾種顏色(愛心與毒珠不動),盤面只剩那幾色;orbs = 'rand' 時隨機挑 2 種
             const orbs = f.orbs === 'rand' ? (() => { const a = [0, 1, 2, 3, 4], o = []; for (let i = 0; i < 2; i++) o.push(a.splice(Math.floor(this.rng.next() * a.length), 1)[0]); return o; })() : f.orbs, pool = [];
             for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const t = tyOf(this.board[r][c]); if (t !== HEART && t !== POISON && !orbs.includes(t) && !(this.board[r][c] & F_LOCK)) pool.push([r, c]); }
@@ -2789,11 +2852,13 @@
       const u = this.units[i], ev = [];
       u.cd = u.maxCd;
       ev.push({ t: 'cast', u: i, name: u.skill.name, color: u.color });
+      const gq = this._gearOf(u), hb = 1 + (gq.healingBonus || 0);
+      if (this._set(u, 'starmetal4')) { u.smTurns = 2; ev.push({ t: 'gearfx', u: i, set: 'starmetal', what: 'charge' }); }   // 星月秘銀 4 件:放大招後 2 回合技能冷卻加速
       for (const f of u.skill.fx) {
         switch (f.k) {
-          case 'dmgAll': { const d = this.atkOf(u) * f.mult * this.weakMul(); for (const e of this.alive) this._hit(ev, e, d, i); break; }
-          case 'dmgOne': { const e = this._tgt(); if (e) this._hit(ev, e, this.atkOf(u) * f.mult * this.weakMul(), i); break; }
-          case 'dot': { const d = Math.round(this.atkOf(u) * f.mult * (u.setBonuses && u.setBonuses.ember2 ? 1.10 : 1)); for (const e of this.alive) e.dots.push({ dmg: d, turns: f.turns, src: i }); ev.push({ t: 'status', what: 'dot', turns: f.turns }); break; }
+          case 'dmgAll': { const d = this._crit(ev, u, this.atkOf(u) * f.mult * this.weakMul()); for (const e of this.alive) this._hit(ev, e, d, i); break; }
+          case 'dmgOne': { const e = this._tgt(); if (e) this._hit(ev, e, this._crit(ev, u, this.atkOf(u) * f.mult * this.weakMul()), i); break; }
+          case 'dot': { const d = Math.round(this.atkOf(u) * f.mult * (u.setBonuses && u.setBonuses.ember2 ? 1.10 : 1) * (1 + (gq.effectHit || 0))); for (const e of this.alive) e.dots.push({ dmg: d, turns: f.turns, src: i }); ev.push({ t: 'status', what: 'dot', turns: f.turns }); break; }
           case 'detonate': {   // 引爆:目標(all = 全體)身上剩餘的持續傷害一次結算 × mult 並移除;leech = 造成傷害的 N% 回復隊伍
             const list = f.all ? this.alive.slice() : [this._tgt()].filter(Boolean); let total = 0;
             for (const t of list) {
@@ -2804,8 +2869,8 @@
             if (f.leech && total > 0) this._heal(ev, total * f.leech, i);
             break;
           }
-          case 'healAtk': this._heal(ev, this.atkOf(u) * f.mult, i); break;   // 回復 N% 攻擊的生命
-          case 'heal': this._heal(ev, this.maxHp * f.pct, i); break;
+          case 'healAtk': this._heal(ev, this.atkOf(u) * f.mult * hb, i); this._whiteTea(ev); break;   // 回復 N% 攻擊的生命
+          case 'heal': this._heal(ev, this.maxHp * f.pct * hb, i); this._whiteTea(ev); break;
           case 'guard': this.buffs.push({ k: 'guard', pct: f.pct, turns: f.turns }); ev.push({ t: 'status', what: 'guard', turns: f.turns, pct: f.pct }); break;
           case 'buff': this.buffs.push({ k: 'atk', who: f.who === 'team' ? 'team' : i, val: f.val, turns: f.turns }); ev.push({ t: 'status', what: 'atk', turns: f.turns, val: f.val }); break;
           case 'weak': this.buffs.push({ k: 'weak', val: f.val, turns: f.turns }); ev.push({ t: 'status', what: 'weak', turns: f.turns }); break;
@@ -2813,7 +2878,9 @@
           case 'chase': this.buffs.push({ k: 'chase', val: f.val, turns: f.turns }); ev.push({ t: 'status', what: 'chase', turns: f.turns }); break;   // 星月追擊強化(柒七)
           case 'encore': this.buffs.push({ k: 'encore', val: f.val, turns: f.turns }); ev.push({ t: 'status', what: 'encore', turns: f.turns }); break;   // 應援追擊(珜＆甯):演唱期間每一手追加一次全體傷害
           case 'time': this.buffs.push({ k: 'time', sec: f.sec, turns: f.turns }); ev.push({ t: 'status', what: 'time', turns: f.turns, sec: f.sec }); break;
-          case 'delay': for (const e of this.alive) e.cd += f.n; ev.push({ t: 'status', what: 'delay', n: f.n }); break;
+          case 'delay': for (const e of this.alive) e.cd += f.n; ev.push({ t: 'status', what: 'delay', n: f.n });
+            if (this._set(u, 'butterfly4') && this.alive.length) { this.bfTurns = 1; ev.push({ t: 'gearfx', u: i, set: 'butterfly', what: 'charge' }); }   // 幻蝶夢境 4 件:控制成功 → 全隊下回合技能冷卻加速
+            break;
           case 'cdCut': this.units.forEach(o => { if (o !== u && o.cd > 0) o.cd = Math.max(0, o.cd - f.n); }); ev.push({ t: 'status', what: 'cdCut', n: f.n }); break;
           case 'convert': {
             const to = f.to === 'self' ? u.orb : f.to, cand = [];
@@ -7987,7 +8054,7 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261220-dexfix1"></script>
+<script src="equipment-v2-draft.js?v=20261220-pzgear1"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';

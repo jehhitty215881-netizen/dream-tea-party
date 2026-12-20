@@ -74,5 +74,7 @@ jobs:
           exit 1
       - name: Run browser end-to-end tests
         run: python tests/equipment_v2_e2e.py
+      - name: Equipment in puzzle / chain / tap
+        run: python tests/equipment_pz_gear.py
       - name: Gacha parity (live game vs TS module)
         run: python tests/gacha_parity.py
