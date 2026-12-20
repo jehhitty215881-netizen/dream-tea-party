@@ -43,7 +43,7 @@
       name: '星月秘銀',
       two: { stat: 'energyRegen', value: 10, unit: '%' },
       four: { trigger: 'ultimate', effect: 'speedUp', value: 10, turns: 2 },
-      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [false, true] }
+      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, true] }
     },
     rose: {
       name: '皇家薔薇',
@@ -55,7 +55,7 @@
       name: '幻蝶夢境',
       two: { stat: 'effectHit', value: 10, unit: '%' },
       four: { trigger: 'controlSuccess', effect: 'teamSpeedUp', value: 5, turns: 1 },
-      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [false, true] }
+      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, true] }
     },
     whiteTea: {
       name: '聖潔白茶',
@@ -146,10 +146,6 @@
       active[id + '2'] = n >= 2 && !!flags[0];
       active[id + '4'] = n >= 4 && !!flags[1];
     });
-    // energyRegen has no conversion into the game's fixed-point energy meter;
-    // effectHit has no attacker-side hit/resist formula. Neither is exposed here.
-    active.starmetal2 = false;
-    active.butterfly2 = false;
     return { counts: Object.assign({}, counts), active };
   }
 

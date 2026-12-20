@@ -20,11 +20,11 @@ const twoPiece = {
   },equipped:{c1:{head:'a',ring:'b',necklace:'c',clothing:'d'}}}
 };
 const unsupported = V.combatSetBonuses(twoPiece, 'c1', 'auto');
-assert.strictEqual(unsupported.active.starmetal2, false, 'energy regen remains unapplied');
-assert.strictEqual(unsupported.active.butterfly2, false, 'effect hit remains unapplied');
+assert.strictEqual(unsupported.active.starmetal2, true, 'two-piece energy regeneration is active in auto battle');
+assert.strictEqual(unsupported.active.butterfly2, true, 'two-piece effect hit is active in auto battle');
 assert.strictEqual(V.combatSetBonuses(twoPiece, 'missing', 'auto').counts.starmetal, undefined);
-assert.strictEqual(V.setSupport('auto').starmetal.two.active, false);
-assert.strictEqual(V.setSupport('auto').butterfly.two.active, false);
+assert.strictEqual(V.setSupport('auto').starmetal.two.active, true);
+assert.strictEqual(V.setSupport('auto').butterfly.two.active, true);
 // Corrupt equipped references must not produce set bonuses in combat.
 const corruptRefs = {
   eqv: 2, owned: { c1: {} },
