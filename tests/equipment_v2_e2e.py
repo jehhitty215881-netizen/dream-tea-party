@@ -220,6 +220,40 @@ with sync_playwright() as p:
     chk('rose DoT damage does not count as a direct hit',negative['roseDot'],negative)
     chk('butterfly resisted / immune control does not trigger',negative['butterflyImmune'],negative)
     chk('white tea overheal does not trigger',negative['teaOverheal'],negative)
+
+    # Proc status lifecycle: same-key buffs refresh instead of duplicating; durations expire; death clears states.
+    lifecycle=pg.evaluate('''()=>{
+      const resolve=(setId)=>{
+        const items={},equipped={probe:{}};
+        ['head','necklace','clothing','ring'].forEach((slot,i)=>{
+          const uid=setId+'_life_'+i;items[uid]={id:uid,slot,rarity:'UR',setId};equipped.probe[slot]=uid;
+        });
+        return DC.EquipV2Draft.combatSetBonuses(
+          {eqv:2,owned:{probe:{}},gear:{version:2,items,equipped}},'probe','auto'
+        ).active;
+      };
+      const mk=(id,setId)=>({id,name:id,color:'#fff',maxHp:1000,atk:100,def:0,spd:100,crit:0.95,setBonuses:resolve(setId),
+        kit:{basic:{mult:1},skill:{cd:100,fx:[]},ult:{name:'測試大招',fx:[]}}});
+      const foe={id:'life_foe',name:'敵人',color:'#f00',maxHp:50000,atk:10,def:0,spd:90,crit:0,kit:{basic:{mult:1}}};
+      const make=(a)=>new DC.Battle({allies:a,waves:[[Object.assign({},foe)]],seed:789,auto:true});
+      const moon=mk('moon_life','moonflower'),bm=make([moon]);bm.rng=()=>0;
+      bm.dealDamage(bm.allies[0],bm.enemies[0],{mult:1},{skill:false});
+      bm.dealDamage(bm.allies[0],bm.enemies[0],{mult:1},{skill:false});
+      const moonBuffs=bm.allies[0].statuses.filter(x=>x.key==='set_moonflower_4');
+      const duration=moonBuffs[0]&&moonBuffs[0].dur;
+      if(duration) bm.tick(bm.allies[0],duration+0.1);
+      const rose=mk('rose_life','rose'),br=make([rose]);
+      br.allies[0].statuses.push({t:'atkup',key:'life_test',dur:20,val:0.1});
+      br.hurt(br.allies[0],5000,{src:br.enemies[0],kind:'hit'});
+      return {
+        repeatedCritUsesOneBuff:moonBuffs.length===1,
+        buffExpiresAfterDuration:!!duration&&!bm.allies[0].statuses.some(x=>x.key==='set_moonflower_4'),
+        deathClearsStatuses:!br.allies[0].alive&&br.allies[0].statuses.length===0
+      };
+    }''')
+    chk('same-key proc does not duplicate buff stacks',lifecycle['repeatedCritUsesOneBuff'],lifecycle)
+    chk('round-time expiry clears timed proc state',lifecycle['buffExpiresAfterDuration'],lifecycle)
+    chk('death clears all proc states',lifecycle['deathClearsStatuses'],lifecycle)
     # Equipment effect hit / resistance and energy regeneration must reach the live Battle engine.
     combat_stats=pg.evaluate('''()=>{
       const mk=(id,extra={})=>Object.assign({id,name:id,color:'#fff',maxHp:1000,atk:100,def:0,spd:100,crit:0,
