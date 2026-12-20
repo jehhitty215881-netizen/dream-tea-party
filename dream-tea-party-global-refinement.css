@@ -1,0 +1,223 @@
+/* Dream Tea Party — global royal interface refinement
+ * Visual-only layer: preserve existing DOM geometry, gameplay handlers and save data.
+ * Loaded after the existing page-specific polish layers.
+ */
+:root{
+  --dtp-royal-night:#120b1d;
+  --dtp-royal-plum:#241431;
+  --dtp-royal-panel:rgba(39,24,55,.88);
+  --dtp-royal-panel-soft:rgba(67,43,86,.72);
+  --dtp-royal-line:rgba(232,199,143,.58);
+  --dtp-royal-line-soft:rgba(232,199,143,.25);
+  --dtp-royal-gold:#f4dca9;
+  --dtp-royal-ivory:#fff3df;
+  --dtp-royal-lilac:#d9b8ee;
+  --dtp-royal-shadow:0 8px 22px rgba(5,2,10,.38);
+}
+/* Consistent text rendering and readable contrast */
+#app{
+  color:var(--dtp-royal-ivory);
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+.screen{
+  isolation:isolate;
+}
+.screen:not(#s-battle):not(#s-puzzle) .sub,
+.screen:not(#s-battle):not(#s-puzzle) small{
+  text-shadow:0 1px 3px rgba(8,3,14,.38);
+}
+.topbar h1,.sec-title,.home-title b{
+  font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;
+}
+.sec-title{
+  color:var(--dtp-royal-gold);
+  text-shadow:0 2px 8px rgba(7,3,12,.72);
+}
+.sec-title:after{
+  background:linear-gradient(90deg,rgba(244,220,169,.62),rgba(217,184,238,.22),transparent);
+}
+/* Shared enamel + gilded control finish */
+.btn,.pill,.icon-btn,.chip,.tag{
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.btn{
+  position:relative;
+  overflow:hidden;
+  border-color:var(--dtp-royal-line)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.24),inset 0 -1px rgba(12,6,20,.28),var(--dtp-royal-shadow);
+}
+.btn:before{
+  content:"";
+  position:absolute;
+  inset:1px 1px auto;
+  height:42%;
+  border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent);
+  pointer-events:none;
+}
+.btn.primary{
+  background:linear-gradient(180deg,#b58bce 0%,#795493 54%,#432852 100%);
+  color:#fff5e7;
+}
+.btn.gold{
+  background:linear-gradient(180deg,#fff0c9 0%,#e5c27f 55%,#a77743 100%);
+  color:#392444;
+}
+.btn:not([disabled]):not(.dis):hover{
+  filter:brightness(1.09);
+  box-shadow:inset 0 1px rgba(255,255,255,.3),0 0 0 1px rgba(255,226,177,.16),0 8px 22px rgba(5,2,10,.48);
+}
+.pill,.chip,.tag{
+  border-color:var(--dtp-royal-line-soft);
+  box-shadow:inset 0 1px rgba(255,255,255,.08);
+}
+button:focus-visible,[role="button"]:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid #ffe5ad;
+  outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(201,158,226,.22);
+}
+/* Cards: consistent inner keyline without changing their dimensions */
+.card{
+  border-color:var(--dtp-royal-line)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.18),0 7px 17px rgba(5,2,10,.48);
+}
+.card:before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:3px;
+  border:1px solid rgba(255,232,193,.19);
+  border-radius:inherit;
+  pointer-events:none;
+}
+.card-role,.card-lv,.card-stars,.card-name,.card-lock,.badge-team{
+  z-index:3;
+}
+.card-name{
+  color:#fff2df;
+  text-shadow:0 2px 5px #100719,0 0 10px #100719;
+}
+.card-role{
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+/* Dialogs, sheets and pop-up surfaces */
+.sheet,.dialog{
+  border:1px solid var(--dtp-royal-line)!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(192,151,218,.17),transparent 58%),
+    linear-gradient(145deg,rgba(62,40,80,.98),rgba(20,12,31,.99))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.17),0 18px 50px rgba(0,0,0,.62),0 0 0 1px rgba(15,7,22,.72);
+}
+.sheet h2,.sheet h3,.dialog h2,.dialog h3{
+  color:#fff0d6;
+  font-family:"Noto Serif TC","Songti TC",serif;
+}
+input,textarea,select,.codebox{
+  color:#fff2df;
+  border-color:rgba(232,199,143,.48);
+  background:linear-gradient(145deg,rgba(24,14,36,.96),rgba(53,34,69,.9));
+  accent-color:#d9b8ee;
+}
+input::placeholder,textarea::placeholder{
+  color:rgba(229,211,239,.55);
+}
+/* Team / collection / summon / quest: keep existing layouts, refine surfaces */
+#s-team .team-slot,#s-team .slot-empty,#s-team .lead-panel,
+#s-dex .dex-meta,#s-summon .summon-actions,
+#s-quest .qrow,#s-quest .row-item,#s-quest .quest-row{
+  border-color:var(--dtp-royal-line);
+  box-shadow:inset 0 1px rgba(255,255,255,.14),var(--dtp-royal-shadow);
+}
+#s-team .team-slot,#s-team .slot-empty,#s-team .lead-panel{
+  background-image:linear-gradient(145deg,rgba(112,78,137,.16),rgba(17,10,27,.22));
+}
+#s-dex .card.dex-card{
+  box-shadow:inset 0 1px rgba(255,255,255,.18),0 7px 17px rgba(5,2,10,.48);
+}
+#s-summon .cfc{
+  background-color:#21132f;
+}
+#s-summon .summon-actions .btn{
+  text-shadow:0 1px 3px rgba(22,10,30,.35);
+}
+/* Battle screen — dark velvet arena, luminous turn and skill controls */
+#s-battle{
+  background:
+    radial-gradient(ellipse at 50% 20%,rgba(140,99,174,.25),transparent 54%),
+    linear-gradient(180deg,#1c1029 0%,#100a19 100%);
+}
+#s-battle .b-top,#s-battle .b-order,#s-battle .erow,
+#s-battle .fchips,#s-battle .blog,#s-battle .bprompt,
+#s-battle .bt-box,#s-battle .colbox{
+  border-color:var(--dtp-royal-line-soft);
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 5px 14px rgba(0,0,0,.3);
+}
+#s-battle .b-top,#s-battle .b-order,#s-battle .bt-box,#s-battle .colbox{
+  background:linear-gradient(145deg,rgba(76,51,95,.88),rgba(22,13,34,.94));
+}
+#s-battle .arena{
+  background:
+    radial-gradient(ellipse at 50% 60%,rgba(151,111,180,.18),transparent 62%),
+    linear-gradient(180deg,rgba(28,17,42,.08),rgba(10,7,17,.4));
+}
+#s-battle .erow{
+  background:linear-gradient(90deg,rgba(73,45,87,.82),rgba(27,16,38,.92));
+  border-radius:12px;
+}
+#s-battle .fchips{
+  background:linear-gradient(145deg,rgba(63,42,81,.84),rgba(19,12,29,.94));
+  border-radius:12px;
+}
+#s-battle .blog,#s-battle .bprompt{
+  color:#f4e7d5;
+  background:rgba(19,11,29,.82);
+  border-radius:11px;
+}
+/* Puzzle screen — readable board frame and tactile orb field */
+#s-puzzle{
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(139,99,171,.25),transparent 58%),
+    linear-gradient(180deg,#1c1029,#100a19);
+}
+#s-puzzle #pz-board{
+  border:1px solid rgba(239,210,154,.62);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(71,47,91,.94),rgba(18,11,29,.98));
+  box-shadow:inset 0 1px rgba(255,255,255,.16),0 9px 22px rgba(0,0,0,.45),0 0 18px rgba(202,158,226,.12);
+}
+#s-puzzle #pz-info,#s-puzzle #pz-team,#s-puzzle #pz-hp,
+#s-puzzle #pz-timer,#s-puzzle #pz-combo{
+  text-shadow:0 1px 5px rgba(0,0,0,.55);
+}
+/* Navigation ornament consistency */
+#nav{
+  border-top-color:rgba(244,220,169,.72);
+  box-shadow:0 -8px 24px rgba(5,2,10,.52),inset 0 1px rgba(255,255,255,.12);
+}
+#nav button{
+  transition:color .16s ease,filter .16s ease;
+}
+#nav button:active{
+  filter:brightness(1.2);
+}
+/* Scrollbars are subtle and consistent on desktop without affecting touch scroll */
+.scroll,.eqv2-scroll{
+  scrollbar-width:thin;
+  scrollbar-color:rgba(222,190,147,.42) rgba(24,14,36,.22);
+}
+.scroll::-webkit-scrollbar,.eqv2-scroll::-webkit-scrollbar{width:4px}
+.scroll::-webkit-scrollbar-thumb,.eqv2-scroll::-webkit-scrollbar-thumb{
+  border-radius:8px;
+  background:linear-gradient(180deg,#e5c98f,#89639f);
+}
+/* Responsive guardrails: visual-only, no fixed/sticky action placement added */
+@media(max-width:420px){
+  .btn{letter-spacing:.01em}
+  .sheet,.dialog{max-width:calc(100vw - 20px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
