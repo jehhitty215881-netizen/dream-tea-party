@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "title": "Dream Tea Party — Six Equipment Sets",
+  "sourceGrid": {
+    "rows": 6,
+    "columns": 6,
+    "cellWidth": 256,
+    "cellHeight": 256,
+    "readingOrder": "top-to-bottom sets; left-to-right slots"
+  },
+  "slotOrder": [
+    {
+      "id": "head",
+      "name": "頭飾",
+      "column": 1
+    },
+    {
+      "id": "necklace",
+      "name": "項鍊",
+      "column": 2
+    },
+    {
+      "id": "clothing",
+      "name": "服飾",
+      "column": 3
+    },
+    {
+      "id": "ring",
+      "name": "戒指",
+      "column": 4
+    },
+    {
+      "id": "earrings",
+      "name": "耳飾",
+      "column": 5
+    },
+    {
+      "id": "relic",
+      "name": "聖物",
+      "column": 6
+    }
+  ],
+  "sets": [
+    {
+      "id": "moonflower",
+      "name": "月影花冠",
+      "theme": "紫月幻夢",
+      "row": 1,
+      "assets": {
+        "head": {
+          "name": "頭飾",
+          "path": "assets/equipment/sets/moonflower/moonflower-head.webp",
+          "status": "prepared-local"
+        },
+        "necklace": {
+          "name": "項鍊",
+          "path": "assets/equipment/sets/moonflower/moonflower-necklace.webp",
+          "status": "prepared-local"
+        },
+        "clothing": {
+          "name": "服飾",
+          "path": "assets/equipment/sets/moonflower/moonflower-clothing.webp",
+          "status": "prepared-local"
+        },
+        "ring": {
+          "name": "戒指",
+          "path": "assets/equipment/sets/moonflower/moonflower-ring.webp",
+          "status": "prepared-local"
+        },
+        "earrings": {
+          "name": "耳飾",
+          "path": "assets/equipment/sets/moonflower/moonflower-earrings.webp",
+          "status": "prepared-local"
+        },
+        "relic": {
+          "name": "聖物",
+          "path": "assets/equipment/sets/moonflower/moonflower-relic.webp",
+          "status": "prepared-local"
+        }
+      }
+    },
+    {
+      "id": "ember",
+      "name": "赤焰茶晶",
+      "theme": "赤焰皇庭",
+      "row": 2,
+      "assets": {
+        "head": {
+          "name": "頭飾",
+          "path": "assets/equipment/sets/ember/ember-head.webp",
+          "status": "prepared-local"
+        },
+        "necklace": {
+          "name": "項鍊",
+          "path": "assets/equipment/sets/ember/ember-necklace.webp",
+          "status": "prepared-local"
+        },
+        "clothing": {
+          "name": "服飾",
+          "path": "assets/equipment/sets/ember/ember-clothing.webp",
+          "status": "prepared-local"
+        },
+        "ring": {
+          "name": "戒指",
+          "path": "assets/equipment/sets/ember/ember-ring.webp",
+          "status": "prepared-local"
+        },
+        "earrings": {
+          "name": "耳飾",
+          "path": "assets/equipment/sets/ember/ember-earrings.webp",
+          "status": "prepared-local"
+        },
+        "relic": {
+          "name": "聖物",
+          "path": "assets/equipment/sets/ember/ember-relic.webp",
+          "status": "prepared-local"
+        }
+      }
+    },
+    {
+      "id": "starmetal",
+      "name": "星月秘銀",
+      "theme": "星辰誓約",
+      "row": 3,
+      "assets": {
+        "head": {
+          "name": "頭飾",
+          "path": "assets/equipment/sets/starmetal/starmetal-head.webp",
+          "status": "prepared-local"
+        },
+        "necklace": {
+          "name": "項鍊",
+          "path": "assets/equipment/sets/starmetal/starmetal-necklace.webp",
+          "status": "prepared-local"
+        },
+        "clothing": {
+          "name": "服飾",
+          "path": "assets/equipment/sets/starmetal/starmetal-clothing.webp",
+          "status": "prepared-local"
+        },
+        "ring": {
+          "name": "戒指",
+          "path": "assets/equipment/sets/starmetal/starmetal-ring.webp",
+          "status": "prepared-local"
+        },
+        "earrings": {
+          "name": "耳飾",
+          "path": "assets/equipment/sets/starmetal/starmetal-earrings.webp",
+          "status": "prepared-local"
+        },
+        "relic": {
+          "name": "聖物",
+          "path": "assets/equipment/sets/starmetal/starmetal-relic.webp",
+          "status": "prepared-local"
+        }
+      }
+    },
+    {
+      "id": "rose",
+      "name": "皇家薔薇",
+      "theme": "紫薔薇秘境",
+      "row": 4,
+      "assets": {
+        "head": {
+          "name": "頭飾",
+          "path": "assets/equipment/sets/rose/rose-head.webp",
+          "status": "prepared-local"
+        },
+        "necklace": {
+          "name": "項鍊",
+          "path": "assets/equipment/sets/rose/rose-necklace.webp",
+          "status": "prepared-local"
+        },
+        "clothing": {
+          "name": "服飾",
+          "path": "assets/equipment/sets/rose/rose-clothing.webp",
+          "status": "prepared-local"
+        },
+        "ring": {
+          "name": "戒指",
+          "path": "assets/equipment/sets/rose/rose-ring.webp",
+          "status": "prepared-local"
+        },
+        "earrings": {
+          "name": "耳飾",
+          "path": "assets/equipment/sets/rose/rose-earrings.webp",
+          "status": "prepared-local"
+        },
+        "relic": {
+          "name": "聖物",
+          "path": "assets/equipment/sets/rose/rose-relic.webp",
+          "status": "prepared-local"
+        }
+      }
+    },
+    {
+      "id": "butterfly",
+      "name": "幻蝶夢境",
+      "theme": "蝶夢幻境",
+      "row": 5,
+      "assets": {
+        "head": {
+          "name": "頭飾",
+          "path": "assets/equipment/sets/butterfly/butterfly-head.webp",
+          "status": "prepared-local"
+        },
+        "necklace": {
+          "name": "項鍊",
+          "path": "assets/equipment/sets/butterfly/butterfly-necklace.webp",
+          "status": "prepared-local"
+        },
+        "clothing": {
+          "name": "服飾",
+          "path": "assets/equipment/sets/butterfly/butterfly-clothing.webp",
+          "status": "prepared-local"
+        },
+        "ring": {
+          "name": "戒指",
+          "path": "assets/equipment/sets/butterfly/butterfly-ring.webp",
+          "status": "prepared-local"
+        },
+        "earrings": {
+          "name": "耳飾",
+          "path": "assets/equipment/sets/butterfly/butterfly-earrings.webp",
+          "status": "prepared-local"
+        },
+        "relic": {
+          "name": "聖物",
+          "path": "assets/equipment/sets/butterfly/butterfly-relic.webp",
+          "status": "prepared-local"
+        }
+      }
+    },
+    {
+      "id": "whiteTea",
+      "name": "聖潔白茶",
+      "theme": "白茶聖禮",
+      "row": 6,
+      "assets": {
+        "head": {
+          "name": "頭飾",
+          "path": "assets/equipment/sets/whiteTea/whiteTea-head.webp",
+          "status": "prepared-local"
+        },
+        "necklace": {
+          "name": "項鍊",
+          "path": "assets/equipment/sets/whiteTea/whiteTea-necklace.webp",
+          "status": "prepared-local"
+        },
+        "clothing": {
+          "name": "服飾",
+          "path": "assets/equipment/sets/whiteTea/whiteTea-clothing.webp",
+          "status": "prepared-local"
+        },
+        "ring": {
+          "name": "戒指",
+          "path": "assets/equipment/sets/whiteTea/whiteTea-ring.webp",
+          "status": "prepared-local"
+        },
+        "earrings": {
+          "name": "耳飾",
+          "path": "assets/equipment/sets/whiteTea/whiteTea-earrings.webp",
+          "status": "prepared-local"
+        },
+        "relic": {
+          "name": "聖物",
+          "path": "assets/equipment/sets/whiteTea/whiteTea-relic.webp",
+          "status": "prepared-local"
+        }
+      }
+    }
+  ]
+}
