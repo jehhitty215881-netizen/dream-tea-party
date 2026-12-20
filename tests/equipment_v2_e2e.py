@@ -147,7 +147,8 @@ with sync_playwright() as p:
       const ember=mk('ember','ember'), be=make([ember]); be.rng=()=>0;
       be.applyStatus(be.allies[0],be.enemies[0],{t:'dot',mult:0.1,dur:3,name:'測試燃燒'});
       const dotVal=be.enemies[0].statuses.find(x=>x.t==='dot').val;
-      be.enemies[0].statuses[0].tickT=0.01; be.tick(be.enemies[0],0.02);
+      const dotHitsBefore=be.events.filter(x=>x.type==='dmg'&&x.kind==='dot').length;
+      be.enemies[0].statuses.find(x=>x.t==='dot').tickT=0.01; be.tick(be.enemies[0],0.02);
       const dotHits=be.events.filter(x=>x.type==='dmg'&&x.kind==='dot').length;
       const rose=mk('rose','rose'), br=make([rose]); br.hurt(br.allies[0],50,{src:br.enemies[0],kind:'hit'});
       const healer=mk('tea','whiteTea'), target=mk('target','moonflower'), bt=make([healer,target]); bt.allies[1].hp=500; bt.heal(bt.allies[0],bt.allies[1],100,{kind:'test'});
@@ -155,7 +156,7 @@ with sync_playwright() as p:
       const butterfly=mk('butterfly','butterfly'), bf=make([butterfly]); bf.applyStatus(bf.allies[0],bf.enemies[0],{t:'stop',dur:3,name:'測試控制'});
       return {
         moonCritBuff:bm.allies[0].statuses.some(x=>x.key==='set_moonflower_4'),
-        emberDot:Math.abs(dotVal-11)<1e-6,dotHits,
+        emberDot:Math.abs(dotVal-11)<1e-6,dotHits,dotHitsBefore,
         roseShield:br.allies[0].statuses.some(x=>x.t==='shield'&&x.amt===80),
         teaHeal:bt.allies[1].hp===500+Math.round(100*1.10*((DC.CFG&&DC.CFG.autoHeal)||1)),teaGuard:bt.allies[1].statuses.some(x=>x.key==='set_whiteTea_4'),
         starSpeed:bs.allies[0].statuses.some(x=>x.key==='set_starmetal_4'),
@@ -164,6 +165,7 @@ with sync_playwright() as p:
     }''')
     chk('moonflower 4pc crit trigger applies ATK buff',sets['moonCritBuff'],sets)
     chk('ember 2pc DoT +10% and 4pc bonus tick',sets['emberDot'] and sets['dotHits']==2,sets)
+    chk('ember DoT application alone does not trigger before a tick',sets['dotHitsBefore']==0,sets)
     chk('rose 4pc hit trigger grants 8% max-HP shield',sets['roseShield'],sets)
     chk('white tea 2pc healing +10% and 4pc ally guard',sets['teaHeal'] and sets['teaGuard'],sets)
     chk('starmetal 4pc ultimate grants initiative speed',sets['starSpeed'],sets)
