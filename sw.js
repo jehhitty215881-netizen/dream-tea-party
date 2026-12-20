@@ -1,8 +1,8 @@
-const CACHE = 'dtp-20261220-home-scroll-clearance1';
+const CACHE = 'dtp-20261220-mainline-mobile-royal1';
 const CORE = [
   './',
   './index.html',
-  './dream-tea-party.css?v=20261220-home-scroll-clearance1',
+  './dream-tea-party.css?v=20261220-mainline-mobile-royal1',
   './dream-tea-party-royal-ui.css?v=20261219-royal-violet1',
   './dream-tea-party-pages-polish.css?v=20261219-pages-polish1',
   './equipment-v2-draft.js?v=20261219-eqv2',
