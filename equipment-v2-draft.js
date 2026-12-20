@@ -31,38 +31,38 @@
       name: '月影花冠',
       two: { stat: 'critRate', value: 5, unit: '%' },
       four: { trigger: 'crit', effect: 'attackUp', value: 10, turns: 2 },
-      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, false] }
+      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, true] }
     },
     ember: {
       name: '赤焰茶晶',
       two: { stat: 'dotDamage', value: 10, unit: '%' },
       four: { trigger: 'dotTick', chance: 20, effect: 'bonusDotHit', value: 1 },
-      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, false] }
+      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, true] }
     },
     starmetal: {
       name: '星月秘銀',
       two: { stat: 'energyRegen', value: 10, unit: '%' },
       four: { trigger: 'ultimate', effect: 'speedUp', value: 10, turns: 2 },
-      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, false] }
+      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, true] }
     },
     rose: {
       name: '皇家薔薇',
       two: { stat: 'hpPct', value: 12, unit: '%' },
       four: { trigger: 'hitTaken', effect: 'shield', value: 8, basis: 'maxHpPct' },
-      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, false] }
+      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, true] }
     },
     butterfly: {
       name: '幻蝶夢境',
       two: { stat: 'effectHit', value: 10, unit: '%' },
       four: { trigger: 'controlSuccess', effect: 'teamSpeedUp', value: 5, turns: 1 },
-      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, false] }
+      support: { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [true, true] }
     },
     whiteTea: {
       name: '聖潔白茶',
       two: { stat: 'healingBonus', value: 10, unit: '%' },
       four: { trigger: 'healAlly', effect: 'targetDamageReduction', value: 10, turns: 1 },
       // Four-piece effects remain inactive in every mode until their battle-event hooks are implemented and tested.
-      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, false] }
+      support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, true] }
     }
   });
   const LEGACY_SLOT_MAP = Object.freeze({ w: 'ring', a: 'clothing', x: 'necklace', r1: 'earrings', r2: 'relic' });
