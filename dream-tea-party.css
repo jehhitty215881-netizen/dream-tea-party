@@ -5580,3 +5580,13 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
   }
   #nav{height:calc(72px + env(safe-area-inset-bottom,0px))!important;min-height:72px!important}
 }
+
+/* DEX ART VISIBILITY — unowned entries stay recognizable in the collection book.
+   Keep the lock state and lock badge, but do not grayscale/darken the illustration. */
+#s-dex .card.dex-card.locked .card-art{
+  filter:none!important;
+  -webkit-filter:none!important;
+}
+#s-dex .card.dex-card.locked .card-name{
+  opacity:1!important;
+}

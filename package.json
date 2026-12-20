@@ -1,0 +1,19 @@
+{
+  "name": "dream-tea-party",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev:engine": "vite --host 0.0.0.0 --open /engine-lab.html",
+    "build:engine": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "vite": "^6.0.0",
+    "@types/node": "^22.0.0"
+  },
+  "dependencies": {
+    "pixi.js": "^8.0.0"
+  }
+}
