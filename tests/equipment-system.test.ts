@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { enhanceItem, equipItem, filterAndSortInventory, getActiveSetBonuses, setItemLocked } from "../src/systems/equipment/equipment.ts";
+import { equipItem, validateItem, filterAndSortInventory, getActiveSetBonuses, setItemLocked } from "../src/systems/equipment/equipment.ts";
 import { calculateFinalStats, estimateDamage } from "../src/systems/equipment/statCalculator.ts";
 import { loadEquipment, saveEquipment, type StorageLike } from "../src/systems/equipment/storage.ts";
 import type { CharacterBaseStats, EquipmentItem, EquipmentSetDefinition } from "../src/systems/equipment/types.ts";
@@ -23,8 +23,8 @@ inventory = equipItem(inventory, "sa-001", "hero");
 assert.equal(inventory.filter(x => x.equippedBy === "hero").length, 4);
 inventory = setItemLocked(inventory, "wp-001", true);
 assert.equal(inventory.find(x => x.id === "wp-001")?.locked, true);
-const enhanced = enhanceItem(sword, () => 0.1);
-assert.equal(enhanced.item.level, 1);
+// Spec: no enhancement. Leveled items are rejected.
+assert.deepEqual(validateItem({ ...sword, level: 1 }), ["invalid-level"]);
 assert.equal(filterAndSortInventory(inventory, { slot: "weapon", rarity: 5 }).length, 1);
 
 const sets: EquipmentSetDefinition[] = [{ id: "moon", name: "月影", bonuses: [

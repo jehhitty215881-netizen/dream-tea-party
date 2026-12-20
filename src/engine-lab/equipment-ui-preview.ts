@@ -110,7 +110,8 @@ async function mount(): Promise<void> {
   const actions = ['enhance', 'equip-all', 'unequip-all', 'manage'];
   const states = ['normal', 'hover', 'active', 'disabled'];
   const stateNames = ['一般', '懸停', '按下', '停用'];
-  const actionNames = ['強化', '一鍵裝備', '一鍵卸下', '管理'];
+  // Texture key 'enhance' is only the art slot name; the label is 鎖定 (spec: no enhancement).
+  const actionNames = ['鎖定', '一鍵裝備', '一鍵卸下', '管理'];
   const buttonX = [205, 345, 485, 625];
   for (let col = 0; col < states.length; col += 1) {
     addText(stateNames[col], buttonX[col], 1715, 12);
