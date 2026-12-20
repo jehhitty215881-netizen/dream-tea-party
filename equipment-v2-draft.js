@@ -831,7 +831,8 @@
     const excluded = Object.keys(stat).map(k => ({ hp: 'hpPct', atk: 'atkPct', def: 'defPct' })[k]);
     next.gear.items[uid] = {
       id: uid, name: gearName(slot, rarity, setId), slot, rarity, setId, mainStat: stat,
-      subStats: rollSubstats(rarity, uid, excluded), locked: false, createdAt: Date.now(),
+      // 副屬性真正隨機:種子 = 裝備編號 + 這次掉落另外抽的亂數(只用編號的話,每個玩家第 N 件會一模一樣)。抽完存在裝備上,之後固定不變。
+      subStats: rollSubstats(rarity, uid + ':' + Math.floor((Number(R()) || 0) * 4294967296), excluded), locked: false, createdAt: Date.now(),
       source: String(opts.source || 'drop').slice(0, 40)
     };
     next.gear.nextUid = seq;
