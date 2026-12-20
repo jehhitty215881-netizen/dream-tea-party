@@ -148,6 +148,8 @@ assert.strictEqual(V.statBonus(enhanced.save.gear, 'c1').critRate, 0.017);
 // Full V2 substat map: every generated substat type must reach the authoritative
 // combat aggregation exactly once as a ratio (percentage points / 100).
 const allSubstatSave = fixture();
+// Isolate substat aggregation from the fixture's +5% ATK main stat.
+allSubstatSave.gear.items.ringA.mainStat = {};
 allSubstatSave.gear.items.ringA.subStats = [
   { stat: 'atkPct', value: 1.1 },
   { stat: 'hpPct', value: 1.2 },
