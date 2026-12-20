@@ -243,6 +243,22 @@ with sync_playwright() as p:
     pg.reload(); pg.wait_for_timeout(1200); pg.evaluate("DC.UI.go('gear')")
     persisted=pg.evaluate("""()=>!!document.querySelector('#s-gear [data-act="eqv2filter"][data-k="sort"][data-v="newest"].on')""")
     chk('equipment filter preference survives a page reload',persisted)
+
+    cap_result=pg.evaluate("""()=>{
+      const s=DC.Game.s,items={
+        worn:{id:'worn',slot:'head',rarity:'R',locked:false,createdAt:0},
+        locked:{id:'locked',slot:'head',rarity:'R',locked:true,createdAt:1},
+        rare:{id:'rare',slot:'head',rarity:'UR',locked:false,createdAt:2}
+      };
+      for(let i=0;i<2998;i++){const id='bulk_'+String(i).padStart(4,'0');items[id]={id,slot:'head',rarity:'R',locked:false,createdAt:i};}
+      s.eqv=2;s.gear={version:2,items,equipped:{[IDS[0]]:{head:'worn'}},nextUid:1};
+      DC.hubNorm(s);
+      return {count:Object.keys(s.gear.items).length,worn:!!s.gear.items.worn,locked:!!s.gear.items.locked,
+        rare:!!s.gear.items.rare,notice:s.eqTrimNotice};
+    }""")
+    chk('save normalization trims overflow while preserving equipped, locked and UR items',
+        cap_result['count']==3000 and cap_result['worn'] and cap_result['locked'] and cap_result['rare'] and cap_result['notice']['removed']==1,
+        cap_result)
     chk('no page errors overall',not errs,errs)
     b.close()
 failed=[n for n,c in res if not c]
