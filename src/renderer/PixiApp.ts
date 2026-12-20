@@ -16,7 +16,7 @@ export class PixiApp {
     },
   });
   private readonly subtitle = new Text({
-    text: 'PIXIJ S V8 · RENDERING FOUNDATION',
+    text: 'PIXIJS V8 · RENDERING FOUNDATION',
     style: {
       fontFamily: 'Arial, sans-serif',
       fontSize: 10,
