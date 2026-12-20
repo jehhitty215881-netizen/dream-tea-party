@@ -24,3 +24,4 @@ for row, (y0, y1) in ROWS.items():
         k = 3; im = im.resize((w * k, h * k), Image.LANCZOS); w, h = im.size
         im.putalpha(mask(w, h, h * (0.5 if row != 'main' else 0.42))); im.save(f'{OUT}/{row}{suf}.webp', 'WEBP', quality=90)
         print(row + suf, bx, im.size)
+

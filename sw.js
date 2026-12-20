@@ -1,8 +1,8 @@
-const CACHE = 'dtp-20261221-btnskin1';
+const CACHE = 'dtp-20261221-chips1';
 const CORE = [
   './',
   './index.html',
-  './dream-tea-party.css?v=20261221-btnskin1',
+  './dream-tea-party.css?v=20261221-chips1',
   './dream-tea-party-royal-ui.css?v=20261219-royal-violet1',
   './dream-tea-party-pages-polish.css?v=20261219-pages-polish1',
   './dream-tea-party-global-refinement.css?v=20261220-teamcard1',
