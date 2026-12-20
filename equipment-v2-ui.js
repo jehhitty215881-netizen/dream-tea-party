@@ -186,7 +186,8 @@
         '<button class="btn" data-act="eqv2lock" data-uid="' + esc(it.id) + '" data-locked="' + (it.locked?'0':'1') + '">' + (it.locked?'解除鎖定':'鎖定') + '</button>' +
         (!where&&!it.locked&&V.SALVAGE[it.rarity]?'<button class="btn" data-act="eqv2salvageone" data-uid="' + esc(it.id) + '">分解</button>':'') +
         '</div>':'';
-      return '<div class="eqv2-item r-' + esc(it.rarity) + '">' + (D.GearArt ? D.GearArt.img(it, '', 52) : '') +
+      const wornTag = where ? '<span class="worn-tag">' + (owner && UI.hasArt && UI.hasArt(owner) ? '<i class="worn-face" style="' + UI.faceBg(owner, 2.4, 1, 0.4) + '"></i>' : '') + '<b>穿戴中</b></span>' : '';
+      return '<div class="eqv2-item r-' + esc(it.rarity) + (where ? ' worn' : '') + '">' + wornTag + (D.GearArt ? D.GearArt.img(it, '', 52) : '') +
         '<span class="eqv2-item-rar">' + rarityLabel(it.rarity) + '</span><b>' + esc(it.name||it.legacyId||it.id) + '</b>' +
         '<small>' + esc(slotName(it.slot)) + ' ・ ' + status + (it.locked?' ・ <img class="kit-ico" src="assets/ui/kit/lock.webp" alt="" draggable="false">已鎖定':'') + '</small>' +
         '<small>' + esc(statText(it.mainStat)) + '</small><small>' + esc(subStatText(it.subStats||[])) + '</small>' + actions + '</div>';
