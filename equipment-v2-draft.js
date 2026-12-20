@@ -61,7 +61,7 @@
       name: '聖潔白茶',
       two: { stat: 'healingBonus', value: 10, unit: '%' },
       four: { trigger: 'healAlly', effect: 'targetDamageReduction', value: 10, turns: 1 },
-      // Four-piece effects remain inactive in every mode until their battle-event hooks are implemented and tested.
+      // Four-piece hooks are verified in auto battle; puzzle / chain / tap remain unsupported.
       support: { puzzle: [true, false], chain: [true, false], tap: [true, false], auto: [true, true] }
     }
   });
