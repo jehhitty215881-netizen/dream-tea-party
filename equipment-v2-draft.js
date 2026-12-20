@@ -455,7 +455,7 @@
   // V2 enhancement/salvage deliberately reuses the live legacy economy values:
   // +20% main-stat multiplier per level (max +5), same-rarity/slot/set/name spare copy,
   // and existing R/SR/UR salvage returns. Null substats remain null and are never fabricated.
-  const ENHANCEMENT = Object.freeze({ max: 5, per: 0.2, gold: { R: 2000, SR: 5000, UR: 12000 } });
+  const ENHANCEMENT = Object.freeze({ max: 5, per: 0.2, substatPer: 0.5, gold: { R: 2000, SR: 5000, UR: 12000 } });
   const SALVAGE = Object.freeze({ R: { gold: 800, leaf: 0 }, SR: { gold: 0, leaf: 1 }, UR: { gold: 0, leaf: 3 } });
 
   function equippedUidSet(gear) {
@@ -492,7 +492,16 @@
     if (gold < cost) return { ok: false, err: 'gold', need: cost };
     const next = clone(save);
     next.gold = gold - cost;
-    next.gear.items[uid].enhancementLevel = level + 1;
+    const upgraded = next.gear.items[uid];
+    upgraded.enhancementLevel = level + 1;
+    // Each successful enhancement adds +0.5 percentage points to every
+    // numeric substat. Null/legacy placeholders remain inert and untouched.
+    upgraded.subStats = (Array.isArray(upgraded.subStats) ? upgraded.subStats : []).map(sub => {
+      if (!sub || sub.value === null || sub.value === undefined) return sub;
+      const value = Number(sub.value);
+      if (!Number.isFinite(value) || value <= 0 || value > 100) return sub;
+      return Object.assign({}, sub, { value: Math.round((value + ENHANCEMENT.substatPer) * 10) / 10 });
+    });
     delete next.gear.items[material.id];
     return { ok: true, save: next, uid, level: level + 1, consumedUid: material.id, gold: cost };
   }
