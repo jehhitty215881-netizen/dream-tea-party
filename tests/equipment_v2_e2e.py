@@ -168,6 +168,52 @@ with sync_playwright() as p:
     chk('white tea 2pc healing +10% and 4pc ally guard',sets['teaHeal'] and sets['teaGuard'],sets)
     chk('starmetal 4pc ultimate grants initiative speed',sets['starSpeed'],sets)
     chk('butterfly 4pc successful control grants team speed',sets['butterflySpeed'],sets)
+
+    # Negative paths: failed conditions must not proc any of the six effects.
+    negative=pg.evaluate('''()=>{
+      const resolve=(setId)=>{
+        const items={},equipped={probe:{}};
+        ['head','necklace','clothing','ring'].forEach((slot,i)=>{
+          const uid=setId+'_negative_'+i;items[uid]={id:uid,slot,rarity:'UR',setId};equipped.probe[slot]=uid;
+        });
+        return DC.EquipV2Draft.combatSetBonuses(
+          {eqv:2,owned:{probe:{}},gear:{version:2,items,equipped}},'probe','auto'
+        ).active;
+      };
+      const mk=(id,setId,crit=0)=>({id,name:id,color:'#fff',maxHp:1000,hp:1000,atk:100,def:0,spd:100,crit,setBonuses:resolve(setId),
+        kit:{basic:{mult:1},skill:{cd:100,fx:[]},ult:{name:'測試大招',fx:[]}}});
+      const foe={id:'negative_foe',name:'敵人',color:'#f00',maxHp:50000,atk:10,def:0,spd:90,crit:0,kit:{basic:{mult:1}}};
+      const make=(a)=>new DC.Battle({allies:a,waves:[[Object.assign({},foe)]],seed:456,auto:true});
+      const moon=mk('moon_no_crit','moonflower',0),bm=make([moon]);bm.rng=()=>0.99;
+      bm.dealDamage(bm.allies[0],bm.enemies[0],{mult:1},{skill:false});
+      const ember=mk('ember_blocked','ember'),be=make([ember]);be.rng=()=>0;
+      be.applyStatus(be.allies[0],be.enemies[0],{t:'dot',mult:0.1,dur:3,name:'測試燃燒'});
+      be.enemies[0].statuses.push({t:'invuln',key:'invuln',dur:5});
+      be.enemies[0].statuses.find(x=>x.t==='dot').tickT=0.01;
+      be.tick(be.enemies[0],0.02);
+      const star=mk('star_not_ready','starmetal'),bs=make([star]);bs.allies[0].energy=0;
+      const starCast=bs.castUlt(bs.allies[0]);
+      const rose=mk('rose_immune','rose'),br=make([rose]);br.allies[0].statuses.push({t:'invuln',key:'invuln',dur:5});
+      br.hurt(br.allies[0],50,{src:br.enemies[0],kind:'hit'});
+      const butterfly=mk('butterfly_immune','butterfly'),bf=make([butterfly]);bf.enemies[0].statuses.push({t:'invuln',key:'invuln',dur:5});
+      const control=bf.applyStatus(bf.allies[0],bf.enemies[0],{t:'stop',dur:3,name:'測試控制'});
+      const tea=mk('tea_overheal','whiteTea'),target=mk('tea_target','moonflower'),bt=make([tea,target]);
+      bt.heal(bt.allies[0],bt.allies[1],100,{kind:'test'});
+      return {
+        moonNoCrit:!bm.allies[0].statuses.some(x=>x.key==='set_moonflower_4'),
+        emberBlocked:be.events.filter(x=>x.type==='dmg'&&x.kind==='dot').length===1,
+        starNotReady:starCast===false&&!bs.allies[0].statuses.some(x=>x.key==='set_starmetal_4'),
+        roseImmune:!br.allies[0].statuses.some(x=>x.key&&x.key.startsWith('set_rose_4_')),
+        butterflyImmune:control===null&&!bf.allies[0].statuses.some(x=>x.key==='set_butterfly_4'),
+        teaOverheal:bt.allies[1].hp===bt.allies[1].maxHp&&!bt.allies[1].statuses.some(x=>x.key==='set_whiteTea_4')
+      };
+    }''')
+    chk('moonflower non-crit does not trigger',negative['moonNoCrit'],negative)
+    chk('ember blocked DoT tick does not trigger bonus hit',negative['emberBlocked'],negative)
+    chk('starmetal not-ready ultimate does not trigger',negative['starNotReady'],negative)
+    chk('rose immune hit does not grant shield',negative['roseImmune'],negative)
+    chk('butterfly resisted / immune control does not trigger',negative['butterflyImmune'],negative)
+    chk('white tea overheal does not trigger',negative['teaOverheal'],negative)
     # Equipment effect hit / resistance and energy regeneration must reach the live Battle engine.
     combat_stats=pg.evaluate('''()=>{
       const mk=(id,extra={})=>Object.assign({id,name:id,color:'#fff',maxHp:1000,atk:100,def:0,spd:100,crit:0,
