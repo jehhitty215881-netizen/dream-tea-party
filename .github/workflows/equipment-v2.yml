@@ -32,6 +32,8 @@ jobs:
         run: node tests/equipment_v2_atomic.js
       - name: Run inventory operation tests
         run: node tests/equipment_v2_inventory.js
+      - name: Run equipment ownership audit edge tests
+        run: node tests/equipment_v2_validation_edges.js
       - name: Run inventory grant and filter tests
         run: node tests/equipment_v2_inventory_grants.js
       - name: Run equipment quality-pass tests
