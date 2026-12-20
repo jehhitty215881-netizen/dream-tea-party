@@ -32,12 +32,23 @@ function addSprite(texture: import('pixi.js').Texture, x: number, y: number, wid
 }
 
 function resize(): void {
-  const scale = Math.min(host.clientWidth / DESIGN_WIDTH, 1);
+  const scale = Math.min(
+    host.clientWidth / DESIGN_WIDTH,
+    host.clientHeight / DESIGN_HEIGHT,
+    1,
+  );
   root.scale.set(scale);
-  root.position.set((host.clientWidth - DESIGN_WIDTH * scale) / 2, 0);
+  root.position.set(
+    (host.clientWidth - DESIGN_WIDTH * scale) / 2,
+    (host.clientHeight - DESIGN_HEIGHT * scale) / 2,
+  );
   app.renderer.resize(host.clientWidth, host.clientHeight);
   app.canvas.style.width = '100%';
   app.canvas.style.height = '100%';
+  app.canvas.dataset.designScaleX = String(root.scale.x);
+  app.canvas.dataset.designScaleY = String(root.scale.y);
+  app.canvas.dataset.designWidth = String(DESIGN_WIDTH);
+  app.canvas.dataset.designHeight = String(DESIGN_HEIGHT);
 }
 
 async function mount(): Promise<void> {
@@ -69,48 +80,56 @@ async function mount(): Promise<void> {
   const slotNames = ['頭飾', '項鍊', '服裝', '戒指', '耳環', '聖物'];
   for (let i = 0; i < slotKeys.length; i += 1) {
     const x = 145 + (i % 3) * 230;
-    const y = 225 + Math.floor(i / 3) * 145;
-    addSprite(texture('slot-equipped'), x, y, 112, 112);
-    addSprite(texture(`slot-${slotKeys[i]}`), x, y, 78, 78);
-    addText(slotNames[i], x, y + 66, 16);
+    const y = 220 + Math.floor(i / 3) * 145;
+    addSprite(texture('slot-equipped'), x, y, 104, 104);
+    addSprite(texture(`slot-${slotKeys[i]}`), x, y - 2, 66, 66);
+    addText(slotNames[i], x, y + 66, 15);
   }
 
-  addText('9-slice 元件實際縮放驗證｜寬版 × 高版', 375, 390, 18);
+  addText('七種 NineSliceSprite｜橫向與直向尺寸測試', 375, 445, 18);
   const nineSliceKeys = Object.keys(EQUIPMENT_NINE_SLICE) as Array<keyof typeof EQUIPMENT_NINE_SLICE>;
   for (let i = 0; i < nineSliceKeys.length; i += 1) {
     const key = nineSliceKeys[i];
-    const y = 445 + i * 190;
-    addText(key, 92, y + 2, 12);
-    const wide = await createEquipmentPanel(key, 260, 150);
+    const y = 495 + i * 150;
+    addText(key, 92, y, 12);
+    const wide = await createEquipmentPanel(key, 250, 104);
     wide.anchor.set(0.5);
     wide.position.set(300, y);
     root.addChild(wide);
-    const tall = await createEquipmentPanel(key, 160, 260);
+    const tall = await createEquipmentPanel(key, 112, 128);
     tall.anchor.set(0.5);
     tall.position.set(570, y);
     root.addChild(tall);
   }
 
-  addText('操作按鈕四態（Normal／Hover／Active／Disabled）', 375, 1810, 17);
+  addText('操作按鈕四態｜圖片與動態文字標籤', 375, 1580, 18);
   const actions = ['enhance', 'equip-all', 'unequip-all', 'manage'];
   const states = ['normal', 'hover', 'active', 'disabled'];
   const stateNames = ['一般', '懸停', '按下', '停用'];
+  const actionNames = ['強化', '一鍵裝備', '一鍵卸下', '管理'];
+  const buttonX = [205, 345, 485, 625];
+  for (let col = 0; col < states.length; col += 1) {
+    addText(stateNames[col], buttonX[col], 1615, 12);
+  }
   for (let row = 0; row < actions.length; row += 1) {
-    addText(actions[row], 58, 1850 + row * 54, 12);
+    const y = 1670 + row * 62;
+    addText(actionNames[row], 78, y, 13);
     for (let col = 0; col < states.length; col += 1) {
-      addSprite(texture(`${actions[row]}--${states[col]}`), 175 + col * 145, 1270 + row * 54, 132, 40);
-      if (row === 0) addText(stateNames[col], 175 + col * 145, 1880, 11);
+      addSprite(texture(`${actions[row]}--${states[col]}`), buttonX[col], y, 122, 38);
+      addText(actionNames[row], buttonX[col], y, 11);
     }
   }
 
-  addText('元素標記', 120, 2065, 15);
+  addText('元素分類', 120, 1960, 15);
   const elements = ['fire', 'water', 'wind', 'thunder', 'light', 'dark'];
+  const elementNames = ['火', '水', '風', '雷', '光', '暗'];
   for (let i = 0; i < elements.length; i += 1) {
-    addSprite(texture(`element-${elements[i]}`), 220 + i * 78, 2065, 54, 54);
+    addSprite(texture(`element-${elements[i]}`), 220 + i * 78, 1960, 54, 54);
+    addText(elementNames[i], 220 + i * 78, 2002, 11);
   }
-  addText('星級徽章', 120, 2120, 15);
+  addText('星級徽章', 120, 2070, 15);
   for (let i = 1; i <= 5; i += 1) {
-    addSprite(texture(`rarity-star-${i}`), 220 + (i - 1) * 90, 2120, 76, 34);
+    addSprite(texture(`rarity-star-${i}`), 220 + (i - 1) * 90, 2070, 76, 34);
   }
   addSprite(texture('lock'), 650, 2120, 36, 36);
   addSprite(texture('unlock'), 700, 2120, 36, 36);
