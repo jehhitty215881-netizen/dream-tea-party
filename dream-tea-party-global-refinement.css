@@ -709,3 +709,44 @@ html body .worn-tag b{color:#3a2111!important;text-shadow:none!important}
 /* Horizontal swipes switch Team <-> Gear inside the game, so stop the browser from treating them as
    "swipe back/forward" history navigation (which dropped the player back on the home screen). */
 html,body,#app{overscroll-behavior-x:none}
+
+/* TEAM CARDS (2026-12-20): trading-card layout. The art sits in its own framed window at the top;
+   name, level and stars sit on a plate below it instead of being stacked on the artwork. */
+html body #app #s-team .slots.team-grid .slot.team-slot,
+html body #app #s-team .slots.team-grid .slot:not(.team-slot){aspect-ratio:3/5.1!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card{
+  display:grid!important;grid-template-rows:minmax(0,1fr) auto auto auto!important;
+  width:100%!important;height:100%!important;box-sizing:border-box!important;
+  padding:4px 4px 5px!important;border-radius:13px!important;overflow:hidden!important;position:relative!important;
+  background:linear-gradient(180deg,#3b2551,#1d1030)!important;
+}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-art{
+  position:relative!important;inset:auto!important;grid-row:1;min-height:0;width:auto!important;height:auto!important;
+  border-radius:9px!important;border:1px solid rgba(240,209,141,.75)!important;
+  background-size:cover!important;background-position:50% 22%!important;background-repeat:no-repeat!important;filter:none!important;
+}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-face,
+html body #app #s-team .slots.team-grid .slot.team-slot .card-role{display:none!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-name{
+  grid-row:2;position:static!important;transform:none!important;width:auto!important;height:auto!important;
+  margin:4px 0 0!important;padding:0!important;text-align:center!important;
+  font-size:clamp(9px,2.75vw,11.5px)!important;letter-spacing:0!important;line-height:1.2!important;font-weight:800!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff0d6!important;text-shadow:none!important;
+}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-lv{
+  grid-row:3;position:static!important;display:block!important;width:100%!important;max-width:none!important;justify-self:stretch!important;height:auto!important;min-height:0!important;white-space:nowrap;
+  margin:1px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
+  text-align:center!important;font-size:10px!important;line-height:1.2!important;color:#cdbfe0!important;
+}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-stars{
+  grid-row:4;position:static!important;margin:1px 0 0!important;min-height:10px;
+  text-align:center!important;font-size:9px!important;line-height:1.1!important;letter-spacing:0!important;
+}
+html body #app #s-team .slots.team-grid .slot.team-slot .card .card-rar{
+  left:8px!important;right:auto!important;top:8px!important;bottom:auto!important;
+  height:14px!important;padding:0 5px!important;font-size:8px!important;
+}
+html body #app #s-team .slots.team-grid .slot.team-slot .card .orb-dot{
+  right:8px!important;left:auto!important;top:8px!important;bottom:auto!important;width:16px!important;height:16px!important;
+}
+html body #app #s-team .slots.team-grid .slot.team-slot.lead .team-in{right:8px!important;left:auto!important;top:27px!important}
