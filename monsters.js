@@ -29,7 +29,7 @@
   const ALL = [];
   FAM.forEach(f => TIER.forEach((t, j) => ALL.push({ id: f.id + '-' + t.id, fam: f.id, tier: t.id, name: NAMES[f.id][j], famName: f.name, tierName: t.name })));
   const BY = Object.fromEntries(ALL.map(m => [m.id, m]));
-  const src = id => 'assets/monsters/art/' + id + '.webp';
+  const src = (id, full) => 'assets/monsters/' + (full ? 'full/' : 'art/') + id + '.webp';   // full = 方形滿版(戰鬥卡片用),art = 圓角(圖鑑用)
 
   /* 第 n 關的系別與小怪屬性 */
   function stageTheme(n) {
@@ -61,10 +61,10 @@
   if (D.Tower) { const mk = D.Tower.make; if (mk && !mk._mon) { D.Tower.make = function (f, mode) { return dress(mk.apply(this, arguments), D.Tower.stageN(f)); }; D.Tower.make._mon = true; } }
 
   /* 敵人圖:有外觀就用新圖 */
-  const img = (sk, cls) => BY[sk] ? `<img class="mon-art${cls ? ' ' + cls : ''}" src="${src(sk)}" alt="${BY[sk].name}" draggable="false" loading="lazy" decoding="async">` : '';
+  const img = (sk, cls, full) => BY[sk] ? `<img class="mon-art${full ? ' full' : ''}${cls ? ' ' + cls : ''}" src="${src(sk, full)}" alt="${BY[sk].name}" draggable="false" loading="lazy" decoding="async">` : '';
   if (D.BattleUI && D.BattleUI.enemySvg) {
     const old = D.BattleUI.enemySvg;
-    D.BattleUI.enemySvg = function (id, c, skin) { return skin && BY[skin] ? img(skin) : old.apply(this, arguments); };
+    D.BattleUI.enemySvg = function (id, c, skin) { return skin && BY[skin] ? img(skin, '', true) : old.apply(this, arguments); };
   }
 
   /* 怪物圖鑑紀錄:每場結束時記下遇到 / 擊敗 */
@@ -140,7 +140,11 @@
   if (typeof document !== 'undefined' && !document.getElementById('mon-css')) {
     const st = document.createElement('style'); st.id = 'mon-css';
     st.textContent = '.mon-art{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}' +
-      '.u.enemy .u-art .mon-art,.pz-enemy .u-art .mon-art{border-radius:14px}' +
+      'html body .u.enemy .u-art:has(.mon-art),html body #s-puzzle .pz-enemies .u.enemy .u-art:has(.mon-art),html body #s-battle .u.enemy .u-art:has(.mon-art){transform:none!important;inset:0!important;width:100%!important;height:100%!important;left:0!important;top:0!important;background:#1a112d!important}' +
+      'html body .u.enemy .u-art .mon-art.full,html body #s-puzzle .pz-enemies .u.enemy .u-art .mon-art.full{width:100%!important;height:100%!important;object-fit:contain!important;object-position:50% 45%!important;border-radius:0!important;transform:none!important;filter:none!important}' +
+      'html body .u.enemy.boss .u-art .mon-art.full{transform:none!important}' +
+      'html body .u.enemy .u-name,html body .u.enemy .u-hp{z-index:3}' +
+      '.ei-art .mon-art,.oi .mon-art{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit!important}' +
       '.mon-art.tiny{width:42px;height:42px;flex:none}.mon-art.big{width:96px;height:96px;flex:none}' +
       '.mon-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}' +
       '.mon-fam{grid-column:1/-1;margin:8px 0 0;font-weight:700;color:#f3dcae;letter-spacing:.1em}' +

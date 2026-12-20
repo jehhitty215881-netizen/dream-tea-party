@@ -651,3 +651,11 @@ html body #app #s-dex .scroll .card.dex-card::after{
 .card-lock .kit-lock{width:38%;max-width:56px;height:auto;filter:drop-shadow(0 3px 8px rgba(8,3,13,.7))}
 .kit-ico{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em}
 .kit-gem{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:2px}
+
+/* 2026-12-20 HOME SIDE BUTTON ART (assets/ui/home, scripts/slice_home_buttons.py) */
+html body #s-home .side-btns .sbtn.art{background:var(--sb) center/cover no-repeat!important;filter:none!important;border:0!important;box-shadow:0 6px 14px rgba(8,3,13,.5)!important;aspect-ratio:1.43/1;padding:0!important;position:relative;overflow:hidden;border-radius:13%/18%!important}
+html body #s-home .side-btns .sbtn.art::before,html body .side-btns .sbtn.art::after{display:none!important}
+html body #s-home .side-btns .sbtn.art .si{display:none!important}
+html body #s-home .side-btns .sbtn.art small{position:absolute!important;left:0;right:0;bottom:9%;text-align:center;font-weight:800;font-size:13px!important;color:#fff3dc!important;text-shadow:0 1px 3px #12081d,0 0 8px #12081d!important;letter-spacing:.12em;margin:0!important}
+html body #s-home .side-btns .sbtn.art.off{filter:grayscale(.75) brightness(.7)}
+html body #s-home .side-btns .sbtn.art .dot{top:9%!important;right:7%!important}

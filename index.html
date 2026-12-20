@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-kit1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-home2">
 <link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261219-royal-violet1">
 <link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261219-pages-polish1">
 
@@ -34,7 +34,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-kit1">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-home2">
 </head>
 <body>
 <div id="app">
@@ -5934,9 +5934,9 @@
   UI.homeChips = () => {
     const todo = EV.todo();
     return `<div class="side-btns">
-      <button class="sbtn" data-act="events" title="活動"><span class="si">🎪</span><small>活動</small>${todo ? '<i class="dot"></i>' : ''}</button>
-      <button class="sbtn" data-act="bag" title="裝備庫"><span class="si">🎒</span><small>裝備</small></button>
-      ${D.Tower ? `<button class="sbtn${D.Tower.open() ? '' : ' off'}" data-act="tower" title="挑戰塔"><span class="si">🗼</span><small>塔</small></button>` : ''}</div>`;
+      <button class="sbtn art" data-act="events" title="活動" style="--sb:url(assets/ui/home/events.webp)"><span class="si">🎪</span><small>活動</small>${todo ? '<i class="dot"></i>' : ''}</button>
+      <button class="sbtn art" data-act="bag" title="裝備庫" style="--sb:url(assets/ui/home/gear.webp)"><span class="si">🎒</span><small>裝備</small></button>
+      ${D.Tower ? `<button class="sbtn art${D.Tower.open() ? '' : ' off'}" data-act="tower" title="挑戰塔" style="--sb:url(assets/ui/home/tower.webp)"><span class="si">🗼</span><small>塔</small></button>` : ''}</div>`;
   };
 
   /* ---------- 活動 ---------- */
@@ -8058,7 +8058,7 @@
 })();
 </script>
 <script src="equipment-v2-draft.js?v=20261220-sub1"></script>
-<script src="./equipment-art.js?v=20261220-kit1"></script>
+<script src="./equipment-art.js?v=20261220-home2"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8084,9 +8084,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261220-kit1"></script>
-<script src="./equipment-dungeon.js?v=20261220-kit1"></script>
-<script src="./monsters.js?v=20261220-kit1"></script>
+<script src="./equipment-v2-ui.js?v=20261220-home2"></script>
+<script src="./equipment-dungeon.js?v=20261220-home2"></script>
+<script src="./monsters.js?v=20261220-home2"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>
