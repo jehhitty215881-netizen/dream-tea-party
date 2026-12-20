@@ -102,7 +102,23 @@ def main():
           { const P = __mk({ sets: i => i === 0 ? { starmetal4: true, butterfly4: true } : {} }); P.units[0].skill.fx = [{ k: 'delay', n: 1 }]; P.units[0].cd = 0; P.cast(0);
             out.sm = { smTurns: P.units[0].smTurns, bf: P.bfTurns }; }
           // support matrix: every set, every mode, both thresholds
-          out.support = ['auto', 'puzzle', 'chain', 'tap'].every(m => Object.values(DC.Equip.setSupport(m)).every(v => v.two.active && v.four.active));
+          out.support = ['auto', 'puzzle', 'chain', 'tap'].every(m => DC.EquipV2Draft.CORE_SET_IDS.every(id => DC.Equip.setSupport(m)[id].two.active && DC.Equip.setSupport(m)[id].four.active));
+          // ---- mode-exclusive sets ----
+          { const P = __mk({ sets: i => i === 0 ? { pzCombo2: true, pzCombo4: true } : {} }), e = P.alive[0];
+            out.ms = { combo8: P._modeSetMul(P.units[0], e, 8, []), combo3: P._modeSetMul(P.units[0], e, 3, []), other: P._modeSetMul(P.units[1], e, 8, []) }; }
+          { const P = __mk({ sets: i => i === 0 ? { pzBoss2: true, pzBoss4: true } : {} }); const boss = Object.assign({}, P.alive[0], { boss: true }), mob = Object.assign({}, P.alive[0], { boss: false });
+            out.ms.boss = P._modeSetMul(P.units[0], boss, 1, []); out.ms.mob = P._modeSetMul(P.units[0], mob, 1, []); }
+          { const a = __mk({}), b = __mk({ sets: i => i === 0 ? { pzTime2: true, pzTime4: true } : {} }); out.ms.time = b.moveTime() - a.moveTime(); }
+          { const a = __mk({ style: 'chain' }), b = __mk({ style: 'chain', sets: i => i === 1 ? { chTime2: true } : {} }); out.ms.chain = b.cfg.chainSec - a.cfg.chainSec; }
+          { const a = __mk({ style: 'tap' }), b = __mk({ style: 'tap', sets: i => i === 2 ? { tpBig4: true, tpFever4: true } : {} }); out.ms.taps = [b.cfg.tapPerTurn - a.cfg.tapPerTurn, b.cfg.feverTurns - a.cfg.feverTurns]; }
+          { const P = __mk({ style: 'chain', sets: i => i === 0 ? { chRhythm2: true } : {} }), Q = __mk({ style: 'chain', sets: i => i === 0 ? { chRhythm2: true, chRhythm4: true } : {} });
+            out.ms.rhythm = [P._modeSetMul(P.units[0], null, 10, []), P._modeSetMul(P.units[0], null, 40, []), Q._modeSetMul(Q.units[0], null, 40, [])]; }
+          { const P = __mk({ style: 'tap', sets: i => i === 0 ? { tpRage2: true, tpRage4: true } : {} }); const hi = P._modeSetMul(P.units[0], null, 1, []); P.hp = P.maxHp * 0.3; out.ms.rage = [hi, P._modeSetMul(P.units[0], null, 1, [])]; }
+          { const P = __mk({ sets: i => i === 0 ? { pzShield4: true } : {} }), e = P.alive[0]; e.shield = { k: 'combo', n: 99 }; e.hp = e.maxHp = 1e9; P._okMap = { [e.idx]: false };
+            const a = P._hit([], e, 1000, 0), b = P._hit([], e, 1000, 1); out.ms.shield = [a, b, P.cfg.shieldMul]; }
+          { const u = DC.PZ.pzUnit(DC.charById.bookstore, 40, 2, 1, 0, null, 'puzzle'); out.ms.isolated = !Object.keys(u.setBonuses).some(k => /^(pz|ch|tp)[A-Z]/.test(k) && u.setBonuses[k]); }
+          out.ms.support = DC.EquipV2Draft.MODE_SET_IDS;
+          out.ms.supTap = DC.Equip.setSupport('puzzle').tpBig.four.active === false && DC.Equip.setSupport('tap').tpBig.four.active === true;
           return out;
         })()''')
         chk('crit: rate 100% crits for 1.5 + critDamage', r['crit']['d'] == 200 and 'crit' in r['crit']['ev'], r['crit'])
@@ -119,6 +135,15 @@ def main():
         chk('effect hit +30% raises skill DoT damage', abs(r['eh'] - 1.3) < 0.02, r['eh'])
         chk('starmetal 4pc (2 turns) and butterfly 4pc (1 turn) on cast/control', r['sm'] == {'smTurns': 2, 'bf': 1}, r['sm'])
         chk('all six sets active in all four modes', r['support'], r['support'])
+        ms = r['ms']
+        chk('mode set: combo +2%/combo and +30% at 6 combos (holder only)', abs(ms['combo8'] - 1.14 * 1.3) < 1e-9 and abs(ms['combo3'] - 1.04) < 1e-9 and ms['other'] == 1, ms)
+        chk('mode set: boss hunter only against bosses', abs(ms['boss'] - 1.12 * 1.25) < 1e-9 and ms['mob'] == 1, ms)
+        chk('mode set: +1.5 s move time (puzzle), +0.5 s chain time (2pc)', abs(ms['time'] - 1.5) < 1e-9 and abs(ms['chain'] - 0.5) < 1e-9, ms)
+        chk('mode set: tap +1 tap per turn, FEVER +1 turn', ms['taps'] == [1, 1], ms)
+        chk('mode set: rhythm +1.5%/chain capped 30%, 4pc 3% capped 60%', abs(ms['rhythm'][0] - 1.15) < 1e-9 and abs(ms['rhythm'][1] - 1.30) < 1e-9 and abs(ms['rhythm'][2] - 1.60) < 1e-9, ms)
+        chk('mode set: rage only below 50% HP', ms['rage'][0] == 1 and abs(ms['rage'][1] - 1.56) < 1e-9, ms)
+        chk('mode set: shield breaker halves the blocked loss', ms['shield'][1] == round(1000 * ms['shield'][2]) and ms['shield'][0] == round(1000 * (ms['shield'][2] + (1 - ms['shield'][2]) / 2)), ms)
+        chk('mode sets only switch on in their own mode', ms['isolated'] and ms['supTap'] and sum(len(v) for v in ms['support'].values()) == 18, ms)
         chk('no page errors', not errs, errs)
         b.close()
     print(f'{fails} failed')

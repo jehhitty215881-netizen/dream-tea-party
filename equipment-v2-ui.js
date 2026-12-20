@@ -48,6 +48,7 @@
   const SET_EFFECT_NAMES = { attackUp: '攻擊提升', bonusDotHit: '追加持續傷害', speedUp: '速度提升', shield: '獲得護盾', teamSpeedUp: '全隊速度提升', targetDamageReduction: '目標受到傷害降低' };
   function setEffectText(effect) {
     if (!effect) return '效果資料待確認';
+    if (effect.text) return effect.text;   // 模式專屬套裝直接寫好的說明
     if (effect.stat) return (SET_STAT_NAMES[effect.stat] || effect.stat) + ' +' + effect.value + (effect.unit || '%');
     if (effect.effect === 'bonusDotHit') return '持續傷害結算時：' + (effect.chance != null ? effect.chance : 20) + '% 機率再追加一次';
     const trigger = SET_TRIGGER_NAMES[effect.trigger] || effect.trigger || '條件觸發';
@@ -130,17 +131,19 @@
     const setInventoryCounts = Object.create(null);
     Object.values(items).forEach(it => { if (it && it.setId && V.SETS[it.setId]) setInventoryCounts[it.setId] = (setInventoryCounts[it.setId] || 0) + 1; });
     const setIcon = id => (D.GearArt && D.GearArt.setSrc(id, 'head')) ? '<img class="eqv2-mini-art" src="' + esc(D.GearArt.setSrc(id, 'head')) + '" alt="" draggable="false">' : '';
-    const setRows = Object.keys(V.SETS).map(id => {
+    const MODE_TAG = { puzzle: '轉珠', chain: '連線', tap: '點消' };
+    // 通用六套一定列出;模式專屬套裝有穿或背包裡有才列出
+    const setRows = Object.keys(V.SETS).filter(id => !V.SETS[id].mode || setCounts[id] || setInventoryCounts[id]).map(id => {
       const set = V.SETS[id], n = setCounts[id] || 0, bag = setInventoryCounts[id] || 0;
       const lv = n >= 4 ? ' four' : n >= 2 ? ' two' : '';
-      return '<details class="eqv2-mini-set' + lv + '"><summary>' + setIcon(id) + '<b>' + esc(set.name) + '</b>' +
+      return '<details class="eqv2-mini-set' + lv + '"><summary>' + setIcon(id) + '<b>' + esc(set.name) + (set.mode ? '<i class="eqv2-mode-tag">' + MODE_TAG[set.mode] + '</i>' : '') + '</b>' +
         '<span class="eqv2-mini-n" title="目前角色穿戴">' + n + '/6</span><span class="eqv2-mini-bag" title="背包裡這套的件數">背包 ' + bag + '</span></summary>' +
         '<small class="' + (n >= 2 ? 'met' : '') + '">2 件：' + esc(setEffectText(set.two)) + (n >= 2 ? ' ✓' : '') + '</small>' +
         '<small class="' + (n >= 4 ? 'met' : '') + '">4 件：' + esc(setEffectText(set.four)) + (n >= 4 ? ' ✓' : '') + '</small></details>';
     }).join('');
     const setProgress = '<section class="eqv2-panel eqv2-sets eqv2-sets-mini"><div class="eqv2-section-head"><b>套裝</b><span>' + Object.keys(setCounts).filter(k => setCounts[k] >= 2).length + ' 種生效中</span></div>' +
       '<div class="eqv2-mini-grid">' + setRows + '</div>' +
-      '<p class="eqv2-set-note">點套裝看 2 件／4 件效果（四種模式都有效）。數字是目前角色穿戴的件數。</p>' +
+      '<p class="eqv2-set-note">點套裝看 2 件／4 件效果。通用套裝四種模式都有效；標著轉珠／連線／點消的是模式專屬，只在那個模式有效（從套裝秘境或該模式的主線首通取得）。</p>' +
       '<details class="eqv2-mini-acq"><summary>✦ 套裝取得方式</summary>' + setAcqGuide + '</details></section>';
     const inventorySetProgress = '';
     const sortControls = '<div class="eqv2-filter-row"><span>排序</span>' +
@@ -301,7 +304,8 @@
       '.eqv2-mini-set.two .eqv2-mini-n{color:#ffd88a}.eqv2-mini-set.four{border-color:rgba(240,196,106,.75)}.eqv2-mini-set.four .eqv2-mini-n{color:#ffe7a8}' +
       '.eqv2-mini-set small{display:block;padding:0 10px 6px;font-size:11px;color:#cbbfdc}.eqv2-mini-set small.met{color:#ffe1a0}' +
       '.eqv2-mini-acq{margin-top:4px}.eqv2-mini-acq>summary{cursor:pointer;font-size:12px;color:#e8d2a6;padding:4px 0}' +
-      '.eqv2-sets-mini .eqv2-set-note{margin:2px 0 4px;font-size:10px}';
+      '.eqv2-sets-mini .eqv2-set-note{margin:2px 0 4px;font-size:10px}' +
+      '.eqv2-mode-tag{font-style:normal;font-size:9px;margin-left:4px;padding:0 4px;border-radius:5px;background:rgba(201,160,255,.25);color:#e6d4ff;vertical-align:1px}';
     style.textContent += '.eqv2-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:7px 0}.eqv2-filter-row>span{font-size:9px;color:#b9adca;min-width:40px}.eqv2-filter-chip{padding:6px 8px;border:1px solid rgba(210,185,139,.24);border-radius:8px;background:rgba(15,11,24,.55);color:#c9bdd2;font-size:9px}.eqv2-filter-chip.on{border-color:rgba(229,201,143,.8);background:rgba(111,79,133,.45);color:#f5dca8}.eqv2-set-group{margin-top:10px}.eqv2-set-group-head{display:flex;justify-content:space-between;padding:7px 3px;color:#e7d4a8;font-size:11px}.eqv2-set-group-head span{color:#a99fb5}.eqv2-cap-warning{margin:8px 0;padding:9px;border:1px solid rgba(230,154,103,.45);border-radius:9px;background:rgba(125,66,47,.18);color:#f2c29a;font-size:10px;line-height:1.5}.eqv2-salvage-row{padding-top:5px;border-top:1px solid rgba(190,170,210,.12)}.eqv2-optimizer .eqv2-item-actions{margin-top:8px}.eqv2-optimizer .eqv2-item-actions .btn{flex:1;min-width:0}.eqv2-inventory-progress .eqv2-set-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:380px){.eqv2-inventory-progress .eqv2-set-grid{grid-template-columns:1fr}.eqv2-filter-row>span{min-width:34px}}';
     document.head.appendChild(style);
   

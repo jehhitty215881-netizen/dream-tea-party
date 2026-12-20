@@ -51,7 +51,7 @@ with sync_playwright() as p:
     chk('tier 10 rarity ≈ UR 11.8% / SR 46.5%', 0.08 < ur < 0.16 and 0.41 < sr < 0.52, r['rar'])
     chk('ownership audit stays valid after 1200+ grants', r['audit'], r['audit'])
     chk('main stage: one drop on first clear per mode, none on replay', r['main']['first'] == 1 and r['main']['repeat'] == 0 and r['main']['otherMode'] == 1, r['main'])
-    chk('main stage set is fixed by stage number (6-stage cycle)', r['mainSets'] == ['moonflower', 'ember', 'starmetal', 'rose', 'butterfly', 'whiteTea', 'moonflower'] and r['main']['set1'] == 'moonflower', r)
+    chk('main stage set is fixed by stage number (6-stage cycle; puzzle/chain/tap: half the time that mode\'s own set)', r['mainSets'] == ['moonflower', 'ember', 'starmetal', 'rose', 'butterfly', 'whiteTea', 'moonflower'] and r['main']['set1'] in ('moonflower', 'pzCombo'), r)
     chk('boss stages: 10/20 at least SR, 50 UR', all(x in ('SR', 'UR') for x in r['boss'][:2]) and r['boss'][2] == 'UR', r['boss'])
     chk('Game.finish routes dungeon stages and leaves main progress alone', r['route']['dg'] == 'ember' and r['route']['items'] == 1 and r['route']['mainUntouched'] == 61, r['route'])
     h = r['head']

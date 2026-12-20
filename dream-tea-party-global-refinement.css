@@ -667,3 +667,13 @@ html body .bag-grid.v2 .bag-it .rar{position:absolute!important;top:5px!importan
 html body .bag-grid.v2 .bag-it .bag-art{width:68%!important;height:auto!important;aspect-ratio:1;margin-top:4px}
 html body .bag-grid.v2 .bag-it b{font-size:12px!important;line-height:1.25!important;text-align:center!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html body .bag-grid.v2 .bag-it small{font-size:10px!important;line-height:1.3!important;text-align:center!important;opacity:.85}
+
+/* 2026-12-20 character detail: six-slot gear with art, 3 per row, stats on their own line */
+html body .eq-box.v2 h4{display:flex;align-items:center;gap:6px}
+html body .eq-box.v2 .eq-sum{font-size:11px;line-height:1.5;color:#e6d8f3;margin:2px 0 6px}
+html body .eq-slots.v2{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+html body .eq-slots.v2 .eq-slot{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;padding:6px 4px!important;min-height:0!important;min-width:0!important;position:relative}
+html body .eq-slots.v2 .eq-slot .ic{width:44px!important;height:44px!important;display:block!important;font-size:0!important;line-height:0!important}
+html body .eq-slots.v2 .eq-slot .ic .gear-art{width:44px;height:44px}
+html body .eq-slots.v2 .eq-slot>span:nth-child(2){font-size:11px!important;line-height:1.25!important;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+html body .eq-slots.v2 .eq-slot>i{position:absolute;top:3px;right:6px;font-style:normal;font-size:12px;opacity:.8}

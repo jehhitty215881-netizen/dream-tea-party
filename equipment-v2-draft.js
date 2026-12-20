@@ -26,7 +26,7 @@
   ]);
   // Equipment-only rarity table. Never merge this into character gacha CFG.rar / D.RAR.
   const DROP_RATES = Object.freeze({ UR: 0.02, SR: 0.12, R: 0.36 });
-  const SETS = Object.freeze({
+  const SETS = ({
     moonflower: {
       name: '月影花冠',
       two: { stat: 'critRate', value: 5, unit: '%' },
@@ -65,6 +65,44 @@
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     }
   });
+  /* 2026-12-20 模式專屬套裝:轉珠(puzzle)、連線(chain)、點消(tap)各 6 套,只在自己的模式生效。
+   * 效果在 index.html 的 Puzzle 引擎(_modeSetMul / _modeSetApply)實作;two / four 的 text 是給介面看的說明。
+   * kind:dmg 傷害倍率類、time 時間、heart 愛心、shield 破盾、taps 點擊次數、fever 狂熱。 */
+  const MODE_SET_DEFS = {
+    puzzle: [
+      ['pzCombo', '連擊花環', '每多 1 連擊，自身傷害 +2%', '一手 6 連擊以上，自身傷害再 +30%'],
+      ['pzTime', '時之沙漏', '轉珠時間 +0.5 秒', '轉珠時間再 +1 秒'],
+      ['pzHeart', '心之守護', '自身回復力 +20%', '一手消 5 顆以上愛心：本回合受到傷害 -15%'],
+      ['pzColor', '珠色共鳴', '自身攻擊 +12%', '自身顏色一組消 5 顆以上：自身傷害再 +40%'],
+      ['pzShield', '破盾之刃', '對有盾的敵人傷害 +15%', '盾沒滿足時被擋掉的傷害少一半'],
+      ['pzBoss', '首領獵手', '對首領傷害 +12%', '對首領傷害再 +25%']
+    ],
+    chain: [
+      ['chTime', '連鎖延時', '連線時間 +0.5 秒', '連線時間再 +1 秒'],
+      ['chLong', '長鏈之心', '這回合最長一條 ≥ 6 顆：自身傷害 +15%', '最長一條 ≥ 8 顆：自身傷害再 +30%'],
+      ['chRhythm', '連打節奏', '這回合每連 1 次，自身傷害 +1.5%（最多 +30%）', '改成每次 +3%（最多 +60%）'],
+      ['chHeart', '心鏈', '自身回復力 +20%', '一回合消 5 顆以上愛心：本回合受到傷害 -15%'],
+      ['chFirst', '先發制人', '每一波第一回合，自身傷害 +20%', '每一波第一回合，自身傷害再 +30%'],
+      ['chBoss', '夢獵者', '對首領傷害 +12%', '對首領傷害再 +25%']
+    ],
+    tap: [
+      ['tpBig', '疾點手套', '點到 5 顆以上的一組，自身傷害 +10%', '每回合可以多點 1 次'],
+      ['tpFever', '狂熱節拍', 'FEVER 時自身傷害 +15%', 'FEVER 多 1 回合'],
+      ['tpCombo', '連點迴旋', '每多 1 連擊，自身傷害 +2%', '10 連擊以上，自身傷害再 +30%'],
+      ['tpHeart', '甜心點點', '自身回復力 +20%', '一次點掉 5 顆以上愛心：本回合受到傷害 -15%'],
+      ['tpRage', '逆境之刃', '隊伍生命低於 50%：自身傷害 +20%', '隊伍生命低於 50%：自身傷害再 +30%'],
+      ['tpBoss', '星墜獵手', '對首領傷害 +12%', '對首領傷害再 +25%']
+    ]
+  };
+  const CORE_SET_IDS = Object.freeze(Object.keys(SETS));
+  const MODE_SETS = {};
+  Object.keys(MODE_SET_DEFS).forEach(mode => MODE_SET_DEFS[mode].forEach(([id, name, two, four]) => {
+    const support = { puzzle: [false, false], chain: [false, false], tap: [false, false], auto: [false, false] };
+    support[mode] = [true, true];
+    MODE_SETS[id] = Object.freeze({ name, mode, two: { text: two }, four: { text: four }, support });
+  }));
+  Object.assign(SETS, MODE_SETS);
+  const MODE_SET_IDS = Object.freeze(Object.fromEntries(Object.keys(MODE_SET_DEFS).map(m => [m, MODE_SET_DEFS[m].map(x => x[0])])));
   const LEGACY_SLOT_MAP = Object.freeze({ w: 'ring', a: 'clothing', x: 'necklace', r1: 'earrings', r2: 'relic' });
   const LEGACY_TYPE_MAP = Object.freeze({ w: 'ring', a: 'clothing', x: 'necklace' });
   const OLD_SLOT_ORDER = Object.freeze(['w', 'a', 'x', 'r1', 'r2']);
@@ -790,8 +828,9 @@
     return {ok:true,save:next};
   }
 
-  function rollSetId(rng) {
-    const ids = Object.keys(SETS);
+  /* pool:可以給一組套裝 id;不給 = 六套通用套裝(模式專屬套裝只從秘境和該模式的主線首通掉) */
+  function rollSetId(rng, pool) {
+    const ids = Array.isArray(pool) && pool.length ? pool : CORE_SET_IDS;
     const random = typeof rng === 'function' ? Number(rng()) : Math.random();
     const value = Number.isFinite(random) ? Math.max(0, Math.min(0.999999999999, random)) : 0;
     return ids[Math.floor(value * ids.length)];
@@ -1028,7 +1067,7 @@
     version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL, SUBSTAT_ROLL_RANGE,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     MAX_ITEMS, SALVAGE_WARNING_AT, PREF_WEIGHTS, substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
-    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, grantGear, GEAR_TABLE, gearName, listItems, inventoryStatus, trimInventory,
+    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, grantGear, GEAR_TABLE, gearName, CORE_SET_IDS, MODE_SET_IDS, listItems, inventoryStatus, trimInventory,
     scoreItem, optimizeCharacter, optimizeTeam, restoreOptimization, salvageMany,
     rollEquipmentRarity, rollSetId, resolveEffectChance, scaleEnergyGain, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit, rollback,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release

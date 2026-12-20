@@ -116,17 +116,20 @@ with sync_playwright() as p:
     chk('substats reproducible',pg.evaluate("JSON.stringify(DC.EquipV2Draft.rollSubstats('UR','r_moon:1'))===JSON.stringify(DC.EquipV2Draft.rollSubstats('UR','r_moon:1')) && DC.EquipV2Draft.rollSubstats('UR','r_moon:1').length===4"))
     chk('uses game mulberry32',pg.evaluate("()=>{const a=DC.mulberry32(12345)(); return typeof a==='number'}"))
     # Exact equal-width partition check: 6,000 midpoint samples should map to 1,000 per set.
-    setDist=pg.evaluate("""()=>{const ids=Object.keys(DC.EquipV2Draft.SETS),counts={};ids.forEach(x=>counts[x]=0);
+    setDist=pg.evaluate("""()=>{const ids=DC.EquipV2Draft.CORE_SET_IDS.slice(),counts={};ids.forEach(x=>counts[x]=0);
       for(let i=0;i<6000;i++){const id=DC.EquipV2Draft.rollSetId(()=>((i+0.5)/6000));counts[id]++;}
       return {ids,counts,total:Object.values(counts).reduce((a,b)=>a+b,0)};}""")
     chk('six equipment sets use equal one-sixth roll intervals',
         setDist['total']==6000 and len(setDist['ids'])==6 and all(setDist['counts'][x]==1000 for x in setDist['ids']),setDist)
     # setSupport matrix
     m=pg.evaluate("()=>{const o={};for(const md of ['puzzle','chain','tap','auto']){o[md]={};const t=DC.Equip.setSupport(md);for(const k in t)o[md][k]=[t[k].two.active,t[k].four.active]}return o}")
-    exp={k:[True,True] for k in ['moonflower','ember','starmetal','rose','butterfly','whiteTea']}
-    chk('setSupport puzzle matches verified hooks (all on since 2026-12-20, see equipment_pz_gear.py)',m['puzzle']==exp and m['chain']==exp and m['tap']==exp,m)
+    core=['moonflower','ember','starmetal','rose','butterfly','whiteTea']
+    modeSets=pg.evaluate("()=>DC.EquipV2Draft.MODE_SET_IDS")
+    ok=all(m[md][k]==[True,True] for md in ['puzzle','chain','tap','auto'] for k in core)
+    ok=ok and all(m[md][k]==([True,True] if own==md else [False,False]) for own,ids in modeSets.items() for k in ids for md in ['puzzle','chain','tap','auto'])
+    chk('setSupport: core six on in every mode, mode sets only in their own mode (see equipment_pz_gear.py)',ok,m)
     auto_exp={'moonflower':[True,True],'ember':[True,True],'starmetal':[True,True],'rose':[True,True],'butterfly':[True,True],'whiteTea':[True,True]}
-    chk('setSupport auto exposes only wired effects',m['auto']==auto_exp,m['auto'])
+    chk('setSupport auto exposes only wired effects',{k:m['auto'][k] for k in auto_exp}==auto_exp,m['auto'])
     # Real auto-battle set hooks: each test obtains its four-piece flags from the production equipment resolver.
     sets=pg.evaluate('''()=>{
       const resolveSetBonuses=(setId)=>{

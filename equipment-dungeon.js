@@ -13,7 +13,11 @@
   const D = globalThis.DC, V = D && D.EquipV2Draft;
   if (!D || !V || !D.Game || !D.Events || !D.UI) return;
   const G = () => D.Game, UI = D.UI;
-  const SET_IDS = Object.keys(V.SETS);
+  const SET_IDS = (V.CORE_SET_IDS || Object.keys(V.SETS)).slice();   // 六套通用
+  const MODE_IDS = V.MODE_SET_IDS || {};                              // 轉珠 / 連線 / 點消各 6 套專屬
+  const GROUPS = [['core', '通用'], ['puzzle', '轉珠'], ['chain', '連線'], ['tap', '點消']];
+  const idsOf = g => g === 'core' ? SET_IDS : (MODE_IDS[g] || []);
+  const groupOf = id => (V.SETS[id] && V.SETS[id].mode) || 'core';
   const TIERS = [5, 15, 30, 50, 75, 100, 130, 170, 220, 280];
   const ICON = { moonflower: '🌙', ember: '🔥', starmetal: '⭐', rose: '🌹', butterfly: '🦋', whiteTea: '🍵' };
   const esc = UI.esc || (x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
@@ -62,9 +66,10 @@
       return out;
     },
     /* 主線首通掉落(game.finish 的 hook 呼叫) */
-    mainDrop(n, R) {
+    mainDrop(n, R, mode) {
       R = R || Math.random;
-      const setId = SET_IDS[(n - 1) % SET_IDS.length];
+      const own = MODE_IDS[mode] || [];   // 轉珠 / 連線 / 點消的主線首通:一半機率掉該模式的專屬套裝(套裝同樣依關卡固定)
+      const setId = own.length && R() < 0.5 ? own[(n - 1) % own.length] : SET_IDS[(n - 1) % SET_IDS.length];
       const rar = n % 50 === 0 ? 'UR' : n % 10 === 0 ? (R() < 0.15 ? 'UR' : 'SR') : (x => x < 0.03 ? 'UR' : x < 0.25 ? 'SR' : 'R')(R());
       const out = { items: [] }; grant(out, { rarity: rar, setId, source: 'main-first' }, R);
       return out;
@@ -76,10 +81,13 @@
   const pct = x => Math.round(x * 1000) / 10 + '%';
   UI.dungeonHTML = (sel) => {
     sel = V.SETS[sel] ? sel : (UI._dgSel || SET_IDS[0]); UI._dgSel = sel;
+    const grp = groupOf(sel), list = idsOf(grp);
     const set = V.SETS[sel], cl = DG.cleared(sel), nextT = Math.min(TIERS.length, cl + 1);
     let h = `<h3 style="margin:0 0 4px;letter-spacing:.15em">🗝 套裝秘境</h3>
       <div class="sub">${D.L('每套裝備一座秘境，可以無限重刷，只掉這一套（部位隨機，含頭飾）。層數越高，UR／SR 越容易出。', 'One dungeon per gear set. Replay as much as you like; drops are always this set (random slot, including head). Higher tiers give better rarity.')}</div>
-      <div class="seg dg-sets" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0">${SET_IDS.map(id => `<button class="${id === sel ? 'on' : ''}" data-act="dgset" data-s="${id}" style="flex:1 1 30%">${ICON[id] || '✦'} ${esc(V.SETS[id].name)}<small style="display:block;opacity:.75">${DG.cleared(id)}/${TIERS.length}</small></button>`).join('')}</div>
+      <div class="seg dg-groups" style="display:flex;gap:6px;margin:10px 0 4px">${GROUPS.map(([g, nm]) => `<button class="${g === grp ? 'on' : ''}" data-act="dgset" data-s="${idsOf(g)[0]}" style="flex:1">${nm}</button>`).join('')}</div>
+      ${grp !== 'core' ? `<div class="sub" style="margin:2px 0">${D.L('這一組只在「' + GROUPS.find(x => x[0] === grp)[1] + '」模式有效，用那個模式去打最合適。', 'These sets only work in that mode.')}</div>` : ''}
+      <div class="seg dg-sets" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px">${list.map(id => `<button class="${id === sel ? 'on' : ''}" data-act="dgset" data-s="${id}" style="flex:1 1 30%">${ICON[id] || '✦'} ${esc(V.SETS[id].name)}<small style="display:block;opacity:.75">${DG.cleared(id)}/${TIERS.length}</small></button>`).join('')}</div>
       <div class="sub" style="margin-bottom:6px"><b>${esc(set.name)}</b>・2 件：${esc(UI.gearSetText ? UI.gearSetText(sel, 2) : '')}<br>4 件：${esc(UI.gearSetText ? UI.gearSetText(sel, 4) : '')}</div>`;
     TIERS.forEach((n, k) => {
       const t = k + 1, c = DG.can(sel, t), done = t <= cl, ur = 0.01 + 0.012 * k, sr = 0.15 + 0.035 * k;
@@ -95,6 +103,7 @@
   /* 套裝效果文字(裝備工坊也用) */
   UI.gearSetText = (setId, k) => {
     const s = V.SETS[setId]; if (!s) return '';
+    if (s.mode) return k === 2 ? s.two.text : s.four.text;
     const names = { critRate: '暴擊率', dotDamage: '持續傷害', energyRegen: '能量回復', hpPct: '生命', effectHit: '效果命中', healingBonus: '治療加成' };
     if (k === 2) return (names[s.two.stat] || s.two.stat) + ' +' + s.two.value + '%';
     const f = s.four;

@@ -158,3 +158,13 @@ Implementation order should follow the mode support matrix and add deterministic
 - **Set dungeons** (`equipment-dungeon.js`, `D.Dungeon`): one per set, 10 tiers (≈ main stage 5…280), unlimited replays, every win drops one piece of that set; first clear of a tier +💎30 and at least SR; save `S.dg[setId]`. Entry: events sheet and the equipment workshop.
 - **Main stages**: first clear per mode drops one piece; set fixed by stage number (`(n-1) % 6`), boss stages ≥ SR, every 50th UR.
 - Tests: `tests/equipment_pz_gear.py`, `tests/equipment_dungeon.py` (in CI).
+
+## Mode-exclusive sets (2026-12-20)
+- 18 new sets, 6 per mode, defined in `MODE_SET_DEFS` (equipment-v2-draft.js). `support` is on only for their own mode; the original six are `CORE_SET_IDS` and still work everywhere.
+- Puzzle: 連擊花環 pzCombo, 時之沙漏 pzTime, 心之守護 pzHeart, 珠色共鳴 pzColor, 破盾之刃 pzShield, 首領獵手 pzBoss.
+- Chain: 連鎖延時 chTime, 長鏈之心 chLong, 連打節奏 chRhythm, 心鏈 chHeart, 先發制人 chFirst, 夢獵者 chBoss.
+- Tap: 疾點手套 tpBig, 狂熱節拍 tpFever, 連點迴旋 tpCombo, 甜心點點 tpHeart, 逆境之刃 tpRage, 星墜獵手 tpBoss.
+- Effects live in the Puzzle engine: `_modeSetMul` (damage), the constructor (move time / chain time / taps per turn / FEVER turns), `pzUnit` (heart sets: recovery +20%), `_settle` (heart 4pc guard) and `_hit` (shield breaker). Team-wide effects do not stack between holders.
+- Sources: set dungeons (tabs 通用 / 轉珠 / 連線 / 點消) and main-stage first clears in puzzle/chain/tap (half the time the mode's own set, fixed per stage). `rollSetId` without a pool only rolls the six core sets.
+- No art yet: items show slot icons until a 6×6 sheet per mode is sliced in.
+- Tests: `tests/equipment_pz_gear.py` (mode-set section); no-gear battles verified identical to the previous build.
