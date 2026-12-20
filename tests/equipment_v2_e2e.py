@@ -83,7 +83,8 @@ with sync_playwright() as p:
     chk('V2 bag renders six-slot inventory', '裝備庫 · V2' in ui['bag'] and '測試月冠' in ui['bag'])
     chk('V2 character detail renders six slots', ui['detail'].count('data-act="eqv2slot"')==6 and '頭飾' in ui['detail'])
     chk('V2 slot picker exposes equip action', 'data-act="eqv2use"' in ui['picker'] and '測試月冠' in ui['picker'])
-    chk('V2 item detail shows substats and lock control', '數值待定' in ui['item'] and 'data-act="eqv2lock"' in ui['item'])
+    chk('V2 item detail shows substats and lock control', '待校準' in ui['item'] and 'data-act="eqv2lock"' in ui['item'])
+    chk('V2 item detail renders numeric substats as percentages', '+1.0%' in ui['item'] or '+2.0%' in ui['item'] or '+3.0%' in ui['item'] or '+4.0%' in ui['item'])
     # Event and tower reward integration: V2 saves must receive gear UIDs, not legacy S.inv counts.
     drop=pg.evaluate("""()=>{const s=DC.Game.s;const before=JSON.stringify(s.inv||{});
       DC.Events.rec('v2_bridge').cleared=4;
