@@ -5931,7 +5931,7 @@
         ? `<div class="ev-empty"><div class="ev-big">🎒</div><b>${result.ok ? '這個分類還沒有裝備' : '裝備資料暫時無法讀取'}</b><small>${result.ok ? '裝備可從活動與挑戰獎勵取得。' : '請先檢查 V2 存檔完整性。'}</small></div>`
         : `<div class="bag-grid">${items.map(entry => {
             const it = entry.item, main = Object.entries(it.mainStat || {}).map(([k,v]) => ({hp:'生命',atk:'攻擊',def:'防禦'}[k] || k) + ' +' + v + '%').join('・');
-            const sub = (it.subStats || []).map(x => ({atkPct:'攻擊%',hpPct:'生命%',defPct:'防禦%',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'}[x.stat] || x.stat) + (x.value == null ? '（待定）' : ' +' + x.value)).join('・');
+            const sub = (it.subStats || []).map(x => ({atkPct:'攻擊%',hpPct:'生命%',defPct:'防禦%',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'}[x.stat] || x.stat) + (x.value == null ? '（待校準）' : ' +' + Number(x.value).toFixed(1) + '%')).join('・');
             return `<div class="bag-it r-${esc(it.rarity)}" data-act="eqv2info" data-i="${esc(entry.uid)}"><span class="rar r${esc(it.rarity)}">${esc(it.rarity)}</span><span class="bi">${esc(it.slot === 'relic' ? '☼' : it.slot === 'head' ? '✧' : '◇')}</span><b>${esc(it.name)}</b><small>${esc(main || sub || '屬性待確認')}${entry.equipped ? '・穿戴中' : ''}</small></div>`;
           }).join('')}</div>`;
       const slots = `<div class="ev-sec">六部位裝備欄位</div><div class="eq-slots ro">${V.SLOTS.map(x => `<div class="eq-slot"><span class="ic">${x.icon}</span><span>${x.name}</span></div>`).join('')}</div>`;
@@ -6042,7 +6042,7 @@
       const it = save.gear.items[id]; if (!it) return '';
       const statName = {hp:'生命',atk:'攻擊',def:'防禦',atkPct:'攻擊%',hpPct:'生命%',defPct:'防禦%',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'};
       const main = Object.entries(it.mainStat || {}).map(([k,v]) => (statName[k] || k) + ' +' + v + '%').join('・') || '主屬性待確認';
-      const subs = (it.subStats || []).map(x => (statName[x.stat] || x.stat) + (x.value == null ? '：數值待定' : ' +' + x.value)).join('・') || '無副屬性';
+      const subs = (it.subStats || []).map(x => (statName[x.stat] || x.stat) + (x.value == null ? '：待校準' : ' +' + Number(x.value).toFixed(1) + '%')).join('・') || '無副屬性';
       const holder = Object.entries(save.gear.equipped || {}).find(([,slots]) => Object.values(slots || {}).includes(id));
       const level = Math.max(0, Math.min(V.ENHANCEMENT.max, Number(it.enhancementLevel) || 0));
       const cost = V.enhancementCost(it);
