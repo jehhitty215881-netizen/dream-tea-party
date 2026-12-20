@@ -612,3 +612,8 @@ input::placeholder,textarea::placeholder{
 @media(prefers-reduced-motion:reduce){
   #app:has(#s-home.on) #nav .nav-sum{transition:none!important}
 }
+
+/* SUMMON DOCK CENTERING — ring and core share one centre line on every page (the ring used to keep a 62px margin while its width was 88px, which pushed it off to the right of the core). */
+#nav .nav-sum .ns-ring{left:50%!important;width:68px!important;height:68px!important;margin-left:-34px!important;top:-21px!important}
+#nav .nav-sum .ns-core{left:50%!important;width:56px!important;height:56px!important;margin-left:-28px!important;top:-15px!important}
+#nav .nav-sum .ns-t{top:auto!important;bottom:5px!important;font-size:12px!important}
