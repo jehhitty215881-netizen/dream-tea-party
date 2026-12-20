@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-art2">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-kit1">
 <link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261219-royal-violet1">
 <link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261219-pages-polish1">
 
@@ -34,7 +34,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-art2">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-kit1">
 </head>
 <body>
 <div id="app">
@@ -4867,7 +4867,7 @@
   /* a.pos:立繪不是置中構圖時(R 角色的主角在畫面右側),卡片這類直式視窗要靠右取景 */
   function artStyle(c) { const a = D.art[c.id]; return a ? `background-image:url(${a.src}),linear-gradient(${a.top},${a.bot})${a.pos ? `;background-position:${a.pos},center` : ''}` : ''; }
   function hasArt(c) { return !!D.art[c.id]; }
-  function starStr(n) { return n > 0 ? '★'.repeat(n) : ''; }
+  function starStr(n) { return n > 0 ? '<img class="kit-star" src="assets/ui/kit/star.webp" alt="★" draggable="false">'.repeat(n) : ''; }   // UI 素材的金星(assets/ui/kit,scripts/slice_ui_kit.py)
   function rc(c) { return c.kind ? D.SUBS[c.kind].color : D.ROLES[c.role].color; }
   const rarTag = (c, cls) => `<span class="${cls || 'rar'} r${D.rarOf(c)}">${D.rarOf(c)}</span>`;
   function orbDot(c) { const o = D.PZ && D.PZ.ORBS[D.PZ.orbOf(c.id)]; return o ? `<span class="orb-dot" style="--oc:${o.color}" title="${o.name}珠">${o.sym}</span>` : ''; }
@@ -4882,7 +4882,7 @@
       ${o.team ? '<span class="badge-team">出戰中</span>' : ''}
       <div class="card-name">${esc(c.name)}</div>
       ${o.dex ? '' : `<div class="card-stars">${starStr(o.star || 0)}</div>`}
-      ${o.locked ? '<div class="card-lock">🔒</div>' : ''}
+      ${o.locked ? '<div class="card-lock"><img class="kit-lock" src="assets/ui/kit/lock.webp" alt="🔒" draggable="false"></div>' : ''}
       ${o.info ? `<span class="info" data-act="detail" data-id="${c.id}">i</span>` : ''}
     </div>`;
   }
@@ -4903,7 +4903,9 @@
       const app = $('#app');
       $('#screens').innerHTML = ['home', 'team', 'dex', 'summon', 'quest', 'battle', 'puzzle'].map(n => `<section class="screen${n === 'battle' || n === 'puzzle' ? '' : ' has-nav'}" id="s-${n}"></section>`).join('');
       // 召喚放在正中間,做成凸起的圓形按鈕(外圈旋轉光環)
-      $('#nav').innerHTML = [['home', '⚔️', '戰鬥'], ['team', '👥', '編隊'], ['summon', '✨', '召喚'], ['dex', '📖', '圖鑑'], ['quest', '📋', '任務']]
+      // 2026-12-20:圖示換成美術圖(assets/ui/nav/*.webp,scripts/slice_nav_icons.py 從 assets/ui/source/nav-icons.png 切出)
+      const navImg = k => `<img class="nav-img" src="assets/ui/nav/${k}.webp?v=1" alt="" draggable="false">`;
+      $('#nav').innerHTML = [['home', navImg('battle'), '戰鬥'], ['team', navImg('team'), '編隊'], ['summon', navImg('summon'), '召喚'], ['dex', navImg('dex'), '圖鑑'], ['quest', navImg('quest'), '任務']]
         .map(([n, i, t]) => n === 'summon'
           ? `<button class="nav-sum" data-act="nav" data-to="${n}"><b class="ns-ring"></b><b class="ns-core"><i>${i}</i></b><span class="ns-t">${t}</span><span class="dot" hidden></span></button>`
           : `<button data-act="nav" data-to="${n}"><i>${i}</i><span class="nav-label">${t}</span><span class="dot" hidden></span></button>`).join('');
@@ -6670,7 +6672,7 @@
     B.enemies.forEach((u, i) => {
       const d = document.createElement('div');
       d.className = 'u enemy' + (u.spec.boss ? ' boss' : '') + (anim ? ' enter' : ''); d.style.animationDelay = (i * 0.08) + 's';
-      d.innerHTML = `<div class="clip"><div class="u-art">${enemySvg(u.id, u.spec.color)}</div></div><div class="u-bd"></div><div class="u-tag"></div><div class="u-name">${esc(u.name)}</div><div class="u-hp"><i></i><b></b></div><div class="u-fl"></div>`;
+      d.innerHTML = `<div class="clip"><div class="u-art">${BUI.enemySvg(u.id, u.spec.color, u.spec.skin)}</div></div><div class="u-bd"></div><div class="u-tag"></div><div class="u-name">${esc(u.name)}</div><div class="u-hp"><i></i><b></b></div><div class="u-fl"></div>`;
       d.addEventListener('click', () => enemyInfo());
       row.appendChild(d); reg(u, d);
     });
@@ -6725,7 +6727,7 @@
     if (!active || !B || quitOpen) return;
     const rows = B.enemies.filter(u => u.alive).map(u => {
       const ls = D.describeEnemyAuto(u).map(l => `<p${l.bar ? ' class="shl"' : ''}>${esc(l.text)}</p>`).join('');
-      return `<div class="skill ei"><h4><span class="ei-art">${enemySvg(u.id, u.spec.color)}</span><em class="${u.spec.boss ? 'ld' : ''}">${u.spec.boss ? '首領' : '小怪'}</em>${esc(D.tr ? D.tr(u.name) : u.name)}</h4>${ls}</div>`;
+      return `<div class="skill ei"><h4><span class="ei-art">${BUI.enemySvg(u.id, u.spec.color, u.spec.skin)}</span><em class="${u.spec.boss ? 'ld' : ''}">${u.spec.boss ? '首領' : '小怪'}</em>${esc(D.tr ? D.tr(u.name) : u.name)}</h4>${ls}</div>`;
     }).join('');
     UI().overlay(`<div class="sheet"><div><h3 style="margin:0 0 8px;text-align:center">敵情・第 ${Math.min(B.waveIdx + 1, B.waves.length)} 波</h3>${rows}<div class="sub" style="text-align:center;margin-top:6px">敵人右上角的 🛡 / 🔮 / 🧱 數字是盾的層數,💣 是自爆倒數,💫 是會復活。解盾角色的技能會直接拆盾。</div></div></div>`);
   }
@@ -6777,7 +6779,7 @@
         oq._sig = sig;
         oq.innerHTML = ids.map((u, i) => {
           if (u.side === 'A') { const c = D.charById[u.id]; return `<i class="oi a${i ? '' : ' cur'}" style="${UI().faceBg(c, 2.2, 1, 0.4)}${UI().hasArt(c) ? '' : 'background:#b4515c'}"></i>`; }
-          return `<i class="oi e${i ? '' : ' cur'}">${enemySvg(u.id, u.spec.color)}</i>`;
+          return `<i class="oi e${i ? '' : ' cur'}">${BUI.enemySvg(u.id, u.spec.color, u.spec.skin)}</i>`;
         }).join('');
       }
     }
@@ -7050,7 +7052,7 @@
       const d = document.createElement('div');
       d.className = 'u enemy pz-e' + (e.boss ? ' boss' : '') + (anim ? ' enter' : '') + (e.idx === P.target ? ' tgt' : '');
       d.dataset.act = 'ptarget'; d.dataset.e = e.idx; d.style.animationDelay = (e.idx * 0.08) + 's';
-      d.innerHTML = `<div class="clip"><div class="u-art">${D.BattleUI.enemySvg(e.id, e.color)}</div></div><div class="u-name">${esc(e.name)}</div>
+      d.innerHTML = `<div class="clip"><div class="u-art">${D.BattleUI.enemySvg(e.id, e.color, e.skin)}</div></div><div class="u-name">${esc(e.name)}</div>
         <div class="u-hp"><i></i></div><span class="pe-cd"></span><span class="pe-sh" data-act="peinfo"></span><span class="pe-bd"></span><div class="u-fl"></div>`;
       row.appendChild(d); setShield(d, e); setBadges(d, e);
     });
@@ -7506,7 +7508,7 @@
       const lines = sk.map(s => `<p>⚡ 每 ${s.every} 次行動:<b>${esc(s.name)}</b> ─ ${esc(s.text)}</p>`).join('') || '<p>只會普通攻擊。</p>';
       const shl = e.shield && !(e.shield.k === 'orb' && e.shield.left <= 0) ? `<p class="shl">${PZ().SHIELD_ICON[e.shield.k]} ${esc(PZ().describeShield(e.shield))}</p>` : '';
       const en = (e.enrage ? `<p>💢 血量剩一半時狂暴,攻擊力 +${Math.round((e.enrage.mult - 1) * 100)}%。</p>` : '') + (e.revive ? `<p>💫 倒下時${e.revived ? '(已復活過)' : `會以 ${Math.round(e.revive.pct * 100)}% 生命復活一次(復活時盾也會消失)`}。</p>` : '') + (e.fuse ? `<p>💣 ${e.fuse.n} 回合後自爆!在那之前打倒它。</p>` : '') + (e.reflect ? `<p>🪞 反擊中:受到傷害的 ${Math.round(e.reflect.pct * 100)}% 反彈給隊伍。</p>` : '') + (e.absorb ? `<p>🧲 屬性吸收中:${PZ().ORBS[e.absorb.orb].name}珠角色的攻擊會變成它的回復。</p>` : '');
-      return `<div class="skill ei"><h4><span class="ei-art">${D.BattleUI.enemySvg(e.id, e.color)}</span><em class="${e.boss ? 'ld' : ''}">${e.boss ? '首領' : '小怪'}</em>${esc(e.name)}<small>每 ${e.cdMax} 回合攻擊</small></h4>${shl}${lines}${en}</div>`;
+      return `<div class="skill ei"><h4><span class="ei-art">${D.BattleUI.enemySvg(e.id, e.color, e.skin)}</span><em class="${e.boss ? 'ld' : ''}">${e.boss ? '首領' : '小怪'}</em>${esc(e.name)}<small>每 ${e.cdMax} 回合攻擊</small></h4>${shl}${lines}${en}</div>`;
     }).join('');
     UI().overlay(`<div class="sheet"><div><h3 style="margin:0 0 8px;text-align:center">敵情・第 ${P.waveIdx + 1} 波</h3>${rows}<div class="sub" style="text-align:center;margin-top:6px">敵人頭上的數字是倒數回合;顯示 ⚡ 代表下一次行動會使用技能</div>${orbLegend()}</div></div>`);
   }
@@ -8056,7 +8058,7 @@
 })();
 </script>
 <script src="equipment-v2-draft.js?v=20261220-sub1"></script>
-<script src="./equipment-art.js?v=20261220-art2"></script>
+<script src="./equipment-art.js?v=20261220-kit1"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8082,8 +8084,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261220-scroll1"></script>
-<script src="./equipment-dungeon.js?v=20261220-art2"></script>
+<script src="./equipment-v2-ui.js?v=20261220-kit1"></script>
+<script src="./equipment-dungeon.js?v=20261220-kit1"></script>
+<script src="./monsters.js?v=20261220-kit1"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>

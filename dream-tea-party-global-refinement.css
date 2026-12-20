@@ -638,3 +638,16 @@ html body #app #s-dex .scroll .card.dex-card::after{
     rgba(18,9,29,.9) 100%)!important;
   z-index:2!important;
 }
+
+/* 2026-12-20 NAV ART ICONS: image icons replace the emoji (assets/ui/nav). */
+#nav button i:has(.nav-img){filter:none!important;font-size:0!important;line-height:0!important;display:block}
+#nav .nav-img{width:34px;height:34px;display:block;border-radius:9px;object-fit:cover;filter:saturate(.8) brightness(.85);transition:filter .15s,transform .15s}
+#nav button.on .nav-img{filter:none;transform:translateY(-1px) scale(1.06);box-shadow:0 0 10px rgba(255,220,160,.55)}
+#nav .nav-sum .ns-core i{display:block;width:100%;height:100%}
+#nav .nav-sum .ns-core .nav-img{width:100%;height:100%;border-radius:50%;filter:none;box-shadow:none}
+/* 2026-12-20 UI KIT pieces (assets/ui/kit): gold stars, lock, plus, rarity gems */
+.kit-star{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;margin:0 -.04em;filter:drop-shadow(0 1px 2px rgba(16,7,25,.8))}
+.card-stars .kit-star,.dex-stars .kit-star{width:12px;height:12px}
+.card-lock .kit-lock{width:38%;max-width:56px;height:auto;filter:drop-shadow(0 3px 8px rgba(8,3,13,.7))}
+.kit-ico{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em}
+.kit-gem{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:2px}

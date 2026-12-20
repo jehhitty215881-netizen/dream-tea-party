@@ -27,7 +27,9 @@
 
   const esc = UI.esc || (s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])));
   const slotName = id => (V.SLOTS.find(x => x.id === id) || {}).name || id;
-  const rarityLabel = r => ({UR:'UR',SSR:'SSR',SR:'SR',R:'R'}[r] || r || '—');
+  // 稀有度前面加 UI 素材的寶石(UR 金、SSR 藍、SR 紫、R 銀;assets/ui/kit)
+  const GEM = {UR:'gold',SSR:'blue',SR:'purple',R:'silver'};
+  const rarityLabel = r => (GEM[r] ? '<img class="kit-gem" src="assets/ui/kit/gem-' + GEM[r] + '.webp" alt="" draggable="false">' : '') + ({UR:'UR',SSR:'SSR',SR:'SR',R:'R'}[r] || esc(r || '—'));
   const statText = st => {
     if (!st) return '尚未設定數值';
     const names = {hp:'生命',atk:'攻擊',def:'防禦',atkPct:'攻擊%',hpPct:'生命%',defPct:'防禦%',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'};
@@ -90,7 +92,7 @@
       return '<button type="button" class="eqv2-orbit-slot pos-' + i + (it ? ' has-item r-' + esc(it.rarity) : ' is-empty') + '" data-act="eqv2pick" data-slot="' + esc(sl.id) + '">' +
         '<span class="eqv2-slot-icon">' + (D.GearArt ? D.GearArt.img(it || { slot: sl.id }, '', 34) : esc(sl.icon)) + '</span><span class="eqv2-orbit-copy"><b>' + esc(sl.name) + '</b>' +
         (it ? '<strong>' + esc(it.name || it.legacyId || uid) + '</strong><small>' + rarityLabel(it.rarity) + ' ・ ' + esc(statText(it.mainStat)) + '</small>' : '<em>＋ 裝備</em>') +
-        '</span><span class="eqv2-slot-mark">' + (it ? '✦' : '＋') + '</span></button>';
+        '</span><span class="eqv2-slot-mark">' + (it ? '✦' : '<img class="kit-ico" src="assets/ui/kit/plus.webp" alt="＋" draggable="false">') + '</span></button>';
     }).join('');
     const artSrc = D.art && D.art[selected] && D.art[selected].src;
     const artPos = D.art && D.art[selected] && D.art[selected].pos || 'center top';
@@ -185,7 +187,7 @@
         '</div>':'';
       return '<div class="eqv2-item r-' + esc(it.rarity) + '">' + (D.GearArt ? D.GearArt.img(it, '', 52) : '') +
         '<span class="eqv2-item-rar">' + rarityLabel(it.rarity) + '</span><b>' + esc(it.name||it.legacyId||it.id) + '</b>' +
-        '<small>' + esc(slotName(it.slot)) + ' ・ ' + status + (it.locked?' ・ 已鎖定':'') + '</small>' +
+        '<small>' + esc(slotName(it.slot)) + ' ・ ' + status + (it.locked?' ・ <img class="kit-ico" src="assets/ui/kit/lock.webp" alt="" draggable="false">已鎖定':'') + '</small>' +
         '<small>' + esc(statText(it.mainStat)) + '</small><small>' + esc(subStatText(it.subStats||[])) + '</small>' + actions + '</div>';
     };
     let inventory = '';
