@@ -127,22 +127,32 @@ with sync_playwright() as p:
     chk('setSupport puzzle matches verified hooks',m['puzzle']==exp,m['puzzle'])
     auto_exp={'moonflower':[True,True],'ember':[True,True],'starmetal':[True,True],'rose':[True,True],'butterfly':[True,True],'whiteTea':[True,True]}
     chk('setSupport auto exposes only wired effects',m['auto']==auto_exp,m['auto'])
-    # Real auto-battle set hooks: stats, DoT, crit proc, shield, healing, speed and control trigger.
+    # Real auto-battle set hooks: each test obtains its four-piece flags from the production equipment resolver.
     sets=pg.evaluate('''()=>{
-      const mk=(id,setBonuses)=>({id,name:id,color:'#fff',maxHp:1000,atk:100,def:0,spd:100,crit:0.95,setBonuses,
+      const resolveSetBonuses=(setId)=>{
+        const items={},equipped={probe:{}};
+        ['head','necklace','clothing','ring'].forEach((slot,i)=>{
+          const uid=setId+'_probe_'+i;items[uid]={id:uid,slot,rarity:'UR',setId};
+          equipped.probe[slot]=uid;
+        });
+        return DC.EquipV2Draft.combatSetBonuses(
+          {eqv:2,owned:{probe:{}},gear:{version:2,items,equipped}},'probe','auto'
+        ).active;
+      };
+      const mk=(id,setId)=>({id,name:id,color:'#fff',maxHp:1000,atk:100,def:0,spd:100,crit:0.95,setBonuses:resolveSetBonuses(setId),
         kit:{basic:{mult:1},skill:{cd:100,fx:[]},ult:{name:'測試大招',fx:[]}}});
       const foe={id:'foe',name:'敵人',color:'#f00',maxHp:50000,atk:10,def:0,spd:90,crit:0,kit:{basic:{mult:1}}};
       const make=(a)=>new DC.Battle({allies:a,waves:[[Object.assign({},foe)]],seed:123,auto:true});
-      const moon=mk('moon',{moonflower4:true}), bm=make([moon]); bm.rng=()=>0; bm.dealDamage(bm.allies[0],bm.enemies[0],{mult:1},{skill:false});
-      const ember=mk('ember',{ember2:true,ember4:true}), be=make([ember]); be.rng=()=>0;
+      const moon=mk('moon','moonflower'), bm=make([moon]); bm.rng=()=>0; bm.dealDamage(bm.allies[0],bm.enemies[0],{mult:1},{skill:false});
+      const ember=mk('ember','ember'), be=make([ember]); be.rng=()=>0;
       be.applyStatus(be.allies[0],be.enemies[0],{t:'dot',mult:0.1,dur:3,name:'測試燃燒'});
       const dotVal=be.enemies[0].statuses.find(x=>x.t==='dot').val;
       be.enemies[0].statuses[0].tickT=0.01; be.tick(be.enemies[0],0.02);
       const dotHits=be.events.filter(x=>x.type==='dmg'&&x.kind==='dot').length;
-      const rose=mk('rose',{rose4:true}), br=make([rose]); br.hurt(br.allies[0],50,{src:br.enemies[0],kind:'hit'});
-      const healer=mk('tea',{whiteTea2:true,whiteTea4:true}), target=mk('target',{}), bt=make([healer,target]); bt.allies[1].hp=500; bt.heal(bt.allies[0],bt.allies[1],100,{kind:'test'});
-      const star=mk('star',{starmetal4:true}), bs=make([star]); bs.allies[0].energy=100; bs.castUlt(bs.allies[0]);
-      const butterfly=mk('butterfly',{butterfly4:true}), bf=make([butterfly]); bf.applyStatus(bf.allies[0],bf.enemies[0],{t:'stop',dur:3,name:'測試控制'});
+      const rose=mk('rose','rose'), br=make([rose]); br.hurt(br.allies[0],50,{src:br.enemies[0],kind:'hit'});
+      const healer=mk('tea','whiteTea'), target=mk('target','moonflower'), bt=make([healer,target]); bt.allies[1].hp=500; bt.heal(bt.allies[0],bt.allies[1],100,{kind:'test'});
+      const star=mk('star','starmetal'), bs=make([star]); bs.allies[0].energy=100; bs.castUlt(bs.allies[0]);
+      const butterfly=mk('butterfly','butterfly'), bf=make([butterfly]); bf.applyStatus(bf.allies[0],bf.enemies[0],{t:'stop',dur:3,name:'測試控制'});
       return {
         moonCritBuff:bm.allies[0].statuses.some(x=>x.key==='set_moonflower_4'),
         emberDot:Math.abs(dotVal-11)<1e-6,dotHits,
