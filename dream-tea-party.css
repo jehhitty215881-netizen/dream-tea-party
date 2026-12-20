@@ -5557,3 +5557,21 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 #s-dex .card.dex-card.locked .card-name{
   opacity:1!important;
 }
+
+
+/* 2026-12-20 MAINLINE FIX: mobile home content must clear the fixed navigation dock.
+   The live home container is #s-home > .scroll (not .home-scroll).
+   Preserve the existing composition; add scrollable clearance instead of moving controls. */
+@media (max-width:480px){
+  #s-home>.scroll{
+    padding-bottom:calc(156px + env(safe-area-inset-bottom,0px))!important;
+    scroll-padding-bottom:calc(156px + env(safe-area-inset-bottom,0px))!important;
+    overscroll-behavior-y:contain;
+  }
+}
+@media (max-width:480px) and (max-height:760px){
+  #s-home>.scroll{
+    padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important;
+    scroll-padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
