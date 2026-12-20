@@ -29,7 +29,7 @@ try {
     await page.waitForSelector('#equipment-ui-root canvas', { timeout: 15000 });
     await page.waitForTimeout(500);
     const result = await page.evaluate(() => {
-      const host = document.querySelector<HTMLElement>('#equipment-ui-root');
+      const host = document.querySelector('#equipment-ui-root');
       const canvas = host?.querySelector('canvas');
       const hostRect = host?.getBoundingClientRect();
       const canvasRect = canvas?.getBoundingClientRect();
