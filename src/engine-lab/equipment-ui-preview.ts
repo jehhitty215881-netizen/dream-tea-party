@@ -12,7 +12,7 @@ const app = new Application();
 const root = new Container();
 let resizeObserver: ResizeObserver | undefined;
 
-function addText(text: string, x: number, y: number, size = 18): void {
+function addText(text: string, x: number, y: number, size = 18): Text {
   const label = new Text({
     text,
     style: { fontFamily: 'serif', fontSize: size, fill: '#f7dfb5', letterSpacing: 1 },
@@ -20,15 +20,17 @@ function addText(text: string, x: number, y: number, size = 18): void {
   label.anchor.set(0.5);
   label.position.set(x, y);
   root.addChild(label);
+  return label;
 }
 
-function addSprite(texture: import('pixi.js').Texture, x: number, y: number, width: number, height: number): void {
+function addSprite(texture: import('pixi.js').Texture, x: number, y: number, width: number, height: number): Sprite {
   const sprite = new Sprite(texture);
   sprite.anchor.set(0.5);
   sprite.position.set(x, y);
   sprite.width = width;
   sprite.height = height;
   root.addChild(sprite);
+  return sprite;
 }
 
 function resize(): void {
@@ -80,7 +82,7 @@ async function mount(): Promise<void> {
   const slotNames = ['頭飾', '項鍊', '服裝', '戒指', '耳環', '聖物'];
   for (let i = 0; i < slotKeys.length; i += 1) {
     const x = 145 + (i % 3) * 230;
-    const y = 220 + Math.floor(i / 3) * 145;
+    const y = 220 + Math.floor(i / 3) * 115;
     addSprite(texture('slot-equipped'), x, y, 104, 104);
     addSprite(texture(`slot-${slotKeys[i]}`), x, y - 2, 66, 66);
     addText(slotNames[i], x, y + 66, 15);
@@ -92,7 +94,7 @@ async function mount(): Promise<void> {
   const nineSliceKeys = Object.keys(EQUIPMENT_NINE_SLICE) as Array<keyof typeof EQUIPMENT_NINE_SLICE>;
   for (let i = 0; i < nineSliceKeys.length; i += 1) {
     const key = nineSliceKeys[i];
-    const y = 490 + i * 165;
+    const y = 540 + i * 165;
     addText(key, 92, y, 12);
     const wide = await createEquipmentPanel(key, 250, 100);
     wide.anchor.set(0.5);
@@ -113,12 +115,17 @@ async function mount(): Promise<void> {
   for (let col = 0; col < states.length; col += 1) {
     addText(stateNames[col], buttonX[col], 1715, 12);
   }
+  const buttonAudit: Array<{ imageX: number; imageY: number; labelX: number; labelY: number }> = [];
   for (let row = 0; row < actions.length; row += 1) {
     const y = 1760 + row * 48;
     addText(actionNames[row], 78, y, 13);
     for (let col = 0; col < states.length; col += 1) {
-      addSprite(texture(`${actions[row]}--${states[col]}`), buttonX[col], y, 122, 38);
-      addText(actionNames[row], buttonX[col], y, 11);
+      const buttonImage = addSprite(texture(`${actions[row]}--${states[col]}`), buttonX[col], y, 122, 38);
+      const buttonLabel = addText(actionNames[row], buttonX[col], y, 11);
+      buttonAudit.push({ imageX: buttonImage.x, imageY: buttonImage.y, labelX: buttonLabel.x, labelY: buttonLabel.y });
+      if (Math.abs(buttonImage.x - buttonLabel.x) > 0.5 || Math.abs(buttonImage.y - buttonLabel.y) > 0.5) {
+        throw new Error(`Button image/label alignment failed: ${actions[row]}--${states[col]}`);
+      }
     }
   }
 
@@ -138,7 +145,7 @@ async function mount(): Promise<void> {
 
   // Guard every sample rectangle against viewport escape and accidental collisions.
   const sampleRects = nineSliceKeys.flatMap((_, i) => {
-    const y = 490 + i * 165;
+    const y = 540 + i * 165;
     return [
       { name: `${nineSliceKeys[i]} wide`, x: 175, y: y - 50, width: 250, height: 100 },
       { name: `${nineSliceKeys[i]} tall`, x: 520, y: y - 80, width: 100, height: 160 },
@@ -149,14 +156,27 @@ async function mount(): Promise<void> {
       throw new Error(`9-slice sample outside design canvas: ${rect.name}`);
     }
   }
+  const textRects = [
+    { name: 'nine-slice heading', x: 155, y: 413, width: 440, height: 24 },
+    { name: 'wide dimension label', x: 240, y: 444, width: 120, height: 16 },
+    { name: 'tall dimension label', x: 510, y: 444, width: 120, height: 16 },
+    ...nineSliceKeys.map((key, i) => ({ name: `${key} category label`, x: 52, y: 532 + i * 165, width: 82, height: 16 })),
+  ];
+  const intersects = (a: { x: number; y: number; width: number; height: number }, b: { x: number; y: number; width: number; height: number }) =>
+    a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+  for (const label of textRects) {
+    for (const sample of sampleRects) {
+      if (intersects(label, sample)) throw new Error(`Nine-slice label occlusion: ${label.name} / ${sample.name}`);
+    }
+  }
   for (let i = 0; i < sampleRects.length; i += 1) {
     for (let j = i + 1; j < sampleRects.length; j += 1) {
       const a = sampleRects[i];
       const b = sampleRects[j];
-      const overlaps = a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
-      if (overlaps) throw new Error(`9-slice sample collision: ${a.name} / ${b.name}`);
+      if (intersects(a, b)) throw new Error(`9-slice sample collision: ${a.name} / ${b.name}`);
     }
   }
+  host.dataset.layoutAudit = JSON.stringify({ sampleRects, textRects, buttonAudit });
 
   resize();
   resizeObserver = new ResizeObserver(resize);
