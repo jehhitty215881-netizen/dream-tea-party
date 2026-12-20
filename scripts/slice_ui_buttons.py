@@ -25,3 +25,9 @@ for row, (y0, y1) in ROWS.items():
         im.putalpha(mask(w, h, h * (0.5 if row != 'main' else 0.42))); im.save(f'{OUT}/{row}{suf}.webp', 'WEBP', quality=90)
         print(row + suf, bx, im.size)
 
+
+# bottom-right corner rose (with its gold corner line) for panel frames; alpha from brightness + saturation
+box = (222, 498, 318, 574); a = np.asarray(src.crop(box)).astype(float); r, g, b = a[..., 0], a[..., 1], a[..., 2]
+sat = np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b); lum = (r + g + b) / 3
+alpha = np.clip((lum - 95) * 3.2, 0, 255) * np.clip((sat - 35) * 0.2, 0, 1)
+Image.fromarray(np.dstack([a.astype('uint8'), alpha.astype('uint8')]), 'RGBA').resize((192, 152), Image.LANCZOS).save(f'{OUT}/rose.webp', quality=92)

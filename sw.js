@@ -1,13 +1,14 @@
-const CACHE = 'dtp-20261221-chips1';
+const CACHE = 'dtp-20261221-frame2';
 const CORE = [
   './',
   './index.html',
-  './dream-tea-party.css?v=20261221-chips1',
+  './dream-tea-party.css?v=20261221-frame2',
   './dream-tea-party-royal-ui.css?v=20261219-royal-violet1',
   './dream-tea-party-pages-polish.css?v=20261219-pages-polish1',
   './dream-tea-party-global-refinement.css?v=20261220-teamcard1',
   './dream-tea-party-royal-hub.css?v=20261221-royalhub2',
   './assets/ui/btn/capsule-on.webp?v=1',
+  './assets/ui/btn/rose.webp?v=1',
   './assets/ui/btn/capsule.webp?v=1',
   './assets/ui/btn/chip-on.webp?v=1',
   './assets/ui/btn/chip.webp?v=1',

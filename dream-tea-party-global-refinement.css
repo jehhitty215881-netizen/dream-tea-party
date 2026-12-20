@@ -826,3 +826,21 @@ html body #app .catbar .cat.cat.cat.on{
   box-shadow:0 0 12px #ff9fd0aa,inset 0 1px 0 #fff!important;
 }
 html body #app .catbar .cat.cat.cat i{opacity:.8}
+
+/* Summon result panel: gold double rim with the sheet's rose corners (assets/ui/btn/rose.webp, rotated for the top-left) */
+html body #app .rs{
+  position:relative;border:2px solid #e2bd73!important;border-radius:20px!important;
+  background:linear-gradient(165deg,#4a2c66f8,#25133aff 55%,#150a26ff)!important;
+  box-shadow:inset 0 0 0 4px #1c0d2e,inset 0 0 0 5.5px #e2bd7399,0 0 28px #b86bff55!important;padding:24px 8px 18px!important;box-sizing:border-box;overflow:visible!important;
+}
+html body #app .rs::before,html body #app .rs::after{
+  content:"";position:absolute;width:78px;height:62px;pointer-events:none;background:url(assets/ui/btn/rose.webp) center/contain no-repeat;
+}
+html body #app .rs::before{right:-8px;bottom:-8px}
+html body #app .rs::after{left:-8px;top:-8px;transform:rotate(180deg)}
+html body #app .rs .rs-title{font-family:"Noto Serif TC","Songti TC",serif;color:#ffe8b8!important;margin-top:-6px}
+html body #app .rs .rs-hint{color:#d9c3f5!important}
+
+/* big rose buttons with a sub label (免費單抽 / 十連 + cost): one tidy line */
+html body #app [id^="s-"] .btn.btn.btn.big{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;font-size:15px!important;line-height:1.1!important;padding-left:14px!important;padding-right:40px!important}
+html body #app [id^="s-"] .btn.btn.btn.big small{font-size:11px!important;white-space:nowrap!important;opacity:.95;margin:0!important}
