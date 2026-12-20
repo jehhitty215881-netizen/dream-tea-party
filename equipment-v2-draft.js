@@ -8,6 +8,8 @@
   if (DC.EquipV2Draft) return;
 
   const VERSION = 2;
+  const MAX_ITEMS = 3000;
+  const SALVAGE_WARNING_AT = 2700;
   const SLOTS = Object.freeze([
     { id: 'head', name: '頭飾', icon: '✧' },
     { id: 'necklace', name: '項鍊', icon: '◈' },
@@ -278,6 +280,7 @@
       });
     });
     gear.equipped = equippedByCharacter;   // lives in S.gear (cleanSave rebuilds owned[], so nothing V2 may live there)
+    if (Object.keys(gear.items).length > MAX_ITEMS) warnings.push('inventory-exceeds-cap:' + Object.keys(gear.items).length + '/' + MAX_ITEMS + '; salvage legacy gear before committing');
 
     const refund = calculateEnhancementRefund(oldSave.eqLv || {}, defs, enh || { max: 5, gold: { R: 2000, SR: 5000, UR: 12000 } });
     gear.migration = {
@@ -311,6 +314,7 @@
     let r;
     try { r = migratePreview(s, legacyItems, enh); } catch (e) { return { ok: false, err: 'migrate-failed:' + (e && e.message) }; }
     if (r.alreadyMigrated) return { ok: false, err: 'unexpected-already-migrated' };
+    if (r.report.warnings.some(w => String(w).startsWith('inventory-exceeds-cap:'))) return { ok: false, err: 'inventory-exceeds-cap', warnings: r.report.warnings.slice() };
     const n = r.save, gold = Number(r.report.refund.gold) || 0;
     // Missing balances retain the legacy zero default; malformed non-empty values fail closed.
     const currentGold = s.gold == null ? 0 : Number(s.gold);
@@ -377,9 +381,12 @@
     const item = save.gear.items[uid];
     if (!item) return { ok: false, err: 'item-not-owned' };
     if (!SLOT_IDS.has(item.slot)) return { ok: false, err: 'invalid-item-slot' };
+    if (item.locked === true) return { ok: false, err: 'locked' };
     const audit = validateOwnership(save);
     if (!audit.ok) return { ok: false, err: 'equipment-ownership-corrupt', details: audit.errors };
-    const next = clone(save), slot = item.slot;
+    const slot = item.slot, currentUid = (save.gear.equipped[characterId] || {})[slot];
+    if (currentUid && save.gear.items[currentUid] && save.gear.items[currentUid].locked === true) return { ok: false, err: 'locked-slot' };
+    const next = clone(save);
     let movedFrom = null;
     Object.keys(next.gear.equipped).forEach(cid => {
       const slots = next.gear.equipped[cid] || {};
@@ -402,6 +409,7 @@
     const current = save.gear.equipped[characterId] || {};
     const uid = current[slot];
     if (!uid) return { ok: false, err: 'slot-empty' };
+    if (save.gear.items[uid] && save.gear.items[uid].locked === true) return { ok: false, err: 'locked' };
     const next = clone(save);
     delete next.gear.equipped[characterId][slot];
     if (!Object.keys(next.gear.equipped[characterId]).length) delete next.gear.equipped[characterId];
@@ -421,6 +429,7 @@
     if (!definition || typeof definition !== 'object' || Array.isArray(definition)) return { ok: false, err: 'invalid-item-definition' };
     if (typeof uid !== 'string' || !uid.trim() || uid.length > 120) return { ok: false, err: 'invalid-item-uid' };
     if (Object.prototype.hasOwnProperty.call(save.gear.items, uid)) return { ok: false, err: 'duplicate-item-uid' };
+    if (Object.keys(save.gear.items).length >= MAX_ITEMS) return { ok: false, err: 'inventory-full', limit: MAX_ITEMS };
     if (!SLOT_IDS.has(definition.slot)) return { ok: false, err: 'invalid-item-slot' };
     if (!Object.prototype.hasOwnProperty.call(RARITY, definition.rarity)) return { ok: false, err: 'invalid-item-rarity' };
     if (definition.setId != null && !Object.prototype.hasOwnProperty.call(SETS, definition.setId)) return { ok: false, err: 'invalid-set-id' };
@@ -446,7 +455,7 @@
       mainStat: clone(mainStat),
       subStats: clone(subStats).map(s => ({ stat: s.stat, value: s.value == null ? null : Number(s.value) })),
       locked: false,
-      createdAt: Number.isFinite(Number(definition.createdAt)) ? Number(definition.createdAt) : 0,
+      createdAt: definition.createdAt == null ? Date.now() : (Number.isFinite(Number(definition.createdAt)) ? Number(definition.createdAt) : Date.now()),
       source: String(definition.source || 'unknown').slice(0, 40)
     };
     return { ok: true, save: next, uid, item: next.gear.items[uid] };
@@ -523,6 +532,196 @@
     return { ok: true, save: next, uid, gold: reward.gold, leaf: reward.leaf };
   }
 
+
+  function salvageMany(save, filter) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    const f = filter && typeof filter === 'object' ? filter : {};
+    const rarity = f.rarity || null;
+    if (rarity && !Object.prototype.hasOwnProperty.call(SALVAGE, rarity)) return { ok: false, err: 'rarity-not-salvageable' };
+    const used = equippedUidSet(save.gear);
+    const candidates = Object.keys(save.gear.items).sort().filter(uid => {
+      const item = save.gear.items[uid];
+      return item && (!rarity || item.rarity === rarity) && item.locked !== true &&
+        !used.has(uid) && !!SALVAGE[item.rarity];
+    });
+    const limit = Math.max(0, Math.min(MAX_ITEMS, Number.isInteger(f.limit) ? f.limit : candidates.length));
+    const removed = candidates.slice(0, limit);
+    const goldBalance = save.gold == null ? 0 : Number(save.gold);
+    const leafBalance = save.leaf == null ? 0 : Number(save.leaf);
+    if (!Number.isFinite(goldBalance) || goldBalance < 0 || !Number.isFinite(leafBalance) || leafBalance < 0) {
+      return { ok: false, err: 'invalid-resource-balance' };
+    }
+    let gold = 0, leaf = 0;
+    removed.forEach(uid => { const reward = SALVAGE[save.gear.items[uid].rarity]; gold += reward.gold || 0; leaf += reward.leaf || 0; });
+    const next = clone(save);
+    removed.forEach(uid => { delete next.gear.items[uid]; });
+    next.gold = goldBalance + gold;
+    next.leaf = leafBalance + leaf;
+    return { ok: true, save: next, removed, count: removed.length, gold, leaf,
+      skipped: Object.keys(save.gear.items).length - removed.length };
+  }
+
+  function inventoryStatus(save) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    const count = Object.keys(save.gear.items).length;
+    return { ok: true, count, limit: MAX_ITEMS, remaining: Math.max(0, MAX_ITEMS - count),
+      nearLimit: count >= SALVAGE_WARNING_AT, full: count >= MAX_ITEMS };
+  }
+
+  function trimInventory(save, limit) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    limit = limit == null ? MAX_ITEMS : Math.max(0, Math.floor(Number(limit)));
+    if (!Number.isFinite(limit)) return { ok: false, err: 'invalid-limit' };
+    const ids = Object.keys(save.gear.items);
+    if (ids.length <= limit) return { ok: true, save: clone(save), removed: [], count: ids.length };
+    const equipped = equippedUidSet(save.gear);
+    const locked = ids.filter(uid => save.gear.items[uid] && save.gear.items[uid].locked === true);
+    const protectedCount = ids.filter(uid => equipped.has(uid) || (save.gear.items[uid] && save.gear.items[uid].locked === true)).length;
+    if (protectedCount > limit) return { ok: false, err: 'protected-items-exceed-limit', protectedCount, limit };
+    const priority = uid => {
+      const item = save.gear.items[uid] || {};
+      return [equipped.has(uid) ? 1 : 0, item.locked === true ? 1 : 0, RARITY[item.rarity] || 0,
+        Number.isFinite(Number(item.createdAt)) ? Number(item.createdAt) : 0, String(uid)];
+    };
+    ids.sort((a,b) => {
+      const A=priority(a), B=priority(b);
+      for (let i=0;i<A.length;i++) {
+        if (A[i] === B[i]) continue;
+        if (i < 4) return B[i] - A[i];
+        return String(B[i]).localeCompare(String(A[i]));
+      }
+      return 0;
+    });
+    const keep = new Set(ids.slice(0, limit)), next = clone(save), removed = [];
+    Object.keys(next.gear.items).forEach(uid => { if (!keep.has(uid)) { delete next.gear.items[uid]; removed.push(uid); } });
+    return { ok: true, save: next, removed, count: limit, protectedCount, lockedCount: locked.length };
+  }
+
+  const PREF_WEIGHTS = Object.freeze({
+    output: { hp:0.1, atk:1, def:0.1, critRate:0.9, critDamage:0.8, speed:0.55, effectHit:0.25, effectResist:0.05, energyRegen:0.35, healingBonus:0.05 },
+    survival: { hp:0.9, atk:0.1, def:0.85, critRate:0.05, critDamage:0.05, speed:0.45, effectHit:0.05, effectResist:0.75, energyRegen:0.2, healingBonus:0.2 },
+    support: { hp:0.45, atk:0.2, def:0.35, critRate:0.05, critDamage:0.05, speed:0.9, effectHit:0.75, effectResist:0.45, energyRegen:0.85, healingBonus:0.85 }
+  });
+  const ROLE_WEIGHTS = Object.freeze({
+    '主C': { hp:0.25, atk:1, def:0.2, critRate:0.95, critDamage:0.85, speed:0.5, effectHit:0.15, effectResist:0.05, energyRegen:0.45, healingBonus:0.0 },
+    '副C': { hp:0.35, atk:0.9, def:0.3, critRate:0.8, critDamage:0.7, speed:0.55, effectHit:0.3, effectResist:0.15, energyRegen:0.55, healingBonus:0.1 },
+    '輔助': { hp:0.65, atk:0.25, def:0.55, critRate:0.05, critDamage:0.05, speed:0.85, effectHit:0.55, effectResist:0.55, energyRegen:0.8, healingBonus:0.9 },
+    '特殊': { hp:0.5, atk:0.55, def:0.4, critRate:0.35, critDamage:0.3, speed:0.7, effectHit:0.75, effectResist:0.5, energyRegen:0.65, healingBonus:0.35 }
+  });
+  const STAT_SCORE_MAP = Object.freeze({ hp:'hp', hpPct:'hp', atk:'atk', atkPct:'atk', def:'def', defPct:'def',
+    critRate:'critRate', critDamage:'critDamage', speed:'speed', effectHit:'effectHit',
+    effectResist:'effectResist', energyRegen:'energyRegen', healingBonus:'healingBonus' });
+  function scoreItem(item, role, preference) {
+    if (!item) return 0;
+    const pref = PREF_WEIGHTS[preference] || PREF_WEIGHTS.output;
+    const roleW = ROLE_WEIGHTS[role] || ROLE_WEIGHTS['特殊'];
+    const weights = {};
+    Object.keys(pref).forEach(k => { weights[k] = pref[k] * 0.55 + roleW[k] * 0.45; });
+    const total = {};
+    const level = Math.max(0, Math.min(ENHANCEMENT.max, Number(item.enhancementLevel) || 0));
+    const mainMultiplier = 1 + ENHANCEMENT.per * level;
+    Object.keys(item.mainStat || {}).forEach(k => {
+      const stat = STAT_SCORE_MAP[k], value = Number(item.mainStat[k]) * mainMultiplier;
+      if (stat && Number.isFinite(value) && value > 0) total[stat] = (total[stat] || 0) + value;
+    });
+    (Array.isArray(item.subStats) ? item.subStats : []).forEach(sub => {
+      const stat = sub && STAT_SCORE_MAP[sub.stat], value = sub && sub.value != null ? Number(sub.value) : NaN;
+      if (stat && Number.isFinite(value) && value > 0 && value <= 100) total[stat] = (total[stat] || 0) + value;
+    });
+    return Object.keys(total).reduce((sum,k) => sum + total[k] * (weights[k] || 0), 0);
+  }
+
+  function maxAssignment(scores) {
+    const n = scores.length, m = n ? scores[0].length : 0;
+    if (!n) return [];
+    const u = Array(n+1).fill(0), v = Array(m+1).fill(0), p = Array(m+1).fill(0), way = Array(m+1).fill(0);
+    for (let i=1;i<=n;i++) {
+      p[0]=i; let j0=0;
+      const minv=Array(m+1).fill(Infinity), used=Array(m+1).fill(false);
+      do {
+        used[j0]=true;
+        const i0=p[j0]; let delta=Infinity, j1=0;
+        for(let j=1;j<=m;j++) if(!used[j]) {
+          const cur=-scores[i0-1][j-1]-u[i0]-v[j];
+          if(cur<minv[j]) { minv[j]=cur; way[j]=j0; }
+          if(minv[j]<delta) { delta=minv[j]; j1=j; }
+        }
+        for(let j=0;j<=m;j++) { if(used[j]) { u[p[j]]+=delta; v[j]-=delta; } else minv[j]-=delta; }
+        j0=j1;
+      } while(p[j0]!==0);
+      do { const j1=way[j0]; p[j0]=p[j1]; j0=j1; } while(j0!==0);
+    }
+    const assignment=Array(n).fill(-1);
+    for(let j=1;j<=m;j++) if(p[j]) assignment[p[j]-1]=j-1;
+    return assignment;
+  }
+
+  function optimizeTeam(save, characterIds, options) {
+    if (!v2Ready(save)) return { ok:false, err:'v2-save-not-ready' };
+    const audit=validateOwnership(save);
+    if(!audit.ok) return { ok:false, err:'equipment-ownership-corrupt', details:audit.errors };
+    const ids=Array.from(new Set((Array.isArray(characterIds)?characterIds:[]).filter(id=>save.owned && Object.prototype.hasOwnProperty.call(save.owned,id))));
+    if(!ids.length || ids.length>6) return { ok:false, err:'invalid-team-size' };
+    const opts=options&&typeof options==='object'?options:{};
+    const preference=PREF_WEIGHTS[opts.preference]?opts.preference:'output';
+    const allowTake=opts.allowTakeFromOthers!==false;
+    const teamSet=new Set(ids), currentIndex=equippedIndex(save.gear);
+    const before=clone(save.gear), next=clone(save), changes=[];
+    for(const slot of SLOTS) {
+      const candidates=Object.keys(next.gear.items).filter(uid=>next.gear.items[uid]&&next.gear.items[uid].slot===slot.id).sort();
+      if(!candidates.length) continue;
+      const columns=candidates.concat(ids.map((_,i)=>'__empty_'+slot.id+'_'+i));
+      const matrix=ids.map(charId=>{
+        const current=(next.gear.equipped[charId]||{})[slot.id];
+        const currentItem=current&&next.gear.items[current];
+        const role=(DC.charById&&DC.charById[charId]&&DC.charById[charId].role)||'特殊';
+        return columns.map(uid=>{
+          if(uid.startsWith('__empty_')) return 0;
+          const item=next.gear.items[uid], owner=currentIndex[uid]&&currentIndex[uid].charId;
+          if(item.locked===true) return uid===current?1e12:-1e12;
+          if(currentItem&&currentItem.locked===true) return uid===current?1e12:-1e12;
+          if(owner&&!teamSet.has(owner)&&!allowTake&&owner!==charId) return -1e12;
+          return scoreItem(item,role,preference)+(uid===current?0.00001:0);
+        });
+      });
+      const assigned=maxAssignment(matrix);
+      const chosen=new Set();
+      ids.forEach((charId,row)=>{
+        const col=assigned[row], uid=col>=0?columns[col]:null;
+        if(!uid||uid.startsWith('__empty_')) {
+          const current=(next.gear.equipped[charId]||{})[slot.id];
+          const item=current&&next.gear.items[current];
+          if(current&&!(item&&item.locked===true)) {
+            const res=unequip(next,charId,slot.id);
+            if(res.ok) { next.gear=res.save; changes.push({characterId:charId,slot:slot.id,from:current,to:null}); }
+          }
+          return;
+        }
+        if(chosen.has(uid)) return;
+        chosen.add(uid);
+        const current=(next.gear.equipped[charId]||{})[slot.id];
+        if(uid!==current) {
+          const res=equip(next,charId,uid);
+          if(res.ok) { next.gear=res.save.gear; changes.push({characterId:charId,slot:slot.id,from:current||null,to:uid}); }
+        }
+      });
+    }
+    const result={ok:true,save:next,changes,preference,allowTakeFromOthers:allowTake,beforeGear:before,afterGear:clone(next.gear)};
+    return result;
+  }
+  function optimizeCharacter(save, characterId, options) {
+    if(!save||!save.owned||!Object.prototype.hasOwnProperty.call(save.owned,characterId)) return {ok:false,err:'character-not-owned'};
+    return optimizeTeam(save,[characterId],options);
+  }
+  function restoreOptimization(save, beforeGear, expectedAfterGear) {
+    if(!v2Ready(save)||!beforeGear||!expectedAfterGear) return {ok:false,err:'invalid-undo'};
+    if(JSON.stringify(save.gear)!==JSON.stringify(expectedAfterGear)) return {ok:false,err:'save-changed-since-optimization'};
+    const next=clone(save); next.gear=clone(beforeGear);
+    const audit=validateOwnership(next);
+    if(!audit.ok) return {ok:false,err:'equipment-ownership-corrupt',details:audit.errors};
+    return {ok:true,save:next};
+  }
+
   function rollSetId(rng) {
     const ids = Object.keys(SETS);
     const random = typeof rng === 'function' ? Number(rng()) : Math.random();
@@ -547,6 +746,7 @@
     for (const key of Object.keys(stat)) {
       if (!['hp', 'atk', 'def'].includes(key) || !Number.isFinite(Number(stat[key]))) return { ok: false, err: 'invalid-legacy-main-stat' };
     }
+    if (Object.keys(save.gear.items).length + count > MAX_ITEMS) return { ok: false, err: 'inventory-full', limit: MAX_ITEMS };
     const next = clone(save);
     let seq = Math.max(1, Number(next.gear.nextUid) | 0);
     const granted = [];
@@ -560,7 +760,7 @@
       next.gear.items[uid] = {
         id: uid, legacyId, name: String(definition.name || legacyId).slice(0, 80),
         slot, rarity, setId, mainStat: clone(stat), subStats,
-        locked: false, createdAt: 0, source: 'stage-drop'
+        locked: false, createdAt: Date.now() + i, source: 'stage-drop'
       };
       granted.push(uid);
     }
@@ -571,26 +771,28 @@
   function listItems(save, filter) {
     if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
     const f = filter && typeof filter === 'object' ? filter : {};
-    const equipped = Object.create(null);
-    Object.keys(save.gear.equipped).forEach(characterId => {
-      Object.keys(save.gear.equipped[characterId] || {}).forEach(slot => {
-        const uid = save.gear.equipped[characterId][slot];
-        equipped[uid] = { characterId, slot };
-      });
-    });
-    const items = Object.keys(save.gear.items).sort().map(uid => ({
-      uid, item: save.gear.items[uid], equipped: equipped[uid] || null
-    })).filter(entry => {
+    const equipped = equippedIndex(save.gear);
+    const all = Object.keys(save.gear.items).map(uid => ({ uid, item: save.gear.items[uid], equipped: equipped[uid] || null })).filter(x => !!x.item);
+    const items = all.filter(entry => {
       const item = entry.item;
       if (f.slot && item.slot !== f.slot) return false;
       if (f.rarity && item.rarity !== f.rarity) return false;
-      if (f.setId && item.setId !== f.setId) return false;
+      if (f.setId === 'none' && item.setId) return false;
+      if (f.setId && f.setId !== 'none' && item.setId !== f.setId) return false;
       if (f.locked !== undefined && !!item.locked !== !!f.locked) return false;
       if (f.equipped === true && !entry.equipped) return false;
       if (f.equipped === false && entry.equipped) return false;
       return true;
     });
-    return { ok: true, total: items.length, items };
+    const score = entry => Object.values(entry.item.mainStat || {}).reduce((n,v)=>n+(Number(v)||0),0) +
+      (entry.item.subStats || []).reduce((n,x)=>n+(x&&x.value!=null?(Number(x.value)||0):0),0);
+    const sort = f.sort || 'rarity';
+    items.sort((a,b) => {
+      if (sort === 'newest') return (Number(b.item.createdAt)||0)-(Number(a.item.createdAt)||0) || String(b.uid).localeCompare(String(a.uid));
+      if (sort === 'totalStat') return score(b)-score(a) || (RARITY[b.item.rarity]||0)-(RARITY[a.item.rarity]||0);
+      return (RARITY[b.item.rarity]||0)-(RARITY[a.item.rarity]||0) || score(b)-score(a);
+    });
+    return { ok: true, total: items.length, inventoryTotal: all.length, items };
   }
 
   function compareItems(save, uidA, uidB) {
@@ -715,8 +917,9 @@
   const API = Object.freeze({
     version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL, SUBSTAT_ROLL_RANGE,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
-    substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
-    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, listItems,
+    MAX_ITEMS, SALVAGE_WARNING_AT, PREF_WEIGHTS, substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
+    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, listItems, inventoryStatus, trimInventory,
+    scoreItem, optimizeCharacter, optimizeTeam, restoreOptimization, salvageMany,
     rollEquipmentRarity, rollSetId, resolveEffectChance, scaleEnergyGain, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
   });

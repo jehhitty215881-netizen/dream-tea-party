@@ -4596,6 +4596,18 @@
   /* ───────── 讀檔整理 / 事件 ───────── */
   D.hubNorm = s => {
     s.leaf = int(s.leaf, 0, 1e7, 0);
+    // V2 inventory safety: imported/older saves above the cap are trimmed deterministically.
+    // Equipped and locked items are protected; if protected items alone exceed the cap, leave the save untouched.
+    const GearV2 = D.EquipV2Draft;
+    if (GearV2 && Number(s.eqv) >= GearV2.version && s.gear && Number(s.gear.version) >= GearV2.version) {
+      const capResult = GearV2.trimInventory(s, GearV2.MAX_ITEMS);
+      if (capResult.ok && capResult.removed.length) {
+        s.gear = capResult.save.gear;
+        s.eqTrimNotice = { removed: capResult.removed.length, limit: GearV2.MAX_ITEMS, at: Date.now() };
+      } else if (!capResult.ok && capResult.err === 'protected-items-exceed-limit') {
+        s.eqTrimNotice = { error: capResult.err, protectedCount: capResult.protectedCount, limit: capResult.limit, at: Date.now() };
+      }
+    }
     if (!s.stats) s.stats = { battles: 0, wins: 0, pulls: 0 };
     for (const k of ['sweeps', 'lvups', 'maxCombo', 'dailyAll']) s.stats[k] = int(s.stats[k], 0, 1e9, 0);
     const d = obj(s.daily); s.daily = { d: typeof d.d === 'string' ? d.d.slice(0, 10) : '', p: {}, c: {}, bonus: d.bonus ? 1 : 0 };
@@ -5914,8 +5926,10 @@
       const it = EQ.item(id); return it ? { rar: it.rar, icon: it.icon, name: it.name, stat: EQ.pct(it.stat) } : null;
     }).filter(Boolean);
     const head = ev.tw ? D.L(`🗼 挑戰塔・第 ${ev.i} 層`, `🗼 Tower · Floor ${ev.i}`) + (e.first ? D.L('・新紀錄!', ' · New record!') : (r.win ? D.L('・練習(沒有獎勵)', ' · Practice (no rewards)') : '')) : D.L(`🎪 活動・第 ${ev.i} / ${ev.n} 關`, `🎪 Event · Stage ${ev.i} / ${ev.n}`) + (e.first ? D.L('・首通!', ' · First clear!') : '') + (e.all ? D.L('・全部通關!', ' · All cleared!') : '');
+    const dropWarning = e.dropError ? '<div class="sub" style="color:#f2c29a">' + D.L('⚠ 裝備庫已滿或資料不符，這次裝備獎勵未能加入背包；請先整理裝備再領取後續獎勵。', '⚠ The equipment reward could not be added. Please make room in your inventory before the next reward.') + '</div>' : '';
     return `<div class="ev-res"><div class="sub">${head}</div>
       <div class="rew">${chips.map(x => `<span class="chip">${x}</span>`).join('')}</div>
+      ${dropWarning}
       ${items.length ? `<div class="ev-drops">${items.map(it => `<div class="ev-drop r-${it.rar}"><span class="rar r${it.rar}">${it.rar}</span><span class="bi">${esc(it.icon)}</span><b>${esc(it.name)}</b><small>${esc(it.stat || '')}</small></div>`).join('')}</div>` : (r.win && !e.first && !ev.tw ? `<div class="sub">${D.L('這次沒有掉裝備', 'No gear this time')}</div>` : '')}</div>`;
   };
 

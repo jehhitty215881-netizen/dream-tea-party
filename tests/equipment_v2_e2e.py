@@ -221,6 +221,45 @@ with sync_playwright() as p:
       return {result,unchanged:before===after};}""")
     chk('corrupted backup is rejected without changing current save',
         not tamper['result']['ok'] and tamper['result']['err']=='crc' and tamper['unchanged'],tamper)
+
+    # Equipment V2 management UI: filter controls, optimization entry points and UI-only preference persistence.
+    pg.evaluate("DC.UI.go('gear')")
+    gear_ui=pg.evaluate("""()=>({
+      root:!!document.querySelector('#s-gear .eqv2-scroll'),
+      sort:!!document.querySelector('#s-gear [data-act="eqv2filter"][data-k="sort"][data-v="newest"]'),
+      preference:!!document.querySelector('#s-gear [data-act="eqv2pref"][data-v="support"]'),
+      optimize:!!document.querySelector('#s-gear [data-act="eqv2optimize"]'),
+      teamOptimize:!!document.querySelector('#s-gear [data-act="eqv2optimizeteam"]'),
+      salvage:!!document.querySelector('#s-gear [data-act="eqv2salvage"]')
+    })""")
+    chk('equipment management renders sorting, preferences, optimizer and salvage controls',
+        all(gear_ui.values()),gear_ui)
+    # The first-visit tutorial is an intentional modal; dismiss it before clicking gear controls.
+    if pg.locator('#layer [data-act="tutskip"]').count():
+        pg.click('#layer [data-act="tutskip"]')
+    pg.click('#s-gear [data-act="eqv2filter"][data-k="sort"][data-v="newest"]')
+    pref=pg.evaluate("()=>JSON.parse(localStorage.getItem('dtp_equipment_ui_preferences_v1')||'{}')")
+    chk('equipment filters persist in UI preferences, not the player save',pref.get('sort')=='newest',pref)
+    pg.reload(); pg.wait_for_timeout(1200); pg.evaluate("DC.UI.go('gear')")
+    persisted=pg.evaluate("""()=>!!document.querySelector('#s-gear [data-act="eqv2filter"][data-k="sort"][data-v="newest"].on')""")
+    chk('equipment filter preference survives a page reload',persisted)
+
+    cap_result=pg.evaluate("""()=>{
+      const s=DC.Game.s,items={
+        worn:{id:'worn',slot:'head',rarity:'R',locked:false,createdAt:0},
+        locked:{id:'locked',slot:'head',rarity:'R',locked:true,createdAt:1},
+        rare:{id:'rare',slot:'head',rarity:'UR',locked:false,createdAt:2}
+      };
+      for(let i=0;i<2998;i++){const id='bulk_'+String(i).padStart(4,'0');items[id]={id,slot:'head',rarity:'R',locked:false,createdAt:i};}
+      const charId=Object.keys(s.owned)[0];
+      s.eqv=2;s.gear={version:2,items,equipped:{[charId]:{head:'worn'}},nextUid:1};
+      DC.hubNorm(s);
+      return {count:Object.keys(s.gear.items).length,worn:!!s.gear.items.worn,locked:!!s.gear.items.locked,
+        rare:!!s.gear.items.rare,notice:s.eqTrimNotice};
+    }""")
+    chk('save normalization trims overflow while preserving equipped, locked and UR items',
+        cap_result['count']==3000 and cap_result['worn'] and cap_result['locked'] and cap_result['rare'] and cap_result['notice']['removed']==1,
+        cap_result)
     chk('no page errors overall',not errs,errs)
     b.close()
 failed=[n for n,c in res if not c]
