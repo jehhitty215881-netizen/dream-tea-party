@@ -1,5 +1,5 @@
 node_modules/
 dist/
-dist-engine-lab/
+engine-lab/
 *.tsbuildinfo
 .DS_Store
