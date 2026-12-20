@@ -82,6 +82,10 @@
     D.Game.finish._mon = true;
   }
 
+  /* 裝備名字跟著美術(舊存檔一次改好):遊戲開好之後執行 */
+  const fixGearNames = () => { try { const V = D.EquipV2Draft, G = D.Game; if (V && V.renameAll && G && G.s && V.renameAll(G.s)) G.save(); } catch (e) { /* 只是顯示名稱 */ } };
+  if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(fixGearNames, 0)); else setTimeout(fixGearNames, 0); }
+
   const MON = D.Monsters = { FAM, TIER, ALL, BY, src, stageTheme, skinFor, dress, img,
     progress() { const m = rec(); return { seen: ALL.filter(x => m[x.id] && m[x.id].s).length, beaten: ALL.filter(x => m[x.id] && m[x.id].k).length, total: ALL.length }; } };
 

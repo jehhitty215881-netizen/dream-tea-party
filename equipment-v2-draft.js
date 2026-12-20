@@ -846,10 +846,33 @@
     earrings: { R: { name: '玫瑰耳墜', stat: { atk: 2 } },    SR: { name: '星海耳墜', stat: { atk: 2, hp: 3 } },  UR: { name: '月蝕耳墜', stat: { atk: 4, hp: 4, def: 2 } } },
     relic:    { R: { name: '玫瑰符文', stat: { atk: 2 } },    SR: { name: '星海符文', stat: { atk: 2, hp: 3 } },  UR: { name: '月蝕符文', stat: { atk: 4, hp: 4, def: 2 } } }
   });
+  /* 名字跟著「套裝 × 部位」的美術走(2026-12-20:原本用舊裝備名,跟圖對不上)。
+   * 有套裝:套裝專屬名稱;模式專屬套裝(還沒有美術):套裝名・部位;沒有套裝:部位 × 稀有度的基本款名。 */
+  const SET_PIECE_NAMES = {
+    moonflower: { head: '新月冠冕', necklace: '月痕項鍊', clothing: '月影禮服', ring: '月輝戒指', earrings: '新月耳墜', relic: '月影天球儀' },
+    ember:      { head: '赤焰王冠', necklace: '焰晶項鍊', clothing: '緋焰大衣', ring: '赤晶戒指', earrings: '焰滴耳墜', relic: '熔焰沙漏' },
+    starmetal:  { head: '星輝冠冕', necklace: '星芒項鍊', clothing: '星月禮袍', ring: '星環雙戒', earrings: '星芒耳墜', relic: '星環天球' },
+    rose:       { head: '薔薇冠冕', necklace: '薔薇項鍊', clothing: '薔薇禮服', ring: '薔薇戒指', earrings: '薔薇耳墜', relic: '永恆薔薇罩' },
+    butterfly:  { head: '幻蝶冠冕', necklace: '幻蝶項鍊', clothing: '幻蝶禮服', ring: '幻蝶戒指', earrings: '幻蝶耳墜', relic: '蝶夢香水瓶' },
+    whiteTea:   { head: '白茶花冠', necklace: '白茶項鍊', clothing: '白茶禮服', ring: '白茶戒指', earrings: '珍珠耳墜', relic: '白茶茶壺' }
+  };
+  const SLOT_NAME = { head: '頭飾', necklace: '項鍊', clothing: '服飾', ring: '戒指', earrings: '耳飾', relic: '聖物' };
   function gearName(slot, rarity, setId) {
+    if (setId && SET_PIECE_NAMES[setId] && SET_PIECE_NAMES[setId][slot]) return SET_PIECE_NAMES[setId][slot];
+    if (setId && SETS[setId]) return SETS[setId].name + '・' + (SLOT_NAME[slot] || slot);
     const base = GEAR_TABLE[slot] && GEAR_TABLE[slot][rarity];
-    if (!base) return null;
-    return (setId && SETS[setId] ? SETS[setId].name.slice(0, 2) + '・' : '') + base.name;
+    return base ? base.name : null;
+  }
+  /* 舊存檔裡的名字改成新規則(只改顯示名稱,不動數值);回傳改了幾件 */
+  function renameAll(save) {
+    const items = save && save.gear && save.gear.items; if (!items) return 0;
+    let n = 0;
+    Object.keys(items).forEach(uid => {
+      const it = items[uid]; if (!it || !it.slot) return;
+      const want = gearName(it.slot, it.rarity, it.setId);
+      if (want && it.name !== want) { it.name = want; n++; }
+    });
+    return n;
   }
   /* opts = { rarity: 'R'|'SR'|'UR', setId?: 套裝(不給 = 隨機,null = 無套裝), slot?: 部位(不給 = 六選一), source?: 來源標記 } */
   function grantGear(save, opts, rng) {
@@ -1067,7 +1090,7 @@
     version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL, SUBSTAT_ROLL_RANGE,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     MAX_ITEMS, SALVAGE_WARNING_AT, PREF_WEIGHTS, substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
-    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, grantGear, GEAR_TABLE, gearName, CORE_SET_IDS, MODE_SET_IDS, listItems, inventoryStatus, trimInventory,
+    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, grantGear, GEAR_TABLE, gearName, renameAll, CORE_SET_IDS, MODE_SET_IDS, listItems, inventoryStatus, trimInventory,
     scoreItem, optimizeCharacter, optimizeTeam, restoreOptimization, salvageMany,
     rollEquipmentRarity, rollSetId, resolveEffectChance, scaleEnergyGain, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit, rollback,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release

@@ -55,7 +55,7 @@ with sync_playwright() as p:
     chk('boss stages: 10/20 at least SR, 50 UR', all(x in ('SR', 'UR') for x in r['boss'][:2]) and r['boss'][2] == 'UR', r['boss'])
     chk('Game.finish routes dungeon stages and leaves main progress alone', r['route']['dg'] == 'ember' and r['route']['items'] == 1 and r['route']['mainUntouched'] == 61, r['route'])
     h = r['head']
-    chk('head gear: named by set, main stat, substats', h['slot'] == 'head' and h['name'].startswith('幻蝶・') and h['mainStat'] == {'atk': 4, 'def': 4} and len(h['subStats']) == 4, h)
+    chk('head gear: named by set, main stat, substats', h['slot'] == 'head' and h['name'] == '幻蝶冠冕' and h['mainStat'] == {'atk': 4, 'def': 4} and len(h['subStats']) == 4, h)
     chk('grantGear rejects bad rarity / slot / set', r['bad'] == ['invalid-gear-rarity', 'invalid-item-slot', 'invalid-set-id'], r['bad'])
     chk('dungeon sheet and events entry render', r['ui'], r['ui'])
     chk('no page errors', not errs, errs)
