@@ -705,3 +705,7 @@ html body .worn-tag b{color:#3a2111!important;text-shadow:none!important}
 @media(max-width:420px){
   #app:has(#s-home.on) #nav .nav-sum .ns-t{transform:translateY(7px)}
 }
+
+/* Horizontal swipes switch Team <-> Gear inside the game, so stop the browser from treating them as
+   "swipe back/forward" history navigation (which dropped the player back on the home screen). */
+html,body,#app{overscroll-behavior-x:none}

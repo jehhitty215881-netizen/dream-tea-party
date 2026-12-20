@@ -205,7 +205,6 @@
     const migrationBanner = v2On ? '' :
       '<section class="eqv2-migration-callout"><div><b>✧ 首次啟用裝備穿戴</b><p>目前舊版裝備資料仍在安全預覽模式，因此穿戴按鈕尚未開放。先檢查轉換內容，確認後系統會備份舊背包、穿戴紀錄與強化等級，再啟用正式穿戴。</p></div><button class="btn gold" data-act="eqv2preview">檢查並啟用</button></section>';
     screen.innerHTML = UI.top('🎒 裝備工坊') + '<div class="scroll eqv2-scroll">' +
-      '<section class="eqv2-hero"><div><span class="eqv2-kicker">CHARACTER EQUIPMENT</span><h2>角色裝備</h2><p>選擇角色，配置六個專屬裝備部位。</p></div><span class="eqv2-seal">✧</span></section>' +
       migrationBanner +
       '<section class="eqv2-panel"><div class="eqv2-section-head"><b>選擇角色</b><span>' + ids.length + ' 位出戰角色</span></div><div class="eqv2-char-row">' + (tabs || '<span class="sub">尚無可選角色</span>') + '</div></section>' +
       '<section class="eqv2-panel eqv2-character-panel"><div class="eqv2-section-head"><b>' + (char ? esc(char.name) : '角色') + '・裝備配置</b><span>6 SLOTS</span></div>' +
@@ -334,6 +333,44 @@
       if (top) top.insertAdjacentHTML('afterend', pageTabs('gear'));
     };
     UI.ACT.eqv2pagetab = d => UI.go(d.page === 'gear' ? 'gear' : 'team');
+    // Swipe left/right to move between the two sub-pages: Team (left tab) <-> Gear (right tab).
+    // Ignored for drags that start on team slots (drag-to-reorder), form fields, dialogs, or horizontally scrollable strips.
+    if (!window.__eqv2PageSwipe) {
+      window.__eqv2PageSwipe = true;
+      let sx = 0, sy = 0, st = 0, track = false, page = '';
+      const activePage = () => {
+        const s = document.querySelector('#screens .screen.on');
+        return s && (s.id === 's-team' || s.id === 's-gear') ? s.id.slice(2) : '';
+      };
+      const blocked = el => {
+        for (let n = el; n && n.nodeType === 1 && n !== document.body; n = n.parentElement) {
+          if (n.id === 'layer' || n.id === 'nav' || n.matches('input,textarea,select,.slot,.team-slot')) return true;
+          const ox = getComputedStyle(n).overflowX;
+          if ((ox === 'auto' || ox === 'scroll') && n.scrollWidth > n.clientWidth + 4) return true;
+        }
+        return false;
+      };
+      document.addEventListener('touchstart', e => {
+        page = activePage();
+        track = !!page && e.touches.length === 1 && !blocked(e.target);
+        if (track) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }
+      }, { passive: true });
+      // Claim clearly horizontal drags so the browser does not also run its own swipe-back/forward navigation.
+      document.addEventListener('touchmove', e => {
+        if (!track || !e.cancelable) return;
+        const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener('touchend', e => {
+        if (!track) return;
+        track = false;
+        const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Date.now() - st > 700 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+        if (page === 'team' && dx < 0) UI.go('gear');
+        else if (page === 'gear' && dx > 0) UI.go('team');
+      }, { passive: true });
+      document.addEventListener('touchcancel', () => { track = false; }, { passive: true });
+    }
     UI.ACT.gearchar = (d) => { selected = d.id; UI.go('gear', true); };
     UI.ACT.eqv2preview = showPreview;
     UI.ACT.eqv2migrate = () => {
