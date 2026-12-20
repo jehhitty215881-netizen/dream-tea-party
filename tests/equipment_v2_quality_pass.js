@@ -44,6 +44,34 @@ const item = (id, slot, rarity, extra={}) => Object.assign({
   assert.strictEqual(V.trimInventory(tooMany,2).err,'protected-items-exceed-limit');
 }
 
+// A legacy save whose migration would exceed the V2 cap is rejected atomically.
+{
+  const old={owned:{c1:{}},inv:{a:999,b:999,c:999,d:999},eqLv:{},gold:0};
+  const defs={
+    a:{name:'A',slot:'w',rar:'R',stat:{atk:1}},
+    b:{name:'B',slot:'w',rar:'SR',stat:{atk:1}},
+    c:{name:'C',slot:'w',rar:'UR',stat:{atk:1}},
+    d:{name:'D',slot:'w',rar:'R',stat:{atk:1}}
+  };
+  const before=JSON.stringify(old);
+  const preview=V.migratePreview(old,defs,{max:5,gold:{R:2000,SR:5000,UR:12000}});
+  assert.ok(preview.report.created>V.MAX_ITEMS);
+  assert.ok(preview.report.warnings.some(x=>x.startsWith('inventory-exceeds-cap:')));
+  assert.strictEqual(V.commit(old,defs,{max:5,gold:{R:2000,SR:5000,UR:12000}}).err,'inventory-exceeds-cap');
+  assert.strictEqual(JSON.stringify(old),before);
+}
+
+// Stage-drop bridge also refuses an over-cap reward without changing the save.
+{
+  const items={}; for(let i=0;i<V.MAX_ITEMS;i++) items['g'+i]=item('g'+i,'head','R');
+  const s=makeSave(items);
+  const before=JSON.stringify(s);
+  const r=V.grantLegacyDrop(s,'legacy',{slot:'w',rar:'R',stat:{atk:1}},1);
+  assert.strictEqual(r.ok,false);
+  assert.strictEqual(r.err,'inventory-full');
+  assert.strictEqual(JSON.stringify(s),before);
+}
+
 // Filtering includes the explicit no-set case and stable sort modes.
 {
   const s=makeSave({
