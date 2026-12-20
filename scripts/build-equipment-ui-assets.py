@@ -11,7 +11,7 @@ PNG.mkdir(parents=True, exist_ok=True)
 WINE=(37,19,56,255); PURPLE=(77,39,104,255); GOLD=(245,202,132,255)
 PALE=(255,230,190,255); PINK=(231,143,208,255); VIOLET=(172,105,255,255)
 
-def ornate_frame(size, radius=24, state="normal", fill=True):
+def ornate_frame(size, radius=24, state="normal", fill=True, edge_mid_ornaments=True):
     w,h=size
     im=Image.new("RGBA",(w,h),(0,0,0,0)); d=ImageDraw.Draw(im)
     if state=="hover": edge=(255,226,150,255); glow=(255,116,236,95); inner=(112,57,145,230)
@@ -29,8 +29,9 @@ def ornate_frame(size, radius=24, state="normal", fill=True):
             for y in (18,h-19):
                 d.ellipse((x-7,y-7,x+7,y+7),fill=PALE,outline=edge,width=2)
                 d.ellipse((x-3,y-3,x+3,y+3),fill=VIOLET)
-        d.arc((w//2-22,0,w//2+22,42),180,360,fill=edge,width=3)
-        d.arc((w//2-22,h-42,w//2+22,h),0,180,fill=edge,width=3)
+        if edge_mid_ornaments:
+            d.arc((w//2-22,0,w//2+22,42),180,360,fill=edge,width=3)
+            d.arc((w//2-22,h-42,w//2+22,h),0,180,fill=edge,width=3)
     return im
 
 def gem(d,cx,cy,r,color=VIOLET):
@@ -113,7 +114,9 @@ nine={
  "slot-locked":((192,192),28)
 }
 for key,(size,inset) in nine.items():
-    im=ornate_frame(size, radius=28 if "panel" in key else 20, fill=True)
+    # NineSlice edge midpoints must remain straight and continuous; center ornaments
+    # belong on fixed-size decorative overlays, never in stretchable edge bands.
+    im=ornate_frame(size, radius=28 if "panel" in key else 20, fill=True, edge_mid_ornaments=False)
     if key=="slot-empty":
         d=ImageDraw.Draw(im); d.ellipse((size[0]//2-20,size[1]//2-20,size[0]//2+20,size[1]//2+20),outline=(205,173,225,150),width=4)
     if key=="slot-selected":
@@ -149,6 +152,23 @@ for key,opened in (("lock",False),("unlock",True)):
     if opened: d.line((87,48,103,35),fill=PINK,width=8)
     else: d.ellipse((60,72,68,80),fill=PALE)
     sprites[key]=im; im.save(PNG/f"{key}.png")
+
+# Pixel-level NineSlice edge-midpoint guard: the stretchable center of each
+# edge must not contain protruding ornament pixels outside the 4px outer frame.
+for key in nine:
+    im = sprites[key]
+    w, h = im.size
+    px = im.load()
+    cx, cy = w // 2, h // 2
+    checks = {
+        "top midpoint protrusion": [(x, y) for x in range(cx-24, cx+25) for y in range(0, 4)],
+        "bottom midpoint protrusion": [(x, y) for x in range(cx-24, cx+25) for y in range(h-4, h)],
+        "left midpoint protrusion": [(x, y) for x in range(0, 4) for y in range(cy-24, cy+25)],
+        "right midpoint protrusion": [(x, y) for x in range(w-4, w) for y in range(cy-24, cy+25)],
+    }
+    for edge, coords in checks.items():
+        if any(px[x, y][3] != 0 for x, y in coords):
+            raise RuntimeError(f"NineSlice pixel guard failed: {key} / {edge}")
 
 # Pack all sprites to a transparent 2048² WebP atlas using shelf packing.
 atlas=Image.new("RGBA",(2048,2048),(0,0,0,0)); frames={}; x=y=row_h=0; pad=4
