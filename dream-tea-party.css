@@ -5594,3 +5594,16 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 @media(max-width:480px) and (max-height:720px){
   #nav{height:calc(72px + env(safe-area-inset-bottom,0px))!important;min-height:72px!important}
 }
+
+
+/* Equipment V2: SSR rarity treatment ported from Claude's standalone branch. */
+.rSSR,
+.eqv2-item.r-SSR .eqv2-item-rar,
+.eq-slot.has.r-SSR{
+  background:linear-gradient(180deg,#ead8ff,#b98aff 58%,#7841c9);
+  color:#fff;
+  text-shadow:0 1px 2px #2a0a5acc;
+  box-shadow:0 0 0 1px #f4d18a,0 0 9px #b27cff99;
+}
+.eqv2-item.r-SSR{border-color:#c9a2ff!important;}
+.eq-slot.has.r-SSR{border-color:#c9a2ff!important;}
