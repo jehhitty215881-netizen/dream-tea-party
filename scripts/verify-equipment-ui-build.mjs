@@ -31,6 +31,25 @@ const expectedFiles = [
 assert.deepEqual(pngFiles, expectedFiles, 'Manifest PNG paths do not exactly match generated PNG masters');
 assert.equal(pngFiles.length, 42, `Expected 42 transparent PNG masters, found ${pngFiles.length}`);
 
+const rendererSource = readFileSync(resolve('src/renderer/EquipmentUiAssets.ts'), 'utf8');
+const expectedInsets = {
+  'panel-main': { left: 64, top: 64, right: 64, bottom: 64 },
+  'panel-sub': { left: 48, top: 48, right: 48, bottom: 48 },
+  'card-stat': { left: 32, top: 32, right: 32, bottom: 32 },
+  'slot-equipped': { left: 32, top: 32, right: 32, bottom: 32 },
+  'slot-empty': { left: 32, top: 32, right: 32, bottom: 32 },
+  'slot-selected': { left: 36, top: 36, right: 36, bottom: 36 },
+  'slot-locked': { left: 28, top: 28, right: 28, bottom: 28 },
+};
+for (const item of manifest.nineSlice) {
+  assert.deepEqual(item.insets, expectedInsets[item.key], `Unexpected manifest insets: ${item.key}`);
+  const insetPattern = new RegExp(`['"]?${item.key}['"]?\\s*:\\s*\\{\\s*left:\\s*${item.insets.left},\\s*top:\\s*${item.insets.top},\\s*right:\\s*${item.insets.right},\\s*bottom:\\s*${item.insets.bottom}\\s*\\}`);
+  assert.match(rendererSource, insetPattern, `Renderer inset mismatch: ${item.key}`);
+  const png = readFileSync(resolve(pngDir, item.file.split('/').at(-1)));
+  assert.equal(png.readUInt32BE(16), item.size[0], `PNG width mismatch: ${item.key}`);
+  assert.equal(png.readUInt32BE(20), item.size[1], `PNG height mismatch: ${item.key}`);
+}
+
 const frames = atlas.frames ?? {};
 const expectedKeys = [
   ...manifest.slotIcons.map((item) => item.key),
