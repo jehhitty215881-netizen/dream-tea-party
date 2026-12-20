@@ -177,7 +177,7 @@ assert.strictEqual(allSubstatBonus.speed, 0.016, 'negative substat values are ig
 // Each successful enhancement must grow every valid numeric line, while keeping
 // null / malformed legacy lines inert and leaving the input save unchanged.
 const allEnhanceSave = {
-  eqv: 2, gold: 10000, owned: { c1: {} },
+  eqv: 2, gold: 20000, owned: { c1: {} },
   gear: { version: 2, equipped: { c1: { ring: 'allA' } }, items: {
     allA: { id: 'allA', name: '星砂戒', slot: 'ring', rarity: 'UR', setId: 'moonflower',
       mainStat: { atk: 5 }, subStats: [
