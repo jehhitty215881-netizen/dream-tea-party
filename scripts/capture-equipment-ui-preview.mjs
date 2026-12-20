@@ -38,11 +38,16 @@ try {
         fallback: host?.textContent?.includes('素材載入失敗') ?? false,
         viewportWidth: window.innerWidth,
         hostWidth: hostRect?.width ?? 0,
+        hostHeight: hostRect?.height ?? 0,
         canvasWidth: canvasRect?.width ?? 0,
         canvasHeight: canvasRect?.height ?? 0,
         canvasRight: canvasRect?.right ?? 0,
         documentScrollWidth: document.documentElement.scrollWidth,
         designAspectRatio: canvasRect ? canvasRect.width / canvasRect.height : 0,
+        designScaleX: Number(canvas?.dataset.designScaleX ?? 0),
+        designScaleY: Number(canvas?.dataset.designScaleY ?? 0),
+        designWidth: Number(canvas?.dataset.designWidth ?? 0),
+        designHeight: Number(canvas?.dataset.designHeight ?? 0),
       };
     });
     assert.ok(result.canvas, `${target.name}: PixiJS canvas did not mount`);
@@ -55,6 +60,12 @@ try {
       `${target.name}: document horizontal overflow detected`);
     assert.ok(Math.abs(result.designAspectRatio - (15 / 44)) < 0.01,
       `${target.name}: canvas aspect ratio changed (${result.designAspectRatio})`);
+    assert.ok(result.designScaleX > 0 && Math.abs(result.designScaleX - result.designScaleY) < 0.000001,
+      `${target.name}: PixiJS scene is not uniformly scaled`);
+    assert.equal(result.designWidth, 750, `${target.name}: unexpected logical design width`);
+    assert.equal(result.designHeight, 2200, `${target.name}: unexpected logical design height`);
+    assert.ok(Math.abs(result.canvasWidth / result.canvasHeight - result.designWidth / result.designHeight) < 0.01,
+      `${target.name}: rendered canvas does not preserve logical design ratio`);
     assert.deepEqual(pageErrors, [], `${target.name}: browser runtime errors`);
     await page.screenshot({
       path: `artifacts/equipment-ui-preview/equipment-ui-${target.name}.png`,
