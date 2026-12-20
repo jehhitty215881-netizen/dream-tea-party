@@ -9,7 +9,7 @@
 
 `equipment-sets.manifest.json` 對應現有 `DC.EquipV2Draft` 的六個 setId 與六個 slot id。此素材工作不改變裝備數值、掉落率、套裝效果、存檔或戰鬥規則。
 
-圖檔已完成切割並另行打包。正式接入前，需將 `assets/equipment/sets/` 目錄匯入 repository；manifest 的 `prepared-local` 狀態表示素材已切好，但尚未成為 GitHub repository 內的正式資產。
+2026-12-20：36 張已上架到 `assets/equipment/sets/`（manifest 狀態 `ready`）。原圖存放在 `assets/equipment/source/equipment-sets-sheet.png`，用 `scripts/slice_equipment_framed.py` 切圖：只取金框內側、補成正方形、四角圓角蓋掉角飾，不會留下白邊或框線。
 
 ## 遊戲內顯示（2026-12-20）
 

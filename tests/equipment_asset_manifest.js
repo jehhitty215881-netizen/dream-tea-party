@@ -20,8 +20,9 @@ for (const [row, set] of manifest.sets.entries()) {
   assert.deepEqual(Object.keys(set.assets), expectedSlots, set.id + ' slot mapping');
   for (const slot of expectedSlots) {
     const asset = set.assets[slot];
-    assert.equal(asset.status, 'prepared-local');
+    assert.equal(asset.status, 'ready', set.id + ' ' + slot + ' art is in the repository');
     assert.equal(asset.path, `assets/equipment/sets/${set.id}/${set.id}-${slot}.webp`);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', asset.path)), asset.path + ' exists');
   }
 }
 console.log('six-set equipment art manifest ok (36 mapped assets)');

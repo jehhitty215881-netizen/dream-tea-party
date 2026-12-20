@@ -6,7 +6,7 @@
   'use strict';
   const D = (globalThis.DC = globalThis.DC || {});
   // READY-BEGIN
-  const READY = {};
+  const READY = {"moonflower": ["head", "necklace", "clothing", "ring", "earrings", "relic"], "ember": ["head", "necklace", "clothing", "ring", "earrings", "relic"], "starmetal": ["head", "necklace", "clothing", "ring", "earrings", "relic"], "rose": ["head", "necklace", "clothing", "ring", "earrings", "relic"], "butterfly": ["head", "necklace", "clothing", "ring", "earrings", "relic"], "whiteTea": ["head", "necklace", "clothing", "ring", "earrings", "relic"]};
   // READY-END
   const SLOTS = ['head', 'necklace', 'clothing', 'ring', 'earrings', 'relic'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
