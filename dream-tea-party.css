@@ -5546,3 +5546,14 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
   #s-gear .eqv2-orbit-slot{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
   #s-gear .eqv2-orbit-slot:focus-visible{outline:2px solid #ffe6ae;outline-offset:2px;box-shadow:0 0 0 5px #b78ad044}
 }
+
+
+/* DEX ART VISIBILITY — unowned entries stay recognizable in the collection book.
+   Keep the lock state and lock badge, but do not grayscale/darken the illustration. */
+#s-dex .card.dex-card.locked .card-art{
+  filter:none!important;
+  -webkit-filter:none!important;
+}
+#s-dex .card.dex-card.locked .card-name{
+  opacity:1!important;
+}
