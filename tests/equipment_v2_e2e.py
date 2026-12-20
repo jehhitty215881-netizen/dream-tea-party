@@ -234,6 +234,9 @@ with sync_playwright() as p:
     })""")
     chk('equipment management renders sorting, preferences, optimizer and salvage controls',
         all(gear_ui.values()),gear_ui)
+    # The first-visit tutorial is an intentional modal; dismiss it before clicking gear controls.
+    if pg.locator('#layer [data-act="tutskip"]').count():
+        pg.click('#layer [data-act="tutskip"]')
     pg.click('#s-gear [data-act="eqv2filter"][data-k="sort"][data-v="newest"]')
     pref=pg.evaluate("()=>JSON.parse(localStorage.getItem('dtp_equipment_ui_preferences_v1')||'{}')")
     chk('equipment filters persist in UI preferences, not the player save',pref.get('sort')=='newest',pref)
