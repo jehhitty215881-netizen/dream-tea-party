@@ -173,8 +173,8 @@ for (const [stat, value] of [
   assert.ok(Math.abs(allSubstatBonus[stat] - value / 100) < 1e-12,
     stat + ' substat must be aggregated once as a percentage ratio');
 }
-assert.strictEqual(allSubstatBonus.critRate, 0.014, 'out-of-range duplicate values are ignored');
-assert.strictEqual(allSubstatBonus.speed, 0.016, 'negative substat values are ignored');
+assert.ok(Math.abs(allSubstatBonus.critRate - 0.014) < 1e-12, 'out-of-range duplicate values are ignored');
+assert.ok(Math.abs(allSubstatBonus.speed - 0.016) < 1e-12, 'negative substat values are ignored');
 
 // Each successful enhancement must grow every valid numeric line, while keeping
 // null / malformed legacy lines inert and leaving the input save unchanged.
