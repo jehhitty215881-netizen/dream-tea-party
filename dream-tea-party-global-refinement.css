@@ -259,3 +259,46 @@ input::placeholder,textarea::placeholder{
     top:43px!important;bottom:auto!important;font-size:11px!important;
   }
 }
+
+/* GEAR WORKSHOP MOBILE LAYOUT (2026-12-20)
+   On phones the six orbit slots were squeezed into ~100px columns on top of the artwork,
+   so labels wrapped one character per line and the square art showed its own backdrop.
+   Stack instead: artwork first (cropped to a portrait frame), then the six slots in two columns. */
+@media (max-width:560px){
+  #s-gear .eqv2-character-stage{
+    display:flex!important;flex-direction:column!important;gap:10px;
+    min-height:0!important;padding:10px!important;overflow:hidden;
+  }
+  #s-gear .eqv2-character-art{
+    position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;
+    width:100%!important;height:auto!important;aspect-ratio:4/5;max-height:min(52vh,400px);
+    flex:0 0 auto;border-radius:14px;overflow:hidden;
+    background-size:cover!important;background-repeat:no-repeat!important;
+    box-shadow:0 0 0 1px rgba(224,190,124,.35),0 8px 18px rgba(5,2,10,.45);
+    filter:none!important;
+  }
+  #s-gear .eqv2-character-aura{display:none!important}
+  #s-gear .eqv2-orbit-slots{
+    position:relative!important;inset:auto!important;z-index:2;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:none!important;gap:8px!important;pointer-events:auto;
+  }
+  #s-gear .eqv2-orbit-slot{
+    width:100%!important;max-width:none!important;min-width:0!important;min-height:58px;
+    justify-self:stretch!important;align-self:stretch!important;padding:8px!important;gap:7px!important;
+  }
+  #s-gear .eqv2-orbit-copy{min-width:0!important;flex:1 1 auto!important}
+  #s-gear .eqv2-orbit-copy b,
+  #s-gear .eqv2-orbit-copy strong,
+  #s-gear .eqv2-orbit-copy small,
+  #s-gear .eqv2-orbit-copy em{
+    writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+    white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere;
+    letter-spacing:0!important;
+  }
+  #s-gear .eqv2-orbit-copy b{font-size:11px!important}
+  #s-gear .eqv2-orbit-copy strong{font-size:11px!important;line-height:1.3}
+  #s-gear .eqv2-orbit-copy small{font-size:9px!important}
+  #s-gear .eqv2-orbit-copy em{font-size:11px!important}
+  #s-gear .eqv2-orbit-slot.is-empty .eqv2-slot-mark{display:none}
+}
