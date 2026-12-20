@@ -251,7 +251,8 @@ with sync_playwright() as p:
         rare:{id:'rare',slot:'head',rarity:'UR',locked:false,createdAt:2}
       };
       for(let i=0;i<2998;i++){const id='bulk_'+String(i).padStart(4,'0');items[id]={id,slot:'head',rarity:'R',locked:false,createdAt:i};}
-      s.eqv=2;s.gear={version:2,items,equipped:{[IDS[0]]:{head:'worn'}},nextUid:1};
+      const charId=Object.keys(s.owned)[0];
+      s.eqv=2;s.gear={version:2,items,equipped:{[charId]:{head:'worn'}},nextUid:1};
       DC.hubNorm(s);
       return {count:Object.keys(s.gear.items).length,worn:!!s.gear.items.worn,locked:!!s.gear.items.locked,
         rare:!!s.gear.items.rare,notice:s.eqTrimNotice};
