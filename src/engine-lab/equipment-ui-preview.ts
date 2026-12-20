@@ -1,11 +1,13 @@
 import '../styles/equipment-ui-preview.css';
 import { Application, Container, Sprite, Text } from 'pixi.js';
-import { createEquipmentPanel, loadEquipmentUiAtlas } from '../renderer/EquipmentUiAssets';
+import { createEquipmentPanel, loadEquipmentUiAtlas, EQUIPMENT_NINE_SLICE } from '../renderer/EquipmentUiAssets';
 
 const hostElement = document.querySelector<HTMLElement>('#equipment-ui-root');
 if (!hostElement) throw new Error('Missing #equipment-ui-root');
 const host: HTMLElement = hostElement;
 
+const DESIGN_WIDTH = 750;
+const DESIGN_HEIGHT = 1500;
 const app = new Application();
 const root = new Container();
 let resizeObserver: ResizeObserver | undefined;
@@ -29,10 +31,19 @@ function addSprite(texture: import('pixi.js').Texture, x: number, y: number, wid
   root.addChild(sprite);
 }
 
+function resize(): void {
+  const scale = Math.min(host.clientWidth / DESIGN_WIDTH, 1);
+  root.scale.set(scale);
+  root.position.set((host.clientWidth - DESIGN_WIDTH * scale) / 2, 0);
+  app.renderer.resize(host.clientWidth, host.clientHeight);
+  app.canvas.style.width = '100%';
+  app.canvas.style.height = '100%';
+}
+
 async function mount(): Promise<void> {
   await app.init({
-    width: 750,
-    height: 1120,
+    width: DESIGN_WIDTH,
+    height: DESIGN_HEIGHT,
     background: '#160d23',
     antialias: true,
     autoDensity: true,
@@ -48,7 +59,7 @@ async function mount(): Promise<void> {
     return item;
   };
 
-  const mainPanel = await createEquipmentPanel('panel-main', 690, 1080);
+  const mainPanel = await createEquipmentPanel('panel-main', 690, 1450);
   mainPanel.position.set(30, 20);
   root.addChild(mainPanel);
   addText('夢境茶會｜裝備／背包素材驗證', 375, 62, 27);
@@ -64,51 +75,46 @@ async function mount(): Promise<void> {
     addText(slotNames[i], x, y + 66, 16);
   }
 
-  addText('9-slice 底框（原始比例示意）', 375, 390, 18);
-  const subPanel = await createEquipmentPanel('panel-sub', 300, 118);
-  subPanel.anchor.set(0.5);
-  subPanel.position.set(205, 475);
-  root.addChild(subPanel);
-  const statCard = await createEquipmentPanel('card-stat', 270, 108);
-  statCard.anchor.set(0.5);
-  statCard.position.set(540, 475);
-  root.addChild(statCard);
-  addSprite(texture('slot-empty'), 125, 590, 86, 86);
-  addSprite(texture('slot-selected'), 265, 590, 86, 86);
-  addSprite(texture('slot-locked'), 405, 590, 86, 86);
-  addSprite(texture('slot-equipped'), 545, 590, 86, 86);
-  addText('子面板', 205, 548, 14);
-  addText('詞條卡', 540, 548, 14);
+  addText('9-slice 元件實際縮放驗證｜寬版 × 高版', 375, 390, 18);
+  const nineSliceKeys = Object.keys(EQUIPMENT_NINE_SLICE) as Array<keyof typeof EQUIPMENT_NINE_SLICE>;
+  for (let i = 0; i < nineSliceKeys.length; i += 1) {
+    const key = nineSliceKeys[i];
+    const y = 445 + i * 108;
+    addText(key, 92, y + 2, 12);
+    const wide = await createEquipmentPanel(key, 260, 74);
+    wide.anchor.set(0.5);
+    wide.position.set(300, y);
+    root.addChild(wide);
+    const tall = await createEquipmentPanel(key, 138, 92);
+    tall.anchor.set(0.5);
+    tall.position.set(570, y);
+    root.addChild(tall);
+  }
 
-  addText('操作按鈕四態（Normal／Hover／Active／Disabled）', 375, 670, 17);
+  addText('操作按鈕四態（Normal／Hover／Active／Disabled）', 375, 1230, 17);
   const actions = ['enhance', 'equip-all', 'unequip-all', 'manage'];
   const states = ['normal', 'hover', 'active', 'disabled'];
   const stateNames = ['一般', '懸停', '按下', '停用'];
   for (let row = 0; row < actions.length; row += 1) {
-    addText(actions[row], 58, 716 + row * 70, 12);
+    addText(actions[row], 58, 1270 + row * 54, 12);
     for (let col = 0; col < states.length; col += 1) {
-      addSprite(texture(`${actions[row]}--${states[col]}`), 175 + col * 145, 716 + row * 70, 132, 40);
-      if (row === 0) addText(stateNames[col], 175 + col * 145, 748, 11);
+      addSprite(texture(`${actions[row]}--${states[col]}`), 175 + col * 145, 1270 + row * 54, 132, 40);
+      if (row === 0) addText(stateNames[col], 175 + col * 145, 1300, 11);
     }
   }
 
-  addText('元素標記', 120, 1010, 15);
+  addText('元素標記', 120, 1485, 15);
   const elements = ['fire', 'water', 'wind', 'thunder', 'light', 'dark'];
   for (let i = 0; i < elements.length; i += 1) {
-    addSprite(texture(`element-${elements[i]}`), 220 + i * 78, 1010, 54, 54);
+    addSprite(texture(`element-${elements[i]}`), 220 + i * 78, 1485, 54, 54);
   }
-  addText('星級徽章', 120, 1070, 15);
+  addText('星級徽章', 120, 1540, 15);
   for (let i = 1; i <= 5; i += 1) {
-    addSprite(texture(`rarity-star-${i}`), 220 + (i - 1) * 90, 1070, 76, 34);
+    addSprite(texture(`rarity-star-${i}`), 220 + (i - 1) * 90, 1540, 76, 34);
   }
-  addSprite(texture('lock'), 650, 1070, 36, 36);
-  addSprite(texture('unlock'), 700, 1070, 36, 36);
+  addSprite(texture('lock'), 650, 1540, 36, 36);
+  addSprite(texture('unlock'), 700, 1540, 36, 36);
 
-  const resize = (): void => {
-    const scale = Math.min(host.clientWidth / 750, 1);
-    root.scale.set(scale);
-    root.position.set(Math.max(0, (host.clientWidth - 750 * scale) / 2), 0);
-  };
   resize();
   resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(host);
