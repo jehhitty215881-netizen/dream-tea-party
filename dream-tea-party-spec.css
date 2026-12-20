@@ -1,0 +1,272 @@
+/* =====================================================================================================
+   《夢境茶會》UI 美術規格圖(內框安全版)— assets/ui/source/ui-spec-safe.png
+   Pieces are cut by scripts/slice_ui_spec.py into assets/ui/spec/*.webp. This file loads LAST and uses
+   #app#app#app (three ids) so it wins over the earlier layers without touching them.
+   1 按鈕(一般 / 選取 / 按下)   2 分頁・篩選膠囊   3 任務勾選   4 稀有度標籤   5 狀態標籤・Lv・i
+   6 資訊框(一般 / 發光)   7 進度條   8 分隔線   10 角色卡結構
+   ===================================================================================================== */
+:root{
+  --sp-gold:#e8c27a; --sp-gold-hi:#fff0c4; --sp-gold-lo:#a8773d;
+  --sp-deep:#24132f; --sp-violet:#5e3b86; --sp-pink:#e98ad8;
+  --sp-ink:#fff3dc; --sp-shadow:0 1px 3px #14081f,0 0 6px #14081fb0;
+}
+
+/* ---------- 1. 按鈕:玫瑰金框(左右端點 + 拉伸中段),三種狀態 ---------- */
+html body #app#app#app .btn,
+html body #app#app#app .eqv2-page-tabs button,
+html body #app#app#app button.bn-tab{
+  background:none!important;border-radius:0!important;box-shadow:none!important;
+  border:0 solid transparent!important;
+  border-image:url(assets/ui/spec/btn.webp) 0 164 0 164 fill / 0 calc(var(--bh,44px) * 1.12) 0 calc(var(--bh,44px) * 1.12) stretch!important;
+  min-height:var(--bh,44px)!important;box-sizing:border-box!important;
+  padding:2px calc(var(--bh,44px) * .78) 2px calc(var(--bh,44px) * .62)!important;
+  color:var(--sp-ink)!important;text-shadow:var(--sp-shadow)!important;font-weight:800!important;
+  font-family:"Noto Serif TC","Songti TC",serif!important;letter-spacing:.04em;
+  filter:none!important;transform:none;
+}
+html body #app#app#app .btn.primary,html body #app#app#app .btn.gold,
+html body #app#app#app .eqv2-page-tabs button.on,html body #app#app#app button.bn-tab.on{
+  border-image-source:url(assets/ui/spec/btn-on.webp)!important;color:#fffaf0!important;
+}
+html body #app#app#app .btn:active,html body #app#app#app .eqv2-page-tabs button:active,html body #app#app#app button.bn-tab:active{
+  border-image-source:url(assets/ui/spec/btn-down.webp)!important;transform:translateY(1px)!important;
+}
+html body #app#app#app .btn.big{--bh:54px;font-size:15px!important;border-image-width:0 46px 0 46px!important;padding-left:30px!important;padding-right:40px!important}
+html body #app#app#app .btn.big small{font-family:inherit;font-size:13px!important;opacity:.95}
+html body #app#app#app .btn.dim,html body #app#app#app .btn:disabled{filter:saturate(.45) brightness(.78)!important}
+html body #app#app#app .btn::before,html body #app#app#app .btn::after{display:none!important}
+html body #app#app#app .eqv2-page-tabs button,html body #app#app#app button.bn-tab{--bh:46px}
+
+/* small buttons (領取・套用・重新計算…) = 分頁膠囊(spec 2), the ornate frame is too wide for them */
+html body #app#app#app .btn.sm{
+  border-image:none!important;border:1.5px solid var(--sp-gold)!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#6a4392,#36204f 60%,#2a173e)!important;
+  box-shadow:inset 0 1px 0 #ffffff30,0 0 0 1px #2a143f,0 2px 6px #0008!important;
+  min-height:32px!important;padding:3px 14px!important;
+}
+html body #app#app#app .btn.sm.primary,html body #app#app#app .btn.sm.gold{
+  background:linear-gradient(180deg,#fff0f8,#f3c2e6 45%,#d79bd6)!important;border-color:#ffe6b0!important;
+  color:#4a1d4f!important;text-shadow:0 1px 0 #ffffffa0!important;box-shadow:0 0 10px #ff9fe0aa,inset 0 1px 0 #fff!important;
+}
+html body #app#app#app .btn.sm:active{filter:brightness(.88)!important}
+
+/* ---------- 2. 分頁・篩選膠囊 ---------- */
+html body #app#app#app .catbar .cat{
+  background:linear-gradient(180deg,#5d3b84,#331d4b 60%,#28163b)!important;
+  border:1.5px solid var(--sp-gold)!important;border-radius:999px!important;
+  color:#f6eaff!important;font-weight:800!important;text-shadow:0 1px 2px #14081f!important;
+  box-shadow:inset 0 1px 0 #ffffff2a,0 0 0 1px #24112f,0 2px 5px #0007!important;
+}
+html body #app#app#app .catbar .cat.on{
+  background:linear-gradient(180deg,#fff2fa,#f4c9ec 45%,#dba2dc)!important;border-color:#ffe9b8!important;
+  color:#3f1747!important;text-shadow:0 1px 0 #ffffff90!important;box-shadow:0 0 12px #ff9fe0b0,inset 0 1px 0 #fff!important;
+}
+html body #app#app#app .catbar .cat.on i{color:#7a3c80!important;opacity:1}
+
+/* ---------- 4. 稀有度標籤(角色・裝備):UR / SR / R 換成規格圖的金框牌 ---------- */
+html body #app#app#app .card-rar.rUR,
+html body #app#app#app .rt-r.rUR,
+html body #app#app#app .cfc-star .rar.rUR,
+html body #app#app#app .tag.rar.rUR,
+html body #app#app#app .gd-tags .rar.rUR,
+html body #app#app#app .pl-rates .rar.rUR,
+html body #app#app#app .eqm .rar.rUR,
+html body #app#app#app .card-rar.rSR,
+html body #app#app#app .rt-r.rSR,
+html body #app#app#app .cfc-star .rar.rSR,
+html body #app#app#app .tag.rar.rSR,
+html body #app#app#app .gd-tags .rar.rSR,
+html body #app#app#app .pl-rates .rar.rSR,
+html body #app#app#app .eqm .rar.rSR,
+html body #app#app#app .card-rar.rR,
+html body #app#app#app .rt-r.rR,
+html body #app#app#app .cfc-star .rar.rR,
+html body #app#app#app .tag.rar.rR,
+html body #app#app#app .gd-tags .rar.rR,
+html body #app#app#app .pl-rates .rar.rR,
+html body #app#app#app .eqm .rar.rR{
+  display:inline-block!important;box-sizing:border-box!important;
+  background-color:transparent!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;
+  border:0!important;box-shadow:none!important;border-radius:0!important;
+  color:transparent!important;text-shadow:none!important;font-size:0!important;padding:0!important;
+  width:42px!important;min-width:0!important;height:20px!important;line-height:20px!important;vertical-align:middle;
+}
+html body #app#app#app .card-rar.rUR,
+html body #app#app#app .rt-r.rUR,
+html body #app#app#app .cfc-star .rar.rUR,
+html body #app#app#app .tag.rar.rUR,
+html body #app#app#app .gd-tags .rar.rUR,
+html body #app#app#app .pl-rates .rar.rUR,
+html body #app#app#app .eqm .rar.rUR{background-image:url(assets/ui/spec/rar-UR.webp)!important}
+html body #app#app#app .card-rar.rSR,
+html body #app#app#app .rt-r.rSR,
+html body #app#app#app .cfc-star .rar.rSR,
+html body #app#app#app .tag.rar.rSR,
+html body #app#app#app .gd-tags .rar.rSR,
+html body #app#app#app .pl-rates .rar.rSR,
+html body #app#app#app .eqm .rar.rSR{background-image:url(assets/ui/spec/rar-SR.webp)!important}
+html body #app#app#app .card-rar.rR,
+html body #app#app#app .rt-r.rR,
+html body #app#app#app .cfc-star .rar.rR,
+html body #app#app#app .tag.rar.rR,
+html body #app#app#app .gd-tags .rar.rR,
+html body #app#app#app .pl-rates .rar.rR,
+html body #app#app#app .eqm .rar.rR{background-image:url(assets/ui/spec/rar-R.webp)!important}
+html body #app#app#app .tag.rar.rUR,html body #app#app#app .tag.rar.rSR,html body #app#app#app .tag.rar.rR,html body #app#app#app .gd-tags .rar.rUR,html body #app#app#app .gd-tags .rar.rSR,html body #app#app#app .gd-tags .rar.rR{width:48px!important;height:23px!important}
+
+/* ---------- 5. 狀態標籤 / Lv / i ---------- */
+html body #app#app#app .badge-team,html body #app#app#app .team-in{
+  background:linear-gradient(180deg,#ffe0ef,#f7a4cc 55%,#e985b8)!important;color:#7a1c4c!important;
+  border:1px solid #fff2f8!important;border-radius:999px!important;box-shadow:0 1px 4px #0008,0 0 6px #ff9cc880!important;
+  font-weight:900!important;text-shadow:none!important;font-family:"Noto Serif TC","Songti TC",serif!important;
+}
+html body #app#app#app .up-tag.lim,html body #app#app#app .tag.lim,html body #app#app#app .cfc-up.lim{
+  background:linear-gradient(180deg,#fde8ff,#e8b4f2 55%,#cf8fe2)!important;color:#4c1a5c!important;
+  border:1px solid #fff0c8!important;border-radius:999px!important;text-shadow:none!important;box-shadow:0 0 8px #e7a6ff99!important;
+}
+html body #app#app#app .info{
+  display:grid!important;place-items:center!important;box-sizing:border-box!important;
+  width:20px!important;height:20px!important;border-radius:50%!important;padding:0!important;
+  background:radial-gradient(circle at 50% 35%,#4a2b63,#22112f)!important;border:1.5px solid var(--sp-gold)!important;
+  color:#f6d58e!important;font:italic 900 12px/1 "Noto Serif TC","Songti TC",Georgia,serif!important;text-shadow:none!important;
+  box-shadow:0 1px 3px #000a!important;
+}
+
+/* ---------- 6. 資訊框:金框 + 右下玫瑰(一般 / 發光) ---------- */
+html body #app#app#app .lead-panel,html body #app#app#app .upbox,html body #app#app#app .sp-panel{
+  border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;
+  border-image:url(assets/ui/spec/panel.webp) 70 190 120 132 fill / 26px 70px 44px 49px stretch!important;
+  background:none!important;
+}
+html body #app#app#app .upbox{border-image-source:url(assets/ui/spec/panel-glow.webp)!important;padding:12px 30px 18px 14px!important}
+html body #app#app#app .lead-panel{padding:16px 18px 20px!important}
+html body #app#app#app .lead-panel::before,html body #app#app#app .lead-panel::after,
+html body #app#app#app .upbox::before,html body #app#app#app .upbox::after{display:none!important}
+
+/* summon result box = glowing panel */
+html body #app#app#app .rs{
+  border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
+  border-image:url(assets/ui/spec/panel.webp) 70 190 120 132 fill / 34px 92px 58px 64px stretch!important;
+  padding:26px 14px 26px!important;filter:drop-shadow(0 0 10px #ffb8f0aa) drop-shadow(0 0 2px #ffe6b0)!important;
+}
+html body #app#app#app .rs::before,html body #app#app#app .rs::after{display:none!important}
+html body #app#app#app .rs .rs-title{
+  font-family:"Noto Serif TC","Songti TC",serif!important;letter-spacing:.3em;color:#ffe6ad!important;
+  text-shadow:0 2px 4px #1a0a28,0 0 10px #ffd99055!important;padding-bottom:14px;margin-bottom:2px;
+  background:url(assets/ui/spec/div-scroll.webp) center bottom/auto 16px no-repeat;
+}
+
+/* ---------- 7. 進度條:深紫槽 + 兩端紫鑽 ---------- */
+html body #app#app#app .pb,html body #app#app#app .qbar{
+  position:relative!important;overflow:visible!important;height:10px!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#14081f,#2c1840)!important;border:1px solid #c79a5c!important;
+  box-shadow:inset 0 1px 2px #000c,0 0 0 1px #2a143f!important;margin-left:11px!important;margin-right:11px!important;
+}
+html body #app#app#app .pb i,html body #app#app#app .qbar i{
+  border-radius:999px!important;height:100%!important;
+  background:linear-gradient(180deg,#e7a8ff,#a64ee8 50%,#7b2fc2)!important;box-shadow:0 0 8px #c178ff99!important;
+}
+html body #app#app#app .qrow.on .qbar i,html body #app#app#app .qrow.fin .qbar i{
+  background:linear-gradient(180deg,#fff3c4,#ffc94e 50%,#e7962b)!important;box-shadow:0 0 8px #ffd06aaa!important;
+}
+html body #app#app#app .pb::before,html body #app#app#app .pb::after,
+html body #app#app#app .qbar::before,html body #app#app#app .qbar::after{
+  content:"";position:absolute;top:50%;width:18px;height:21px;transform:translateY(-50%);pointer-events:none;
+  background:url(assets/ui/spec/bar-gem.webp) center/contain no-repeat;
+}
+html body #app#app#app .pb::before,html body #app#app#app .qbar::before{left:-13px}
+html body #app#app#app .pb::after,html body #app#app#app .qbar::after{right:-13px}
+
+/* ---------- 3. 任務勾選:桂冠(未完成 / 已完成) ---------- */
+html body #app#app#app #s-quest .qi .qa.pin{background-image:url(assets/ui/spec/laurel.webp)!important;width:42px!important;height:44px!important}
+html body #app#app#app #s-quest .qi .qa.ck{background-image:url(assets/ui/spec/laurel-done.webp)!important;width:44px!important;height:48px!important}
+
+/* switches (設定):關 = 深紫槽,開 = 粉紫發光 */
+html body #app#app#app .sw{
+  background:linear-gradient(180deg,#1d0f2b,#3a2350)!important;border:1.5px solid var(--sp-gold)!important;
+  box-shadow:inset 0 2px 4px #000b!important;
+}
+html body #app#app#app .sw::after{background:radial-gradient(circle at 40% 35%,#fff,#d9c6ef 70%)!important;box-shadow:0 1px 3px #000a!important}
+html body #app#app#app .sw.on{background:linear-gradient(180deg,#f2a6ff,#b056e3)!important;box-shadow:0 0 10px #d87cff99,inset 0 1px 2px #fff6!important}
+
+/* ---------- 8. 分隔線:彈窗標題下方 ---------- */
+html body #app#app#app .sheet h3.pick-title{padding-bottom:16px!important;background:url(assets/ui/spec/div-scroll.webp) center bottom/auto 15px no-repeat!important}
+
+/* ---------- 10. 角色卡:左上屬性、右上稀有度、出戰中、名字 + i、星星 ---------- */
+html body #app#app#app .card{
+  position:relative!important;display:block!important;padding:0!important;overflow:hidden!important;
+  border:0!important;border-radius:12px!important;background:#1d1030!important;
+  box-shadow:0 0 0 1.5px var(--sp-gold),0 0 0 3px #2a143f,0 0 0 4px #b98b4e,0 4px 10px #000a!important;
+}
+html body #app#app#app .card.sel{box-shadow:0 0 0 1.5px #fff1c8,0 0 0 3px #2a143f,0 0 0 4.5px #f7a4d6,0 0 14px #ff8fd6cc!important}
+html body #app#app#app .card .card-art{position:absolute!important;inset:0!important;border:0!important;border-radius:inherit!important;
+  width:auto!important;height:auto!important;margin:0!important;filter:none!important;z-index:0!important}
+html body #app#app#app .card .card-face:not(.ph),html body #app#app#app .card .card-role{display:none!important}
+html body #app#app#app .card::after{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;pointer-events:none!important;z-index:1!important;
+  border-radius:inherit;
+  background:linear-gradient(180deg,rgba(20,9,32,.35) 0,rgba(20,9,32,0) 18%,rgba(20,9,32,0) 55%,rgba(20,9,32,.9) 100%)!important;
+  box-shadow:inset 0 0 0 1px #fff1c866,inset 0 0 0 3px #2a143f66!important;
+}
+html body #app#app#app .card .dex-meta{display:contents!important}
+html body #app#app#app .card .orb-dot{
+  position:absolute!important;z-index:3!important;left:5px!important;top:5px!important;right:auto!important;bottom:auto!important;margin:0!important;
+  width:22px!important;height:22px!important;border-radius:50%!important;display:grid!important;place-items:center!important;
+  background:radial-gradient(circle at 40% 32%,#ffffffa0,var(--oc) 45%,color-mix(in srgb,var(--oc) 55%,#1a0a28))!important;
+  border:1.5px solid var(--sp-gold-hi)!important;box-shadow:0 0 0 1px #8a5a2a,0 1px 4px #000b!important;
+  color:#fff!important;font-size:12px!important;line-height:1!important;text-shadow:0 1px 2px #0009!important;
+}
+html body #app#app#app .card .card-rar{position:absolute!important;z-index:3!important;right:4px!important;top:5px!important;left:auto!important;bottom:auto!important;margin:0!important}
+html body #app#app#app .card .card-lv{
+  position:absolute!important;z-index:3!important;right:6px!important;top:27px!important;left:auto!important;bottom:auto!important;
+  display:block!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;
+  padding:1px 6px!important;border-radius:999px!important;background:#24112fe0!important;border:1px solid var(--sp-gold)!important;
+  color:#ffeec8!important;font:800 9.5px/1.3 "Noto Serif TC","Songti TC",serif!important;text-shadow:none!important;box-shadow:0 1px 3px #0009!important;
+}
+html body #app#app#app .card .badge-team{
+  position:absolute!important;z-index:3!important;left:5px!important;bottom:38px!important;top:auto!important;right:auto!important;margin:0!important;
+  padding:1px 7px!important;font-size:10px!important;line-height:1.35!important;
+}
+html body #app#app#app .card .card-name{
+  position:absolute!important;z-index:2!important;left:0!important;right:0!important;bottom:17px!important;top:auto!important;transform:none!important;
+  width:auto!important;margin:0!important;padding:0 24px 0 8px!important;box-sizing:border-box!important;
+  text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  font:900 clamp(10.5px,3.2vw,13px)/1.25 "Noto Serif TC","Songti TC",serif!important;letter-spacing:.03em!important;
+  color:#fff4e2!important;text-shadow:0 1px 3px #12081d,0 0 8px #12081d!important;background:none!important;
+}
+html body #app#app#app .card:not(:has(.info)) .card-name{padding:0 6px!important}
+html body #app#app#app .card .info{position:absolute!important;z-index:3!important;right:4px!important;bottom:16px!important;top:auto!important;left:auto!important;margin:0!important}
+html body #app#app#app .card .card-stars,html body #app#app#app .card .dex-stars{
+  position:absolute!important;z-index:2!important;left:0!important;right:0!important;bottom:3px!important;top:auto!important;margin:0!important;
+  display:flex!important;justify-content:center!important;gap:0!important;min-height:0!important;width:auto!important;
+}
+html body #app#app#app .card .kit-star{width:12px!important;height:12px!important;margin:0 -.5px!important}
+/* top 4 team slots: 出戰中 sits on the card like the spec, Lv under the rarity plaque */
+html body #app#app#app #s-team .slot.team-slot{position:relative!important}
+html body #app#app#app #s-team .slot.team-slot .team-in{display:none!important}   /* the top four are the team by definition */
+html body #app#app#app #s-team .slot.team-slot .card .card-lv{top:27px!important}
+
+/* ---------- 召喚結果卡 ---------- */
+html body #app#app#app .rt-art{
+  border:0!important;border-radius:10px!important;
+  box-shadow:0 0 0 1.5px var(--sp-gold),0 0 0 3px #2a143f,0 0 0 4px #b98b4e,0 4px 10px #000a!important;
+}
+html body #app#app#app .rt.new .rt-art,html body #app#app#app .rt.ur .rt-art{
+  box-shadow:0 0 0 1.5px #fff1c8,0 0 0 3px #2a143f,0 0 0 4.5px #f0c46c,0 0 16px #ffd36ecc!important;
+}
+html body #app#app#app .rt-orb{
+  left:4px!important;right:auto!important;top:4px!important;width:20px!important;height:20px!important;
+  background:radial-gradient(circle at 40% 32%,#ffffffa0,var(--oc) 45%,color-mix(in srgb,var(--oc) 55%,#1a0a28))!important;
+  border:1.5px solid var(--sp-gold-hi)!important;box-shadow:0 0 0 1px #8a5a2a,0 1px 4px #000b!important;font-size:11px!important;
+}
+html body #app#app#app .rt-r{position:absolute!important;right:3px!important;top:4px!important;left:auto!important;bottom:auto!important;width:38px!important;height:18px!important}
+html body #app#app#app .rt-b{
+  left:4px!important;top:auto!important;bottom:4px!important;border-radius:999px!important;padding:2px 7px!important;
+  background:linear-gradient(180deg,#fff7e3,#f2d39a)!important;color:#5a3412!important;border:1px solid #fff4d8!important;box-shadow:0 1px 3px #0009!important;
+}
+html body #app#app#app .rt-b.new{background:linear-gradient(180deg,#ffe0ef,#f7a4cc 55%,#e985b8)!important;color:#7a1c4c!important}
+html body #app#app#app .rt-b.up{background:linear-gradient(180deg,#fde8ff,#e8b4f2 55%,#cf8fe2)!important;color:#4c1a5c!important}
+html body #app#app#app .rs-grid.n1 .rt-orb{width:28px!important;height:28px!important;font-size:15px!important}
+html body #app#app#app .rs-grid.n1 .rt-r{width:58px!important;height:27px!important}
+html body #app#app#app .rs-grid.n1 .rt-b{font-size:12px!important;padding:3px 10px!important}
+html body #app#app#app .rt-name{font-family:"Noto Serif TC","Songti TC",serif!important;color:#fff1da!important}
