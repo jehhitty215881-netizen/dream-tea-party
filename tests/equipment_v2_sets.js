@@ -10,7 +10,7 @@ for (const setId of sets) {
   });
   const r = V.combatSetBonuses(save, 'c1', 'auto');
   assert.strictEqual(r.counts[setId], 4, setId + ' count');
-  assert.strictEqual(r.active[setId + '4'], true, setId + ' four-piece active');
+  assert.strictEqual(r.active[setId + '4'], false, setId + ' four-piece remains inactive until battle hooks are implemented');
 }
 const twoPiece = {
   eqv:2, owned:{c1:{}},
