@@ -86,17 +86,19 @@ async function mount(): Promise<void> {
     addText(slotNames[i], x, y + 66, 15);
   }
 
-  addText('七種 NineSliceSprite｜橫向與直向尺寸測試', 375, 445, 18);
+  addText('七種 NineSliceSprite｜橫向與直向尺寸測試', 375, 425, 18);
+  addText('寬版 250 × 100', 300, 452, 11);
+  addText('高版 100 × 160', 570, 452, 11);
   const nineSliceKeys = Object.keys(EQUIPMENT_NINE_SLICE) as Array<keyof typeof EQUIPMENT_NINE_SLICE>;
   for (let i = 0; i < nineSliceKeys.length; i += 1) {
     const key = nineSliceKeys[i];
-    const y = 480 + i * 180;
+    const y = 490 + i * 165;
     addText(key, 92, y, 12);
-    const wide = await createEquipmentPanel(key, 250, 140);
+    const wide = await createEquipmentPanel(key, 250, 100);
     wide.anchor.set(0.5);
     wide.position.set(300, y);
     root.addChild(wide);
-    const tall = await createEquipmentPanel(key, 150, 150);
+    const tall = await createEquipmentPanel(key, 100, 160);
     tall.anchor.set(0.5);
     tall.position.set(570, y);
     root.addChild(tall);
@@ -133,6 +135,28 @@ async function mount(): Promise<void> {
   }
   addSprite(texture('lock'), 650, 2150, 36, 36);
   addSprite(texture('unlock'), 700, 2150, 36, 36);
+
+  // Guard every sample rectangle against viewport escape and accidental collisions.
+  const sampleRects = nineSliceKeys.flatMap((_, i) => {
+    const y = 490 + i * 165;
+    return [
+      { name: `${nineSliceKeys[i]} wide`, x: 175, y: y - 50, width: 250, height: 100 },
+      { name: `${nineSliceKeys[i]} tall`, x: 520, y: y - 80, width: 100, height: 160 },
+    ];
+  });
+  for (const rect of sampleRects) {
+    if (rect.x < 0 || rect.y < 0 || rect.x + rect.width > DESIGN_WIDTH || rect.y + rect.height > DESIGN_HEIGHT) {
+      throw new Error(`9-slice sample outside design canvas: ${rect.name}`);
+    }
+  }
+  for (let i = 0; i < sampleRects.length; i += 1) {
+    for (let j = i + 1; j < sampleRects.length; j += 1) {
+      const a = sampleRects[i];
+      const b = sampleRects[j];
+      const overlaps = a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+      if (overlaps) throw new Error(`9-slice sample collision: ${a.name} / ${b.name}`);
+    }
+  }
 
   resize();
   resizeObserver = new ResizeObserver(resize);
