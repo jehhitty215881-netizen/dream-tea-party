@@ -84,13 +84,27 @@
   }
   function seeded(seed) { return (typeof DC.mulberry32 === 'function' ? DC.mulberry32 : mulberry32Local)(seed); }
   function substatCount(rarity) { return SUBSTAT_COUNT[rarity] || 0; }
+  // Substats are percentage-point values; statBonus converts them to ratios once.
+  // Ranges are intentionally narrow and rarity-scaled to stay below the legacy main-stat scale.
+  const SUBSTAT_ROLL_RANGE = Object.freeze({
+    R: Object.freeze([1.0, 1.5]),
+    SR: Object.freeze([1.5, 2.0]),
+    SSR: Object.freeze([2.0, 2.5]),
+    UR: Object.freeze([2.5, 3.0])
+  });
   function rollSubstats(rarity, seed, exclude) {
     const pool = SUBSTAT_POOL.filter(k => !(exclude || []).includes(k));
     const rng = seeded(hash32(String(seed)));
+    const range = SUBSTAT_ROLL_RANGE[rarity];
     const out = [];
+    if (!range) return out;
     while (out.length < Math.min(substatCount(rarity), pool.length)) {
       const i = Math.floor(rng() * pool.length);
-      out.push({ stat: pool.splice(i, 1)[0], value: null });
+      const stat = pool.splice(i, 1)[0];
+      // 0.1-point increments keep display and combat deterministic across reloads.
+      const steps = Math.round((range[1] - range[0]) * 10);
+      const value = Math.round((range[0] + Math.floor(rng() * (steps + 1)) / 10) * 10) / 10;
+      out.push({ stat, value });
     }
     return out;
   }
@@ -441,7 +455,7 @@
   // V2 enhancement/salvage deliberately reuses the live legacy economy values:
   // +20% main-stat multiplier per level (max +5), same-rarity/slot/set/name spare copy,
   // and existing R/SR/UR salvage returns. Null substats remain null and are never fabricated.
-  const ENHANCEMENT = Object.freeze({ max: 5, per: 0.2, gold: { R: 2000, SR: 5000, UR: 12000 } });
+  const ENHANCEMENT = Object.freeze({ max: 5, per: 0.2, substatPer: 0.5, gold: { R: 2000, SR: 5000, UR: 12000 } });
   const SALVAGE = Object.freeze({ R: { gold: 800, leaf: 0 }, SR: { gold: 0, leaf: 1 }, UR: { gold: 0, leaf: 3 } });
 
   function equippedUidSet(gear) {
@@ -478,7 +492,16 @@
     if (gold < cost) return { ok: false, err: 'gold', need: cost };
     const next = clone(save);
     next.gold = gold - cost;
-    next.gear.items[uid].enhancementLevel = level + 1;
+    const upgraded = next.gear.items[uid];
+    upgraded.enhancementLevel = level + 1;
+    // Each successful enhancement adds +0.5 percentage points to every
+    // numeric substat. Null/legacy placeholders remain inert and untouched.
+    upgraded.subStats = (Array.isArray(upgraded.subStats) ? upgraded.subStats : []).map(sub => {
+      if (!sub || sub.value === null || sub.value === undefined) return sub;
+      const value = Number(sub.value);
+      if (!Number.isFinite(value) || value <= 0 || value > 100) return sub;
+      return Object.assign({}, sub, { value: Math.round((value + ENHANCEMENT.substatPer) * 10) / 10 });
+    });
     delete next.gear.items[material.id];
     return { ok: true, save: next, uid, level: level + 1, consumedUid: material.id, gold: cost };
   }
@@ -690,7 +713,7 @@
   }
 
   const API = Object.freeze({
-    version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL,
+    version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL, SUBSTAT_ROLL_RANGE,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
     validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, listItems,

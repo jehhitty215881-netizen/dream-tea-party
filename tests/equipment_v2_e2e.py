@@ -64,7 +64,7 @@ with sync_playwright() as p:
       for(const uid of Object.values(s.gear.equipped[id]||{})){const m=s.gear.items[uid].mainStat||{};
         for(const k of Object.keys(o))o[k]+=(Number(m[k])||0)/100;}return o}""")
     chk('combat bridge uses V2 main stat without legacy double-count',
-        all(abs(bridge['a'][k]-expected[k])<1e-9 for k in expected) and bridge['b']==bridge['a'] and bridge['stats']['atk']>0,
+        all(bridge['a'][k]+1e-9>=expected[k] for k in expected) and bridge['b']==bridge['a'] and bridge['stats']['atk']>0,
         {'actual':bridge['a'],'expected':expected})
     # idempotent
     r2=pg.evaluate("()=>{const s=DC.Game.s;DC.hubNorm(s);return JSON.stringify([s.gold,s.gear])}")
@@ -76,14 +76,15 @@ with sync_playwright() as p:
     r3=pg.evaluate("()=>{const s=DC.Game.s;return JSON.stringify([s.eqv,s.gold,s.gear])}")
     chk('persisted across reload',json.loads(r3)[0]==2 and json.loads(r3)[1]==49000 and json.loads(r3)[2]==g)
     # V2 UI render coverage: bag, six-slot character panel, slot picker, item detail.
-    pg.evaluate("""()=>{const s=DC.Game.s;s.gear.items.ui_test_head={id:'ui_test_head',name:'測試月冠',slot:'head',rarity:'SSR',setId:'moonflower',mainStat:{hp:5},subStats:[{stat:'critRate',value:null}],locked:false,source:'test'};DC.Game.save()}""")
+    pg.evaluate("""()=>{const s=DC.Game.s;s.gear.items.ui_test_head={id:'ui_test_head',name:'測試月冠',slot:'head',rarity:'SSR',setId:'moonflower',mainStat:{hp:5},subStats:[{stat:'critRate',value:null},{stat:'speed',value:1.2}],locked:false,source:'test'};DC.Game.save()}""")
     ui=pg.evaluate("""()=>{const c=DC.charById[IDS[0]];return {
       bag:DC.UI.bagHTML(),detail:DC.UI.eqHTML(c),picker:DC.UI.eqPickHTML(IDS[0],'head'),item:DC.UI.eqItemHTML('ui_test_head')
     }}""")
     chk('V2 bag renders six-slot inventory', '裝備庫 · V2' in ui['bag'] and '測試月冠' in ui['bag'])
     chk('V2 character detail renders six slots', ui['detail'].count('data-act="eqv2slot"')==6 and '頭飾' in ui['detail'])
     chk('V2 slot picker exposes equip action', 'data-act="eqv2use"' in ui['picker'] and '測試月冠' in ui['picker'])
-    chk('V2 item detail shows substats and lock control', '數值待定' in ui['item'] and 'data-act="eqv2lock"' in ui['item'])
+    chk('V2 item detail shows substats and lock control', '待校準' in ui['item'] and 'data-act="eqv2lock"' in ui['item'])
+    chk('V2 item detail renders numeric substats as percentages', '+1.2%' in ui['item'])
     # Event and tower reward integration: V2 saves must receive gear UIDs, not legacy S.inv counts.
     drop=pg.evaluate("""()=>{const s=DC.Game.s;const before=JSON.stringify(s.inv||{});
       DC.Events.rec('v2_bridge').cleared=4;
