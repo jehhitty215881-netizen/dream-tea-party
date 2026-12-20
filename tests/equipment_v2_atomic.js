@@ -12,10 +12,17 @@ assert.deepStrictEqual(s.gear.migration.backup.eqLv, { spoon: 2 }); assert.stric
 assert(!('duplicateCopies' in s.eqRefund)); assert.strictEqual(V.commit(s, items, { max: 5, gold: { R: 2000 } }).already, true);
 assert.strictEqual(s.gold, 6010);
 const expectedBonus = { hp: 0, atk: 0.03, def: 0, speed: 0, critRate: 0, critDamage: 0, effectHit: 0, effectResist: 0, energyRegen: 0, healingBonus: 0 };
+const migratedItem = s.gear.items[s.gear.equipped.a.ring];
+assert.ok(migratedItem.subStats.length > 0 && migratedItem.subStats.every(x => Number.isFinite(x.value)),
+  'migration now creates numeric substats');
+const migratedSubBonus = V.statBonus(s.gear, 'a');
 const v2Bonus = V.bonusForCharacter(s, 'a');
-assert.deepStrictEqual(v2Bonus, expectedBonus);
+assert.deepStrictEqual(v2Bonus, migratedSubBonus);
+assert.strictEqual(v2Bonus.atk, expectedBonus.atk);
+assert.ok(Object.keys(v2Bonus).some(k => k !== 'atk' && v2Bonus[k] > 0),
+  'generated substats are included in migrated character bonuses');
 s.owned.a.eq = {}; // V2 aggregation must not depend on legacy equipped fields.
-assert.deepStrictEqual(V.bonusForCharacter(s, 'a'), expectedBonus);
+assert.deepStrictEqual(V.bonusForCharacter(s, 'a'), migratedSubBonus);
 // All supported percentage substats are aggregated, including the three percentage
 // main-stat aliases and the secondary combat attributes.
 const equippedUid = s.gear.equipped.a.ring;
