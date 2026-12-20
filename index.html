@@ -2922,7 +2922,12 @@
         revive: s.revive ? { pct: s.revive.pct } : null, revived: false, fuse: null           // 復活(一次)/ 倒數炸彈
       };
     }
-    emit(e) { e.t = this.time; this.events.push(e); }
+    emit(e) {
+      e.t = this.time;
+      // 戰鬥結束時清掉所有單位身上的暫時性套裝效果(set_*),避免殘留到結算或下一場
+      if (e.type === 'end') for (const u of this.allies.concat(this.enemies)) if (u.statuses) u.statuses = u.statuses.filter(x => !(x.key && String(x.key).startsWith('set_')));
+      this.events.push(e);
+    }
     drain() { const e = this.events; this.events = []; return e; }
     team(side) { return side === 'A' ? this.allies : this.enemies; }
     friends(u) { return this.team(u.side).filter(x => x.alive); }

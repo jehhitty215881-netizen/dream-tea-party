@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { enhanceItem, equipItem, filterAndSortInventory, getActiveSetBonuses, setItemLocked } from "../src/systems/equipment/equipment.ts";
 import { calculateFinalStats, estimateDamage } from "../src/systems/equipment/statCalculator.ts";
 import { loadEquipment, saveEquipment, type StorageLike } from "../src/systems/equipment/storage.ts";
-import type { CharacterBaseStats, EquipmentItem, EquipmentSetDefinition } from "../src/systems/equipment/types";
+import type { CharacterBaseStats, EquipmentItem, EquipmentSetDefinition } from "../src/systems/equipment/types.ts";
 
 const sword: EquipmentItem = {
   id: "wp-001", name: "月影長劍", slot: "weapon", setId: "moon", rarity: 5, level: 0,
@@ -10,12 +10,16 @@ const sword: EquipmentItem = {
   subStats: [{ key: "critRate", kind: "pct", value: 0.03, rolls: 1 }],
   locked: false
 };
-const flower: EquipmentItem = { id: "fl-001", name: "月影花", slot: "flower", setId: "moon", rarity: 5, level: 0, mainStat: { key: "hp", kind: "flat", value: 100 }, subStats: [], locked: false };\nconst sands: EquipmentItem = { id: "sa-001", name: "月影沙", slot: "sands", setId: "moon", rarity: 5, level: 0, mainStat: { key: "atk", kind: "pct", value: 0.1 }, subStats: [], locked: false };\nconst feather: EquipmentItem = {
+const flower: EquipmentItem = { id: "fl-001", name: "月影花", slot: "flower", setId: "moon", rarity: 5, level: 0, mainStat: { key: "hp", kind: "flat", value: 100 }, subStats: [], locked: false };
+const sands: EquipmentItem = { id: "sa-001", name: "月影沙", slot: "sands", setId: "moon", rarity: 5, level: 0, mainStat: { key: "atk", kind: "pct", value: 0.1 }, subStats: [], locked: false };
+const feather: EquipmentItem = {
   id: "pl-001", name: "月影羽飾", slot: "plume", setId: "moon", rarity: 5, level: 0,
   mainStat: { key: "atk", kind: "flat", value: 20 }, subStats: [], locked: false
 };
 let inventory = equipItem([sword, feather, flower, sands], "wp-001", "hero");
-inventory = equipItem(inventory, "pl-001", "hero");\ninventory = equipItem(inventory, "fl-001", "hero");\ninventory = equipItem(inventory, "sa-001", "hero");
+inventory = equipItem(inventory, "pl-001", "hero");
+inventory = equipItem(inventory, "fl-001", "hero");
+inventory = equipItem(inventory, "sa-001", "hero");
 assert.equal(inventory.filter(x => x.equippedBy === "hero").length, 4);
 inventory = setItemLocked(inventory, "wp-001", true);
 assert.equal(inventory.find(x => x.id === "wp-001")?.locked, true);

@@ -677,15 +677,15 @@ with sync_playwright() as p:
       return {LIFE01:life01,LIFE02:life02,LIFE03:life03};
     }''')
     chk('LIFE-01 death clears the dead holder without clearing surviving ally buffs',
-        butterfly_lifecycle.LIFE01.triggered&&butterfly_lifecycle.LIFE01.dead&&
-        butterfly_lifecycle.LIFE01.deadStatusesCleared&&butterfly_lifecycle.LIFE01.survivorBuffPreserved,
-        butterfly_lifecycle.LIFE01)
+        butterfly_lifecycle['LIFE01']['triggered'] and butterfly_lifecycle['LIFE01']['dead'] and
+        butterfly_lifecycle['LIFE01']['deadStatusesCleared'] and butterfly_lifecycle['LIFE01']['survivorBuffPreserved'],
+        butterfly_lifecycle['LIFE01'])
     chk('LIFE-02 battle end clears all temporary butterfly effects',
-        butterfly_lifecycle.LIFE02.triggered&&butterfly_lifecycle.LIFE02.ended&&
-        butterfly_lifecycle.LIFE02.allUnitSetEffectsCleared,butterfly_lifecycle.LIFE02)
+        butterfly_lifecycle['LIFE02']['triggered'] and butterfly_lifecycle['LIFE02']['ended'] and
+        butterfly_lifecycle['LIFE02']['allUnitSetEffectsCleared'],butterfly_lifecycle['LIFE02'])
     chk('LIFE-03 a new battle starts without previous battle butterfly effects',
-        butterfly_lifecycle.LIFE03.firstEnded&&butterfly_lifecycle.LIFE03.secondStartsWithoutButterfly,
-        butterfly_lifecycle.LIFE03)
+        butterfly_lifecycle['LIFE03']['firstEnded'] and butterfly_lifecycle['LIFE03']['secondStartsWithoutButterfly'],
+        butterfly_lifecycle['LIFE03'])
 
     chk('no page errors overall',not errs,errs)
     b.close()

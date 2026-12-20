@@ -1,4 +1,4 @@
-import { EQUIPMENT_SLOTS, type EquipmentFilter, type EquipmentItem, type EquipmentSetDefinition, type EquipmentSlot, type EquipmentSortKey, type StatValue } from "./types";
+import { EQUIPMENT_SLOTS, type EquipmentFilter, type EquipmentItem, type EquipmentSetDefinition, type EquipmentSlot, type EquipmentSortKey, type StatValue } from "./types.ts";
 
 export type RandomSource = () => number;
 export type EnhanceResult = { item: EquipmentItem; action: "upgraded" | "unlocked"; stat: StatValue };

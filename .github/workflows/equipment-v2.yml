@@ -28,6 +28,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install playwright
           python -m playwright install --with-deps chromium
+      - name: Install Node dependencies
+        run: npm install --no-audit --no-fund --no-package-lock
       - name: Typecheck TypeScript systems
         run: npm run typecheck
       - name: Run pure TypeScript equipment tests

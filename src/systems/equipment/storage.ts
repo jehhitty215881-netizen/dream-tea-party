@@ -1,5 +1,5 @@
-import { EQUIPMENT_SCHEMA_VERSION, EQUIPMENT_SLOTS, type EquipmentItem } from "./types";
-import { validateItem } from "./equipment";
+import { EQUIPMENT_SCHEMA_VERSION, EQUIPMENT_SLOTS, type EquipmentItem } from "./types.ts";
+import { validateItem } from "./equipment.ts";
 
 export interface StorageLike {
   getItem(key: string): string | null;
@@ -17,7 +17,7 @@ export function serializeEquipment(items: readonly EquipmentItem[]): string {
     const errors = validateItem(item);
     if (errors.length) throw new Error("cannot-save-invalid-item:" + item.id + ":" + errors.join(","));
   }
-  const save: EquipmentSave = { version: EQUIPMENT_SCHEMA_VERSION, items: structuredClone(items), updatedAt: new Date().toISOString() };
+  const save: EquipmentSave = { version: EQUIPMENT_SCHEMA_VERSION, items: structuredClone([...items]), updatedAt: new Date().toISOString() };
   return JSON.stringify(save);
 }
 
