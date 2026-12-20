@@ -4020,17 +4020,11 @@ button.bn-tab.on{color:#3a1f3f!important;background:linear-gradient(90deg,#ffd36
 #layer .ev-card[data-act],#layer .evs button{transition:filter .16s ease,transform .16s ease,box-shadow .16s ease!important}
 #layer .ev-card[data-act]:active,#layer .evs button:active{filter:brightness(1.12)!important;transform:scale(.985)!important}
 
-/* 2026-12-18 HOTFIX 10: team formation shows two characters per row (2 x 2).
-   Cards are near-square so the 750px square art shows without heavy cropping. */
-html body #app #s-team .slots.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+/* 2026-12-20: team formation is back to four characters per row (1 x 4), as requested.
+   The compact badge layout defined earlier (Lv / element / rarity / leader crown) applies again. */
+html body #app #s-team .slots.team-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
 html body #app #s-team .slots.team-grid .slot.team-slot,
-html body #app #s-team .slots.team-grid .slot:not(.team-slot){aspect-ratio:1/1.08!important;border-radius:20px!important}
-html body #app #s-team .slot.team-slot .card .card-lv{left:12px!important;top:12px!important;font-size:14px!important}
-html body #app #s-team .slot.team-slot .card .orb-dot{left:13px!important;top:44px!important;width:26px!important;height:26px!important}
-html body #app #s-team .slot.team-slot .card .team-in{right:12px!important;top:12px!important;font-size:13px!important;padding:4px 10px!important}
-html body #app #s-team .slot.team-slot .card .card-rar{right:13px!important;top:44px!important;font-size:13px!important}
-html body #app #s-team .slot.team-slot .card .card-name{bottom:34px!important;font-size:19px!important}
-html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;font-size:18px!important}
+html body #app #s-team .slots.team-grid .slot:not(.team-slot){aspect-ratio:3/4.15!important;border-radius:16px!important}
 
 /* 2026-12-18 HOTFIX 11: battle result - keep the action buttons (next stage / retry / home)
    pinned to the bottom of the result card so you never have to scroll for them. */
