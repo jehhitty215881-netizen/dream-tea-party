@@ -195,6 +195,8 @@ with sync_playwright() as p:
       const starCast=bs.castUlt(bs.allies[0]);
       const rose=mk('rose_immune','rose'),br=make([rose]);br.allies[0].statuses.push({t:'invuln',key:'invuln',dur:5});
       br.hurt(br.allies[0],50,{src:br.enemies[0],kind:'hit'});
+      const roseDot=mk('rose_dot','rose'),brDot=make([roseDot]);
+      brDot.hurt(brDot.allies[0],50,{src:brDot.enemies[0],kind:'dot'});
       const butterfly=mk('butterfly_immune','butterfly'),bf=make([butterfly]);bf.enemies[0].statuses.push({t:'invuln',key:'invuln',dur:5});
       const control=bf.applyStatus(bf.allies[0],bf.enemies[0],{t:'stop',dur:3,name:'測試控制'});
       const tea=mk('tea_overheal','whiteTea'),target=mk('tea_target','moonflower'),bt=make([tea,target]);
@@ -204,6 +206,7 @@ with sync_playwright() as p:
         emberBlocked:be.events.filter(x=>x.type==='dmg'&&x.kind==='dot').length===1,
         starNotReady:starCast===false&&!bs.allies[0].statuses.some(x=>x.key==='set_starmetal_4'),
         roseImmune:!br.allies[0].statuses.some(x=>x.key&&x.key.startsWith('set_rose_4_')),
+        roseDot:!brDot.allies[0].statuses.some(x=>x.key&&x.key.startsWith('set_rose_4_')),
         butterflyImmune:control===null&&!bf.allies[0].statuses.some(x=>x.key==='set_butterfly_4'),
         teaOverheal:bt.allies[1].hp===bt.allies[1].maxHp&&!bt.allies[1].statuses.some(x=>x.key==='set_whiteTea_4')
       };
@@ -212,6 +215,7 @@ with sync_playwright() as p:
     chk('ember blocked DoT tick does not trigger bonus hit',negative['emberBlocked'],negative)
     chk('starmetal not-ready ultimate does not trigger',negative['starNotReady'],negative)
     chk('rose immune hit does not grant shield',negative['roseImmune'],negative)
+    chk('rose DoT damage does not count as a direct hit',negative['roseDot'],negative)
     chk('butterfly resisted / immune control does not trigger',negative['butterflyImmune'],negative)
     chk('white tea overheal does not trigger',negative['teaOverheal'],negative)
     # Equipment effect hit / resistance and energy regeneration must reach the live Battle engine.
