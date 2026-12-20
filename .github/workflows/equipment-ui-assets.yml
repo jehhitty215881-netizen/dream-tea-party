@@ -7,6 +7,7 @@ on:
     paths:
       - 'scripts/build-equipment-ui-assets.py'
       - 'scripts/verify-equipment-ui-build.mjs'
+      - 'scripts/capture-equipment-ui-preview.mjs'
       - 'assets/ui/equipment-inventory/**'
       - '.github/workflows/equipment-ui-assets.yml'
       - 'src/renderer/EquipmentUiAssets.ts'
@@ -53,3 +54,14 @@ jobs:
           npm run typecheck
           npm run build:engine
           node scripts/verify-equipment-ui-build.mjs
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node scripts/capture-equipment-ui-preview.mjs
+      - name: Upload desktop and mobile preview screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: equipment-ui-desktop-mobile-preview
+          path: artifacts/equipment-ui-preview/*.png
+          if-no-files-found: warn
+          retention-days: 14
