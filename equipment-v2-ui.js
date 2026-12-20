@@ -166,6 +166,10 @@
     const salvageControls = v2On ? '<div class="eqv2-filter-row eqv2-salvage-row"><span>批次分解</span>' +
       ['R','SR','UR'].map(r=>'<button type="button" class="eqv2-filter-chip" data-act="eqv2salvage" data-rarity="' + r + '">分解閒置 ' + r + '</button>').join('') + '</div>' : '';
     const warning = v2On && inventoryStatus.nearLimit ? '<div class="eqv2-cap-warning">⚠ 裝備庫已達 ' + inventoryStatus.count + ' / ' + inventoryStatus.limit + ' 件，請整理閒置裝備；鎖定與穿戴中的裝備不會列入批次分解。</div>' : '';
+    const trimNotice = s.eqTrimNotice ? '<div class="eqv2-cap-warning">' +
+      (s.eqTrimNotice.error ? '⚠ 上鎖與穿戴中的裝備數量已超過容量上限（' + esc(s.eqTrimNotice.protectedCount) + ' / ' + esc(s.eqTrimNotice.limit) + '），系統沒有刪除任何受保護裝備。請先手動整理。' :
+        '⚠ 讀取存檔時已依保護優先順序整理超量裝備，保留穿戴中、上鎖及高稀有度裝備；移除 ' + esc(s.eqTrimNotice.removed) + ' 件。') +
+      '<button class="btn" data-act="eqv2dismissTrimNotice">知道了</button></div>' : '';
     const renderItem = it => {
       const where=equippedIndex[it.id], owner=where&&D.charById[where.charId];
       const status=where?'已裝備：'+(owner?owner.name:where.charId):'背包';
@@ -188,7 +192,7 @@
       inventory=order.map(id=>'<section class="eqv2-set-group"><div class="eqv2-set-group-head"><b>' + esc(id==='none'?'無套裝':V.SETS[id].name) + '</b><span>' + groups[id].length + ' 件</span></div><div class="eqv2-inventory">' + groups[id].map(renderItem).join('') + '</div></section>').join('');
     } else inventory='<div class="eqv2-inventory">' + inv.map(renderItem).join('') + '</div>';
     const inventorySection = '<section class="eqv2-panel"><div class="eqv2-section-head"><b>裝備收藏</b><span>' + inv.length + ' / ' + inventoryStatus.count + ' 件</span></div>' +
-      sortControls + rarityControls + setControls + toggleControls + warning + salvageControls + inventory + '</section>';
+      sortControls + rarityControls + setControls + toggleControls + trimNotice + warning + salvageControls + inventory + '</section>';
     const migrationBanner = v2On ? '' :
       '<section class="eqv2-migration-callout"><div><b>✧ 首次啟用裝備穿戴</b><p>目前舊版裝備資料仍在安全預覽模式，因此穿戴按鈕尚未開放。先檢查轉換內容，確認後系統會備份舊背包、穿戴紀錄與強化等級，再啟用正式穿戴。</p></div><button class="btn gold" data-act="eqv2preview">檢查並啟用</button></section>';
     screen.innerHTML = UI.top('🎒 裝備工坊') + '<div class="scroll eqv2-scroll">' +
@@ -321,7 +325,8 @@
               'invalid-gold-balance':'金幣資料異常，已阻止轉換。',
               'refund-exceeds-gold-cap':'補償金幣超過存檔上限，已阻止轉換。',
               'inconsistent-migration-markers':'存檔轉換標記不一致，需要先檢查存檔。',
-              'invalid-save':'存檔結構不完整，已阻止轉換。'
+              'invalid-save':'存檔結構不完整，已阻止轉換。',
+              'inventory-exceeds-cap':'裝備數量超過安全上限，請先整理舊裝備再轉換。'
             };
             return UI.toast(messages[result.err] || ('轉換失敗：' + result.err));
           }
@@ -378,6 +383,7 @@
       G.save(); renderGear(); UI.toast(r.locked ? '已鎖定裝備' : '已解除鎖定');
     };
 
+    UI.ACT.eqv2dismissTrimNotice = () => { delete G.s.eqTrimNotice; G.save(); renderGear(); };
     UI.ACT.eqv2filter = d => {
       const key=d.k, value=d.v;
       if(key==='clear') gearPrefs=Object.assign({},DEFAULT_PREFS);
