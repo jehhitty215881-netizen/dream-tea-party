@@ -205,7 +205,7 @@ with sync_playwright() as p:
       bt.heal(bt.allies[0],bt.allies[1],100,{kind:'test'});
       return {
         moonNoCrit:!bm.allies[0].statuses.some(x=>x.key==='set_moonflower_4'),
-        emberBlocked:be.events.filter(x=>x.type==='dmg'&&x.kind==='dot').length===1,
+        emberBlocked:be.events.filter(x=>x.type==='dmg'&&x.immune).length===1,
         starNotReady:starCast===false&&!bs.allies[0].statuses.some(x=>x.key==='set_starmetal_4'),
         roseImmune:!br.allies[0].statuses.some(x=>x.key&&x.key.startsWith('set_rose_4_')),
         roseDot:!brDot.allies[0].statuses.some(x=>x.key&&x.key.startsWith('set_rose_4_')),
