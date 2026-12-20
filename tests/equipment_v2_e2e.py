@@ -495,9 +495,31 @@ with sync_playwright() as p:
             const applied=fail.applyStatus(fu,ft,{t:'stop',dur:3,name:'E2E resisted'});
             negative={immuneControlRejected:applied===null,
               noTeamBuff:fail.allies.every(a=>!a.statuses.some(x=>x.key==='set_butterfly_4'))};
-            const status=unit.statuses.find(x=>x.key==='set_butterfly_4');
-            if(status)battle.tick(unit,status.dur+0.1);
-            lifecycle={teamBuffExpired:battle.allies.every(a=>!a.statuses.some(x=>x.key==='set_butterfly_4'))};
+            // Battle.tick is per-unit: it advances only the supplied unit's statuses,
+            // familiars and cooldown; it does not advance a shared battle clock.
+            // Expire each ally against that ally's own remaining set-buff duration.
+            // Suppress familiar/cooldown side effects so this lifecycle assertion only
+            // exercises status expiry, and verify no unrelated battle events were emitted.
+            const eventCountBeforeExpiry=battle.events.length;
+            const expiryTrace=[];
+            for(const allyUnit of battle.allies){
+              const ownBuff=allyUnit.statuses.find(x=>x.key==='set_butterfly_4');
+              if(!ownBuff){expiryTrace.push({unit:allyUnit.id,hadBuff:false});continue;}
+              const remaining=Math.max(0,ownBuff.dur);
+              const savedFamiliars=allyUnit.familiars;
+              const savedCooldown=allyUnit.cdT;
+              allyUnit.familiars=[];
+              allyUnit.cdT=0;
+              battle.tick(allyUnit,remaining+0.1);
+              allyUnit.familiars=savedFamiliars;
+              allyUnit.cdT=savedCooldown;
+              expiryTrace.push({unit:allyUnit.id,remaining,expired:!allyUnit.statuses.some(x=>x.key==='set_butterfly_4')});
+            }
+            lifecycle={teamBuffExpired:battle.allies.every(a=>!a.statuses.some(x=>x.key==='set_butterfly_4')),
+              everyAllyTicked:expiryTrace.length===battle.allies.length&&expiryTrace.every(x=>x.hadBuff!==false),
+              everyAllyExpired:expiryTrace.every(x=>x.expired===true),
+              noUnrelatedBattleEvents:battle.events.length===eventCountBeforeExpiry,
+              expiryTrace};
           }else if(setId==='whiteTea'){
             if(ally){
               ally.hp=Math.max(1,ally.hp-200);
