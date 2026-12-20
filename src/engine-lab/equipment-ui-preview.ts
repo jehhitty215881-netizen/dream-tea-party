@@ -1,4 +1,3 @@
-import '../styles/engine-lab.css';
 import '../styles/equipment-ui-preview.css';
 import { Application, Container, Sprite, Text } from 'pixi.js';
 import {
