@@ -1,11 +1,11 @@
-const CACHE = 'dtp-20261220-mainline-visual-fix3';
+const CACHE = 'dtp-20261220-equipment-atelier-visual1';
 const CORE = [
   './',
   './index.html',
-  './dream-tea-party.css?v=20261220-mainline-visual-fix3',
+  './dream-tea-party.css?v=20261220-equipment-atelier-visual1',
   './dream-tea-party-royal-ui.css?v=20261219-royal-violet1',
   './dream-tea-party-pages-polish.css?v=20261219-pages-polish1',
-  './dream-tea-party-global-refinement.css?v=20261220-mainline-visual-fix3',
+  './dream-tea-party-global-refinement.css?v=20261220-equipment-atelier-visual1',
   './equipment-v2-draft.js?v=20261219-eqv2',
   './fight-stage-picker.js?v=20261217-petalboy-center1',
   './feedback-effects.js?v=20261219-architecture1',
