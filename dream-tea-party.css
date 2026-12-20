@@ -5546,3 +5546,37 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
   #s-gear .eqv2-orbit-slot{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
   #s-gear .eqv2-orbit-slot:focus-visible{outline:2px solid #ffe6ae;outline-offset:2px;box-shadow:0 0 0 5px #b78ad044}
 }
+
+
+/* 2026-12-20 mobile home viewport repair.
+   Keep the existing layout/artwork; reserve real scroll space for the dock
+   and reduce the oversized summon medallion on narrow phone viewports. */
+@media (max-width:480px){
+  #s-home>.scroll{
+    padding-bottom:calc(148px + env(safe-area-inset-bottom,0px))!important;
+    scroll-padding-bottom:calc(148px + env(safe-area-inset-bottom,0px))!important;
+    overscroll-behavior-y:contain;
+  }
+  #nav{
+    height:calc(76px + env(safe-area-inset-bottom,0px))!important;
+    min-height:76px!important;
+    padding:7px 3px calc(6px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #nav .nav-sum .ns-ring{
+    top:-17px!important;
+    width:74px!important;height:74px!important;
+    margin-left:-37px!important;
+  }
+  #nav .nav-sum .ns-core{
+    top:-11px!important;
+    width:62px!important;height:62px!important;
+  }
+  #nav .nav-sum .ns-t{top:49px!important;font-size:12px!important}
+}
+@media (max-width:480px) and (max-height:720px){
+  #s-home>.scroll{
+    padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important;
+    scroll-padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #nav{height:calc(72px + env(safe-area-inset-bottom,0px))!important;min-height:72px!important}
+}
