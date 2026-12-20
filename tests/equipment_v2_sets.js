@@ -45,12 +45,12 @@ console.log('equipment set resolver ok');
 // supported battle mode, not just the auto-battle path.
 const modes = ['puzzle', 'chain', 'tap', 'auto'];
 const modeExpectations = {
-  moonflower: { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,true] },
-  ember:      { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,true] },
-  starmetal:  { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,true] },
-  rose:       { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,true] },
-  butterfly:  { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,true] },
-  whiteTea:   { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,true] }
+  moonflower: { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,false] },
+  ember:      { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,false] },
+  starmetal:  { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,false] },
+  rose:       { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,false] },
+  butterfly:  { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,false] },
+  whiteTea:   { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,false] }
 };
 for (const setId of sets) {
   const twoSave = { eqv:2, owned:{c1:{}}, gear:{version:2,items:{
@@ -76,3 +76,13 @@ for (const setId of sets) {
   }
 }
 console.log('six-set combat mode matrix ok');
+
+// Four-piece effects are defined but intentionally not advertised as active until battle hooks exist.
+for (const setId of sets) {
+  for (const mode of modes) {
+    assert.strictEqual(V.setSupport(mode)[setId].four.active, false, setId + ' ' + mode + ' four-piece must remain inactive until implemented');
+    const effects = V.activeSetEffects(setId, 4, mode);
+    assert.strictEqual(effects.find(x => x.threshold === 4).active, false, setId + ' ' + mode + ' four-piece UI/runtime status');
+  }
+}
+console.log('four-piece status guard ok');
