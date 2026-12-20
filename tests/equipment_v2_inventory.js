@@ -124,7 +124,7 @@ assert.strictEqual(V.scaleEnergyGain(20, -1), 20, 'negative regeneration is igno
 console.log('inventory operations ok');
 
 
-// Enhancement consumes one matching spare and grows each valid numeric substat by +0.5pp.
+// 規格:不可強化 —— enhanceItem 一律拒絕,副屬性取得後固定。
 const enhanceSave = {
   eqv: 2, gold: 10000, owned: { c1: {} },
   gear: { version: 2, equipped: { c1: { ring: 'enhA' } }, items: {
@@ -135,14 +135,10 @@ const enhanceSave = {
       mainStat: { atk: 5 }, subStats: [{ stat: 'critRate', value: 1.2 }], locked: false }
   } }
 };
-const enhanced = V.enhanceItem(enhanceSave, 'enhA');
-assert.strictEqual(enhanced.ok, true);
-assert.strictEqual(enhanced.save.gear.items.enhA.enhancementLevel, 1);
-assert.strictEqual(enhanced.save.gear.items.enhA.subStats[0].value, 1.7);
-assert.strictEqual(enhanced.save.gear.items.enhA.subStats[1].value, null, 'legacy null substats remain inert');
-assert.ok(!enhanced.save.gear.items.enhB, 'matching spare is consumed');
-assert.strictEqual(enhanceSave.gear.items.enhA.subStats[0].value, 1.2, 'source save remains unchanged');
-assert.strictEqual(V.statBonus(enhanced.save.gear, 'c1').critRate, 0.017);
+const enhanceBefore = JSON.stringify(enhanceSave);
+assert.deepStrictEqual(V.enhanceItem(enhanceSave, 'enhA'), { ok: false, err: 'enhancement-disabled' }, 'spec: no enhancement');
+assert.strictEqual(JSON.stringify(enhanceSave), enhanceBefore, 'rejected enhancement leaves the save untouched');
+assert.strictEqual(V.statBonus(enhanceSave.gear, 'c1').critRate, 0.012, 'substats stay fixed');
 
 // Full V2 substat map: every generated substat type must reach the authoritative
 // combat aggregation exactly once as a ratio (percentage points / 100).
@@ -189,10 +185,5 @@ const allEnhanceSave = {
       mainStat: { atk: 5 }, subStats: [], locked: false }
   } }
 };
-const allEnhanced = V.enhanceItem(allEnhanceSave, 'allA');
-assert.strictEqual(allEnhanced.ok, true);
-assert.strictEqual(allEnhanced.save.gear.items.allA.subStats[0].value, 3.0);
-assert.strictEqual(allEnhanced.save.gear.items.allA.subStats[1].value, 3.1);
-assert.strictEqual(allEnhanced.save.gear.items.allA.subStats[2].value, null);
-assert.strictEqual(allEnhanced.save.gear.items.allA.subStats[3].value, 'bad');
-assert.strictEqual(allEnhanceSave.gear.items.allA.subStats[0].value, 2.5);
+assert.strictEqual(V.enhanceItem(allEnhanceSave, 'allA').err, 'enhancement-disabled');
+assert.strictEqual(allEnhanceSave.gear.items.allA.subStats[0].value, 2.5, 'substats never change');

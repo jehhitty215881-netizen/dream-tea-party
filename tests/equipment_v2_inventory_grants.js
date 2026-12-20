@@ -55,28 +55,9 @@ const v2 = {
   }, equipped: { c1: { ring: 'worn' } } }
 };
 let beforeV2 = JSON.stringify(v2);
-const blocked = JSON.parse(JSON.stringify(v2));
-blocked.gear.items.copy.locked = true;
-const blockedBefore = JSON.stringify(blocked);
-assert.strictEqual(V.enhanceItem(blocked, 'target').err, 'copy', 'equipped and locked copies are not valid materials');
-assert.strictEqual(JSON.stringify(blocked), blockedBefore, 'failed enhancement must not mutate blocked save');
-assert.strictEqual(JSON.stringify(v2), beforeV2, 'failed enhancement must not mutate source save');
-const enh1 = V.enhanceItem({ ...v2, gear: { ...v2.gear, equipped: {} } }, 'target');
-assert.strictEqual(enh1.ok, true);
-assert.strictEqual(enh1.level, 1);
-assert.strictEqual(enh1.gold, 12000);
-assert.strictEqual(enh1.save.gold, 38000);
-assert.strictEqual(enh1.save.gear.items.target.enhancementLevel, 1);
-assert.strictEqual(enh1.save.gear.items.copy, undefined, 'one matching spare copy is consumed');
-assert.strictEqual(enh1.save.gear.items.target.subStats[0].value, null, 'enhancement does not invent substat rolls');
-assert.strictEqual(V.statBonus({ ...enh1.save.gear, equipped: { c1: { ring: 'target' } } }, 'c1').atk, 0.096);
-assert.strictEqual(V.enhanceItem({ ...enh1.save, gold: 0 }, 'target').err, 'gold');
-const maxed = JSON.parse(JSON.stringify(enh1.save));
-maxed.gear.items.target.enhancementLevel = 5;
-assert.strictEqual(V.enhanceItem(maxed, 'target').err, 'max');
-const lockedTarget = JSON.parse(JSON.stringify(v2));
-lockedTarget.gear.items.target.locked = true;
-assert.strictEqual(V.enhanceItem(lockedTarget, 'target').err, 'locked', 'locked target cannot be enhanced');
+for (const uid of ['target', 'copy', 'worn', 'locked'])
+  assert.strictEqual(V.enhanceItem(v2, uid).err, 'enhancement-disabled', 'spec: no enhancement for any item');
+assert.strictEqual(JSON.stringify(v2), beforeV2, 'rejected enhancement must not mutate source save');
 
 const salvageBase = JSON.parse(JSON.stringify(v2));
 assert.strictEqual(V.salvageItem(salvageBase, 'worn').err, 'equipped');
@@ -93,4 +74,4 @@ assert.strictEqual(srSalvage.save.leaf, 1);
 assert.strictEqual(V.salvageItem(salvageBase, 'target').ok, true);
 assert.strictEqual(salvageBase.gear.items.target !== undefined, true, 'salvage is copy-on-write');
 assert.strictEqual(V.salvageItem(salvageBase, 'other').ok, true);
-console.log('V2 enhancement and salvage operations ok');
+console.log('V2 salvage operations ok (enhancement disabled)');

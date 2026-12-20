@@ -481,6 +481,9 @@
   }
   function enhanceItem(save, uid) {
     if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    // 規格:裝備不可強化、洗練、升級或重新隨機(副屬性取得後固定)。保留函式只為相容,一律拒絕。
+    return { ok: false, err: 'enhancement-disabled' };
+    // eslint-disable-next-line no-unreachable
     const item = save.gear.items[uid];
     if (!item || item.id !== uid) return { ok: false, err: 'item-not-owned' };
     if (item.locked === true) return { ok: false, err: 'locked' };

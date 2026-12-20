@@ -6072,7 +6072,7 @@
       return `<div class="eqp cur r-${esc(it.rarity)}" style="margin-bottom:8px"><span class="bi" style="font-size:34px">✦</span><div class="eqm"><b style="font-size:17px">${esc(it.name)} <span class="rar r${esc(it.rarity)}">${esc(it.rarity)}</span> <i class="eqlv">+${level}</i></b><small>${esc(it.slot)} · ${it.setId ? esc((V.SETS[it.setId] || {}).name || it.setId) : '未設定套裝'}</small></div></div>
         <div class="sub">主屬性：${esc(main)}</div><div class="sub">副屬性：${esc(subs)}</div>
         <div class="sub">${holder ? '穿戴角色：' + esc((D.charById[holder[0]] || {}).name || holder[0]) : '目前在背包中'}${it.locked ? '・已鎖定' : ''}</div>
-        <div class="eqact"><b>⬆ 裝備強化</b><span class="sub">${level >= V.ENHANCEMENT.max ? '已達最高 +5' : '下一級：+' + (level + 1) + ' ・ 金幣 ' + Number(cost).toLocaleString() + ' ・ 可用同款材料 ' + copies + ' 件'}</span><button class="btn gold sm" data-act="eqv2enh" data-u="${esc(id)}" ${canEnhance ? '' : 'disabled'}>${level >= V.ENHANCEMENT.max ? '已滿級' : '強化至 +' + (level + 1)}</button></div>
+        <p class="sub" style="margin:6px 0">裝備不可強化、不可洗練;副屬性取得時就決定、之後固定。</p>
         <div class="eqact"><b>♻ 裝備分解</b><span class="sub">${salvage ? '回收：' + (salvage.gold ? '🪙 ' + salvage.gold : '') + (salvage.leaf ? ' 🍃 ' + salvage.leaf : '') : '此稀有度暫不支援分解'} ・僅限未穿戴、未鎖定裝備</span><button class="btn sm" data-act="eqv2sal" data-u="${esc(id)}" ${canSalvage ? '' : 'disabled'}>分解此裝備</button></div>
         <div class="eqact"><b>🔒 裝備保護</b><span class="sub">鎖定可避免強化材料或分解時誤操作；不會改變戰鬥屬性。</span><button class="btn sm" data-act="eqv2lock" data-u="${esc(id)}">${it.locked ? '解除鎖定' : '鎖定裝備'}</button></div>
         <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-act="bag">← 裝備庫</button></div>`;
@@ -6098,19 +6098,6 @@
       const g = Gm(), V = D.EquipV2Draft, r = V.setLocked(g.s, d.u, !g.s.gear.items[d.u].locked);
       if (!r.ok) { UI.toast('裝備鎖定操作失敗'); return; }
       g.s.gear = r.save.gear; g.save(); const sh = el.closest('.sheet'); if (sh) sh.innerHTML = UI.eqItemHTML(d.u);
-    },
-    eqv2enh(d, el) {
-      const g = Gm(), V = D.EquipV2Draft, item = g.s.gear && g.s.gear.items[d.u];
-      if (!item) return UI.toast('找不到這件裝備');
-      const r = V.enhanceItem(g.s, d.u);
-      if (!r.ok) {
-        const msg = { 'copy':'需要一件同款、未穿戴且未鎖定的裝備作為材料', 'gold':'金幣不足', 'max':'已達最高強化等級', 'locked':'請先解除裝備鎖定' }[r.err] || '強化失敗：' + r.err;
-        return UI.toast(msg);
-      }
-      g.s.gear = r.save.gear; g.s.gold = r.save.gold; g.save();
-      D.sfx && D.sfx('starup'); UI.updateRes && UI.updateRes();
-      const sh = el.closest('.sheet'); if (sh) sh.innerHTML = UI.eqItemHTML(d.u);
-      UI.toast(item.name + ' 已強化至 +' + r.level);
     },
     eqv2sal(d, el) {
       const g = Gm(), V = D.EquipV2Draft, item = g.s.gear && g.s.gear.items[d.u];
@@ -7990,7 +7977,7 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261219-eqv2"></script>
+<script src="equipment-v2-draft.js?v=20261220-noenh1"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
