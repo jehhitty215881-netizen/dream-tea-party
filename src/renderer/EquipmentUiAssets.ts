@@ -34,8 +34,8 @@ export async function createEquipmentSlotTexture(
   slot: EquipmentSlotKey,
 ): Promise<Texture> {
   const atlas = await loadEquipmentUiAtlas();
-  const texture = atlas.textures[\`slot-\${slot}\`];
-  if (!texture) throw new Error(\`Missing equipment slot sprite: \${slot}\`);
+  const texture = atlas.textures[`slot-${slot}`];
+  if (!texture) throw new Error(`Missing equipment slot sprite: ${slot}`);
   return texture;
 }
 
@@ -46,7 +46,7 @@ export async function createEquipmentPanel(
 ): Promise<NineSliceSprite> {
   const atlas = await loadEquipmentUiAtlas();
   const texture = atlas.textures[key];
-  if (!texture) throw new Error(\`Missing nine-slice sprite: \${key}\`);
+  if (!texture) throw new Error(`Missing nine-slice sprite: ${key}`);
   const inset = EQUIPMENT_NINE_SLICE[key];
   const panel = new NineSliceSprite({
     texture,
@@ -65,7 +65,7 @@ export async function createEquipmentButtonTexture(
   state: 'normal' | 'hover' | 'active' | 'disabled',
 ): Promise<Texture> {
   const atlas = await loadEquipmentUiAtlas();
-  const texture = atlas.textures[\`\${name}--\${state}\`];
-  if (!texture) throw new Error(\`Missing equipment button: \${name}--\${state}\`);
+  const texture = atlas.textures[`${name}--${state}`];
+  if (!texture) throw new Error(`Missing equipment button: ${name}--${state}`);
   return texture;
 }
