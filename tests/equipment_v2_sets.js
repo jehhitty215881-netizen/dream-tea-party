@@ -39,3 +39,40 @@ assert.deepStrictEqual(safe.counts, { rose: 1 });
 assert.strictEqual(safe.active.rose2, false);
 assert.strictEqual(safe.active.rose4, false);
 console.log('equipment set resolver ok');
+
+
+// Full six-set combat matrix: verify 2-piece and 4-piece thresholds in every
+// supported battle mode, not just the auto-battle path.
+const modes = ['puzzle', 'chain', 'tap', 'auto'];
+const modeExpectations = {
+  moonflower: { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,true] },
+  ember:      { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,true] },
+  starmetal:  { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,true] },
+  rose:       { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,true] },
+  butterfly:  { puzzle:[false,false], chain:[false,false], tap:[false,false], auto:[true,true] },
+  whiteTea:   { puzzle:[true,false],  chain:[true,false],  tap:[true,false],  auto:[true,true] }
+};
+for (const setId of sets) {
+  const twoSave = { eqv:2, owned:{c1:{}}, gear:{version:2,items:{
+    a:{id:'a',slot:'head',rarity:'UR',setId}, b:{id:'b',slot:'ring',rarity:'UR',setId}
+  },equipped:{c1:{head:'a',ring:'b'}}} };
+  const fourSave = { eqv:2, owned:{c1:{}}, gear:{version:2,items:{
+    a:{id:'a',slot:'head',rarity:'UR',setId}, b:{id:'b',slot:'ring',rarity:'UR',setId},
+    c:{id:'c',slot:'necklace',rarity:'UR',setId}, d:{id:'d',slot:'clothing',rarity:'UR',setId}
+  },equipped:{c1:{head:'a',ring:'b',necklace:'c',clothing:'d'}}} };
+  for (const mode of modes) {
+    const expected = modeExpectations[setId][mode];
+    const two = V.combatSetBonuses(twoSave, 'c1', mode);
+    const four = V.combatSetBonuses(fourSave, 'c1', mode);
+    assert.strictEqual(two.counts[setId], 2, setId + ' ' + mode + ' two-piece count');
+    assert.strictEqual(two.active[setId+'2'], expected[0], setId + ' ' + mode + ' two-piece support');
+    assert.strictEqual(two.active[setId+'4'], false, setId + ' ' + mode + ' four-piece must not activate at 2');
+    assert.strictEqual(four.counts[setId], 4, setId + ' ' + mode + ' four-piece count');
+    assert.strictEqual(four.active[setId+'2'], expected[0], setId + ' ' + mode + ' four-piece includes 2-piece support');
+    assert.strictEqual(four.active[setId+'4'], expected[1], setId + ' ' + mode + ' four-piece support');
+    const support = V.setSupport(mode)[setId];
+    assert.strictEqual(support.two.active, expected[0], setId + ' ' + mode + ' support matrix 2');
+    assert.strictEqual(support.four.active, expected[1], setId + ' ' + mode + ' support matrix 4');
+  }
+}
+console.log('six-set combat mode matrix ok');
