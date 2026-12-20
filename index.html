@@ -1620,6 +1620,9 @@
     const set = setInfo.active || {};
     if (sp) { s.atk = Math.round(s.atk * sp.atk); s.hp = Math.round(s.hp * sp.hp); }
     if (set.rose2) s.hp = Math.round(s.hp * 1.12);
+    // Two-piece set stats feed the same live combat fields as equivalent substats.
+    if (set.starmetal2) s.energyRegen += 0.10;
+    if (set.butterfly2) s.effectHit += 0.10;
     return {
       id: c.id, cid: c.id, name: c.name, color: c.color, role: c.role, lv, star, bt: bt | 0, orb: G.DC.PZ && G.DC.PZ.orbOf ? G.DC.PZ.orbOf(c.id) : undefined,
       maxHp: s.hp, atk: s.atk, def: s.def, spd: Math.max(1, Math.round(s.spd * (1 + (s.speed || 0)))),
