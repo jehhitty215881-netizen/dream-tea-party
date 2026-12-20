@@ -6,7 +6,8 @@
     "dev:engine": "vite --host 0.0.0.0 --open /engine-lab.html",
     "build:engine": "vite build",
     "typecheck": "tsc --noEmit",
-    "test:equipment": "node --experimental-strip-types tests/equipment-system.test.ts"
+    "test:equipment": "node --experimental-strip-types tests/equipment-system.test.ts",
+    "test:gacha": "node --experimental-strip-types tests/gacha-save.test.ts"
   },
   "devDependencies": {
     "typescript": "^5.0.0",
