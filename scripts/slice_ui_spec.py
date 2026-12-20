@@ -61,6 +61,8 @@ sizes['laurel'] = save(cut((702, 168, 803, 278)), 'laurel')
 sizes['laurel-done'] = save(glow_cut((804, 164, 908, 280)), 'laurel-done')
 sizes['box'] = save(cut((912, 182, 990, 254)), 'box')
 sizes['box-done'] = save(cut((997, 180, 1078, 256)), 'box-done')
+# 11. crown (leader mark)
+sizes['crown'] = save(cut((932, 778, 988, 828), thr=30), 'crown')
 # 7. progress-bar end gem
 sizes['bar-gem'] = save(cut((612, 433, 645, 476)), 'bar-gem')
 # 8. dividers
