@@ -314,6 +314,7 @@
     let r;
     try { r = migratePreview(s, legacyItems, enh); } catch (e) { return { ok: false, err: 'migrate-failed:' + (e && e.message) }; }
     if (r.alreadyMigrated) return { ok: false, err: 'unexpected-already-migrated' };
+    if (r.report.warnings.some(w => String(w).startsWith('inventory-exceeds-cap:'))) return { ok: false, err: 'inventory-exceeds-cap', warnings: r.report.warnings.slice() };
     const n = r.save, gold = Number(r.report.refund.gold) || 0;
     // Missing balances retain the legacy zero default; malformed non-empty values fail closed.
     const currentGold = s.gold == null ? 0 : Number(s.gold);
