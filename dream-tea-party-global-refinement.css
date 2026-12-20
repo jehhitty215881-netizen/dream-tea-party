@@ -421,3 +421,168 @@ input::placeholder,textarea::placeholder{
   #s-gear .eqv2-item>b{font-size:11px}
   #s-gear .eqv2-item .eqv2-item-actions .btn{font-size:9px!important;padding:7px 5px!important}
 }
+
+
+/* HOME ROSE COURT ATELIER — reference-led visual pass.
+   Keep existing home markup, data bindings, actions and navigation intact. */
+#s-home{
+  background:
+    radial-gradient(ellipse at 50% 34%,rgba(188,137,224,.30),transparent 52%),
+    linear-gradient(180deg,#170b26 0%,#39204f 58%,#160c25 100%),
+    url("./img/ui/gothic-castle-bg.svg") center/cover fixed;
+}
+#s-home .topbar{
+  position:relative;z-index:5;
+  border:0!important;border-bottom:1px solid rgba(244,213,157,.58)!important;
+  background:
+    url("./assets/dtp-nav-ornament.svg") center/100% 100% no-repeat,
+    linear-gradient(180deg,rgba(63,38,82,.97),rgba(27,15,42,.92))!important;
+  box-shadow:0 5px 18px rgba(7,3,13,.48),inset 0 1px rgba(255,255,255,.22)!important;
+}
+#s-home .home-scroll{
+  padding:0 12px calc(24px + env(safe-area-inset-bottom,0px))!important;
+  background:
+    radial-gradient(ellipse at 50% 16%,rgba(209,160,244,.24),transparent 47%),
+    linear-gradient(180deg,rgba(24,13,38,.22),rgba(34,18,49,.05) 45%,rgba(19,10,31,.42))!important;
+}
+#s-home .home-scroll:before{
+  opacity:1!important;
+  background:
+    url("./assets/dtp-lace-curtain.svg") top center/100% auto no-repeat,
+    radial-gradient(ellipse at 0% 62%,rgba(222,161,244,.28),transparent 24%),
+    radial-gradient(ellipse at 100% 62%,rgba(222,161,244,.28),transparent 24%),
+    url("./img/ui/gothic-castle-bg.svg") center 34%/cover no-repeat!important;
+  mix-blend-mode:screen;opacity:.72!important;
+}
+#s-home .home-scroll:after{
+  height:58%!important;opacity:.42!important;
+  background:
+    url("./img/ui/dream-garden-bg.svg") bottom center/100% auto no-repeat!important;
+}
+#s-home .home-title{
+  min-height:clamp(84px,12vh,112px)!important;
+  margin:0 -12px 2px!important;padding:17px 0 13px!important;
+  background:url("./assets/dtp-moon-header.svg") center top/100% 100% no-repeat!important;
+  filter:drop-shadow(0 5px 11px rgba(8,3,14,.62));
+}
+#s-home .home-title b{
+  font-size:clamp(28px,7.5vw,38px)!important;
+  letter-spacing:.22em!important;
+  text-shadow:0 2px 5px #170b25,0 0 17px rgba(255,220,255,.72)!important;
+}
+#s-home .home-title small{
+  margin-top:2px!important;font-size:9px!important;letter-spacing:.38em!important;
+  color:#ffe9f8!important;
+}
+#s-home .home-showcase{
+  min-height:clamp(280px,39vh,365px)!important;
+  max-width:520px!important;margin:0 auto 2px!important;
+  align-items:center!important;
+}
+#s-home .home-hero{
+  width:77%!important;height:clamp(276px,39vh,360px)!important;
+  margin:0!important;
+}
+#s-home .home-hero:before{
+  inset:4% -3% -2%!important;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(241,204,255,.55),rgba(156,104,190,.27) 48%,transparent 74%),
+    radial-gradient(ellipse at 50% 100%,rgba(255,204,238,.24),transparent 58%)!important;
+  filter:blur(16px)!important;
+}
+#s-home .home-hero:after{
+  inset:-6% -5% -8%!important;
+  background:url("./assets/dtp-court-frame.svg") center/100% 100% no-repeat!important;
+  filter:drop-shadow(0 5px 12px rgba(8,3,14,.72)) drop-shadow(0 0 12px rgba(235,194,255,.36))!important;
+}
+#s-home .home-hero .hero-art{
+  inset:5% 7% 3%!important;
+  border-radius:42% 42% 15% 15%!important;
+  background-position:center 18%!important;background-size:cover!important;
+  box-shadow:0 12px 28px rgba(5,2,10,.72),0 0 32px rgba(214,164,255,.48)!important;
+}
+#s-home .home-hero .hero-art:after{
+  inset:5px!important;border:1px solid rgba(255,231,190,.82)!important;
+}
+#s-home .side-btns{
+  right:0!important;top:12%!important;width:26%!important;gap:9px!important;
+}
+#s-home .side-btns .sbtn{
+  min-height:clamp(54px,7.4vh,68px)!important;
+  padding:6px 5px!important;flex-direction:row!important;gap:5px!important;
+  border:1px solid rgba(255,224,174,.9)!important;border-radius:14px!important;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(255,255,255,.25),transparent 35%),
+    linear-gradient(145deg,rgba(130,83,153,.98),rgba(41,22,59,.98))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.32),inset 0 0 0 2px rgba(255,222,172,.13),0 4px 10px rgba(7,3,13,.62)!important;
+  filter:drop-shadow(0 2px 5px rgba(8,3,14,.55))!important;
+}
+#s-home .side-btns .sbtn:after{
+  content:"";position:absolute;inset:3px;border:1px solid rgba(255,231,192,.25);
+  border-radius:10px;pointer-events:none;
+}
+#s-home .side-btns .sbtn .si{
+  font-size:clamp(17px,4.5vw,23px)!important;line-height:1!important;
+  filter:drop-shadow(0 0 6px rgba(255,220,255,.72))!important;
+}
+#s-home .side-btns .sbtn small{
+  font-size:clamp(11px,3vw,14px)!important;letter-spacing:.1em!important;
+  white-space:nowrap!important;
+}
+#s-home .home-stage-panel{
+  z-index:4;max-width:520px!important;min-height:clamp(164px,22vh,198px)!important;
+  margin:-2px auto 9px!important;padding:20px 22px 16px!important;
+  background:url("./assets/dtp-content-frame.svg") center/100% 100% no-repeat!important;
+  filter:drop-shadow(0 9px 15px rgba(7,3,13,.72)) drop-shadow(0 0 12px rgba(213,165,238,.2))!important;
+}
+#s-home .home-stage-heading b{
+  font-size:clamp(22px,6vw,29px)!important;color:#fff0d2!important;
+  text-shadow:0 2px 7px #100719,0 0 12px rgba(255,221,159,.35)!important;
+}
+#s-home .home-stage-heading small{color:#f0d9f2!important;font-size:11px!important}
+#s-home .home-stage-arrow{
+  border:1px solid #ffe5b0!important;
+  background:radial-gradient(circle at 32% 22%,#a77bbd,#38204f 72%)!important;
+  box-shadow:inset 0 1px #fff9,0 0 0 2px #39224d,0 0 0 3px #e5c58d,0 4px 9px #08030d99!important;
+}
+#s-home .home-stage-meta b{color:#f7dca4!important}
+#s-home .home-stage-meta span{color:#f0e0f3!important}
+#s-home .home-stage-actions .btn{
+  min-height:39px!important;border-radius:11px!important;
+  font-weight:800;letter-spacing:.12em!important;
+  box-shadow:inset 0 1px #fff9,0 4px 10px rgba(7,3,13,.58),0 0 12px rgba(225,184,246,.26)!important;
+}
+#s-home .home-team-preview{
+  max-width:500px;margin:6px auto 8px!important;
+  border:1px solid rgba(238,204,146,.45)!important;border-radius:14px!important;
+  background:linear-gradient(145deg,rgba(57,34,75,.78),rgba(20,11,32,.84))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.14),0 5px 14px rgba(6,2,10,.45)!important;
+}
+#s-home .home-team-preview>span{color:#f7dfad!important}
+#s-home .team-strip .mini{border-color:#f4d8a2!important}
+#app:has(#s-home.on) #nav{
+  background:
+    url("./assets/dtp-nav-ornament.svg") center top/100% 100% no-repeat,
+    linear-gradient(180deg,rgba(74,43,96,.98),rgba(25,13,39,.99))!important;
+  filter:drop-shadow(0 -6px 13px rgba(7,3,13,.72))!important;
+}
+#app:has(#s-home.on) #nav button i{filter:drop-shadow(0 0 8px rgba(255,220,255,.62))!important}
+#app:has(#s-home.on) #nav .nav-sum .ns-ring{
+  background:radial-gradient(circle at 34% 24%,#fff8df,#e1aaf0 35%,#81509c 69%,#241132)!important;
+  box-shadow:0 0 0 4px #39224e,0 0 0 6px #f0d49a,0 0 24px rgba(235,181,255,.9),inset 0 0 16px #fff9!important;
+}
+@media(max-width:390px){
+  #s-home .home-showcase{min-height:244px!important}
+  #s-home .home-hero{height:238px!important}
+  #s-home .side-btns{width:27%!important;gap:6px!important}
+  #s-home .side-btns .sbtn{min-height:51px!important;padding:4px 3px!important}
+  #s-home .side-btns .sbtn small{font-size:10px!important}
+  #s-home .home-stage-panel{padding:17px 16px 13px!important;min-height:152px!important}
+}
+@media(min-height:820px) and (min-width:500px){
+  #s-home .home-showcase{min-height:clamp(340px,42vh,430px)!important}
+  #s-home .home-hero{height:clamp(330px,41vh,420px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #s-home .home-title:after{animation:none!important}
+}
