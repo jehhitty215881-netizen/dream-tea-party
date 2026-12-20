@@ -9,7 +9,7 @@ export class PixiApp {
     text: '夢境茶會',
     style: {
       fontFamily: 'Georgia, serif',
-      fontSize:  thirtyTwo,
+      fontSize: 32,
       fontWeight: 'bold',
       fill: 0xffe9c5,
       letterSpacing: 5,
@@ -81,4 +81,3 @@ export class PixiApp {
   }
 }
 
-const thirtyTwo = 32;
