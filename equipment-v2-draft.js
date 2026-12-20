@@ -538,20 +538,27 @@
     const f = filter && typeof filter === 'object' ? filter : {};
     const rarity = f.rarity || null;
     if (rarity && !Object.prototype.hasOwnProperty.call(SALVAGE, rarity)) return { ok: false, err: 'rarity-not-salvageable' };
+    const used = equippedUidSet(save.gear);
     const candidates = Object.keys(save.gear.items).sort().filter(uid => {
       const item = save.gear.items[uid];
       return item && (!rarity || item.rarity === rarity) && item.locked !== true &&
-        !equippedUidSet(save.gear).has(uid) && !!SALVAGE[item.rarity];
+        !used.has(uid) && !!SALVAGE[item.rarity];
     });
     const limit = Math.max(0, Math.min(MAX_ITEMS, Number.isInteger(f.limit) ? f.limit : candidates.length));
-    let next = clone(save), gold = 0, leaf = 0;
-    const removed = [];
-    for (const uid of candidates.slice(0, limit)) {
-      const result = salvageItem(next, uid);
-      if (!result.ok) return { ok: false, err: result.err, partial: false };
-      next = result.save; gold += result.gold; leaf += result.leaf; removed.push(uid);
+    const removed = candidates.slice(0, limit);
+    const goldBalance = save.gold == null ? 0 : Number(save.gold);
+    const leafBalance = save.leaf == null ? 0 : Number(save.leaf);
+    if (!Number.isFinite(goldBalance) || goldBalance < 0 || !Number.isFinite(leafBalance) || leafBalance < 0) {
+      return { ok: false, err: 'invalid-resource-balance' };
     }
-    return { ok: true, save: next, removed, count: removed.length, gold, leaf, skipped: Object.keys(save.gear.items).length - removed.length };
+    let gold = 0, leaf = 0;
+    removed.forEach(uid => { const reward = SALVAGE[save.gear.items[uid].rarity]; gold += reward.gold || 0; leaf += reward.leaf || 0; });
+    const next = clone(save);
+    removed.forEach(uid => { delete next.gear.items[uid]; });
+    next.gold = goldBalance + gold;
+    next.leaf = leafBalance + leaf;
+    return { ok: true, save: next, removed, count: removed.length, gold, leaf,
+      skipped: Object.keys(save.gear.items).length - removed.length };
   }
 
   function inventoryStatus(save) {
