@@ -10,7 +10,7 @@ Add an isolated Vite + TypeScript + PixiJS v8 entry without changing the current
 - `src/engine-lab/main.ts` — boots the lab.
 - `src/renderer/PixiApp.ts` — PixiJS application lifecycle and responsive scene layout.
 - `src/styles/engine-lab.css` — lab-only full-viewport host styles.
-- `package.json`, `tsconfig.json`, `vite.config.ts` — toolchain setup.
+- `package.json`, `tsconfig.json`, `vite.config.mts` — toolchain setup.
 
 ## Local verification
 
