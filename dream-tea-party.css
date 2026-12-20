@@ -5607,3 +5607,7 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
 }
 .eqv2-item.r-SSR{border-color:#c9a2ff!important;}
 .eq-slot.has.r-SSR{border-color:#c9a2ff!important;}
+
+/* 裝備效果:目前模式不生效的屬性(轉珠 / 連線 / 點消吃不到速度、暴擊等) */
+.eq-effect-stat.off{opacity:.62;border-style:dashed;flex-wrap:wrap}
+.eq-effect-stat.off small{flex:0 0 100%;font-size:10px;color:#e6c8ff}

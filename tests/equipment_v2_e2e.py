@@ -196,7 +196,7 @@ with sync_playwright() as p:
     chk('puzzle modes apply rose HP, white tea healing and ember DoT set flags',pzsets['rose'] and pzsets['tea'] and pzsets['ember'],pzsets)
     # import path: raw old save with dirty items
     pg.evaluate("DC.EquipV2Draft.flags.enabled=false"); pg.evaluate('(x)=>{window.IDS=x}',ids)
-    code=pg.evaluate("""async()=>{const s=DC.Game.s;delete s.eqv;delete s.gear;delete s.eqRefund;s.gold=5;s.inv={r_rose:2,r_moon:2,ghost:4,spoon:1};s.eqLv={r_moon:1,ghost:5};
+    code=pg.evaluate("""async()=>{const s=DC.Game.s;delete s.eqv;delete s.gear;delete s.eqRefund;delete s.eqRefundPaid;s.gold=5;s.inv={r_rose:2,r_moon:2,ghost:4,spoon:1};s.eqLv={r_moon:1,ghost:5};
       s.owned[IDS[0]].eq={r1:'r_moon',r2:'r_rose'};s.owned[IDS[1]].eq={r1:'r_moon',r2:'r_moon'};return await DC.Game.exportCode()}""")
     pg.evaluate("DC.EquipV2Draft.flags.enabled=true")
     ir=pg.evaluate("async c=>{const r=await DC.Game.importCode(c);const s=DC.Game.s;return {r,eqv:s.eqv,gold:s.gold,rel:s.gear&&s.gear.migration.released,n:s.gear&&Object.keys(s.gear.items).length}}",code)

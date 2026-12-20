@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-noenh1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-rollback1">
 <link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261219-royal-violet1">
 <link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261219-pages-polish1">
 
@@ -34,7 +34,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-noenh1">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-rollback1">
 </head>
 <body>
 <div id="app">
@@ -4192,6 +4192,7 @@
      equippedSetEffects(s, charId, mode) { const V = D.EquipV2Draft; return V ? V.equippedSetEffects(s && s.gear, charId, mode) : {}; },
     /* 存檔遷移(開關 DC.EquipV2Draft.flags.enabled 預設關):原地改 s,s.eqv 已是 2 就略過;失敗時 s 完全不變 */
     migrateV2(s) { const V = D.EquipV2Draft; if (!V || !V.flags.enabled) return null; return V.commit(s, ITEMS, ENH); },
+    rollbackV2(s, opts) { const V = D.EquipV2Draft; return V ? V.rollback(s, opts) : { ok: false, err: 'no-v2' }; },   // 緊急回滾:還原舊裝備資料,並追回已發的補償金幣(不會重複領)
     /* 某種類(或全部)的裝備清單,依稀有度 / 名稱排序 */
     itemsOf(type) {
       const ro = { UR: 0, SR: 1, R: 2 };
@@ -6006,7 +6007,7 @@
           const e = x.effect || {};
           let desc = e.stat ? (statNames[e.stat] || e.stat) + ' +' + e.value + (e.unit || '%') :
             (triggerNames[e.trigger] || e.trigger || '條件觸發') + '・' + (effectNames[e.effect] || e.effect || '套裝效果') + (e.value != null ? ' +' + e.value + (e.basis === 'maxHpPct' ? '%生命上限' : '%') : '') + (e.turns ? '・' + e.turns + '回合' : '') + (e.chance ? '・機率 ' + e.chance + '%' : '');
-          return '<span class="eq-effect-tag' + (x.active ? ' active' : ' inactive') + '">' + x.threshold + '件 ' + esc(desc) + (x.active ? '・生效' : '・此模式未啟用') + '</span>';
+          return '<span class="eq-effect-tag' + (x.active ? ' active' : ' inactive') + '">' + x.threshold + '件 ' + esc(desc) + (x.active ? '・生效' : '・此模式不生效') + '</span>';
         }).join('');
         const pieceCount = Math.max(0, Math.min(6, Number(row.pieceCount) || 0));
         return '<div class="eq-effect-set"><div class="eq-effect-set-head"><b>' + esc(set.name) + '</b><small>' + pieceCount + ' / 6 件</small></div><div class="eq-effect-progress" role="img" aria-label="已裝備 ' + pieceCount + ' 件"><i style="width:' + (pieceCount / 6 * 100) + '%"></i></div><div class="eq-effect-thresholds">' + thresholds + '</div></div>';
@@ -6018,8 +6019,10 @@
       const n = old ? Object.keys(old).filter(k => old[k]).length : 0;
       if (n) setRows = '<div class="eq-effect-note">舊版裝備已穿戴；套裝效果摘要會在裝備資料完成 V2 對應後顯示。</div>';
     }
+    const curMode = save.mode || 'puzzle', autoOnly = new Set(['speed', 'critRate', 'critDamage', 'effectHit', 'effectResist', 'energyRegen', 'healingBonus']);   // 轉珠 / 連線 / 點消只吃得到 生命・攻擊・防禦
     const stats = Object.keys(labels).filter(k => Number(bonus && bonus[k]) > 0)
-      .map(k => '<span class="eq-effect-stat"><b>' + esc(labels[k]) + '</b><strong>+' + (Math.round(Number(bonus[k]) * 1000) / 10) + '%</strong></span>').join('');
+      .map(k => { const off = curMode !== 'auto' && autoOnly.has(k);
+        return '<span class="eq-effect-stat' + (off ? ' off' : '') + '"><b>' + esc(labels[k]) + '</b><strong>+' + (Math.round(Number(bonus[k]) * 1000) / 10) + '%</strong>' + (off ? '<small>此模式不生效(僅自動戰鬥)</small>' : '') + '</span>'; }).join('');
     const hasAny = !!stats || !!setRows;
     return '<section class="eq-effect-summary"><header><span>✧</span><b>裝備生效</b><small>' + (hasAny ? '依目前穿戴計算' : '等待裝備') + '</small></header>' +
       (stats ? '<div class="eq-effect-stats">' + stats + '</div>' : '<div class="eq-effect-empty">尚未有裝備屬性加成，穿戴後會在這裡顯示。</div>') +
@@ -7977,7 +7980,7 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261220-noenh1"></script>
+<script src="equipment-v2-draft.js?v=20261220-rollback1"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';

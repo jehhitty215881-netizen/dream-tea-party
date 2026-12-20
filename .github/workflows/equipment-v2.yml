@@ -40,6 +40,8 @@ jobs:
         run: node tests/equipment_v2_drop_bridge.js
       - name: Run equipment set resolver tests
         run: node tests/equipment_v2_sets.js
+      - name: Rollback and refund-once tests
+        run: node tests/equipment_v2_rollback.js
       - name: Validate six-set equipment art manifest
         run: node tests/equipment_asset_manifest.js
       - name: Run production PWA smoke checks

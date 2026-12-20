@@ -286,7 +286,7 @@
       overEquipRule: 'keep-stable-first-references-within-owned-count; unequip-excess',
       refund: { gold: refund.gold, entries: refund.entries, warnings: refund.warnings, claimed: true },
       released,
-      backup: { inv: clone(oldSave.inv || {}), eqLv: clone(oldSave.eqLv || {}), equipped: clone(Object.fromEntries(Object.keys(oldSave.owned).map(id => [id, oldSave.owned[id].eq || {}]))) }
+      backup: { goldBefore: Number(oldSave.gold) || 0, inv: clone(oldSave.inv || {}), eqLv: clone(oldSave.eqLv || {}), equipped: clone(Object.fromEntries(Object.keys(oldSave.owned).map(id => [id, oldSave.owned[id].eq || {}]))) }
     };
     next.gear = gear;
     next.eqv = VERSION;
@@ -317,20 +317,55 @@
     if (!Number.isFinite(currentGold) || currentGold < 0 || currentGold > 1e9) {
       return { ok: false, err: 'invalid-gold-balance' };
     }
+    // Lifetime payout never exceeds the computed refund: gold already paid and not yet clawed back by a rollback is deducted.
+    const paidBefore = Math.max(0, Number(s.eqRefundPaid) || 0), payout = Math.max(0, gold - paidBefore);
     // Never record a full refund when the gold cap would silently truncate it.
     // Reject the whole migration so the user can spend gold or receive a separately
     // reviewed overflow policy before trying again.
-    if (!Number.isSafeInteger(gold) || gold < 0 || gold > 1e9 - currentGold) {
-      return { ok: false, err: 'refund-exceeds-gold-cap', required: gold, available: 1e9 - currentGold };
+    if (!Number.isSafeInteger(gold) || gold < 0 || payout > 1e9 - currentGold) {
+      return { ok: false, err: 'refund-exceeds-gold-cap', required: payout, available: 1e9 - currentGold };
     }
-    const newGold = currentGold + gold;
+    const newGold = currentGold + payout;
     // legacy per-character eq: drop only the released references; everything else stays valid for the old UI
     r.report.released.forEach(x => { const o = n.owned[x.char]; if (o && o.eq) { delete o.eq[x.slot]; if (!Object.keys(o.eq).length) delete o.eq; } });
     // --- point of no return: plain assignments, no throwing code below ---
     for (const id of Object.keys(n.owned)) s.owned[id] = n.owned[id];
     s.gear = n.gear; s.eqv = VERSION; s.gold = newGold; s.eqLv = {};
-    s.eqRefund = { gold, entries: r.report.refund.entries, claimed: true };
+    s.eqRefund = { gold, paid: payout, entries: r.report.refund.entries, claimed: true };
+    s.eqRefundPaid = paidBefore + payout;
     return { ok: true, report: r.report };
+  }
+
+  /* Emergency rollback to the pre-migration (legacy) save shape.
+   * - restores legacy inv / eqLv / per-character eq from gear.migration.backup
+   * - claws back the refund gold that was actually paid (never more than the current balance; any shortfall stays
+   *   recorded in s.eqRefundPaid, so a later re-migration pays only the difference: lifetime refund <= computed refund)
+   * - gear obtained AFTER the migration (drops, grants) would be lost, so it is refused unless opts.force is set
+   * Built on a clone and applied with plain assignments at the end: a failure leaves `s` untouched. */
+  function rollback(s, opts) {
+    opts = opts || {};
+    if (!s || typeof s !== 'object' || !s.owned) return { ok: false, err: 'invalid-save' };
+    const gear = s.gear, bk = gear && gear.migration && gear.migration.backup;
+    if (!(Number(s.eqv) >= VERSION) || !gear || !bk || typeof bk !== 'object') return { ok: false, err: 'no-backup' };
+    if (!bk.inv || typeof bk.inv !== 'object' || !bk.eqLv || typeof bk.eqLv !== 'object' || !bk.equipped || typeof bk.equipped !== 'object') return { ok: false, err: 'backup-corrupt' };
+    const currentGold = s.gold == null ? 0 : Number(s.gold);
+    if (!Number.isFinite(currentGold) || currentGold < 0 || currentGold > 1e9) return { ok: false, err: 'invalid-gold-balance' };
+    const items = (gear && gear.items) || {};
+    const newItems = Object.keys(items).filter(id => !items[id] || items[id].source !== 'legacy-migration').length;
+    if (newItems > 0 && !opts.force) return { ok: false, err: 'would-lose-new-items', count: newItems };
+    const paid = Math.max(0, Number(s.eqRefundPaid) || 0), claw = Math.min(currentGold, paid);
+    const owned = {};
+    Object.keys(s.owned).forEach(id => {
+      const o = clone(s.owned[id]), eq = bk.equipped[id];
+      if (eq && typeof eq === 'object' && Object.keys(eq).length) o.eq = clone(eq); else delete o.eq;
+      owned[id] = o;
+    });
+    // --- plain assignments below ---
+    for (const id of Object.keys(owned)) s.owned[id] = owned[id];
+    s.inv = clone(bk.inv); s.eqLv = clone(bk.eqLv);
+    s.gold = currentGold - claw; s.eqRefundPaid = paid - claw;
+    delete s.gear; delete s.eqv; delete s.eqRefund;
+    return { ok: true, clawedBack: claw, unrecoveredRefund: paid - claw, lostNewItems: newItems };
   }
 
 
@@ -919,7 +954,7 @@
     MAX_ITEMS, SALVAGE_WARNING_AT, PREF_WEIGHTS, substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
     validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, listItems, inventoryStatus, trimInventory,
     scoreItem, optimizeCharacter, optimizeTeam, restoreOptimization, salvageMany,
-    rollEquipmentRarity, rollSetId, resolveEffectChance, scaleEnergyGain, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit,
+    rollEquipmentRarity, rollSetId, resolveEffectChance, scaleEnergyGain, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit, rollback,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
   });
   DC.EquipV2Draft = API;
