@@ -76,7 +76,7 @@ with sync_playwright() as p:
     r3=pg.evaluate("()=>{const s=DC.Game.s;return JSON.stringify([s.eqv,s.gold,s.gear])}")
     chk('persisted across reload',json.loads(r3)[0]==2 and json.loads(r3)[1]==49000 and json.loads(r3)[2]==g)
     # V2 UI render coverage: bag, six-slot character panel, slot picker, item detail.
-    pg.evaluate("""()=>{const s=DC.Game.s;s.gear.items.ui_test_head={id:'ui_test_head',name:'測試月冠',slot:'head',rarity:'SSR',setId:'moonflower',mainStat:{hp:5},subStats:[{stat:'critRate',value:null}],locked:false,source:'test'};DC.Game.save()}""")
+    pg.evaluate("""()=>{const s=DC.Game.s;s.gear.items.ui_test_head={id:'ui_test_head',name:'測試月冠',slot:'head',rarity:'SSR',setId:'moonflower',mainStat:{hp:5},subStats:[{stat:'critRate',value:null},{stat:'speed',value:1.2}],locked:false,source:'test'};DC.Game.save()}""")
     ui=pg.evaluate("""()=>{const c=DC.charById[IDS[0]];return {
       bag:DC.UI.bagHTML(),detail:DC.UI.eqHTML(c),picker:DC.UI.eqPickHTML(IDS[0],'head'),item:DC.UI.eqItemHTML('ui_test_head')
     }}""")
