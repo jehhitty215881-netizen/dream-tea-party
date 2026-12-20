@@ -641,6 +641,52 @@ with sync_playwright() as p:
     chk('save normalization trims overflow while preserving equipped, locked and UR items',
         cap_result['count']==3000 and cap_result['worn'] and cap_result['locked'] and cap_result['rare'] and cap_result['notice']['removed']==1,
         cap_result)
+
+    # BATTLE-PR49-LIFECYCLE-004: verify butterfly effects against real Battle lifecycle.
+    # These assertions intentionally inspect production Battle objects, not test-side cleanup.
+    butterfly_lifecycle=pg.evaluate('''()=>{
+      const mk=(id)=>({id,name:id,color:'#fff',maxHp:1000,atk:100,def:0,spd:100,crit:0,
+        setBonuses:{butterfly4:true},kit:{basic:{mult:1},skill:{cd:100,fx:[]},ult:{name:'測試大招',fx:[]}}});
+      const foe=()=>({id:'life_foe',name:'生命週期敵人',color:'#f00',maxHp:100, hp:100,
+        atk:1,def:0,spd:90,crit:0,kit:{basic:{mult:1}}});
+      const make=()=>new DC.Battle({allies:[mk('life_a'),mk('life_b')],waves:[[foe()]],seed:49004,auto:true});
+      const trigger=(b)=>b.applyStatus(b.allies[0],b.enemies[0],{t:'stop',dur:3,name:'LIFE butterfly control'});
+      // LIFE-01: the dead holder must lose its own status; another living ally keeps its own timed buff.
+      const deathBattle=make(); trigger(deathBattle);
+      const dead=deathBattle.allies[0], survivor=deathBattle.allies[1];
+      const deathHadBoth=dead.statuses.some(x=>x.key==='set_butterfly_4')&&survivor.statuses.some(x=>x.key==='set_butterfly_4');
+      deathBattle.hurt(dead,5000,{src:deathBattle.enemies[0],kind:'hit'});
+      const life01={triggered:deathHadBoth,dead:!dead.alive,deadStatusesCleared:dead.statuses.length===0,
+        survivorBuffPreserved:survivor.statuses.some(x=>x.key==='set_butterfly_4')};
+      // LIFE-02: after the last wave ends, no battle unit may retain a temporary set effect.
+      const endBattle=make(); trigger(endBattle);
+      const beforeEnd=endBattle.allies.every(a=>a.statuses.some(x=>x.key==='set_butterfly_4'));
+      endBattle.hurt(endBattle.enemies[0],5000,{src:endBattle.allies[0],kind:'hit'});
+      endBattle.checkEnd();
+      const life02={triggered:beforeEnd,ended:endBattle.result==='win'||endBattle.result==='lose',
+        allUnitSetEffectsCleared:endBattle.allies.concat(endBattle.enemies).every(u=>!u.statuses.some(x=>x.key==='set_butterfly_4')),
+        result:endBattle.result,remaining:endBattle.allies.concat(endBattle.enemies).map(u=>({id:u.id,alive:u.alive,
+          setBuff:u.statuses.some(x=>x.key==='set_butterfly_4')}))};
+      // LIFE-03: a fresh second battle with the same team must not inherit first-battle statuses.
+      const first=make(); trigger(first);
+      first.hurt(first.enemies[0],5000,{src:first.allies[0],kind:'hit'}); first.checkEnd();
+      const second=make();
+      const life03={firstEnded:first.result==='win'||first.result==='lose',
+        secondStartsWithoutButterfly:second.allies.concat(second.enemies).every(u=>!u.statuses.some(x=>x.key==='set_butterfly_4')),
+        firstHadBuff:first.allies.some(a=>a.statuses.some(x=>x.key==='set_butterfly_4'))};
+      return {LIFE01:life01,LIFE02:life02,LIFE03:life03};
+    }''')
+    chk('LIFE-01 death clears the dead holder without clearing surviving ally buffs',
+        butterfly_lifecycle.LIFE01.triggered&&butterfly_lifecycle.LIFE01.dead&&
+        butterfly_lifecycle.LIFE01.deadStatusesCleared&&butterfly_lifecycle.LIFE01.survivorBuffPreserved,
+        butterfly_lifecycle.LIFE01)
+    chk('LIFE-02 battle end clears all temporary butterfly effects',
+        butterfly_lifecycle.LIFE02.triggered&&butterfly_lifecycle.LIFE02.ended&&
+        butterfly_lifecycle.LIFE02.allUnitSetEffectsCleared,butterfly_lifecycle.LIFE02)
+    chk('LIFE-03 a new battle starts without previous battle butterfly effects',
+        butterfly_lifecycle.LIFE03.firstEnded&&butterfly_lifecycle.LIFE03.secondStartsWithoutButterfly,
+        butterfly_lifecycle.LIFE03)
+
     chk('no page errors overall',not errs,errs)
     b.close()
 failed=[n for n,c in res if not c]
