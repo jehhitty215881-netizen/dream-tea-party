@@ -2,8 +2,8 @@
 <defs>
  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9df"/><stop offset=".18" stop-color="#f5d99b"/><stop offset=".42" stop-color="#b77b43"/><stop offset=".62" stop-color="#fff0c8"/><stop offset=".82" stop-color="#d49b62"/><stop offset="1" stop-color="#fff4d6"/></linearGradient>
  <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8dd"/><stop offset=".45" stop-color="#dca969"/><stop offset="1" stop-color="#fff0ce"/></linearGradient>
- <radialGradient id="velvet" cx=".5" cy=".15" r=".95"><stop stop-color="#8d68a4" stop-opacity=".97"/><stop offset=".55" stop-color="#58366f" stop-opacity=".98"/><stop offset="1" stop-color="#291735" stop-opacity=".99"/></radialGradient>
- <radialGradient id="amethyst"><stop stop-color="#fff4ff"/><stop offset=".25" stop-color="#e4b5f2"/><stop offset=".58" stop-color="#9d5fc4"/><stop offset="1" stop-color="#42235f"/></radialGradient>
+ <radialGradient id="velvet" cx=".5" cy=".15" r=".95"><stop stop-color="#566da4" stop-opacity=".97"/><stop offset=".55" stop-color="#253b6f" stop-opacity=".98"/><stop offset="1" stop-color="#0e1a35" stop-opacity=".99"/></radialGradient>
+ <radialGradient id="amethyst"><stop stop-color="#f1f5ff"/><stop offset=".25" stop-color="#a3baf2"/><stop offset=".58" stop-color="#4168c4"/><stop offset="1" stop-color="#11285f"/></radialGradient>
  <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <g id="curl" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
   <path d="M0 0 C20 -18 42 -17 48 0 C54 15 39 25 29 16 C22 10 27 2 34 5 C40 8 37 14 33 13"/>
@@ -11,23 +11,23 @@
   <path d="M0 0 C-5 18 -20 22 -28 13" stroke-width="1.2"/>
  </g>
  <g id="rose">
-  <circle r="17" fill="#543068" stroke="url(#gold)" stroke-width="2"/>
-  <path d="M0 -12 C11 -17 15 -4 5 0 C18 6 8 17 -1 9 C-10 18 -18 5 -7 0 C-17 -8 -7 -18 0 -12Z" fill="url(#amethyst)" stroke="#f5d9ee" stroke-width="1.3"/>
-  <path d="M-3 -2 Q3 -11 8 -4 Q10 4 1 7 Q-7 5 -3 -2Z" fill="#f7c8ef" stroke="url(#gold)" stroke-width="1"/>
+  <circle r="17" fill="#1f3568" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M0 -12 C11 -17 15 -4 5 0 C18 6 8 17 -1 9 C-10 18 -18 5 -7 0 C-17 -8 -7 -18 0 -12Z" fill="url(#amethyst)" stroke="#f5d8f5" stroke-width="1.3"/>
+  <path d="M-3 -2 Q3 -11 8 -4 Q10 4 1 7 Q-7 5 -3 -2Z" fill="#dec2f7" stroke="url(#gold)" stroke-width="1"/>
   <path d="M-12 13 Q-23 8 -22 0 Q-15 4 -12 13 M12 13 Q23 8 22 0 Q15 4 12 13" fill="#6f9b68" stroke="url(#gold)" stroke-width="1"/>
  </g>
 </defs>
 <!-- velvet inset and double engraved frame -->
 <rect x="2" y="12" width="956" height="216" rx="28" fill="url(#velvet)" stroke="url(#gold)" stroke-width="5"/>
 <rect x="10" y="20" width="940" height="200" rx="23" fill="none" stroke="#fff0d1" stroke-opacity=".62" stroke-width="1.4"/>
-<rect x="17" y="27" width="926" height="186" rx="19" fill="none" stroke="#c995d9" stroke-opacity=".48" stroke-width="1"/>
+<rect x="17" y="27" width="926" height="186" rx="19" fill="none" stroke="#819bd9" stroke-opacity=".48" stroke-width="1"/>
 <!-- sweeping upper and lower filigree -->
 <g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
  <path d="M20 55 C65 15 110 20 150 48 S230 70 278 38 C320 9 360 18 395 48 M565 48 C600 18 640 9 682 38 C730 70 770 48 810 20 S895 15 940 55" stroke-width="5"/>
  <path d="M20 185 C65 225 110 220 150 192 S230 170 278 202 C320 231 360 222 395 192 M565 192 C600 222 640 231 682 202 C730 170 770 192 810 220 S895 225 940 185" stroke-width="5"/>
  <path d="M28 62 C76 31 112 35 151 58 S230 80 278 49 M682 49 C730 80 809 58 849 35 S884 31 932 62" stroke-width="1.5"/>
  <path d="M28 178 C76 209 112 205 151 182 S230 160 278 191 M682 191 C730 160 809 182 849 205 S884 209 932 178" stroke-width="1.5"/>
- <path d="M22 120 Q60 80 98 120 T174 120 T250 120 M710 120 Q748 80 786 120 T862 120 T938 120" stroke="#f4d7ed" stroke-opacity=".65" stroke-width="1.5"/>
+ <path d="M22 120 Q60 80 98 120 T174 120 T250 120 M710 120 Q748 80 786 120 T862 120 T938 120" stroke="#f2d5f4" stroke-opacity=".65" stroke-width="1.5"/>
  <path d="M30 42 Q55 8 82 34 Q99 51 82 63 Q65 73 58 58 Q54 47 65 45 M930 42 Q905 8 878 34 Q861 51 878 63 Q895 73 902 58 Q906 47 895 45" stroke-width="3"/>
  <path d="M32 198 Q58 232 84 206 Q100 190 84 177 Q67 167 60 182 M928 198 Q902 232 876 206 Q860 190 876 177 Q893 167 900 182" stroke-width="3"/>
 </g>
@@ -38,13 +38,13 @@
  <path d="M112 49 L120 62 L112 78 L104 62Z"/><path d="M848 49 L856 62 L848 78 L840 62Z"/>
  <path d="M112 162 L120 175 L112 191 L104 175Z"/><path d="M848 162 L856 175 L848 191 L840 175Z"/>
 </g>
-<g stroke="#f5d8f0" stroke-width="1.2" fill="none"><path d="M112 30 V49 M848 30 V49 M112 191 V209 M848 191 V209"/><path d="M245 24 V43 M715 24 V43 M245 197 V216 M715 197 V216"/></g>
+<g stroke="#e6d4f5" stroke-width="1.2" fill="none"><path d="M112 30 V49 M848 30 V49 M112 191 V209 M848 191 V209"/><path d="M245 24 V43 M715 24 V43 M245 197 V216 M715 197 V216"/></g>
 <!-- corner rose clusters -->
 <use href="#rose" x="37" y="120"/><use href="#rose" x="923" y="120"/>
 <use href="#rose" x="75" y="42" transform="translate(75 42) scale(.72) translate(-75 -42)"/>
 <use href="#rose" x="885" y="42" transform="translate(885 42) scale(.72) translate(-885 -42)"/>
 <!-- center medallion surround: actual interactive summon button sits above this artwork -->
-<path d="M480 0 C502 22 520 27 543 32 C520 48 514 65 514 87 C514 108 526 122 548 137 C523 144 505 157 480 184 C455 157 437 144 412 137 C434 122 446 108 446 87 C446 65 440 48 417 32 C440 27 458 22 480 0Z" fill="#3a2053" stroke="url(#gold)" stroke-width="5"/>
+<path d="M480 0 C502 22 520 27 543 32 C520 48 514 65 514 87 C514 108 526 122 548 137 C523 144 505 157 480 184 C455 157 437 144 412 137 C434 122 446 108 446 87 C446 65 440 48 417 32 C440 27 458 22 480 0Z" fill="#112553" stroke="url(#gold)" stroke-width="5"/>
 <path d="M480 8 C500 29 514 34 530 39 C511 57 507 72 507 88 C507 108 518 120 535 133 C511 142 497 154 480 171 C463 154 449 142 425 133 C442 120 453 108 453 88 C453 72 449 57 430 39 C446 34 460 29 480 8Z" fill="none" stroke="#f9e7c6" stroke-width="1.5"/>
 <path d="M480 0 L492 18 L480 34 L468 18Z M480 184 L492 202 L480 220 L468 202Z" fill="url(#amethyst)" stroke="url(#gold)" stroke-width="2"/>
 <g filter="url(#glow)"><use href="#rose" x="405" y="39"/><use href="#rose" x="555" y="39"/></g>

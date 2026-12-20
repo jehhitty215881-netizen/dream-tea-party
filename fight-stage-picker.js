@@ -91,18 +91,18 @@
           background:radial-gradient(ellipse at 50% 0%,#68477c 0%,transparent 58%),linear-gradient(180deg,#38234d,#1b1028);
           box-shadow:0 18px 55px #080411cc,inset 0 1px 0 #fff5;color:#fff0df}
         .fight-picker h2{margin:0;text-align:center;font-size:22px;letter-spacing:.14em}
-        .fight-picker .fp-sub{margin:5px 0 18px;text-align:center;color:#dfcce8;font-size:12px}
+        .fight-picker .fp-sub{margin:5px 0 18px;text-align:center;color:#c4cfe8;font-size:12px}
         .fight-picker .fp-section{margin:15px 0 8px;color:#f0d39a;font-size:13px;font-weight:800;letter-spacing:.12em}
         .fight-picker .fp-stage{display:grid;grid-template-columns:42px 1fr 42px;gap:10px;align-items:center}
         .fight-picker .fp-arrow{height:42px;border:1px solid #e8c98d;border-radius:50%;background:#ffffff18;font-size:22px}
-        .fight-picker .fp-stage-info{padding:13px 10px;border:1px solid #e8c98d88;border-radius:16px;background:#160d2499;text-align:center}
+        .fight-picker .fp-stage-info{padding:13px 10px;border:1px solid #e8c98d88;border-radius:16px;background:#060f2499;text-align:center}
         .fight-picker .fp-stage-info b{display:block;font-size:21px}
-        .fight-picker .fp-stage-info span{display:block;margin-top:4px;color:#dfcce8;font-size:12px;line-height:1.5}
+        .fight-picker .fp-stage-info span{display:block;margin-top:4px;color:#c4cfe8;font-size:12px;line-height:1.5}
         .fight-picker .fp-modes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
         .fight-picker .fp-mode{min-height:76px;padding:11px 8px;border:1px solid #e8c98d66;border-radius:15px;background:#ffffff12;text-align:left}
         .fight-picker .fp-mode b{display:block;font-size:14px}
-        .fight-picker .fp-mode small{display:block;margin-top:4px;color:#d8c7df;font-size:11px;line-height:1.4}
-        .fight-picker .fp-mode.on{border:2px solid #f3c6df;background:linear-gradient(145deg,#754c79,#49305f);box-shadow:0 0 0 2px #e9a9cc33,inset 0 1px 0 #fff5}
+        .fight-picker .fp-mode small{display:block;margin-top:4px;color:#c0c9df;font-size:11px;line-height:1.4}
+        .fight-picker .fp-mode.on{border:2px solid #f3c6df;background:linear-gradient(145deg,#3e5079,#22345f);box-shadow:0 0 0 2px #e9a9cc33,inset 0 1px 0 #fff5}
         .fight-picker .fp-actions{display:flex;gap:10px;margin-top:20px}
         .fight-picker .fp-actions .btn{flex:1;min-height:48px}
         .fight-picker .fp-actions .primary{font-weight:900}

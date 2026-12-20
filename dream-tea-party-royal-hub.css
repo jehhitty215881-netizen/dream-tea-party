@@ -5,9 +5,9 @@
 :root{
   --rh-gold:#f0d49a;
   --rh-cream:#fff0d4;
-  --rh-lilac:#d9c6ee;
-  --rh-pill:url("./assets/ui/royal/pill.webp?v=1");
-  --rh-pill-on:url("./assets/ui/royal/pill-on.webp?v=1");
+  --rh-lilac:#bacaee;
+  --rh-pill:url("./assets/ui/royal/pill.webp?v=2");
+  --rh-pill-on:url("./assets/ui/royal/pill-on.webp?v=2");
 }
 
 /* ---------- 頂欄：城堡月夜橫幅 ---------- */
@@ -15,29 +15,29 @@ html body #app .screen:not(#s-home):not(#s-battle):not(#s-puzzle) .topbar{
   position:relative;
   min-height:62px!important;
   background:
-    linear-gradient(90deg,rgba(22,10,38,.52),rgba(22,10,38,.12) 38%,rgba(22,10,38,.16) 62%,rgba(22,10,38,.55)),
-    url("./assets/ui/royal/banner.webp?v=1") center/cover no-repeat,
-    #2a1642!important;
+    linear-gradient(90deg,rgba(2,13,38,.52),rgba(2,13,38,.12) 38%,rgba(2,13,38,.16) 62%,rgba(2,13,38,.55)),
+    url("./assets/ui/royal/banner.webp?v=2") center/cover no-repeat,
+    #091a42!important;
   border-bottom:1px solid rgba(240,212,154,.75)!important;
-  box-shadow:0 4px 14px rgba(8,3,17,.55),inset 0 -1px 0 rgba(255,236,196,.25)!important;
+  box-shadow:0 4px 14px rgba(0,5,17,.55),inset 0 -1px 0 rgba(255,236,196,.25)!important;
 }
 html body #app .screen:not(#s-home):not(#s-battle):not(#s-puzzle) .topbar h1{
   color:var(--rh-cream)!important;
-  text-shadow:0 1px 3px #12081f,0 0 10px rgba(229,170,255,.75)!important;
+  text-shadow:0 1px 3px #010a1f,0 0 10px rgba(144,178,255,.75)!important;
 }
 html body #app .screen:not(#s-home):not(#s-battle):not(#s-puzzle) .topbar .chip{
   border:1.5px solid rgba(244,206,170,.9)!important;
   border-radius:999px!important;
-  background:linear-gradient(180deg,#8a5aa8,#4a2a68 55%,#3a2054)!important;
+  background:linear-gradient(180deg,#4361a8,#173068 55%,#102554)!important;
   color:var(--rh-cream)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(10,4,20,.5)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,6,20,.5)!important;
 }
 html body #app .screen:not(#s-home):not(#s-battle):not(#s-puzzle) .topbar .icon-btn{
   border:1.5px solid rgba(244,206,170,.9)!important;
   border-radius:50%!important;
-  background:radial-gradient(circle at 50% 30%,#8f60b0,#47285f 70%)!important;
+  background:radial-gradient(circle at 50% 30%,#4867b0,#182d5f 70%)!important;
   color:var(--rh-cream)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(10,4,20,.5)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,6,20,.5)!important;
 }
 
 /* ---------- 任務頁：頁籤磚 ---------- */
@@ -60,7 +60,7 @@ html body #app #s-quest .qtabs button{
   box-shadow:none!important;
   color:var(--rh-lilac)!important;
   font-size:12px!important;font-weight:800!important;letter-spacing:.14em;
-  text-shadow:0 1px 3px #140824!important;
+  text-shadow:0 1px 3px #000b24!important;
   transition:transform .12s,filter .12s;
 }
 html body #app #s-quest .qtabs button.on{
@@ -69,11 +69,11 @@ html body #app #s-quest .qtabs button.on{
   filter:drop-shadow(0 0 8px rgba(255,190,230,.45));
 }
 html body #app #s-quest .qtabs button:active{transform:scale(.96)}
-html body #app #s-quest .qtabs button[data-k="daily"]{--tn:url("./assets/ui/royal/tab-daily.webp?v=1");--to:url("./assets/ui/royal/tab-daily-on.webp?v=1")}
-html body #app #s-quest .qtabs button[data-k="login"]{--tn:url("./assets/ui/royal/tab-login.webp?v=1");--to:url("./assets/ui/royal/tab-login-on.webp?v=1")}
-html body #app #s-quest .qtabs button[data-k="ach"]{--tn:url("./assets/ui/royal/tab-ach.webp?v=1");--to:url("./assets/ui/royal/tab-ach-on.webp?v=1")}
-html body #app #s-quest .qtabs button[data-k="shop"]{--tn:url("./assets/ui/royal/tab-shop.webp?v=1");--to:url("./assets/ui/royal/tab-shop-on.webp?v=1")}
-html body #app #s-quest .qtabs .qdot{top:2px;right:8%;width:11px;height:11px;border:2px solid #2a1642;background:#ff7a9c;box-shadow:0 0 8px #ff7a9c}
+html body #app #s-quest .qtabs button[data-k="daily"]{--tn:url("./assets/ui/royal/tab-daily.webp?v=2");--to:url("./assets/ui/royal/tab-daily-on.webp?v=2")}
+html body #app #s-quest .qtabs button[data-k="login"]{--tn:url("./assets/ui/royal/tab-login.webp?v=2");--to:url("./assets/ui/royal/tab-login-on.webp?v=2")}
+html body #app #s-quest .qtabs button[data-k="ach"]{--tn:url("./assets/ui/royal/tab-ach.webp?v=2");--to:url("./assets/ui/royal/tab-ach-on.webp?v=2")}
+html body #app #s-quest .qtabs button[data-k="shop"]{--tn:url("./assets/ui/royal/tab-shop.webp?v=2");--to:url("./assets/ui/royal/tab-shop-on.webp?v=2")}
+html body #app #s-quest .qtabs .qdot{top:2px;right:8%;width:11px;height:11px;border:2px solid #091a42;background:#ff7a9c;box-shadow:0 0 8px #ff7a9c}
 
 /* ---------- 任務頁：任務列 ---------- */
 html body #app #s-quest .qrow{
@@ -101,8 +101,8 @@ html body #app #s-quest .qi{
   display:grid;place-items:center;font-size:26px;line-height:1;
 }
 html body #app #s-quest .qi .qa{display:block;width:44px;height:44px;background:center/contain no-repeat}
-html body #app #s-quest .qi .qa.ck{background-image:url("./assets/ui/royal/laurel-check.webp?v=1")}
-html body #app #s-quest .qi .qa.pin{background-image:url("./assets/ui/royal/pin.webp?v=1");width:38px;height:38px}
+html body #app #s-quest .qi .qa.ck{background-image:url("./assets/ui/royal/laurel-check.webp?v=2")}
+html body #app #s-quest .qi .qa.pin{background-image:url("./assets/ui/royal/pin.webp?v=2");width:38px;height:38px}
 html body #app #s-quest .qm{flex:1;min-width:0}
 html body #app #s-quest .qm b{color:var(--rh-cream)!important;font-size:14px;letter-spacing:.03em}
 html body #app #s-quest .qm small{color:var(--rh-lilac)!important;opacity:1!important;font-size:11px}
@@ -110,15 +110,15 @@ html body #app #s-quest .qm small{color:var(--rh-lilac)!important;opacity:1!impo
 /* 進度條：進行中=紫、可領取=金（附金幣） */
 html body #app #s-quest .qbar{
   position:relative;height:11px!important;margin:5px 0 3px!important;
-  border:1px solid rgba(190,140,230,.75)!important;border-radius:8px!important;
-  background:#1c0f2e!important;
+  border:1px solid rgba(113,148,230,.75)!important;border-radius:8px!important;
+  background:#06122e!important;
   box-shadow:inset 0 1px 3px rgba(0,0,0,.6)!important;
   overflow:visible!important;
 }
 html body #app #s-quest .qbar i{
   border-radius:7px!important;
-  background:linear-gradient(180deg,#d9a8ff,#9a56e0 55%,#7a3cc4)!important;
-  box-shadow:0 0 8px rgba(190,120,255,.6)!important;
+  background:linear-gradient(180deg,#8eb0ff,#2d62e0 55%,#1348c4)!important;
+  box-shadow:0 0 8px rgba(80,132,255,.6)!important;
 }
 html body #app #s-quest .qrow.on .qbar{border-color:rgba(255,222,150,.9)!important}
 html body #app #s-quest .qrow.on .qbar i{
@@ -127,7 +127,7 @@ html body #app #s-quest .qrow.on .qbar i{
 }
 html body #app #s-quest .qrow.on .qbar i::after{
   content:"";position:absolute;right:-9px;top:50%;width:20px;height:20px;transform:translateY(-50%);
-  background:url("./assets/ui/royal/coin.webp?v=1") center/contain no-repeat;
+  background:url("./assets/ui/royal/coin.webp?v=2") center/contain no-repeat;
 }
 
 /* 右側狀態 */
@@ -141,8 +141,8 @@ html body #app #s-quest .qwait{color:var(--rh-lilac)!important;opacity:1!importa
 html body #app #s-quest .qdone::before,html body #app #s-quest .qwait::before{
   content:"";display:block;width:34px;height:34px;background:center/contain no-repeat;
 }
-html body #app #s-quest .qdone::before{background-image:url("./assets/ui/royal/laurel-check.webp?v=1");filter:saturate(.7) brightness(1.15)}
-html body #app #s-quest .qwait::before{background-image:url("./assets/ui/royal/hourglass.webp?v=1")}
+html body #app #s-quest .qdone::before{background-image:url("./assets/ui/royal/laurel-check.webp?v=2");filter:saturate(.7) brightness(1.15)}
+html body #app #s-quest .qwait::before{background-image:url("./assets/ui/royal/hourglass.webp?v=2")}
 
 /* ---------- 裝備頁分頁：華麗膠囊 ---------- */
 html body #app .eqv2-page-tabs{
@@ -156,12 +156,12 @@ html body #app .eqv2-page-tabs button{
   box-shadow:none!important;
   color:var(--rh-lilac)!important;
   font-size:13px!important;letter-spacing:.1em;
-  text-shadow:0 1px 3px #140824;
+  text-shadow:0 1px 3px #000b24;
 }
 html body #app .eqv2-page-tabs button.on{
   background-image:var(--rh-pill-on)!important;
   color:#fff1c8!important;
-  text-shadow:0 0 8px rgba(255,214,140,.85),0 1px 3px #140824;
+  text-shadow:0 0 8px rgba(255,214,140,.85),0 1px 3px #000b24;
   filter:drop-shadow(0 0 6px rgba(255,190,225,.4));
 }
 
@@ -171,17 +171,17 @@ html body #app .ri{
   width:1.45em;height:1.45em;margin-right:.1em;
   background:center/contain no-repeat;
 }
-html body #app .ri.gem{background-image:url("./assets/ui/royal/ic-gem.webp?v=1")}
-html body #app .ri.coin{background-image:url("./assets/ui/royal/ic-coin.webp?v=1")}
-html body #app .ri.globe{background-image:url("./assets/ui/royal/ic-globe.webp?v=1")}
-html body #app .ri.music{background-image:url("./assets/ui/royal/ic-music.webp?v=1")}
-html body #app .ri.gear{background-image:url("./assets/ui/royal/ic-gear.webp?v=1")}
+html body #app .ri.gem{background-image:url("./assets/ui/royal/ic-gem.webp?v=2")}
+html body #app .ri.coin{background-image:url("./assets/ui/royal/ic-coin.webp?v=2")}
+html body #app .ri.globe{background-image:url("./assets/ui/royal/ic-globe.webp?v=2")}
+html body #app .ri.music{background-image:url("./assets/ui/royal/ic-music.webp?v=2")}
+html body #app .ri.gear{background-image:url("./assets/ui/royal/ic-gear.webp?v=2")}
 html body #app .ri.off{filter:grayscale(1) brightness(.7);opacity:.75}
 /* 圓形按鈕：圖示本身就是完整的圓框，按鈕不再另外畫底 */
 html body #app .topbar .icon-btn{
   display:grid;place-items:center;padding:0!important;
   background:none!important;border:0!important;box-shadow:none!important;
-  filter:drop-shadow(0 2px 4px rgba(8,3,17,.55));
+  filter:drop-shadow(0 2px 4px rgba(0,5,17,.55));
 }
 html body #app .topbar .icon-btn .ri{width:34px;height:34px;margin:0;vertical-align:0}
 html body #app .topbar .chip .ri{width:1.6em;height:1.6em;margin-right:.2em}
@@ -197,6 +197,6 @@ html body #app .card-rar.rUR,html body #app .card-rar.rSR,html body #app .card-r
   color:transparent!important;text-shadow:none!important;font-size:0!important;
   filter:drop-shadow(0 1px 3px rgba(8,3,17,.7));
 }
-html body #app .card-rar.rUR{background-image:url("./assets/ui/royal/rar-ur.webp?v=1")!important;min-width:32px}
-html body #app .card-rar.rSR{background-image:url("./assets/ui/royal/rar-sr.webp?v=1")!important;min-width:29px}
-html body #app .card-rar.rR{background-image:url("./assets/ui/royal/rar-r.webp?v=1")!important;min-width:29px}
+html body #app .card-rar.rUR{background-image:url("./assets/ui/royal/rar-ur.webp?v=2")!important;min-width:32px}
+html body #app .card-rar.rSR{background-image:url("./assets/ui/royal/rar-sr.webp?v=2")!important;min-width:29px}
+html body #app .card-rar.rR{background-image:url("./assets/ui/royal/rar-r.webp?v=2")!important;min-width:29px}

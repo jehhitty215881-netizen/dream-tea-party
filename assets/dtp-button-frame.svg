@@ -4,20 +4,20 @@
     <stop stop-color="#fff5d7"/><stop offset=".24" stop-color="#e8bd78"/><stop offset=".52" stop-color="#fff0c4"/><stop offset=".8" stop-color="#95613c"/><stop offset="1" stop-color="#f3d49a"/>
   </linearGradient>
   <linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1">
-    <stop stop-color="#805895"/><stop offset=".3" stop-color="#5a3975"/><stop offset=".72" stop-color="#38214f"/><stop offset="1" stop-color="#21112f"/>
+    <stop stop-color="#465d95"/><stop offset=".3" stop-color="#273e75"/><stop offset=".72" stop-color="#13254f"/><stop offset="1" stop-color="#08142f"/>
   </linearGradient>
   <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#f8e2f4"/><stop offset=".5" stop-color="#d7a0dc"/><stop offset="1" stop-color="#8f5da4"/>
+    <stop stop-color="#eedff8"/><stop offset=".5" stop-color="#8ea5dc"/><stop offset="1" stop-color="#4863a4"/>
   </linearGradient>
   <radialGradient id="stone">
-    <stop stop-color="#fff9e5"/><stop offset=".35" stop-color="#e4bce9"/><stop offset=".78" stop-color="#9965ae"/><stop offset="1" stop-color="#38204d"/>
+    <stop stop-color="#fff9e5"/><stop offset=".35" stop-color="#afc0e9"/><stop offset=".78" stop-color="#4f6cae"/><stop offset="1" stop-color="#12244d"/>
   </radialGradient>
   <filter id="shine" x="-20%" y="-40%" width="140%" height="180%">
     <feGaussianBlur stdDeviation="1.4" result="b"/>
     <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
 </defs>
-<path d="M38 5Q18 5 11 24L3 56 11 88Q18 107 38 107H382Q402 107 409 88L417 56 409 24Q402 5 382 5Z" fill="#10091d" stroke="#080411" stroke-width="3"/>
+<path d="M38 5Q18 5 11 24L3 56 11 88Q18 107 38 107H382Q402 107 409 88L417 56 409 24Q402 5 382 5Z" fill="#030b1d" stroke="#000511" stroke-width="3"/>
 <path d="M40 9Q23 9 17 26L10 56 17 86Q23 103 40 103H380Q397 103 403 86L410 56 403 26Q397 9 380 9Z" fill="url(#enamel)" stroke="url(#gold)" stroke-width="5"/>
 <path d="M43 16H377Q391 16 396 29L402 56 396 83Q391 96 377 96H43Q29 96 24 83L18 56 24 29Q29 16 43 16Z" fill="none" stroke="#f7dfb6" stroke-width="1.15" opacity=".78"/>
 <path d="M72 23H348M72 89H348" stroke="url(#rose)" stroke-width="1.4" opacity=".52"/>

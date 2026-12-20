@@ -4,10 +4,10 @@
     <stop stop-color="#fff4d4"/><stop offset=".28" stop-color="#d8aa68"/><stop offset=".55" stop-color="#fff0c9"/><stop offset=".78" stop-color="#9b673e"/><stop offset="1" stop-color="#f7dca3"/>
   </linearGradient>
   <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#f8ddf4"/><stop offset=".48" stop-color="#c68bcb"/><stop offset="1" stop-color="#80518f"/>
+    <stop stop-color="#e6d9f8"/><stop offset=".48" stop-color="#7891cb"/><stop offset="1" stop-color="#3e578f"/>
   </linearGradient>
   <radialGradient id="gem">
-    <stop stop-color="#fff9e6"/><stop offset=".28" stop-color="#e6bfe9"/><stop offset=".72" stop-color="#9a5eae"/><stop offset="1" stop-color="#39204d"/>
+    <stop stop-color="#fff9e6"/><stop offset=".28" stop-color="#b2c3e9"/><stop offset=".72" stop-color="#4665ae"/><stop offset="1" stop-color="#12244d"/>
   </radialGradient>
   <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
     <feGaussianBlur stdDeviation="1.4" result="blur"/>
