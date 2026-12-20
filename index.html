@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-teamcard1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-royalhub1">
 <link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261219-royal-violet1">
 <link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261219-pages-polish1">
 
@@ -35,6 +35,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
 <link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-teamcard1">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-royalhub1">
 </head>
 <body>
 <div id="app">
@@ -5697,7 +5698,7 @@
     const ready = L.filter(x => x.done && !x.claimed).length + (b.ready ? 1 : 0);
     let h = `<div class="sub" style="margin:0 2px 8px">${t}・每天凌晨 0 點重置${ready ? `・<b class="gd">${ready} 項可領取</b>` : ''}</div>`;
     if (ready) h += `<div class="row" style="justify-content:center;margin-bottom:8px"><button class="btn primary" data-act="qclaim" data-k="dailyall">全部領取</button></div>`;
-    h += L.map(x => row({ icon: x.done ? '✅' : '📌', name: tr(x.name), bar: [x.val, x.goal], sub: `${x.val} / ${x.goal}・${rw(x.rw)}`, on: x.done && !x.claimed, done: x.claimed, btn: x.claimed ? fin : x.done ? claimBtn('daily', x.id) : `<span class="qwait">進行中</span>` })).join('');
+    h += L.map(x => row({ icon: x.done ? '<i class="qa ck"></i>' : '<i class="qa pin"></i>', name: tr(x.name), bar: [x.val, x.goal], sub: `${x.val} / ${x.goal}・${rw(x.rw)}`, on: x.done && !x.claimed, done: x.claimed, btn: x.claimed ? fin : x.done ? claimBtn('daily', x.id) : `<span class="qwait">進行中</span>` })).join('');
     h += row({ icon: '🎉', name: '全部完成獎勵', sub: b.claimed ? rw(b.rw) : `還有 ${b.left} 項沒領・${rw(b.rw)}`, on: b.ready, done: b.claimed, btn: b.claimed ? fin : b.ready ? claimBtn('bonus') : `<span class="qwait">未達成</span>` });
     return h;
   }
@@ -5730,7 +5731,7 @@
     }).join('');
     return h;
   }
-  const TABS = [['daily', '📋 每日'], ['login', '📅 登入'], ['ach', '🏆 成就'], ['shop', '🛒 商店']];
+  const TABS = [['daily', '每日'], ['login', '登入'], ['ach', '成就'], ['shop', '商店']];
   function tabDot(k) {
     const g = Gm();
     if (k === 'daily') return g.dailyList().some(x => x.done && !x.claimed) || g.dailyBonus().ready;
