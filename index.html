@@ -3549,7 +3549,8 @@
         }
       }
       // Rose 4pc: after taking a damaging hit, gain a shield equal to 8% max HP.
-      if (t.alive && rem > 0 && info.src && info.src.side !== t.side && t.side === 'A' &&
+      if (t.alive && rem > 0 && info.src && info.src.side !== t.side &&
+          info.kind !== 'dot' && info.kind !== 'reflect' && t.side === 'A' &&
           t.setBonuses && t.setBonuses.rose4) {
         const shield = Math.max(1, Math.round(t.maxHp * 0.08));
         t.statuses.push({ t: 'shield', key: 'set_rose_4_' + this._shieldSeq++, amt: shield, dur: ROUND_SEC * 2, val: 0, stacks: 1, src: t.uid });
