@@ -1,4 +1,4 @@
-const CACHE = 'dtp-20261220-mainline-mobile-royal2';
+const CACHE = 'dtp-20261220-mainline-mobile-royal1';
 const CORE = [
   './',
   './index.html',
