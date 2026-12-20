@@ -6,6 +6,7 @@ on:
       - feature/equipment-inventory-ui-kit-20261220
     paths:
       - 'scripts/build-equipment-ui-assets.py'
+      - 'scripts/verify-equipment-ui-build.mjs'
       - 'assets/ui/equipment-inventory/**'
       - '.github/workflows/equipment-ui-assets.yml'
       - 'src/renderer/EquipmentUiAssets.ts'
@@ -46,8 +47,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Typecheck and build PixiJS previews
+      - name: Typecheck, build PixiJS previews and verify copied assets
         run: |
           npm install --no-package-lock
           npm run typecheck
           npm run build:engine
+          node scripts/verify-equipment-ui-build.mjs
