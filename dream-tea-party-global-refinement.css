@@ -687,3 +687,21 @@ html body .worn-tag:not(:has(.worn-face)){padding-left:6px}
 html body .eqv2-item{position:relative}
 html body #s-gear .eqv2-item.worn{border-color:#f3cf7a!important;box-shadow:0 0 0 2px rgba(243,207,122,.85),0 0 14px rgba(243,207,122,.45),inset 0 0 18px rgba(243,207,122,.12)!important}
 html body .worn-tag b{color:#3a2111!important;text-shadow:none!important}
+
+/* SUMMON NAV LABEL (2026-12-20)
+   The centre label had a gold pill on the home page and a flat dark plate elsewhere, while the other
+   four labels are plain text. Use the same unframed label style everywhere and keep it on the same
+   baseline as its neighbours (the home page lifts the whole summon button, so cancel that lift here). */
+#nav .nav-sum .ns-t,
+#app:has(#s-home.on) #nav .nav-sum .ns-t{
+  border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+  margin:0!important;padding:0!important;
+  color:#fff3e8!important;
+  font-family:"Noto Serif TC","Songti TC",serif!important;
+  font-weight:800!important;letter-spacing:.12em!important;line-height:1.25!important;
+  text-shadow:0 2px 3px rgba(26,10,40,.95),0 0 7px rgba(255,231,249,.34)!important;
+}
+#app:has(#s-home.on) #nav .nav-sum .ns-t{transform:translateY(9px)}
+@media(max-width:420px){
+  #app:has(#s-home.on) #nav .nav-sum .ns-t{transform:translateY(7px)}
+}
