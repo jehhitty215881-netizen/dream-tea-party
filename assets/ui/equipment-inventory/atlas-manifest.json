@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "project": "dream-tea-party",
+  "theme": "violet-gothic-gold",
+  "status": "specification-only",
+  "export": {
+    "atlasFormat": "webp",
+    "sourceFormat": "png",
+    "transparent": true,
+    "recommendedAtlasSize": [
+      2048,
+      2048
+    ],
+    "iconSizes": [
+      128,
+      256
+    ]
+  },
+  "anchors": {
+    "icon": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "button": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "panel": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "nineSlice": [
+    {
+      "key": "panel-main",
+      "file": null,
+      "insets": {
+        "top": 48,
+        "right": 48,
+        "bottom": 48,
+        "left": 48
+      },
+      "note": "provisional; calibrate after source art"
+    },
+    {
+      "key": "panel-sub",
+      "file": null,
+      "insets": {
+        "top": 36,
+        "right": 36,
+        "bottom": 36,
+        "left": 36
+      },
+      "note": "provisional; calibrate after source art"
+    },
+    {
+      "key": "card-stat",
+      "file": null,
+      "insets": {
+        "top": 24,
+        "right": 24,
+        "bottom": 24,
+        "left": 24
+      },
+      "note": "provisional; calibrate after source art"
+    },
+    {
+      "key": "slot-equipped",
+      "file": null,
+      "insets": {
+        "top": 24,
+        "right": 24,
+        "bottom": 24,
+        "left": 24
+      },
+      "note": "provisional"
+    },
+    {
+      "key": "slot-empty",
+      "file": null,
+      "insets": {
+        "top": 24,
+        "right": 24,
+        "bottom": 24,
+        "left": 24
+      },
+      "note": "provisional"
+    },
+    {
+      "key": "slot-selected",
+      "file": null,
+      "insets": {
+        "top": 28,
+        "right": 28,
+        "bottom": 28,
+        "left": 28
+      },
+      "note": "provisional"
+    },
+    {
+      "key": "slot-locked",
+      "file": null,
+      "insets": {
+        "top": 20,
+        "right": 20,
+        "bottom": 20,
+        "left": 20
+      },
+      "note": "provisional"
+    }
+  ],
+  "buttons": [
+    {
+      "key": "enhance--normal",
+      "file": null,
+      "state": "normal"
+    },
+    {
+      "key": "enhance--hover",
+      "file": null,
+      "state": "hover"
+    },
+    {
+      "key": "enhance--active",
+      "file": null,
+      "state": "active"
+    },
+    {
+      "key": "enhance--disabled",
+      "file": null,
+      "state": "disabled"
+    },
+    {
+      "key": "equip-all--normal",
+      "file": null,
+      "state": "normal"
+    },
+    {
+      "key": "equip-all--hover",
+      "file": null,
+      "state": "hover"
+    },
+    {
+      "key": "equip-all--active",
+      "file": null,
+      "state": "active"
+    },
+    {
+      "key": "equip-all--disabled",
+      "file": null,
+      "state": "disabled"
+    },
+    {
+      "key": "unequip-all--normal",
+      "file": null,
+      "state": "normal"
+    },
+    {
+      "key": "unequip-all--hover",
+      "file": null,
+      "state": "hover"
+    },
+    {
+      "key": "unequip-all--active",
+      "file": null,
+      "state": "active"
+    },
+    {
+      "key": "unequip-all--disabled",
+      "file": null,
+      "state": "disabled"
+    },
+    {
+      "key": "manage--normal",
+      "file": null,
+      "state": "normal"
+    },
+    {
+      "key": "manage--hover",
+      "file": null,
+      "state": "hover"
+    },
+    {
+      "key": "manage--active",
+      "file": null,
+      "state": "active"
+    },
+    {
+      "key": "manage--disabled",
+      "file": null,
+      "state": "disabled"
+    }
+  ],
+  "slotIcons": [
+    {
+      "key": "slot-icon-01",
+      "visual": "weapon-or-feather",
+      "slotId": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "key": "slot-icon-02",
+      "visual": "violet-rose",
+      "slotId": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "key": "slot-icon-03",
+      "visual": "pocket-watch",
+      "slotId": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "key": "slot-icon-04",
+      "visual": "tea-cup",
+      "slotId": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "key": "slot-icon-05",
+      "visual": "gem-ring",
+      "slotId": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "key": "slot-icon-06",
+      "visual": "crown",
+      "slotId": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  ],
+  "stars": {
+    "keyPrefix": "rarity-star-",
+    "range": [
+      1,
+      5
+    ],
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  "elements": [
+    {
+      "key": "element-fire",
+      "file": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "key": "element-water",
+      "file": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "key": "element-wind",
+      "file": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "key": "element-thunder",
+      "file": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "key": "element-light",
+      "file": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "key": "element-dark",
+      "file": null,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  ],
+  "textLayers": [
+    "enhancementValue",
+    "substatValue",
+    "setName",
+    "setBonus",
+    "itemName",
+    "level",
+    "rarity",
+    "lockLabel",
+    "equippedLabel",
+    "currencyCount",
+    "buttonLabel"
+  ],
+  "notes": [
+    "No text or numeric values baked into background textures.",
+    "No production WebP atlas has been exported yet.",
+    "Map six visual slot keys to canonical equipment slot IDs before integration."
+  ]
+}
