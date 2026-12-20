@@ -274,3 +274,7 @@
 - 處理：以背景色差去背、裁切、轉 webp；未重繪。
 - 用途：`dream-tea-party-royal-hub.css`（頂欄橫幅、任務頁、裝備頁分頁膠囊）。
 - 待辦：負責人確認設計稿的產生工具／授權後補充此表；若為 AI 生成，須依該工具條款確認可否商用。
+
+### 追加（2026-12-21）：第二張 UI 套組設計稿（1536×1024）
+
+`assets/ui/royal/` 再增 9 個：ic-music / ic-gear / ic-globe / ic-friends / ic-gem / ic-coin（頂欄圓形圖示）、rar-ur / rar-sr / rar-r（稀有度徽章）。切自專案負責人提供的第二張設計稿；來源、產生方式與授權同上，仍待負責人確認。ic-friends 目前尚未使用。

@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-slotfix1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-icons1">
 <link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261219-royal-violet1">
 <link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261219-pages-polish1">
 
@@ -35,7 +35,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
 <link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-teamcard1">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-royalhub1">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-royalhub2">
 </head>
 <body>
 <div id="app">
@@ -4989,11 +4989,11 @@
     },
     top(title, extra) {
       const s = Gm().s;
-      return `<div class="topbar"><h1>${title || `<button class="pill lang-pill" data-act="swlang" aria-label="Language">🌐 ${D.lang === 'en' ? '中文' : 'EN'}</button>`}</h1>${extra || ''}
-        <span class="chip">💎 <span data-res="gems">${s.gems}</span></span>
-        <span class="chip">🪙 <span data-res="gold">${s.gold}</span></span>
-        ${D.BGM && D.BGM.has ? `<button class="icon-btn" data-act="bgmq" aria-label="音樂開關">${D.BGM.st.on ? '🎵' : '🔇'}</button>` : ''}
-        <button class="icon-btn" data-act="settings" aria-label="設定">⚙</button></div>`;
+      return `<div class="topbar"><h1>${title || `<button class="pill lang-pill" data-act="swlang" aria-label="Language"><i class="ri globe"></i> ${D.lang === 'en' ? '中文' : 'EN'}</button>`}</h1>${extra || ''}
+        <span class="chip"><i class="ri gem"></i> <span data-res="gems">${s.gems}</span></span>
+        <span class="chip"><i class="ri coin"></i> <span data-res="gold">${s.gold}</span></span>
+        ${D.BGM && D.BGM.has ? `<button class="icon-btn" data-act="bgmq" aria-label="音樂開關"><i class="ri music${D.BGM.st.on ? '' : ' off'}"></i></button>` : ''}
+        <button class="icon-btn" data-act="settings" aria-label="設定"><i class="ri gear"></i></button></div>`;
     },
     updateRes() { const s = Gm().s; $$('[data-res="gems"]').forEach(e => { e.textContent = s.gems; }); $$('[data-res="gold"]').forEach(e => { e.textContent = s.gold; }); },
     toast(msg) {
