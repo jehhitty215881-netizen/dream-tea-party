@@ -8,7 +8,7 @@ html, body {
 body { overflow-x: clip; overflow-y: auto; }
 #equipment-ui-root {
   width: min(100%, 750px);
-  aspect-ratio: 15 / 32;
+  aspect-ratio: 15 / 44;
   height: auto;
   margin: 0 auto;
   display: block;
