@@ -90,29 +90,29 @@ async function mount(): Promise<void> {
   const nineSliceKeys = Object.keys(EQUIPMENT_NINE_SLICE) as Array<keyof typeof EQUIPMENT_NINE_SLICE>;
   for (let i = 0; i < nineSliceKeys.length; i += 1) {
     const key = nineSliceKeys[i];
-    const y = 495 + i * 150;
+    const y = 480 + i * 180;
     addText(key, 92, y, 12);
-    const wide = await createEquipmentPanel(key, 250, 104);
+    const wide = await createEquipmentPanel(key, 250, 140);
     wide.anchor.set(0.5);
     wide.position.set(300, y);
     root.addChild(wide);
-    const tall = await createEquipmentPanel(key, 112, 128);
+    const tall = await createEquipmentPanel(key, 150, 150);
     tall.anchor.set(0.5);
     tall.position.set(570, y);
     root.addChild(tall);
   }
 
-  addText('操作按鈕四態｜圖片與動態文字標籤', 375, 1580, 18);
+  addText('操作按鈕四態｜圖片與動態文字標籤', 375, 1680, 18);
   const actions = ['enhance', 'equip-all', 'unequip-all', 'manage'];
   const states = ['normal', 'hover', 'active', 'disabled'];
   const stateNames = ['一般', '懸停', '按下', '停用'];
   const actionNames = ['強化', '一鍵裝備', '一鍵卸下', '管理'];
   const buttonX = [205, 345, 485, 625];
   for (let col = 0; col < states.length; col += 1) {
-    addText(stateNames[col], buttonX[col], 1615, 12);
+    addText(stateNames[col], buttonX[col], 1715, 12);
   }
   for (let row = 0; row < actions.length; row += 1) {
-    const y = 1670 + row * 62;
+    const y = 1760 + row * 48;
     addText(actionNames[row], 78, y, 13);
     for (let col = 0; col < states.length; col += 1) {
       addSprite(texture(`${actions[row]}--${states[col]}`), buttonX[col], y, 122, 38);
@@ -120,19 +120,19 @@ async function mount(): Promise<void> {
     }
   }
 
-  addText('元素分類', 120, 1960, 15);
+  addText('元素分類', 120, 1970, 15);
   const elements = ['fire', 'water', 'wind', 'thunder', 'light', 'dark'];
   const elementNames = ['火', '水', '風', '雷', '光', '暗'];
   for (let i = 0; i < elements.length; i += 1) {
-    addSprite(texture(`element-${elements[i]}`), 220 + i * 78, 1960, 54, 54);
-    addText(elementNames[i], 220 + i * 78, 2002, 11);
+    addSprite(texture(`element-${elements[i]}`), 220 + i * 78, 1990, 54, 54);
+    addText(elementNames[i], 220 + i * 78, 2032, 11);
   }
-  addText('星級徽章', 120, 2070, 15);
+  addText('星級徽章', 120, 2090, 15);
   for (let i = 1; i <= 5; i += 1) {
-    addSprite(texture(`rarity-star-${i}`), 220 + (i - 1) * 90, 2070, 76, 34);
+    addSprite(texture(`rarity-star-${i}`), 220 + (i - 1) * 90, 2090, 76, 34);
   }
-  addSprite(texture('lock'), 650, 2120, 36, 36);
-  addSprite(texture('unlock'), 700, 2120, 36, 36);
+  addSprite(texture('lock'), 650, 2150, 36, 36);
+  addSprite(texture('unlock'), 700, 2150, 36, 36);
 
   resize();
   resizeObserver = new ResizeObserver(resize);
