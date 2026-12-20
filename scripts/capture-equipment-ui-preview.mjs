@@ -48,6 +48,7 @@ try {
         designScaleY: Number(canvas?.dataset.designScaleY ?? 0),
         designWidth: Number(canvas?.dataset.designWidth ?? 0),
         designHeight: Number(canvas?.dataset.designHeight ?? 0),
+        layoutAudit: JSON.parse(host?.dataset.layoutAudit ?? 'null'),
       };
     });
     assert.ok(result.canvas, `${target.name}: PixiJS canvas did not mount`);
@@ -66,6 +67,26 @@ try {
     assert.equal(result.designHeight, 2200, `${target.name}: unexpected logical design height`);
     assert.ok(Math.abs(result.canvasWidth / result.canvasHeight - result.designWidth / result.designHeight) < 0.01,
       `${target.name}: rendered canvas does not preserve logical design ratio`);
+    assert.ok(result.layoutAudit, `${target.name}: missing PixiJS layout audit`);
+    const overlaps = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+    for (let i = 0; i < result.layoutAudit.sampleRects.length; i += 1) {
+      for (let j = i + 1; j < result.layoutAudit.sampleRects.length; j += 1) {
+        assert.equal(overlaps(result.layoutAudit.sampleRects[i], result.layoutAudit.sampleRects[j]), false,
+          `${target.name}: nine-slice samples overlap`);
+      }
+    }
+    for (const label of result.layoutAudit.textRects) {
+      for (const sample of result.layoutAudit.sampleRects) {
+        assert.equal(overlaps(label, sample), false,
+          `${target.name}: label occludes sample (${label.name})`);
+      }
+    }
+    assert.equal(result.layoutAudit.sampleRects.length, 14, `${target.name}: expected 7 wide/tall NineSlice pairs`);
+    assert.equal(result.layoutAudit.buttonAudit.length, 16, `${target.name}: expected 16 button image/label pairs`);
+    for (const pair of result.layoutAudit.buttonAudit) {
+      assert.ok(Math.abs(pair.imageX - pair.labelX) <= 0.5 && Math.abs(pair.imageY - pair.labelY) <= 0.5,
+        `${target.name}: button image/label coordinates differ`);
+    }
     assert.deepEqual(pageErrors, [], `${target.name}: browser runtime errors`);
     await page.screenshot({
       path: `artifacts/equipment-ui-preview/equipment-ui-${target.name}.png`,
