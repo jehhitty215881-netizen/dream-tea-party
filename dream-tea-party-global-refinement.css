@@ -586,3 +586,29 @@ input::placeholder,textarea::placeholder{
 @media(prefers-reduced-motion:reduce){
   #s-home .home-title:after{animation:none!important}
 }
+
+
+/* MOBILE NAV CLEARANCE — keep scrollable content above the fixed ornamental dock. */
+:root{--dtp-dock-clearance:clamp(118px,calc(var(--nav,64px) + var(--sab,0px) + 66px),156px)}
+.screen.has-nav>.scroll{
+  padding-bottom:calc(var(--dtp-dock-clearance) + var(--sab,0px) + 12px)!important;
+  scroll-padding-bottom:calc(var(--dtp-dock-clearance) + var(--sab,0px) + 12px)!important;
+}
+#s-dex>.scroll,#s-team>.scroll,#s-quest>.scroll,#s-summon>.scroll{
+  padding-bottom:calc(var(--dtp-dock-clearance) + var(--sab,0px) + 18px)!important;
+}
+#s-home .home-scroll{
+  padding-bottom:calc(var(--dtp-dock-clearance) + var(--sab,0px) + 18px)!important;
+}
+#app:has(#s-home.on) #nav{z-index:30}
+#app:has(#s-home.on) #nav .nav-sum{transform:translateY(-9px)!important}
+#app:has(#s-home.on) #nav .nav-sum .ns-ring{top:-18px!important}
+#app:has(#s-home.on) #nav .nav-sum .ns-core{top:-13px!important}
+@media(max-width:420px){
+  :root{--dtp-dock-clearance:clamp(126px,calc(var(--nav,64px) + var(--sab,0px) + 74px),164px)}
+  #s-home .home-scroll{padding-bottom:calc(var(--dtp-dock-clearance) + var(--sab,0px) + 22px)!important}
+  #app:has(#s-home.on) #nav .nav-sum{transform:translateY(-7px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #app:has(#s-home.on) #nav .nav-sum{transition:none!important}
+}
