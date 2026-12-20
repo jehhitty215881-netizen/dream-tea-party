@@ -133,83 +133,147 @@
   "buttons": [
     {
       "key": "enhance--normal",
-      "file": null,
-      "state": "normal"
+      "file": "png/button-enhance--normal.png",
+      "state": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "enhance--hover",
-      "file": null,
-      "state": "hover"
+      "file": "png/button-enhance--hover.png",
+      "state": "hover",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "enhance--active",
-      "file": null,
-      "state": "active"
+      "file": "png/button-enhance--active.png",
+      "state": "active",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "enhance--disabled",
-      "file": null,
-      "state": "disabled"
+      "file": "png/button-enhance--disabled.png",
+      "state": "disabled",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "equip-all--normal",
-      "file": null,
-      "state": "normal"
+      "file": "png/button-equip-all--normal.png",
+      "state": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "equip-all--hover",
-      "file": null,
-      "state": "hover"
+      "file": "png/button-equip-all--hover.png",
+      "state": "hover",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "equip-all--active",
-      "file": null,
-      "state": "active"
+      "file": "png/button-equip-all--active.png",
+      "state": "active",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "equip-all--disabled",
-      "file": null,
-      "state": "disabled"
+      "file": "png/button-equip-all--disabled.png",
+      "state": "disabled",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "unequip-all--normal",
-      "file": null,
-      "state": "normal"
+      "file": "png/button-unequip-all--normal.png",
+      "state": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "unequip-all--hover",
-      "file": null,
-      "state": "hover"
+      "file": "png/button-unequip-all--hover.png",
+      "state": "hover",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "unequip-all--active",
-      "file": null,
-      "state": "active"
+      "file": "png/button-unequip-all--active.png",
+      "state": "active",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "unequip-all--disabled",
-      "file": null,
-      "state": "disabled"
+      "file": "png/button-unequip-all--disabled.png",
+      "state": "disabled",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "manage--normal",
-      "file": null,
-      "state": "normal"
+      "file": "png/button-manage--normal.png",
+      "state": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "manage--hover",
-      "file": null,
-      "state": "hover"
+      "file": "png/button-manage--hover.png",
+      "state": "hover",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "manage--active",
-      "file": null,
-      "state": "active"
+      "file": "png/button-manage--active.png",
+      "state": "active",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     },
     {
       "key": "manage--disabled",
-      "file": null,
-      "state": "disabled"
+      "file": "png/button-manage--disabled.png",
+      "state": "disabled",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     }
   ],
   "slotIcons": [
@@ -283,12 +347,19 @@
     "anchor": {
       "x": 0.5,
       "y": 0.5
-    }
+    },
+    "files": [
+      "png/rarity-star-1.png",
+      "png/rarity-star-2.png",
+      "png/rarity-star-3.png",
+      "png/rarity-star-4.png",
+      "png/rarity-star-5.png"
+    ]
   },
   "elements": [
     {
       "key": "element-fire",
-      "file": null,
+      "file": "png/element-fire.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
@@ -296,7 +367,7 @@
     },
     {
       "key": "element-water",
-      "file": null,
+      "file": "png/element-water.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
@@ -304,7 +375,7 @@
     },
     {
       "key": "element-wind",
-      "file": null,
+      "file": "png/element-wind.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
@@ -312,7 +383,7 @@
     },
     {
       "key": "element-thunder",
-      "file": null,
+      "file": "png/element-thunder.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
@@ -320,7 +391,7 @@
     },
     {
       "key": "element-light",
-      "file": null,
+      "file": "png/element-light.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
@@ -328,7 +399,7 @@
     },
     {
       "key": "element-dark",
-      "file": null,
+      "file": "png/element-dark.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
@@ -336,17 +407,50 @@
     }
   ],
   "textLayers": [
-    "enhancementValue",
-    "substatValue",
-    "setName",
-    "setBonus",
-    "itemName",
-    "level",
-    "rarity",
-    "lockLabel",
-    "equippedLabel",
-    "currencyCount",
-    "buttonLabel"
+    {
+      "key": "enhancementValue",
+      "bakedIntoTexture": false
+    },
+    {
+      "key": "substatValue",
+      "bakedIntoTexture": false
+    },
+    {
+      "key": "setName",
+      "bakedIntoTexture": false
+    },
+    {
+      "key": "setBonus",
+      "bakedIntoTexture": false
+    },
+    {
+      "key": "itemName",
+      "bakedIntoTexture": false
+    },
+    {
+      "key": "level",
+      "bakedIntoTexture": false
+    },
+    {
+      "key": "rarity",
+      "bakedIntoTexture": false
+    },
+    {
+      "key": "lockLabel",
+      "bakedIntoTexture": false
+    },
+    {
+      "key": "equippedLabel",
+      "bakedIntoTexture": false
+    },
+    {
+      "key": "currencyCount",
+      "bakedIntoTexture": false
+    },
+    {
+      "key": "buttonLabel",
+      "bakedIntoTexture": false
+    }
   ],
   "notes": [
     "Dynamic labels, stat values, set names and lock-state text are never baked into textures.",
@@ -401,6 +505,35 @@
         "y": 0.5
       },
       "source": "png/slot-relic.png"
+    }
+  ],
+  "atlas": {
+    "image": "equipment-ui-atlas.webp",
+    "json": "equipment-ui-atlas.json",
+    "size": [
+      2048,
+      2048
+    ],
+    "format": "webp",
+    "alpha": true,
+    "spriteCount": 42
+  },
+  "overlays": [
+    {
+      "key": "lock",
+      "file": "png/lock.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "key": "unlock",
+      "file": "png/unlock.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     }
   ]
 }
