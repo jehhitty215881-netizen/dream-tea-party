@@ -287,3 +287,27 @@ html body #app#app#app #s-team .slot.team-slot.lead .card::before{
   width:21px!important;height:19px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
   background:url(assets/ui/spec/crown.webp) center/contain no-repeat!important;filter:drop-shadow(0 1px 2px #000c)!important;
 }
+
+/* ---------- 6. 資訊框 everywhere (方案 B):金框 + 右下白百合。一般框 / 小框 / 彈窗框 / 場景框 ---------- */
+html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs){
+  border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
+  border-image:url(assets/ui/spec/panel.webp) 70 190 120 132 fill / 24px 64px 40px 45px stretch!important;
+}
+html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs)::before,
+html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs)::after{display:none!important}
+/* compact boxes (skills in the character sheet, event rows, button rows): smaller corners so they never overlap */
+html body #app#app#app :is(.sheet .skill,.evs,.ev-card,.ev-lock,.ev-res,.ev-empty,.lead-line,.row.mt:has(> .btn),.summon-actions,.bn-tabs){
+  border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
+  border-image:url(assets/ui/spec/panel.webp) 70 190 120 132 fill / 16px 44px 27px 30px stretch!important;
+}
+html body #app#app#app :is(.sheet .skill,.ev-card,.ev-lock,.ev-res,.ev-empty)::before,html body #app#app#app :is(.sheet .skill,.ev-card,.ev-lock,.ev-res,.ev-empty)::after{display:none!important}
+html body #app#app#app .ev-card.past{filter:saturate(.5) brightness(.8)}
+html body #app#app#app .evs.next.next.next.next,html body #app#app#app .eqv2-panel.eqv2-character-panel.eqv2-character-panel.eqv2-character-panel{border-image-source:url(assets/ui/spec/panel-glow.webp)!important}
+html body #app#app#app .evs.lock{filter:saturate(.5) brightness(.8)}
+/* the sheet (popup) = big glowing frame */
+html body #app#app#app #layer .sheet{
+  border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
+  border-image:url(assets/ui/spec/panel.webp) 70 190 120 132 fill / 30px 80px 50px 56px stretch!important;
+  filter:drop-shadow(0 0 12px #6fa8ff66)!important;
+}
+html body #app#app#app #layer .sheet::before,html body #app#app#app #layer .sheet::after{display:none!important}

@@ -89,3 +89,4 @@ for k, (box, glow) in {'panel': ((330, 338, 582, 421), False), 'panel-glow': ((5
     arr[400 - y0 - (0 if not glow else -4):, c + 1:e] = arr[400 - y0 - (0 if not glow else -4):, c:c + 1]
     sizes[k] = save(Image.fromarray(arr, 'RGBA').resize((262, 120), Image.LANCZOS), k)
 print(sizes)
+
