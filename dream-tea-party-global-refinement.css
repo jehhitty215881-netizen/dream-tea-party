@@ -750,3 +750,68 @@ html body #app #s-team .slots.team-grid .slot.team-slot .card .orb-dot{
   right:8px!important;left:auto!important;top:8px!important;bottom:auto!important;width:16px!important;height:16px!important;
 }
 html body #app #s-team .slots.team-grid .slot.team-slot.lead .team-in{right:8px!important;left:auto!important;top:27px!important}
+
+/* TEAM CARDS (2026-12-21): full-bleed art, same as the collection page.
+   The framed "window" cropped each portrait into a small box and exposed the art's own sampled backdrop colour
+   (grey / white strips) beside it. The art now fills the whole card; name, level and stars sit on a dark fade
+   at the bottom, and the card uses the collection card ratio so the crop matches. */
+html body #app #s-team .slots.team-grid .slot.team-slot,
+html body #app #s-team .slots.team-grid .slot:not(.team-slot){aspect-ratio:3/4.3!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card{padding:0!important;background:#1d1030!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-art{
+  position:absolute!important;inset:0!important;grid-row:auto!important;border:0!important;border-radius:inherit!important;
+  background-size:cover!important;background-position:50% 12%!important;
+}
+html body #app #s-team .slots.team-grid .slot.team-slot .card::after{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;pointer-events:none!important;z-index:1!important;
+  background:linear-gradient(180deg,rgba(18,9,29,0) 52%,rgba(18,9,29,.86) 100%)!important;
+}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-name,
+html body #app #s-team .slots.team-grid .slot.team-slot .card-lv,
+html body #app #s-team .slots.team-grid .slot.team-slot .card-stars{position:relative!important;z-index:2!important;padding-left:3px!important;padding-right:3px!important;box-sizing:border-box!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-name{grid-row:2;align-self:end;text-shadow:0 1px 4px #12091d,0 0 8px #12091d!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-lv{grid-row:3;color:#eadcff!important;text-shadow:0 1px 3px #12091d!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-stars{grid-row:4;margin-bottom:3px!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card .card-rar,
+html body #app #s-team .slots.team-grid .slot.team-slot .card .orb-dot{z-index:3!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:stretch!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-name{margin:0!important;padding-bottom:1px!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-lv{margin:0!important;padding-bottom:1px!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-stars{margin:0 0 4px!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-name{width:100%!important;min-width:0!important;max-width:100%!important;flex:0 0 auto!important;text-align:center!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card-lv,
+html body #app #s-team .slots.team-grid .slot.team-slot .card-stars{width:100%!important;flex:0 0 auto!important}
+html body #app #s-team .slots.team-grid .slot.team-slot .card::after{background:linear-gradient(180deg,rgba(18,9,29,0) 46%,rgba(18,9,29,.92) 100%)!important}
+
+/* BUTTON SKIN (2026-12-21): gold-framed rose buttons from the new UI sheet (scripts/slice_ui_buttons.py → assets/ui/btn).
+   .btn = quiet frame, .primary / .gold = glowing frame, .big = rose main button, .sm = capsule. */
+html body #app .btn{
+  background:url(assets/ui/btn/large.webp) center/100% 100% no-repeat!important;
+  border:0!important;border-radius:999px!important;box-shadow:none!important;
+  color:#fff4dc!important;text-shadow:0 1px 3px #1a0a2a,0 0 6px #1a0a2a99!important;font-weight:800!important;
+  min-height:44px;padding-left:22px!important;padding-right:22px!important;
+}
+html body #app .btn.primary,html body #app .btn.gold{background-image:url(assets/ui/btn/large-on.webp)!important;color:#fffaf0!important}
+html body #app .btn.big{background-image:url(assets/ui/btn/main-on.webp)!important;min-height:54px;padding-right:44px!important}
+html body #app .btn.sm{background-image:url(assets/ui/btn/capsule.webp)!important;min-height:34px;padding-left:16px!important;padding-right:16px!important}
+html body #app .btn.sm.primary,html body #app .btn.sm.gold{background-image:url(assets/ui/btn/capsule-on.webp)!important}
+html body #app .btn.dim,html body #app .btn:disabled{filter:saturate(.45) brightness(.78)!important}
+html body #app .btn:active{filter:brightness(1.15)!important;transform:translateY(1px)}
+
+/* same skin on the page screens, whose own rules (#s-team .row.mt .btn, .sweep-btn …) are more specific */
+html body #app [id^="s-"] .btn.btn.btn{
+  background:url(assets/ui/btn/large.webp) center/100% 100% no-repeat!important;
+  border:0!important;border-radius:999px!important;box-shadow:none!important;
+  color:#fff4dc!important;text-shadow:0 1px 3px #1a0a2a,0 0 6px #1a0a2a99!important;font-weight:800!important;
+  min-height:44px;padding-left:22px!important;padding-right:22px!important;
+}
+html body #app [id^="s-"] .btn.btn.btn.primary,html body #app [id^="s-"] .btn.btn.btn.gold{background-image:url(assets/ui/btn/large-on.webp)!important;color:#fffaf0!important}
+html body #app [id^="s-"] .btn.btn.btn.big{background-image:url(assets/ui/btn/main-on.webp)!important;min-height:54px;padding-right:44px!important}
+html body #app [id^="s-"] .btn.btn.btn.sm{background-image:url(assets/ui/btn/capsule.webp)!important;min-height:34px;padding-left:16px!important;padding-right:16px!important}
+html body #app [id^="s-"] .btn.btn.btn.sm.primary,html body #app [id^="s-"] .btn.btn.btn.sm.gold{background-image:url(assets/ui/btn/capsule-on.webp)!important}
+html body #app [id^="s-"] .btn.btn.btn.dim,html body #app [id^="s-"] .btn.btn.btn:disabled{filter:saturate(.45) brightness(.78)!important}
+html body #app [id^="s-"] .btn.btn.btn:active{filter:brightness(1.15)!important;transform:translateY(1px)}
+
+/* Summon pool tabs use the sheet's tab frames */
+html body #app button.bn-tab.bn-tab{background:url(assets/ui/btn/tab.webp) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:999px!important;color:#e9d9ff!important;min-height:44px;text-shadow:0 1px 3px #1a0a2a!important}
+html body #app button.bn-tab.bn-tab.on{background-image:url(assets/ui/btn/tab-on.webp)!important;color:#fff7e0!important}
