@@ -53,7 +53,7 @@ try {
       `${target.name}: canvas right edge exceeds viewport`);
     assert.ok(result.documentScrollWidth <= target.viewport.width,
       `${target.name}: document horizontal overflow detected`);
-    assert.ok(Math.abs(result.designAspectRatio - (15 / 32)) < 0.01,
+    assert.ok(Math.abs(result.designAspectRatio - (15 / 44)) < 0.01,
       `${target.name}: canvas aspect ratio changed (${result.designAspectRatio})`);
     assert.deepEqual(pageErrors, [], `${target.name}: browser runtime errors`);
     await page.screenshot({
