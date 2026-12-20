@@ -130,10 +130,6 @@
       active[id + '2'] = n >= 2 && !!flags[0];
       active[id + '4'] = n >= 4 && !!flags[1];
     });
-    // energyRegen has no conversion into the game's fixed-point energy meter;
-    // effectHit has no attacker-side hit/resist formula. Neither is exposed here.
-    active.starmetal2 = false;
-    active.butterfly2 = false;
     return { counts: Object.assign({}, counts), active };
   }
 
