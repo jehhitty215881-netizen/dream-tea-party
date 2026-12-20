@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "dream-tea-party",
   "theme": "violet-gothic-gold",
-  "status": "specification-only",
+  "status": "asset-pipeline-and-pixi-preview",
   "export": {
     "atlasFormat": "webp",
     "sourceFormat": "png",
@@ -33,80 +33,101 @@
   "nineSlice": [
     {
       "key": "panel-main",
-      "file": null,
+      "file": "png/panel-main.png",
+      "size": [
+        512,
+        384
+      ],
+      "insets": {
+        "top": 64,
+        "right": 64,
+        "bottom": 64,
+        "left": 64
+      }
+    },
+    {
+      "key": "panel-sub",
+      "file": "png/panel-sub.png",
+      "size": [
+        384,
+        256
+      ],
       "insets": {
         "top": 48,
         "right": 48,
         "bottom": 48,
         "left": 48
-      },
-      "note": "provisional; calibrate after source art"
+      }
     },
     {
-      "key": "panel-sub",
-      "file": null,
+      "key": "card-stat",
+      "file": "png/card-stat.png",
+      "size": [
+        320,
+        128
+      ],
+      "insets": {
+        "top": 32,
+        "right": 32,
+        "bottom": 32,
+        "left": 32
+      }
+    },
+    {
+      "key": "slot-equipped",
+      "file": "png/slot-equipped.png",
+      "size": [
+        192,
+        192
+      ],
+      "insets": {
+        "top": 32,
+        "right": 32,
+        "bottom": 32,
+        "left": 32
+      }
+    },
+    {
+      "key": "slot-empty",
+      "file": "png/slot-empty.png",
+      "size": [
+        192,
+        192
+      ],
+      "insets": {
+        "top": 32,
+        "right": 32,
+        "bottom": 32,
+        "left": 32
+      }
+    },
+    {
+      "key": "slot-selected",
+      "file": "png/slot-selected.png",
+      "size": [
+        192,
+        192
+      ],
       "insets": {
         "top": 36,
         "right": 36,
         "bottom": 36,
         "left": 36
-      },
-      "note": "provisional; calibrate after source art"
+      }
     },
     {
-      "key": "card-stat",
-      "file": null,
-      "insets": {
-        "top": 24,
-        "right": 24,
-        "bottom": 24,
-        "left": 24
-      },
-      "note": "provisional; calibrate after source art"
-    },
-    {
-      "key": "slot-equipped",
-      "file": null,
-      "insets": {
-        "top": 24,
-        "right": 24,
-        "bottom": 24,
-        "left": 24
-      },
-      "note": "provisional"
-    },
-    {
-      "key": "slot-empty",
-      "file": null,
-      "insets": {
-        "top": 24,
-        "right": 24,
-        "bottom": 24,
-        "left": 24
-      },
-      "note": "provisional"
-    },
-    {
-      "key": "slot-selected",
-      "file": null,
+      "key": "slot-locked",
+      "file": "png/slot-locked.png",
+      "size": [
+        192,
+        192
+      ],
       "insets": {
         "top": 28,
         "right": 28,
         "bottom": 28,
         "left": 28
-      },
-      "note": "provisional"
-    },
-    {
-      "key": "slot-locked",
-      "file": null,
-      "insets": {
-        "top": 20,
-        "right": 20,
-        "bottom": 20,
-        "left": 20
-      },
-      "note": "provisional"
+      }
     }
   ],
   "buttons": [
@@ -193,54 +214,60 @@
   ],
   "slotIcons": [
     {
-      "key": "slot-icon-01",
-      "visual": "weapon-or-feather",
-      "slotId": null,
+      "key": "slot-head",
+      "visual": "head",
+      "slotId": "head",
+      "source": "png/slot-head.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
       }
     },
     {
-      "key": "slot-icon-02",
-      "visual": "violet-rose",
-      "slotId": null,
+      "key": "slot-necklace",
+      "visual": "necklace",
+      "slotId": "necklace",
+      "source": "png/slot-necklace.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
       }
     },
     {
-      "key": "slot-icon-03",
-      "visual": "pocket-watch",
-      "slotId": null,
+      "key": "slot-clothing",
+      "visual": "clothing",
+      "slotId": "clothing",
+      "source": "png/slot-clothing.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
       }
     },
     {
-      "key": "slot-icon-04",
-      "visual": "tea-cup",
-      "slotId": null,
+      "key": "slot-ring",
+      "visual": "ring",
+      "slotId": "ring",
+      "source": "png/slot-ring.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
       }
     },
     {
-      "key": "slot-icon-05",
-      "visual": "gem-ring",
-      "slotId": null,
+      "key": "slot-earrings",
+      "visual": "earrings",
+      "slotId": "earrings",
+      "source": "png/slot-earrings.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
       }
     },
     {
-      "key": "slot-icon-06",
-      "visual": "crown",
-      "slotId": null,
+      "key": "slot-relic",
+      "visual": "relic",
+      "slotId": "relic",
+      "source": "png/slot-relic.png",
       "anchor": {
         "x": 0.5,
         "y": 0.5
@@ -322,8 +349,58 @@
     "buttonLabel"
   ],
   "notes": [
-    "No text or numeric values baked into background textures.",
-    "No production WebP atlas has been exported yet.",
-    "Map six visual slot keys to canonical equipment slot IDs before integration."
+    "Dynamic labels, stat values, set names and lock-state text are never baked into textures.",
+    "PNG masters and WebP atlas are generated by scripts/build-equipment-ui-assets.py and committed by GitHub Actions.",
+    "The equipment UI PixiJS preview is a separate Vite entry; production index.html remains unchanged until main-engine integration review."
+  ],
+  "canonicalSlots": [
+    {
+      "id": "head",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "png/slot-head.png"
+    },
+    {
+      "id": "necklace",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "png/slot-necklace.png"
+    },
+    {
+      "id": "clothing",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "png/slot-clothing.png"
+    },
+    {
+      "id": "ring",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "png/slot-ring.png"
+    },
+    {
+      "id": "earrings",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "png/slot-earrings.png"
+    },
+    {
+      "id": "relic",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "png/slot-relic.png"
+    }
   ]
 }
