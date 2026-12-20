@@ -16,7 +16,7 @@ const flower: EquipmentItem = { id: "fl-001", name: "月影花", slot: "flower",
 };
 let inventory = equipItem([sword, feather, flower, sands], "wp-001", "hero");
 inventory = equipItem(inventory, "pl-001", "hero");\ninventory = equipItem(inventory, "fl-001", "hero");\ninventory = equipItem(inventory, "sa-001", "hero");
-assert.equal(inventory.filter(x => x.equippedBy === "hero").length, 2);
+assert.equal(inventory.filter(x => x.equippedBy === "hero").length, 4);
 inventory = setItemLocked(inventory, "wp-001", true);
 assert.equal(inventory.find(x => x.id === "wp-001")?.locked, true);
 const enhanced = enhanceItem(sword, () => 0.1);
