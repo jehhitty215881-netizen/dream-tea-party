@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-royalhub1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-slotfix1">
 <link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261219-royal-violet1">
 <link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261219-pages-polish1">
 
@@ -6284,7 +6284,9 @@
     },
     bag() { bagTab = 'all'; UI.sheet(UI.bagHTML()); },
     bagtab(d, el) { bagTab = d.k; const s = el.closest('.sheet'); if (s) s.innerHTML = UI.bagHTML(); },
-    eqslot(d) { UI.sheet(UI.eqPickHTML(d.id, d.k)); }
+    eqslot(d) { UI.sheet(UI.eqPickHTML(d.id, d.k)); },
+    /* V2 裝備欄位(角色詳情六部位):點了開選單。eqHTML 的 V2 按鈕用這個動作名,之前漏接導致點了沒反應 */
+    eqv2slot(d) { const h = UI.eqPickHTML(d.id, d.k); if (h) UI.sheet(h); else UI.toast('裝備資料異常，暫時無法穿戴'); }
   });
 })();
 </script>
