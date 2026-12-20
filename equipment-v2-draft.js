@@ -848,13 +848,31 @@
   });
   /* 名字跟著「套裝 × 部位」的美術走(2026-12-20:原本用舊裝備名,跟圖對不上)。
    * 有套裝:套裝專屬名稱;模式專屬套裝(還沒有美術):套裝名・部位;沒有套裝:部位 × 稀有度的基本款名。 */
-  const SET_PIECE_NAMES = {
+  const SET_PIECE_NAMES = {   // 2026-12-20:模式專屬 18 套也有美術了(assets/equipment/source/mode-*-sheet.png)
     moonflower: { head: '新月冠冕', necklace: '月痕項鍊', clothing: '月影禮服', ring: '月輝戒指', earrings: '新月耳墜', relic: '月影天球儀' },
     ember:      { head: '赤焰王冠', necklace: '焰晶項鍊', clothing: '緋焰大衣', ring: '赤晶戒指', earrings: '焰滴耳墜', relic: '熔焰沙漏' },
     starmetal:  { head: '星輝冠冕', necklace: '星芒項鍊', clothing: '星月禮袍', ring: '星環雙戒', earrings: '星芒耳墜', relic: '星環天球' },
     rose:       { head: '薔薇冠冕', necklace: '薔薇項鍊', clothing: '薔薇禮服', ring: '薔薇戒指', earrings: '薔薇耳墜', relic: '永恆薔薇罩' },
     butterfly:  { head: '幻蝶冠冕', necklace: '幻蝶項鍊', clothing: '幻蝶禮服', ring: '幻蝶戒指', earrings: '幻蝶耳墜', relic: '蝶夢香水瓶' },
-    whiteTea:   { head: '白茶花冠', necklace: '白茶項鍊', clothing: '白茶禮服', ring: '白茶戒指', earrings: '珍珠耳墜', relic: '白茶茶壺' }
+    whiteTea:   { head: '白茶花冠', necklace: '白茶項鍊', clothing: '白茶禮服', ring: '白茶戒指', earrings: '珍珠耳墜', relic: '白茶茶壺' },
+    pzCombo: { head: '花環髮冠', necklace: '花語項鍊', clothing: '花舞禮服', ring: '花冠戒指', earrings: '花瓣耳墜', relic: '花環天球' },
+    pzTime: { head: '時針髮冠', necklace: '沙漏項鍊', clothing: '齒輪禮袍', ring: '沙漏戒指', earrings: '沙漏耳墜', relic: '時之沙漏' },
+    pzHeart: { head: '守心冠冕', necklace: '天使心項鍊', clothing: '守心禮服', ring: '守心戒指', earrings: '心形耳墜', relic: '天使心聖盃' },
+    pzColor: { head: '三色珠冠', necklace: '共鳴珠項鍊', clothing: '彩珠禮袍', ring: '虹彩戒指', earrings: '雙晶耳墜', relic: '共鳴天球' },
+    pzShield: { head: '破盾冠冕', necklace: '劍翼項鍊', clothing: '破盾戰袍', ring: '赤刃戒指', earrings: '赤刃耳墜', relic: '破盾徽章' },
+    pzBoss: { head: '獵手冠冕', necklace: '獵星項鍊', clothing: '獵手大衣', ring: '紫晶獵戒', earrings: '紫晶耳墜', relic: '獵星羅盤' },
+    chTime: { head: '時鐘髮冠', necklace: '沙漏墜鍊', clothing: '延時禮袍', ring: '時鐘戒指', earrings: '延時耳墜', relic: '延時天球' },
+    chLong: { head: '鏈心冠冕', necklace: '鏈心項鍊', clothing: '長鏈禮服', ring: '鏈心戒指', earrings: '翼心耳墜', relic: '鏈心聖盃' },
+    chRhythm: { head: '節奏耳機', necklace: '高音譜項鍊', clothing: '節奏禮服', ring: '琴鍵戒指', earrings: '譜號耳墜', relic: '留聲機' },
+    chHeart: { head: '心鏈冠冕', necklace: '心鏈項鍊', clothing: '心鏈禮服', ring: '翼心戒指', earrings: '心鏈耳墜', relic: '心鏈聖盃' },
+    chFirst: { head: '先鋒冠冕', necklace: '先鋒星墜', clothing: '先鋒軍裝', ring: '先鋒星戒', earrings: '先鋒耳墜', relic: '先鋒星盤' },
+    chBoss: { head: '狼月冠冕', necklace: '狼月項鍊', clothing: '狼月大衣', ring: '狼首戒指', earrings: '月牙耳墜', relic: '嘯月之月' },
+    tpBig: { head: '疾點護目鏡', necklace: '齒輪懷錶', clothing: '疾點外套', ring: '疾點指環', earrings: '齒輪耳墜', relic: '疾點晶燈' },
+    tpFever: { head: '貓耳耳機', necklace: '唱片項鍊', clothing: '節拍外套', ring: '雙碟戒指', earrings: '音頻耳墜', relic: '狂熱唱盤' },
+    tpCombo: { head: '迴旋環冠', necklace: '漩渦項鍊', clothing: '迴旋禮服', ring: '漩渦戒指', earrings: '螺旋耳墜', relic: '迴旋天球' },
+    tpHeart: { head: '甜心蝴蝶結', necklace: '甜心項鍊', clothing: '甜心洋裝', ring: '甜心戒指', earrings: '蝴蝶結耳墜', relic: '甜心糖瓶' },
+    tpRage: { head: '逆境冠冕', necklace: '血晶項鍊', clothing: '逆境戰袍', ring: '碎心戒指', earrings: '血晶耳墜', relic: '血之沙漏' },
+    tpBoss: { head: '星墜冠冕', necklace: '星墜項鍊', clothing: '星墜大衣', ring: '星墜戒指', earrings: '星墜耳墜', relic: '星墜天球' }
   };
   const SLOT_NAME = { head: '頭飾', necklace: '項鍊', clothing: '服飾', ring: '戒指', earrings: '耳飾', relic: '聖物' };
   function gearName(slot, rarity, setId) {
