@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-pzgear1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-dg1">
 <link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261219-royal-violet1">
 <link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261219-pages-polish1">
 
@@ -34,7 +34,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-pzgear1">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-dg1">
 </head>
 <body>
 <div id="app">
@@ -4177,6 +4177,7 @@
         const before = G.starMask(stage.n, m);
         r.first = rw.first; r.gold = rw.gold; r.gems = rw.gems;
         if (r.first) { p.cleared = stage.n; if (p.sel === stage.n) p.sel = Math.min(D.MAX_STAGE, stage.n + 1); }
+        if (r.first && D.Dungeon) { const dd = D.Dungeon.mainDrop(stage.n); r.gearDrops = dd.items; if (dd.dropError) r.gearDropError = dd.dropError; }   // 主線首通掉 1 件裝備(套裝依關卡)
         r.got = G.starEval(m, stage.n, info || { hp: 0, moves: 1e9, alive: 0, total: 4, rounds: 1e9 });   // 這一場達成的目標
         r.fresh = r.got & ~before;                                                                          // 這一場「新」拿到的
         r.starGems = ((r.fresh & 2) ? D.CFG.starGem : 0) + ((r.fresh & 4) ? D.CFG.starGem : 0);
@@ -4409,6 +4410,7 @@
     /* 進入戰鬥 */
     enter(id, i, mode) {
       if (id === 'tower' && D.Tower) return D.Tower.enter(i, mode);   // 挑戰塔借用活動關卡的流程
+      if (id === 'dg' && D.Dungeon) return D.Dungeon.enter(D.Dungeon.last, i, mode);   // 套裝秘境(重打用上一次的套裝)
       const c = E.can(id, i); if (c !== 'ok') return { ok: false, err: c };
       const n = E.stageN(id, i), ev = { id, i, n: E.get(id).stages };
       mode = mode || G().s.mode;
@@ -4418,14 +4420,14 @@
     /* 結算(game.js finish 呼叫):回傳要顯示的獎勵 { first, gems, gold, leaf, items:[id], all } */
     settle(stage, win, rng, mode) {
       if (stage.ev && stage.ev.tw && D.Tower) return D.Tower.settle(stage, win, mode, rng);
+      if (stage.ev && stage.ev.dg && D.Dungeon) return D.Dungeon.settle(stage, win, mode, rng);
       const ev = stage.ev, out = { first: false, gold: 0, gems: 0, leaf: 0, items: [], all: false };
       if (!win) return out;
       const p = E.rec(ev.id), R = rng || Math.random, g = G();
       const grantDrop = id => {
         if (g.s.eqv >= 2 && g.s.gear && D.EquipV2Draft) {
-          const definition = Object.assign({}, D.Equip.item(id), { setId: D.EquipV2Draft.rollSetId(R) });
-          const gr = D.EquipV2Draft.grantLegacyDrop(g.s, id, definition);
-          if (gr.ok) { g.s.gear = gr.save.gear; out.items.push(gr.uids[0]); } else out.dropError = gr.err;
+          const gr = D.EquipV2Draft.grantGear(g.s, { rarity: D.Equip.item(id).rar, source: 'stage-drop' }, R);   // 六個部位都會掉(含頭飾),套裝隨機
+          if (gr.ok) { g.s.gear = gr.save.gear; out.items.push(gr.uid); } else out.dropError = gr.err;
         } else { D.Equip.give(id); out.items.push(id); }
       };
       const add = rw => { out.gold += rw.gold || 0; out.gems += rw.gems || 0; out.leaf += rw.leaf || 0; if (rw.item && D.Equip) { const id = D.Equip.drop(rw.item, R); if (id) grantDrop(id); } };
@@ -4479,9 +4481,8 @@
       const p = T.rec(), g = G(), k = T.modeOf(mode || g.s.mode), R = rng || Math.random;
       const grantDrop = id => {
         if (g.s.eqv >= 2 && g.s.gear && D.EquipV2Draft) {
-          const definition = Object.assign({}, D.Equip.item(id), { setId: D.EquipV2Draft.rollSetId(R) });
-          const gr = D.EquipV2Draft.grantLegacyDrop(g.s, id, definition);
-          if (gr.ok) { g.s.gear = gr.save.gear; out.items.push(gr.uids[0]); } else out.dropError = gr.err;
+          const gr = D.EquipV2Draft.grantGear(g.s, { rarity: D.Equip.item(id).rar, source: 'stage-drop' }, R);   // 六個部位都會掉(含頭飾),套裝隨機
+          if (gr.ok) { g.s.gear = gr.save.gear; out.items.push(gr.uid); } else out.dropError = gr.err;
         } else { D.Equip.give(id); out.items.push(id); }
       };
       if (f === (p.fl[k] | 0) + 1) {
@@ -6004,7 +6005,7 @@
       if (v2) { const main = Object.entries(v2.mainStat || {}).map(([k,v]) => ({hp:'生命',atk:'攻擊',def:'防禦'}[k] || k) + ' +' + v + '%').join('・'); return { rar: v2.rarity, icon: '✦', name: v2.name, stat: main }; }
       const it = EQ.item(id); return it ? { rar: it.rar, icon: it.icon, name: it.name, stat: EQ.pct(it.stat) } : null;
     }).filter(Boolean);
-    const head = ev.tw ? D.L(`🗼 挑戰塔・第 ${ev.i} 層`, `🗼 Tower · Floor ${ev.i}`) + (e.first ? D.L('・新紀錄!', ' · New record!') : (r.win ? D.L('・練習(沒有獎勵)', ' · Practice (no rewards)') : '')) : D.L(`🎪 活動・第 ${ev.i} / ${ev.n} 關`, `🎪 Event · Stage ${ev.i} / ${ev.n}`) + (e.first ? D.L('・首通!', ' · First clear!') : '') + (e.all ? D.L('・全部通關!', ' · All cleared!') : '');
+    const head = ev.dg && D.Dungeon ? D.L(`🗝 ${D.Dungeon.name(ev.dg)}・第 ${ev.i} 層`, `🗝 Dungeon · Tier ${ev.i}`) + (e.first ? D.L('・首通!', ' · First clear!') : '') : ev.tw ? D.L(`🗼 挑戰塔・第 ${ev.i} 層`, `🗼 Tower · Floor ${ev.i}`) + (e.first ? D.L('・新紀錄!', ' · New record!') : (r.win ? D.L('・練習(沒有獎勵)', ' · Practice (no rewards)') : '')) : D.L(`🎪 活動・第 ${ev.i} / ${ev.n} 關`, `🎪 Event · Stage ${ev.i} / ${ev.n}`) + (e.first ? D.L('・首通!', ' · First clear!') : '') + (e.all ? D.L('・全部通關!', ' · All cleared!') : '');
     const dropWarning = e.dropError ? '<div class="sub" style="color:#f2c29a">' + D.L('⚠ 裝備庫已滿或資料不符，這次裝備獎勵未能加入背包；請先整理裝備再領取後續獎勵。', '⚠ The equipment reward could not be added. Please make room in your inventory before the next reward.') + '</div>' : '';
     return `<div class="ev-res"><div class="sub">${head}</div>
       <div class="rew">${chips.map(x => `<span class="chip">${x}</span>`).join('')}</div>
@@ -6233,7 +6234,7 @@
       if (!r.ok) { UI.toast(r.err === 'locked' ? '先通過前一關' : r.err === 'closed' ? '活動已經結束了' : '活動關卡還沒開放,敬請期待'); return; }
       D.sfx && D.sfx('tap');
     },
-    evback(d) { const a = UI.cur === 'puzzle' ? ACT.phome : ACT.bhome; if (a) a(); setTimeout(() => (d && d.tw ? ACT.tower() : ACT.events()), 80); },
+    evback(d) { const a = UI.cur === 'puzzle' ? ACT.phome : ACT.bhome; if (a) a(); setTimeout(() => (d && d.tw ? ACT.tower() : d && d.dg && ACT.dungeon ? ACT.dungeon({ s: d.dg }) : ACT.events()), 80); },
     tower() { UI.sheet(UI.towerHTML()); },
     twmode(d, el) { const g = Gm(); g.s.mode = d.m; g.save(); const sh = el.closest('.sheet'); if (sh) sh.innerHTML = UI.towerHTML(); },
     twgo(d) {
@@ -6633,7 +6634,7 @@
     $('#s-battle').innerHTML = `
       <div class="b-top">
         <button class="pill" data-act="bquit">撤退</button>
-        <div class="mid"><b>${stage.ev ? (stage.ev.tw ? D.L(`🗼 挑戰塔 第 ${stage.ev.i} 層`, `🗼 Tower floor ${stage.ev.i}`) : D.L(`🎪 活動 ${stage.ev.i}/${stage.ev.n}`, `🎪 Event ${stage.ev.i}/${stage.ev.n}`)) : esc(stage.name)}</b><span id="b-info"></span></div>
+        <div class="mid"><b>${stage.ev ? (stage.ev.tw ? D.L(`🗼 挑戰塔 第 ${stage.ev.i} 層`, `🗼 Tower floor ${stage.ev.i}`) : stage.ev.dg && D.Dungeon ? D.L(`🗝 ${D.Dungeon.name(stage.ev.dg)} 第 ${stage.ev.i} 層`, `🗝 Dungeon tier ${stage.ev.i}`) : D.L(`🎪 活動 ${stage.ev.i}/${stage.ev.n}`, `🎪 Event ${stage.ev.i}/${stage.ev.n}`)) : esc(stage.name)}</b><span id="b-info"></span></div>
         <button class="pill" data-act="bspeed" id="b-speed">x${speed}</button>
         <button class="pill ${B.auto ? 'on' : ''}" data-act="bauto" id="b-auto">自動</button>
       </div>
@@ -6901,7 +6902,7 @@
     const o = UI().overlay(`<div class="result">
       <h2 class="${win ? 'win' : 'lose'}">${win ? '勝 利' : '敗 北'}</h2>
       <div class="sub">${win ? `用了 ${B.round} 回合・存活 ${B.allies.filter(u => u.alive).length}/${B.allies.length}` : (B.round > B.maxRounds ? `撐了 ${B.maxRounds} 回合,敵人還沒被擊敗` : '全隊倒下了,試著升級或調整編隊吧')}</div>
-      ${stage.ev ? (UI().evResultHTML ? UI().evResultHTML(stage, r) : '') : win ? `<div class="res-stars">${UI().starsMini(g.starMask(stage.n, 'auto'))}</div><div class="sgl">${UI().starGoalsHTML(stage.n, 'auto', r.got, r.fresh)}</div>` : ''}
+      ${stage.ev ? (UI().evResultHTML ? UI().evResultHTML(stage, r) : '') : win ? `<div class="res-stars">${UI().starsMini(g.starMask(stage.n, 'auto'))}</div><div class="sgl">${UI().starGoalsHTML(stage.n, 'auto', r.got, r.fresh)}</div>${UI().gearDropHTML ? UI().gearDropHTML(r) : ''}` : ''}
       ${D.Mascot ? D.Mascot.resultHTML('auto', win) : ''}
       ${stage.ev ? '' : `<div class="rew"><span class="chip">🪙 +${r.gold}</span>${r.gems ? `<span class="chip">💎 +${r.gems}${r.first ? '(首通)' : ''}${r.starGems ? `(含星星 ${r.starGems})` : ''}</span>` : ''}${r.leaf ? `<span class="chip">🍃 +${r.leaf}(首領首通)</span>` : ''}</div>`}
       <div class="mvp">${rows.map(x => `<div class="mvp-row" style="--rc:${D.ROLES[x.c.role].color}">
@@ -6910,7 +6911,7 @@
         <div class="n">${Math.round(x.d)}<br>${Math.round(x.h)}</div></div>`).join('')}
         <div class="sub" style="text-align:right;margin-top:2px">上:造成傷害 ・ 下:治療量</div></div>
       <div class="row mt res-actions" style="justify-content:center;flex-wrap:wrap">
-        ${stage.ev ? (win && stage.ev.i < stage.ev.n ? '<button class="btn primary" data-act="bnext">下一關</button>' : '') + `<button class="btn${win ? '' : ' primary'}" data-act="bretry">${win ? '再打一次' : '再試一次'}</button><button class="btn gold" data-act="evback" data-tw="${stage.ev.tw ? 1 : ''}">${stage.ev.tw ? '🗼 挑戰塔' : '🎪 活動'}</button>` : win ? '<button class="btn primary" data-act="bnext">下一關</button><button class="btn" data-act="bretry">再打一次</button>' : '<button class="btn primary" data-act="bretry">再試一次</button><button class="btn gold" data-act="bteam">去編隊/升級</button>'}
+        ${stage.ev ? (win && stage.ev.i < stage.ev.n ? '<button class="btn primary" data-act="bnext">下一關</button>' : '') + `<button class="btn${win ? '' : ' primary'}" data-act="bretry">${win ? '再打一次' : '再試一次'}</button><button class="btn gold" data-act="evback" data-tw="${stage.ev.tw ? 1 : ''}" data-dg="${stage.ev.dg || ''}">${stage.ev.tw ? '🗼 挑戰塔' : stage.ev.dg ? '🗝 秘境' : '🎪 活動'}</button>` : win ? '<button class="btn primary" data-act="bnext">下一關</button><button class="btn" data-act="bretry">再打一次</button>' : '<button class="btn primary" data-act="bretry">再試一次</button><button class="btn gold" data-act="bteam">去編隊/升級</button>'}
         <button class="btn" data-act="bhome">回首頁</button></div></div>`, 'center');
     o.dataset.lock = '1';
   }
@@ -7005,7 +7006,7 @@
     s.innerHTML = `
       <div class="b-top">
         <button class="pill" data-act="pquit">撤退</button>
-        <div class="mid"><b>${stage.ev ? (stage.ev.tw ? D.L(`🗼 挑戰塔 第 ${stage.ev.i} 層`, `🗼 Tower floor ${stage.ev.i}`) : D.L(`🎪 活動 ${stage.ev.i}/${stage.ev.n}`, `🎪 Event ${stage.ev.i}/${stage.ev.n}`)) : esc(stage.name)}</b><span id="pz-info"></span></div>
+        <div class="mid"><b>${stage.ev ? (stage.ev.tw ? D.L(`🗼 挑戰塔 第 ${stage.ev.i} 層`, `🗼 Tower floor ${stage.ev.i}`) : stage.ev.dg && D.Dungeon ? D.L(`🗝 ${D.Dungeon.name(stage.ev.dg)} 第 ${stage.ev.i} 層`, `🗝 Dungeon tier ${stage.ev.i}`) : D.L(`🎪 活動 ${stage.ev.i}/${stage.ev.n}`, `🎪 Event ${stage.ev.i}/${stage.ev.n}`)) : esc(stage.name)}</b><span id="pz-info"></span></div>
         <button class="pill" data-act="peinfo">敵情</button>
         <button class="pill" data-act="pspeed" id="pz-speed">x${spd}</button>
       </div>
@@ -7530,7 +7531,7 @@
     const o = UI().overlay(`<div class="result">
       <h2 class="${win ? 'win' : 'lose'}">${win ? '勝 利' : '敗 北'}</h2>
       <div class="sub">${win ? (style === 'chain' ? `共 ${P.stats.moves} 回合・最長連線 ${P.stats.maxChain | 0} 顆・剩餘生命 ${Math.round(P.hp / P.maxHp * 100)}%` : style === 'tap' ? `共 ${P.stats.moves} 回合・最高 ${P.stats.maxCombo} 連擊・剩餘生命 ${Math.round(P.hp / P.maxHp * 100)}%` : `共 ${P.stats.moves} 手・最高 ${P.stats.maxCombo} 連擊・剩餘生命 ${Math.round(P.hp / P.maxHp * 100)}%`) : '隊伍倒下了,試著多消愛心、集火敵人,或先升級角色'}</div>
-      ${stage.ev ? (UI().evResultHTML ? UI().evResultHTML(stage, r) : '') : win ? `<div class="res-stars">${UI().starsMini(g.starMask(stage.n, MODE))}</div><div class="sgl">${UI().starGoalsHTML(stage.n, MODE, r.got, r.fresh)}</div>` : ''}
+      ${stage.ev ? (UI().evResultHTML ? UI().evResultHTML(stage, r) : '') : win ? `<div class="res-stars">${UI().starsMini(g.starMask(stage.n, MODE))}</div><div class="sgl">${UI().starGoalsHTML(stage.n, MODE, r.got, r.fresh)}</div>${UI().gearDropHTML ? UI().gearDropHTML(r) : ''}` : ''}
       ${stage.ev ? '' : `<div class="rew"><span class="chip">🪙 +${r.gold}</span>${r.gems ? `<span class="chip">💎 +${r.gems}${r.first ? '(首通)' : ''}${r.starGems ? `(含星星 ${r.starGems})` : ''}</span>` : ''}${r.leaf ? `<span class="chip">🍃 +${r.leaf}(首領首通)</span>` : ''}</div>`}
       ${D.Mascot ? D.Mascot.resultHTML(style, win) : ''}
       <div class="mvp">${rows.map(x => `<div class="mvp-row" style="--rc:${PZ().ORBS[x.u.orb].color}">
@@ -7539,7 +7540,7 @@
         <div class="n">${Math.round(x.u.dmgDone)}<br>${Math.round(x.u.healDone)}</div></div>`).join('')}
         <div class="sub" style="text-align:right;margin-top:2px">上:造成傷害 ・ 下:治療量</div></div>
       <div class="row mt res-actions" style="justify-content:center;flex-wrap:wrap">
-        ${stage.ev ? (win && stage.ev.i < stage.ev.n ? '<button class="btn primary" data-act="pnext">下一關</button>' : '') + `<button class="btn${win ? '' : ' primary'}" data-act="pretry">${win ? '再打一次' : '再試一次'}</button><button class="btn gold" data-act="evback" data-tw="${stage.ev.tw ? 1 : ''}">${stage.ev.tw ? '🗼 挑戰塔' : '🎪 活動'}</button>` : win ? '<button class="btn primary" data-act="pnext">下一關</button><button class="btn" data-act="pretry">再打一次</button>' : '<button class="btn primary" data-act="pretry">再試一次</button><button class="btn gold" data-act="pteam">去編隊</button>'}
+        ${stage.ev ? (win && stage.ev.i < stage.ev.n ? '<button class="btn primary" data-act="pnext">下一關</button>' : '') + `<button class="btn${win ? '' : ' primary'}" data-act="pretry">${win ? '再打一次' : '再試一次'}</button><button class="btn gold" data-act="evback" data-tw="${stage.ev.tw ? 1 : ''}" data-dg="${stage.ev.dg || ''}">${stage.ev.tw ? '🗼 挑戰塔' : stage.ev.dg ? '🗝 秘境' : '🎪 活動'}</button>` : win ? '<button class="btn primary" data-act="pnext">下一關</button><button class="btn" data-act="pretry">再打一次</button>' : '<button class="btn primary" data-act="pretry">再試一次</button><button class="btn gold" data-act="pteam">去編隊</button>'}
         <button class="btn" data-act="phome">回首頁</button></div></div>`, 'center');
     o.dataset.lock = '1';
   }
@@ -8054,7 +8055,7 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261220-pzgear1"></script>
+<script src="equipment-v2-draft.js?v=20261220-dg1"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8080,7 +8081,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261219-rpg-equipment2"></script>
+<script src="./equipment-v2-ui.js?v=20261220-dg1"></script>
+<script src="./equipment-dungeon.js?v=20261220-dg1"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>

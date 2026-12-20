@@ -149,3 +149,12 @@ Implementation order should follow the mode support matrix and add deterministic
 - Until each trigger is implemented and covered by battle-level tests, all 4-piece support flags are now false in every mode. This prevents UI/runtime helpers from reporting an effect as active when combat does not apply it.
 - UI labels explicitly distinguish a completed 4-piece count from a combat effect that is still awaiting integration.
 - Existing supported 2-piece effects and their mode matrix are unchanged. This is a status/accuracy correction, not a balance change.
+
+## Equipment completion pass (2026-12-20)
+- **All four modes**: the Puzzle engine (puzzle / chain / tap) now applies gear. Substats: crit (rate, ×1.5 + crit damage, orb attacks and skill damage), speed + energy regen = cooldown charge (accumulates; each full point removes one extra cooldown turn, max +1/turn), effect hit (skill DoT ×(1 + hit)), effect resist (team average, capped 60%, can block poison / cooldown-up / time-cut / heal-cut / seal / attack-down), healing bonus (heart recovery and skill heals). 2pc stat sets fold into those numbers.
+- 4pc in the Puzzle engine: moonflower (crit → +10% atk 2 turns, refresh), ember (DoT tick → 20% extra tick), starmetal (skill cast → +10% charge 2 turns), rose (real hit taken → team shield 8% holder max HP, cap 30% team HP, absorbed hits do not retrigger), butterfly (delay/control skill → team +5% charge 1 turn), white tea (heal → 10% damage reduction this turn, no stacking). `setSupport` is now all-true in every mode.
+- Zero gear = identical battles: verified by replaying bot runs (3 styles × 3 seeds) against the pre-change build. Gear code only touches the RNG when the unit actually has that stat.
+- **Head slot drops**: `grantGear(save, {rarity, setId?, slot?, source}, rng)` creates native six-slot gear (`GEAR_TABLE`, names prefixed by set). Event and tower drops use it (random slot incl. head, random set).
+- **Set dungeons** (`equipment-dungeon.js`, `D.Dungeon`): one per set, 10 tiers (≈ main stage 5…280), unlimited replays, every win drops one piece of that set; first clear of a tier +💎30 and at least SR; save `S.dg[setId]`. Entry: events sheet and the equipment workshop.
+- **Main stages**: first clear per mode drops one piece; set fixed by stage number (`(n-1) % 6`), boss stages ≥ SR, every 50th UR.
+- Tests: `tests/equipment_pz_gear.py`, `tests/equipment_dungeon.py` (in CI).

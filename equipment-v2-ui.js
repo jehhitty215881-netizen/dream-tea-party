@@ -37,7 +37,7 @@
   function subStatText(list) {
     if (!Array.isArray(list) || !list.length) return '尚未設定副屬性';
     return list.map(x => {
-      const name = SET_STAT_NAMES[x.stat] || ({critDamage:'暴擊傷害',speed:'速度',defPct:'防禦',hpPct:'生命',atkPct:'攻擊'}[x.stat] || x.stat || '未知屬性');
+      const name = ({atkPct:'攻擊',hpPct:'生命',defPct:'防禦',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'}[x.stat] || SET_STAT_NAMES[x.stat] || '未知屬性');
       return name + (x.value == null ? '（待校準）' : ' +' + x.value + '%');
     }).join(' ・ ');
   }
@@ -47,6 +47,7 @@
   function setEffectText(effect) {
     if (!effect) return '效果資料待確認';
     if (effect.stat) return (SET_STAT_NAMES[effect.stat] || effect.stat) + ' +' + effect.value + (effect.unit || '%');
+    if (effect.effect === 'bonusDotHit') return '持續傷害結算時：' + (effect.chance != null ? effect.chance : 20) + '% 機率再追加一次';
     const trigger = SET_TRIGGER_NAMES[effect.trigger] || effect.trigger || '條件觸發';
     const name = SET_EFFECT_NAMES[effect.effect] || effect.effect || '特殊效果';
     const chance = effect.chance != null ? ' ' + effect.chance + '% 機率' : '';
@@ -102,10 +103,12 @@
     const setCounts = v2On ? EQ.setCounts(ps, selected) : {};
     const setAcqGuide = v2On
       ? '<div class="eqv2-acq-guide"><b>✦ 套裝取得方式</b>' +
-        '<p>🫖 茶會活動：第 5 關首通固定 SR；第 10 關首通為 UR 25%／SR 75%；全通獎勵固定 UR。</p>' +
-        '<p>🔁 活動重打勝利：約 50% 機率掉 1 件裝備；掉落稀有度為 UR 2%、SR 12%、R 36%。</p>' +
-        '<p>🗼 無盡挑戰塔：每 10 層首通給 SR；每 50 層首通給 UR。需先解鎖挑戰塔。</p>' +
-        '<small>每件 V2 掉落裝備會隨機分配到六套之一，不能指定套裝。</small></div>'
+        '<p>🗝 套裝秘境：六套各一座，可無限重刷，每次勝利必掉 1 件「該套」裝備；層數越高越容易出 UR／SR。</p>' +
+        '<p>📖 主線關卡：每一關第一次通過掉 1 件，套裝依關卡固定（第 1、7、13… 關月影，第 2、8… 關赤焰，依序輪替）；首領關至少 SR。</p>' +
+        '<p>🫖 茶會活動：第 5 關首通固定 SR；第 10 關首通為 UR 25%／SR 75%；全通獎勵固定 UR；重打約 50% 掉 1 件（套裝隨機）。</p>' +
+        '<p>🗼 無盡挑戰塔：每 10 層首通給 SR；每 50 層首通給 UR（套裝隨機）。</p>' +
+        '<small>所有掉落都可能是六個部位中的任何一個，包含頭飾。</small>' +
+        (UI.dungeonHTML ? '<div style="margin-top:8px"><button type="button" class="btn gold sm" data-act="dungeon">🗝 前往套裝秘境</button></div>' : '') + '</div>'
       : '<div class="eqv2-acq-guide pending"><b>⚠ 套裝掉落尚未對目前存檔生效</b>' +
         '<p>目前這份存檔尚未完成 V2 裝備資料轉換。活動與挑戰塔的裝備獎勵仍會進入舊裝備庫，不會累積到這六套。</p>' +
         '<small>為保護既有裝備與存檔，V2 轉換目前保持關閉；完成備份、舊存檔驗證與安全轉換後，才會啟用套裝收集掉落。</small></div>';
@@ -118,9 +121,9 @@
     const effectSummary = '<section class="eqv2-panel eqv2-effect-panel"><div class="eqv2-section-head"><b>✧ 裝備效果總覽</b><span>' + equippedCount + ' / 6 部位</span></div>' +
       '<div class="eqv2-effect-caption">' + (v2On ? '目前穿戴屬性合計' : '安全轉換預覽・尚未寫入存檔') + '</div>' +
       (bonusRows ? '<div class="eqv2-effect-grid">' + bonusRows + '</div>' : '<div class="eqv2-effect-empty">尚無可顯示的裝備加成。穿戴裝備後，計算結果會列在這裡。</div>') +
-      '<small class="eqv2-effect-footnote">' + (v2On ? '數值依目前六個部位的有效裝備資料加總；不同屬性的戰鬥支援範圍以實際戰鬥系統為準。' : '這些數值僅供轉換前檢視，不會改動目前存檔或直接套用到戰鬥。') + '</small></section>';
+      '<small class="eqv2-effect-footnote">' + (v2On ? '數值依目前六個部位的有效裝備資料加總，四種模式都有效：爆擊／爆傷、速度與能量回復（技能冷卻加快）、效果命中／抵抗、治療加成。' : '這些數值僅供轉換前檢視，不會改動目前存檔或直接套用到戰鬥。') + '</small></section>';
     const setProgress = '<section class="eqv2-panel eqv2-sets"><div class="eqv2-section-head"><b>套裝收集進度</b><span>' + Object.keys(setCounts).length + ' 種已穿戴</span></div>' +
-      '<p class="eqv2-set-note">依目前角色的六個穿戴部位統計；達成件數僅代表門檻條件，不代表效果已套用戰鬥。</p>' + setAcqGuide +
+      '<p class="eqv2-set-note">依目前角色的六個穿戴部位統計；2 件／4 件效果在轉珠、自動、連線、點消四種模式都會套用到戰鬥。</p>' + setAcqGuide +
       '<div class="eqv2-set-grid">' + Object.keys(V.SETS).map(id => {
         const set = V.SETS[id], count = setCounts[id] || 0;
         const dots = [0,1,2,3,4,5].map(i => '<i class="' + (i < count ? 'filled' : '') + '"></i>').join('');

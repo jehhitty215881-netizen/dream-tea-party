@@ -76,5 +76,7 @@ jobs:
         run: python tests/equipment_v2_e2e.py
       - name: Equipment in puzzle / chain / tap
         run: python tests/equipment_pz_gear.py
+      - name: Set dungeons and six-slot drops
+        run: python tests/equipment_dungeon.py
       - name: Gacha parity (live game vs TS module)
         run: python tests/gacha_parity.py

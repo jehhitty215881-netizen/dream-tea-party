@@ -797,6 +797,47 @@
     return ids[Math.floor(value * ids.length)];
   }
 
+  /* V2 原生掉落(2026-12-20):六個部位都會掉(含頭飾),套裝可以指定(套裝秘境)或隨機。
+   * 主屬性沿用舊裝備的數值尺度(百分比點數),頭飾 / 耳飾是新部位的對應款。名稱前面加套裝名,一眼看得出是哪一套。 */
+  const GEAR_TABLE = Object.freeze({
+    head:     { R: { name: '蝴蝶結髮夾', stat: { def: 3 } },  SR: { name: '珍珠髮冠', stat: { hp: 4, def: 2 } },  UR: { name: '星月王冠', stat: { atk: 4, def: 4 } } },
+    necklace: { R: { name: '方糖胸針', stat: { def: 4 } },    SR: { name: '兔子懷錶', stat: { atk: 3, def: 3 } }, UR: { name: '星砂沙漏', stat: { atk: 4, hp: 4 } } },
+    clothing: { R: { name: '蕾絲披肩', stat: { hp: 4 } },     SR: { name: '茶會禮服', stat: { hp: 7, def: 3 } },  UR: { name: '夢境斗篷', stat: { hp: 10, def: 6 } } },
+    ring:     { R: { name: '木製茶匙', stat: { atk: 3 } },    SR: { name: '銀糖叉', stat: { atk: 5 } },           UR: { name: '月光權杖', stat: { atk: 8 } } },
+    earrings: { R: { name: '玫瑰耳墜', stat: { atk: 2 } },    SR: { name: '星海耳墜', stat: { atk: 2, hp: 3 } },  UR: { name: '月蝕耳墜', stat: { atk: 4, hp: 4, def: 2 } } },
+    relic:    { R: { name: '玫瑰符文', stat: { atk: 2 } },    SR: { name: '星海符文', stat: { atk: 2, hp: 3 } },  UR: { name: '月蝕符文', stat: { atk: 4, hp: 4, def: 2 } } }
+  });
+  function gearName(slot, rarity, setId) {
+    const base = GEAR_TABLE[slot] && GEAR_TABLE[slot][rarity];
+    if (!base) return null;
+    return (setId && SETS[setId] ? SETS[setId].name.slice(0, 2) + '・' : '') + base.name;
+  }
+  /* opts = { rarity: 'R'|'SR'|'UR', setId?: 套裝(不給 = 隨機,null = 無套裝), slot?: 部位(不給 = 六選一), source?: 來源標記 } */
+  function grantGear(save, opts, rng) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    opts = opts || {};
+    const R = typeof rng === 'function' ? rng : Math.random;
+    const rarity = opts.rarity;
+    if (!['R', 'SR', 'UR'].includes(rarity)) return { ok: false, err: 'invalid-gear-rarity' };
+    const slot = opts.slot == null ? SLOTS[Math.min(SLOTS.length - 1, Math.floor(Math.max(0, Number(R()) || 0) * SLOTS.length))].id : opts.slot;
+    if (!SLOT_IDS.has(slot)) return { ok: false, err: 'invalid-item-slot' };
+    const setId = opts.setId === undefined ? rollSetId(R) : opts.setId;
+    if (setId !== null && !Object.prototype.hasOwnProperty.call(SETS, setId)) return { ok: false, err: 'invalid-set-id' };
+    if (Object.keys(save.gear.items).length >= MAX_ITEMS) return { ok: false, err: 'inventory-full', limit: MAX_ITEMS };
+    const next = clone(save);
+    let seq = Math.max(1, Number(next.gear.nextUid) | 0), uid;
+    do { uid = 'drop_' + String(seq++).padStart(8, '0'); } while (Object.prototype.hasOwnProperty.call(next.gear.items, uid));
+    const stat = clone(GEAR_TABLE[slot][rarity].stat);
+    const excluded = Object.keys(stat).map(k => ({ hp: 'hpPct', atk: 'atkPct', def: 'defPct' })[k]);
+    next.gear.items[uid] = {
+      id: uid, name: gearName(slot, rarity, setId), slot, rarity, setId, mainStat: stat,
+      subStats: rollSubstats(rarity, uid, excluded), locked: false, createdAt: Date.now(),
+      source: String(opts.source || 'drop').slice(0, 40)
+    };
+    next.gear.nextUid = seq;
+    return { ok: true, save: next, uid, item: next.gear.items[uid] };
+  }
+
   function grantLegacyDrop(save, legacyId, definition, count) {
     if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
     if (typeof legacyId !== 'string' || !legacyId.trim() || !definition || typeof definition !== 'object') {
@@ -986,7 +1027,7 @@
     version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL, SUBSTAT_ROLL_RANGE,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     MAX_ITEMS, SALVAGE_WARNING_AT, PREF_WEIGHTS, substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
-    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, listItems, inventoryStatus, trimInventory,
+    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, grantGear, GEAR_TABLE, gearName, listItems, inventoryStatus, trimInventory,
     scoreItem, optimizeCharacter, optimizeTeam, restoreOptimization, salvageMany,
     rollEquipmentRarity, rollSetId, resolveEffectChance, scaleEnergyGain, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit, rollback,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release
