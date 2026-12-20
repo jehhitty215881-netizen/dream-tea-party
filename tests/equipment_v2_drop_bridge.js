@@ -12,6 +12,20 @@ assert.deepStrictEqual(one.save.gear.items.drop_00000001.mainStat, { atk: 3 });
 assert.ok(!one.save.gear.items.drop_00000001.subStats.some(x => x.stat === 'atkPct'));
 assert.strictEqual(s.gear.items.drop_00000001, undefined, 'must not mutate original save');
 
+// Generated substats are numeric, deterministic, rarity-scaled percentage points,
+// and never duplicate the item's corresponding main stat.
+const generated = one.save.gear.items.drop_00000001.subStats;
+assert.strictEqual(generated.length, V.SUBSTAT_COUNT.R);
+assert.ok(generated.every(x => Number.isFinite(x.value) && x.value >= 1.0 && x.value <= 1.5));
+assert.ok(generated.every(x => x.stat !== 'atkPct'));
+assert.deepStrictEqual(V.rollSubstats('UR', 'stable-seed'), V.rollSubstats('UR', 'stable-seed'));
+for (const [rarity, low, high] of [['R',1,1.5],['SR',1.5,2],['SSR',2,2.5],['UR',2.5,3]]) {
+  const rolls = V.rollSubstats(rarity, 'range-' + rarity);
+  assert.strictEqual(rolls.length, V.SUBSTAT_COUNT[rarity]);
+  assert.ok(rolls.every(x => Number.isFinite(x.value) && x.value >= low && x.value <= high));
+  assert.strictEqual(new Set(rolls.map(x => x.stat)).size, rolls.length);
+}
+
 const runes = V.grantLegacyDrop(one.save, 'r_rose', {
   name: '玫瑰符文', slot: 'rune', rar: 'R', stat: { atk: 2 }
 }, 3);
