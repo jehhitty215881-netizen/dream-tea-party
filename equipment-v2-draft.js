@@ -381,9 +381,12 @@
     const item = save.gear.items[uid];
     if (!item) return { ok: false, err: 'item-not-owned' };
     if (!SLOT_IDS.has(item.slot)) return { ok: false, err: 'invalid-item-slot' };
+    if (item.locked === true) return { ok: false, err: 'locked' };
     const audit = validateOwnership(save);
     if (!audit.ok) return { ok: false, err: 'equipment-ownership-corrupt', details: audit.errors };
-    const next = clone(save), slot = item.slot;
+    const slot = item.slot, currentUid = (save.gear.equipped[characterId] || {})[slot];
+    if (currentUid && save.gear.items[currentUid] && save.gear.items[currentUid].locked === true) return { ok: false, err: 'locked-slot' };
+    const next = clone(save);
     let movedFrom = null;
     Object.keys(next.gear.equipped).forEach(cid => {
       const slots = next.gear.equipped[cid] || {};
@@ -406,6 +409,7 @@
     const current = save.gear.equipped[characterId] || {};
     const uid = current[slot];
     if (!uid) return { ok: false, err: 'slot-empty' };
+    if (save.gear.items[uid] && save.gear.items[uid].locked === true) return { ok: false, err: 'locked' };
     const next = clone(save);
     delete next.gear.equipped[characterId][slot];
     if (!Object.keys(next.gear.equipped[characterId]).length) delete next.gear.equipped[characterId];
@@ -451,7 +455,7 @@
       mainStat: clone(mainStat),
       subStats: clone(subStats).map(s => ({ stat: s.stat, value: s.value == null ? null : Number(s.value) })),
       locked: false,
-      createdAt: Number.isFinite(Number(definition.createdAt)) ? Number(definition.createdAt) : 0,
+      createdAt: definition.createdAt == null ? Date.now() : (Number.isFinite(Number(definition.createdAt)) ? Number(definition.createdAt) : Date.now()),
       source: String(definition.source || 'unknown').slice(0, 40)
     };
     return { ok: true, save: next, uid, item: next.gear.items[uid] };
@@ -749,7 +753,7 @@
       next.gear.items[uid] = {
         id: uid, legacyId, name: String(definition.name || legacyId).slice(0, 80),
         slot, rarity, setId, mainStat: clone(stat), subStats,
-        locked: false, createdAt: 0, source: 'stage-drop'
+        locked: false, createdAt: Date.now() + i, source: 'stage-drop'
       };
       granted.push(uid);
     }
