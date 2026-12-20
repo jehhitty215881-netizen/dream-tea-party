@@ -120,7 +120,7 @@ for key,(size,inset) in nine.items():
     if key=="slot-empty":
         d=ImageDraw.Draw(im); d.ellipse((size[0]//2-20,size[1]//2-20,size[0]//2+20,size[1]//2+20),outline=(205,173,225,150),width=4)
     if key=="slot-selected":
-        d=ImageDraw.Draw(im); d.rounded_rectangle((1,1,size[0]-2,size[1]-2),radius=25,outline=PINK,width=4)
+        d=ImageDraw.Draw(im); d.rounded_rectangle((8,8,size[0]-9,size[1]-9),radius=21,outline=PINK,width=4)
     sprites[key]=im; im.save(PNG/f"{key}.png")
 
 # Buttons: artwork only; labels remain HTML/Pixi Text.
