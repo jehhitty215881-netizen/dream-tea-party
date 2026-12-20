@@ -6,11 +6,11 @@ import { resolve } from 'node:path';
 export default defineConfig({
   base: './',
   build: {
-    outDir: 'dist-engine-lab',
+    outDir: 'engine-lab',
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        engineLab: resolve(import.meta.dirname, 'engine-lab.html'),
+        index: resolve(import.meta.dirname, 'engine-lab.html'),
       },
     },
   },
