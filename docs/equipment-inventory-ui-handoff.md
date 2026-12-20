@@ -112,3 +112,10 @@
 - `equipment-ui-lab.html` is a separate Vite preview entry. Production `index.html` remains untouched pending the main engineer's integration approval.
 - GitHub Actions workflow builds and commits generated PNG/WebP/JSON files back to this feature branch.
 - Physical Android/iOS device testing is not claimed complete; the preview page must be checked on actual devices before production integration.
+
+## CI verification (2026-12-20)
+- GitHub Actions run: [Equipment UI assets #50607985317](https://github.com/jehhitty215881-netizen/dream-tea-party/actions/runs/50607985317) — success.
+- Asset generator completed: 42 sprites; transparent PNG masters, 2048×2048 RGBA WebP atlas and PixiJS spritesheet JSON committed to this branch.
+- `npm run typecheck` — passed.
+- `npm run build:engine` — passed, including the separate `equipment-ui-lab.html` entry.
+- Physical device verification (Android/iOS touch testing and screenshots) remains pending and is not represented as passed.
