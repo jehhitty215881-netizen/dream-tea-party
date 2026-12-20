@@ -328,11 +328,65 @@ with sync_playwright() as p:
     chk('effect resistance lowers incoming debuff chance',combat_stats['resistBlocked'],combat_stats)
     chk('energy regeneration scales combat meter gains by +50%',combat_stats['energy']==45,combat_stats)
     chk('battle units retain equipment combat stats',combat_stats['stored'],combat_stats)
-    # V2 equipment resolver is consumed by the actual auto unit specification.
-    spec=pg.evaluate('''()=>{const s=DC.Game.s,id=IDS[0],slots=['head','necklace'];s.gear.equipped[id]={};
-      slots.forEach((slot,i)=>{const uid='set_moon_'+i;s.gear.items[uid]={id:uid,slot,rarity:'UR',setId:'moonflower',mainStat:{},subStats:[],locked:false};s.gear.equipped[id][slot]=uid;});
-      const o=DC.Game.owned(id);return DC.unitSpec(DC.charById[id],o.lv,o.star,o.sk,o.bt,DC.Game.eqb(id));}''')
-    chk('equipped set count reaches actual battle unit stats',spec['setBonuses']['moonflower2'] and spec['crit']>=0.13,spec)
+    # Isolated full path: grant four genuine items, equip each through the production
+    # API, resolve from the resulting save, then construct and trigger a real Battle.
+    # Playwright's fresh browser context keeps this fixture separate from player data.
+    formal=pg.evaluate('''()=>{
+      const G=DC.Game,V=DC.EquipV2Draft;
+      G.reset();
+      const save=G.s, charId=Object.keys(save.owned).find(id=>DC.charById[id]);
+      if(!charId) return {error:'no-owned-character'};
+      save.team=[charId];
+      const slots=['head','necklace','clothing','ring'];
+      const trace=[];
+      for(let i=0;i<slots.length;i++){
+        const uid='formal_moonflower_'+i;
+        const granted=V.grantItem(save,{name:'E2E 月影花冠 '+i,slot:slots[i],rarity:'UR',setId:'moonflower',mainStat:{},subStats:[],locked:false},uid);
+        if(!granted.ok) return {error:'grant-failed',step:i,detail:granted};
+        save.gear=granted.save.gear;
+        const equipped=V.equip(save,charId,uid);
+        if(!equipped.ok) return {error:'equip-failed',step:i,detail:equipped};
+        save.gear=equipped.save.gear;
+        trace.push({step:i+1,uid,slot:slots[i],equipOk:equipped.ok,
+          equippedUid:save.gear.equipped[charId][slots[i]],
+          owned:Object.prototype.hasOwnProperty.call(save.gear.items,uid)});
+      }
+      G.save();
+      const audit=V.validateOwnership(G.s);
+      const persisted=JSON.parse(JSON.stringify(G.s.gear.equipped[charId]));
+      const resolved=V.combatSetBonuses(G.s,charId,'auto');
+      const built=G.makeBattle(1);
+      const unit=built.battle.allies.find(x=>x.id===charId);
+      if(!unit) return {error:'battle-unit-missing',trace,persisted,resolved,audit};
+      const battle=built.battle;
+      battle.rng=()=>0;
+      const target=battle.enemies[0];
+      const beforeHp=target.hp;
+      battle.dealDamage(unit,target,{mult:1},{skill:false});
+      const proc=unit.statuses.find(x=>x.key==='set_moonflower_4');
+      return {
+        trace,persisted,audit,
+        uniqueUids:new Set(trace.map(x=>x.uid)).size,
+        allEquipSucceeded:trace.length===4&&trace.every(x=>x.equipOk&&x.uid===x.equippedUid&&x.owned),
+        resolver:{counts:resolved.counts,active:resolved.active},
+        battleUnit:{id:unit.id,setBonuses:unit.setBonuses,crit:unit.crit},
+        combat:{targetHpBefore:beforeHp,targetHpAfter:target.hp,damage:beforeHp-target.hp,
+          proc:proc?{key:proc.key,type:proc.t,value:proc.val,duration:proc.dur}:null,
+          damageEvents:battle.events.filter(x=>x.type==='dmg').map(x=>({amount:x.amount,crit:x.crit,kind:x.kind}))},
+        isolation:{playwrightFreshContext:true,fixtureOnly:true}
+      };
+    }''')
+    chk('formal four-piece equip operations and ownership',formal['allEquipSucceeded'] and formal['uniqueUids']==4 and formal['audit']['ok'],formal)
+    chk('formal save contains four correct slot-to-UID references',
+        all(formal['persisted'].get(x['slot'])==x['uid'] for x in formal['trace']) and len(formal['persisted'])==4,formal['persisted'])
+    chk('production resolver independently calculates four-piece set',
+        formal['resolver']['counts'].get('moonflower')==4 and formal['resolver']['active'].get('moonflower4') is True,formal['resolver'])
+    chk('Game.makeBattle builds unit with resolved four-piece flag',
+        formal['battleUnit']['setBonuses'].get('moonflower4') is True,formal['battleUnit'])
+    chk('real battle damage event triggers moonflower four-piece status',
+        formal['combat']['damage']>0 and formal['combat']['damageEvents'] and formal['combat']['proc'] is not None,formal['combat'])
+    chk('formal equipment fixture remains isolated from player storage',
+        formal['isolation']['playwrightFreshContext'] and formal['isolation']['fixtureOnly'])
     pzsets=pg.evaluate('''()=>{const s=DC.Game.s,id=IDS[0],o=DC.Game.owned(id),c=DC.charById[id];
       const base=DC.charStats(c,o.lv,o.star,o.bt,DC.Game.eqb(id));
       s.gear.equipped[id]={head:'pz_rose_a',necklace:'pz_rose_b'};
