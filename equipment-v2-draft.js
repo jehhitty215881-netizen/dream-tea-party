@@ -84,13 +84,27 @@
   }
   function seeded(seed) { return (typeof DC.mulberry32 === 'function' ? DC.mulberry32 : mulberry32Local)(seed); }
   function substatCount(rarity) { return SUBSTAT_COUNT[rarity] || 0; }
+  // Substats are percentage-point values; statBonus converts them to ratios once.
+  // Ranges are intentionally narrow and rarity-scaled to stay below the legacy main-stat scale.
+  const SUBSTAT_ROLL_RANGE = Object.freeze({
+    R: Object.freeze([1.0, 1.5]),
+    SR: Object.freeze([1.5, 2.0]),
+    SSR: Object.freeze([2.0, 2.5]),
+    UR: Object.freeze([2.5, 3.0])
+  });
   function rollSubstats(rarity, seed, exclude) {
     const pool = SUBSTAT_POOL.filter(k => !(exclude || []).includes(k));
     const rng = seeded(hash32(String(seed)));
+    const range = SUBSTAT_ROLL_RANGE[rarity];
     const out = [];
+    if (!range) return out;
     while (out.length < Math.min(substatCount(rarity), pool.length)) {
       const i = Math.floor(rng() * pool.length);
-      out.push({ stat: pool.splice(i, 1)[0], value: null });
+      const stat = pool.splice(i, 1)[0];
+      // 0.1-point increments keep display and combat deterministic across reloads.
+      const steps = Math.round((range[1] - range[0]) * 10);
+      const value = Math.round((range[0] + Math.floor(rng() * (steps + 1)) / 10) * 10) / 10;
+      out.push({ stat, value });
     }
     return out;
   }
@@ -690,7 +704,7 @@
   }
 
   const API = Object.freeze({
-    version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL,
+    version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL, SUBSTAT_ROLL_RANGE,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
     validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, listItems,
