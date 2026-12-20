@@ -1,0 +1,28 @@
+name: PixiJS engine foundation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - 'engine-lab.html'
+      - 'src/**'
+  push:
+    branches: [feat/pixi-v8-foundation-20261220]
+
+jobs:
+  verify-engine-foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --no-package-lock
+      - name: TypeScript check
+        run: npm run typecheck
+      - name: Build isolated PixiJS lab
+        run: npm run build:engine
