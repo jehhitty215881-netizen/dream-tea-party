@@ -49,7 +49,9 @@ for (const icon of manifest.icons) assertLocalAsset(icon.src, 'manifest.webmanif
 
 // The service worker must precache every entry-point dependency before activation.
 const cacheName = sw.match(/const CACHE = ['"]([^'"]+)['"]/i)?.[1] || '';
-assert.ok(cacheName.includes('equipment-workshop1'), 'service-worker cache version was not bumped');
+const cssVersion = html.match(/dream-tea-party\\.css\\?v=([^&"']+)/i)?.[1] || '';
+assert.ok(cacheName.startsWith('dtp-') && cssVersion, 'service-worker cache version or stylesheet version is missing');
+assert.ok(cacheName.includes(cssVersion), 'service-worker cache version must match the current stylesheet version');
 const coreMatch = sw.match(/const CORE = \[([\s\S]*?)\];/);
 assert.ok(coreMatch, 'service-worker CORE list is missing');
 const core = [...coreMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map(m => m[1]);
