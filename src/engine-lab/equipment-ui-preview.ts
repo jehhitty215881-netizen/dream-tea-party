@@ -1,12 +1,6 @@
 import '../styles/equipment-ui-preview.css';
 import { Application, Container, Sprite, Text } from 'pixi.js';
-import {
-  createEquipmentButtonTexture,
-  createEquipmentPanel,
-  createEquipmentSlotTexture,
-  EQUIPMENT_SLOT_KEYS,
-  loadEquipmentUiAtlas,
-} from '../renderer/EquipmentUiAssets';
+import { loadEquipmentUiAtlas } from '../renderer/EquipmentUiAssets';
 
 const host = document.querySelector<HTMLElement>('#equipment-ui-root');
 if (!host) throw new Error('Missing #equipment-ui-root');
@@ -15,74 +9,105 @@ const app = new Application();
 const root = new Container();
 let resizeObserver: ResizeObserver | undefined;
 
+function addText(text: string, x: number, y: number, size = 18): void {
+  const label = new Text({
+    text,
+    style: { fontFamily: 'serif', fontSize: size, fill: '#f7dfb5', letterSpacing: 1 },
+  });
+  label.anchor.set(0.5);
+  label.position.set(x, y);
+  root.addChild(label);
+}
+
+function addSprite(texture: import('pixi.js').Texture, x: number, y: number, width: number, height: number): void {
+  const sprite = new Sprite(texture);
+  sprite.anchor.set(0.5);
+  sprite.position.set(x, y);
+  sprite.width = width;
+  sprite.height = height;
+  root.addChild(sprite);
+}
+
 async function mount(): Promise<void> {
   await app.init({
+    width: 750,
+    height: 1120,
     background: '#160d23',
     antialias: true,
     autoDensity: true,
     resolution: Math.min(window.devicePixelRatio || 1, 2),
-    resizeTo: host!,
   });
-  host!.replaceChildren(app.canvas);
+  host.replaceChildren(app.canvas);
   app.stage.addChild(root);
-  await loadEquipmentUiAtlas();
 
-  const panel = await createEquipmentPanel('panel-main', 690, 470);
-  panel.position.set(30, 30);
-  root.addChild(panel);
+  const atlas = await loadEquipmentUiAtlas();
+  const texture = (key: string) => {
+    const item = atlas.textures[key];
+    if (!item) throw new Error(`Missing Atlas sprite: ${key}`);
+    return item;
+  };
 
-  const heading = new Text({
-    text: '裝備／背包素材驗證',
-    style: { fontFamily: 'serif', fontSize: 30, fill: '#ffe6bd', letterSpacing: 4 },
-  });
-  heading.position.set(250, 55);
-  root.addChild(heading);
+  addSprite(texture('panel-main'), 375, 560, 690, 1080);
+  addText('夢境茶會｜裝備／背包素材驗證', 375, 62, 27);
+  addText('六個正式裝備槽位', 375, 118, 19);
 
-  const labels = ['頭飾', '項鍊', '服裝', '戒指', '耳環', '聖物'];
-  for (let i = 0; i < EQUIPMENT_SLOT_KEYS.length; i += 1) {
-    const texture = await createEquipmentSlotTexture(EQUIPMENT_SLOT_KEYS[i]);
-    const sprite = new Sprite(texture);
-    sprite.anchor.set(0.5);
-    sprite.position.set(145 + (i % 3) * 205, 190 + Math.floor(i / 3) * 145);
-    sprite.width = 104;
-    sprite.height = 104;
-    root.addChild(sprite);
-    const label = new Text({
-      text: labels[i],
-      style: { fontFamily: 'serif', fontSize: 19, fill: '#f7dfb5' },
-    });
-    label.anchor.set(0.5, 0);
-    label.position.set(sprite.x, sprite.y + 56);
-    root.addChild(label);
+  const slotKeys = ['head', 'necklace', 'clothing', 'ring', 'earrings', 'relic'];
+  const slotNames = ['頭飾', '項鍊', '服裝', '戒指', '耳環', '聖物'];
+  for (let i = 0; i < slotKeys.length; i += 1) {
+    const x = 145 + (i % 3) * 230;
+    const y = 225 + Math.floor(i / 3) * 145;
+    addSprite(texture('slot-equipped'), x, y, 112, 112);
+    addSprite(texture(`slot-${slotKeys[i]}`), x, y, 78, 78);
+    addText(slotNames[i], x, y + 66, 16);
   }
 
-  const buttonStates = ['normal', 'hover', 'active', 'disabled'] as const;
-  for (let i = 0; i < buttonStates.length; i += 1) {
-    const texture = await createEquipmentButtonTexture('enhance', buttonStates[i]);
-    const sprite = new Sprite(texture);
-    sprite.anchor.set(0.5);
-    sprite.position.set(160 + i * 150, 440);
-    sprite.width = 132;
-    sprite.height = 42;
-    root.addChild(sprite);
+  addText('9-slice 底框（原始比例示意）', 375, 390, 18);
+  addSprite(texture('panel-sub'), 205, 475, 300, 118);
+  addSprite(texture('card-stat'), 540, 475, 270, 108);
+  addSprite(texture('slot-empty'), 125, 590, 86, 86);
+  addSprite(texture('slot-selected'), 265, 590, 86, 86);
+  addSprite(texture('slot-locked'), 405, 590, 86, 86);
+  addSprite(texture('slot-equipped'), 545, 590, 86, 86);
+  addText('子面板', 205, 548, 14);
+  addText('詞條卡', 540, 548, 14);
+
+  addText('操作按鈕四態（Normal／Hover／Active／Disabled）', 375, 670, 17);
+  const actions = ['enhance', 'equip-all', 'unequip-all', 'manage'];
+  const states = ['normal', 'hover', 'active', 'disabled'];
+  const stateNames = ['一般', '懸停', '按下', '停用'];
+  for (let row = 0; row < actions.length; row += 1) {
+    addText(actions[row], 58, 716 + row * 70, 12);
+    for (let col = 0; col < states.length; col += 1) {
+      addSprite(texture(`${actions[row]}--${states[col]}`), 175 + col * 145, 716 + row * 70, 132, 40);
+      if (row === 0) addText(stateNames[col], 175 + col * 145, 748, 11);
+    }
   }
+
+  addText('元素標記', 120, 1010, 15);
+  const elements = ['fire', 'water', 'wind', 'thunder', 'light', 'dark'];
+  for (let i = 0; i < elements.length; i += 1) {
+    addSprite(texture(`element-${elements[i]}`), 220 + i * 78, 1010, 54, 54);
+  }
+  addText('星級徽章', 120, 1070, 15);
+  for (let i = 1; i <= 5; i += 1) {
+    addSprite(texture(`rarity-star-${i}`), 220 + (i - 1) * 90, 1070, 76, 34);
+  }
+  addSprite(texture('lock'), 650, 1070, 36, 36);
+  addSprite(texture('unlock'), 700, 1070, 36, 36);
 
   const resize = (): void => {
-    const scale = Math.min(host!.clientWidth / 750, host!.clientHeight / 560);
+    const scale = Math.min(host.clientWidth / 750, 1);
     root.scale.set(scale);
-    root.position.set(
-      Math.max(0, (host!.clientWidth - 750 * scale) / 2),
-      Math.max(0, (host!.clientHeight - 560 * scale) / 2),
-    );
+    root.position.set(Math.max(0, (host.clientWidth - 750 * scale) / 2), 0);
   };
   resize();
   resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(host!);
+  resizeObserver.observe(host);
 }
 
 mount().catch((error: unknown) => {
   console.error('Equipment UI atlas preview failed:', error);
-  host!.textContent = '裝備 UI 素材載入失敗，請查看 Console。';
+  host.textContent = '裝備 UI 素材載入失敗。請重新整理或檢查網路後再試；遊戲本體不受影響。';
 });
 
 if (import.meta.hot) {
