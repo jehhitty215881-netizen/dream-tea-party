@@ -221,6 +221,25 @@ with sync_playwright() as p:
       return {result,unchanged:before===after};}""")
     chk('corrupted backup is rejected without changing current save',
         not tamper['result']['ok'] and tamper['result']['err']=='crc' and tamper['unchanged'],tamper)
+
+    # Equipment V2 management UI: filter controls, optimization entry points and UI-only preference persistence.
+    pg.evaluate("DC.UI.go('gear')")
+    gear_ui=pg.evaluate("""()=>({
+      root:!!document.querySelector('#s-gear .eqv2-scroll'),
+      sort:!!document.querySelector('#s-gear [data-act="eqv2filter"][data-k="sort"][data-v="newest"]'),
+      preference:!!document.querySelector('#s-gear [data-act="eqv2pref"][data-v="support"]'),
+      optimize:!!document.querySelector('#s-gear [data-act="eqv2optimize"]'),
+      teamOptimize:!!document.querySelector('#s-gear [data-act="eqv2optimizeteam"]'),
+      salvage:!!document.querySelector('#s-gear [data-act="eqv2salvage"]')
+    })""")
+    chk('equipment management renders sorting, preferences, optimizer and salvage controls',
+        all(gear_ui.values()),gear_ui)
+    pg.click('#s-gear [data-act="eqv2filter"][data-k="sort"][data-v="newest"]')
+    pref=pg.evaluate("()=>JSON.parse(localStorage.getItem('dtp_equipment_ui_preferences_v1')||'{}')")
+    chk('equipment filters persist in UI preferences, not the player save',pref.get('sort')=='newest',pref)
+    pg.reload(); pg.wait_for_timeout(1200); pg.evaluate("DC.UI.go('gear')")
+    persisted=pg.evaluate("""()=>!!document.querySelector('#s-gear [data-act="eqv2filter"][data-k="sort"][data-v="newest"].on')""")
+    chk('equipment filter preference survives a page reload',persisted)
     chk('no page errors overall',not errs,errs)
     b.close()
 failed=[n for n,c in res if not c]
