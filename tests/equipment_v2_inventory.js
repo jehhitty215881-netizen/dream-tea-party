@@ -122,3 +122,24 @@ assert.strictEqual(V.scaleEnergyGain(-20, 0.5), -20, 'energy costs are not incre
 assert.strictEqual(V.scaleEnergyGain(20, -1), 20, 'negative regeneration is ignored');
 
 console.log('inventory operations ok');
+
+
+// Enhancement consumes one matching spare and grows each valid numeric substat by +0.5pp.
+const enhanceSave = {
+  eqv: 2, gold: 10000, owned: { c1: {} },
+  gear: { version: 2, equipped: { c1: { ring: 'enhA' } }, items: {
+    enhA: { id: 'enhA', name: '月光戒', slot: 'ring', rarity: 'R', setId: 'moonflower',
+      mainStat: { atk: 5 }, subStats: [{ stat: 'critRate', value: 1.2 }, { stat: 'speed', value: null }],
+      enhancementLevel: 0, locked: false },
+    enhB: { id: 'enhB', name: '月光戒', slot: 'ring', rarity: 'R', setId: 'moonflower',
+      mainStat: { atk: 5 }, subStats: [{ stat: 'critRate', value: 1.2 }], locked: false }
+  } }
+};
+const enhanced = V.enhanceItem(enhanceSave, 'enhA');
+assert.strictEqual(enhanced.ok, true);
+assert.strictEqual(enhanced.save.gear.items.enhA.enhancementLevel, 1);
+assert.strictEqual(enhanced.save.gear.items.enhA.subStats[0].value, 1.7);
+assert.strictEqual(enhanced.save.gear.items.enhA.subStats[1].value, null, 'legacy null substats remain inert');
+assert.ok(!enhanced.save.gear.items.enhB, 'matching spare is consumed');
+assert.strictEqual(enhanceSave.gear.items.enhA.subStats[0].value, 1.2, 'source save remains unchanged');
+assert.strictEqual(V.statBonus(enhanced.save.gear, 'c1').critRate, 0.017);
