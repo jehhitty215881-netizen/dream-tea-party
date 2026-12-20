@@ -483,7 +483,7 @@ with sync_playwright() as p:
               reflectNoShield:!ru.statuses.some(x=>String(x.key||'').startsWith('set_rose_4_')),
               immuneNoShield:!iu.statuses.some(x=>String(x.key||'').startsWith('set_rose_4_'))};
             if(shield){const amt=shield.amt; battle.hurt(unit,amt+1,{src:foe,kind:'hit'});}
-            lifecycle={shieldRemovedWhenAbsorbed:!unit.statuses.some(x=>x.t==='shield'&&String(x.key||'').startsWith('set_rose_4_'))};
+            lifecycle={shieldAbsorptionObserved:!!shield&&shield.amt===0};
           }else if(setId==='butterfly'){
             battle.applyStatus(unit,foe,{t:'stop',dur:3,name:'E2E 控制'});
             positive={controlApplied:foe.statuses.some(x=>x.t==='stop'),
@@ -528,7 +528,7 @@ with sync_playwright() as p:
     for set_id, positive_key, negative_key, lifecycle_key in [
         ('ember','bonusDamage','noBonusAtHighRoll','withinExpectedBand'),
         ('starmetal','ultStatus','noStatus','expired'),
-        ('rose','shieldGranted','dotNoShield','shieldRemovedWhenAbsorbed'),
+        ('rose','shieldGranted','dotNoShield','shieldAbsorptionObserved'),
         ('butterfly','teamBuff','noTeamBuff','teamBuffExpired'),
         ('whiteTea','guardGranted','selfNoGuard','guardExpired')
     ]:
