@@ -143,3 +143,56 @@ assert.strictEqual(enhanced.save.gear.items.enhA.subStats[1].value, null, 'legac
 assert.ok(!enhanced.save.gear.items.enhB, 'matching spare is consumed');
 assert.strictEqual(enhanceSave.gear.items.enhA.subStats[0].value, 1.2, 'source save remains unchanged');
 assert.strictEqual(V.statBonus(enhanced.save.gear, 'c1').critRate, 0.017);
+
+// Full V2 substat map: every generated substat type must reach the authoritative
+// combat aggregation exactly once as a ratio (percentage points / 100).
+const allSubstatSave = fixture();
+// Isolate substat aggregation from the fixture's +5% ATK main stat.
+allSubstatSave.gear.items.ringA.mainStat = {};
+allSubstatSave.gear.items.ringA.subStats = [
+  { stat: 'atkPct', value: 1.1 },
+  { stat: 'hpPct', value: 1.2 },
+  { stat: 'defPct', value: 1.3 },
+  { stat: 'critRate', value: 1.4 },
+  { stat: 'critDamage', value: 1.5 },
+  { stat: 'speed', value: 1.6 },
+  { stat: 'effectHit', value: 1.7 },
+  { stat: 'effectResist', value: 1.8 },
+  { stat: 'energyRegen', value: 1.9 },
+  { stat: 'healingBonus', value: 2.0 },
+  { stat: 'critRate', value: 101 },
+  { stat: 'speed', value: -1 }
+];
+const allSubstatBonus = V.statBonus(allSubstatSave.gear, 'c1');
+for (const [stat, value] of [
+  ['atk', 1.1], ['hp', 1.2], ['def', 1.3], ['critRate', 1.4],
+  ['critDamage', 1.5], ['speed', 1.6], ['effectHit', 1.7],
+  ['effectResist', 1.8], ['energyRegen', 1.9], ['healingBonus', 2.0]
+]) {
+  assert.ok(Math.abs(allSubstatBonus[stat] - value / 100) < 1e-12,
+    stat + ' substat must be aggregated once as a percentage ratio');
+}
+assert.ok(Math.abs(allSubstatBonus.critRate - 0.014) < 1e-12, 'out-of-range duplicate values are ignored');
+assert.ok(Math.abs(allSubstatBonus.speed - 0.016) < 1e-12, 'negative substat values are ignored');
+
+// Each successful enhancement must grow every valid numeric line, while keeping
+// null / malformed legacy lines inert and leaving the input save unchanged.
+const allEnhanceSave = {
+  eqv: 2, gold: 20000, owned: { c1: {} },
+  gear: { version: 2, equipped: { c1: { ring: 'allA' } }, items: {
+    allA: { id: 'allA', name: '星砂戒', slot: 'ring', rarity: 'UR', setId: 'moonflower',
+      mainStat: { atk: 5 }, subStats: [
+        { stat: 'critRate', value: 2.5 }, { stat: 'critDamage', value: 2.6 },
+        { stat: 'speed', value: null }, { stat: 'effectHit', value: 'bad' }
+      ], enhancementLevel: 0, locked: false },
+    allB: { id: 'allB', name: '星砂戒', slot: 'ring', rarity: 'UR', setId: 'moonflower',
+      mainStat: { atk: 5 }, subStats: [], locked: false }
+  } }
+};
+const allEnhanced = V.enhanceItem(allEnhanceSave, 'allA');
+assert.strictEqual(allEnhanced.ok, true);
+assert.strictEqual(allEnhanced.save.gear.items.allA.subStats[0].value, 3.0);
+assert.strictEqual(allEnhanced.save.gear.items.allA.subStats[1].value, 3.1);
+assert.strictEqual(allEnhanced.save.gear.items.allA.subStats[2].value, null);
+assert.strictEqual(allEnhanced.save.gear.items.allA.subStats[3].value, 'bad');
+assert.strictEqual(allEnhanceSave.gear.items.allA.subStats[0].value, 2.5);
