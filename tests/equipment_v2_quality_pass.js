@@ -84,6 +84,18 @@ const item = (id, slot, rarity, extra={}) => Object.assign({
   assert.strictEqual(V.listItems(s,{slot:'head'}).total,2);
 }
 
+// Locked gear cannot be equipped, replaced or unequipped until explicitly unlocked.
+{
+  const s=makeSave({
+    locked:item('locked','head','SR',{locked:true}),
+    free:item('free','head','UR')
+  },{c1:{ring:'ringLock'}});
+  s.gear.items.ringLock=item('ringLock','ring','SR',{locked:true});
+  assert.strictEqual(V.equip(s,'c1','locked').err,'locked');
+  assert.strictEqual(V.unequip(s,'c1','ring').err,'locked');
+  assert.strictEqual(V.equip(s,'c1','free').ok,true);
+}
+
 // Batch salvage is atomic and skips locked/equipped items.
 {
   const s=makeSave({
