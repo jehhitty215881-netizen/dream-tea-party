@@ -86,7 +86,7 @@
     const slots = V.SLOTS.map((sl, i) => {
       const uid = eq[sl.id], it = uid && items[uid];
       return '<button type="button" class="eqv2-orbit-slot pos-' + i + (it ? ' has-item r-' + esc(it.rarity) : ' is-empty') + '" data-act="eqv2pick" data-slot="' + esc(sl.id) + '">' +
-        '<span class="eqv2-slot-icon">' + esc(sl.icon) + '</span><span class="eqv2-orbit-copy"><b>' + esc(sl.name) + '</b>' +
+        '<span class="eqv2-slot-icon">' + (D.GearArt ? D.GearArt.img(it || { slot: sl.id }, '', 34) : esc(sl.icon)) + '</span><span class="eqv2-orbit-copy"><b>' + esc(sl.name) + '</b>' +
         (it ? '<strong>' + esc(it.name || it.legacyId || uid) + '</strong><small>' + rarityLabel(it.rarity) + ' ・ ' + esc(statText(it.mainStat)) + '</small>' : '<em>＋ 裝備</em>') +
         '</span><span class="eqv2-slot-mark">' + (it ? '✦' : '＋') + '</span></button>';
     }).join('');
@@ -181,7 +181,7 @@
         '<button class="btn" data-act="eqv2lock" data-uid="' + esc(it.id) + '" data-locked="' + (it.locked?'0':'1') + '">' + (it.locked?'解除鎖定':'鎖定') + '</button>' +
         (!where&&!it.locked&&V.SALVAGE[it.rarity]?'<button class="btn" data-act="eqv2salvageone" data-uid="' + esc(it.id) + '">分解</button>':'') +
         '</div>':'';
-      return '<div class="eqv2-item r-' + esc(it.rarity) + '">' +
+      return '<div class="eqv2-item r-' + esc(it.rarity) + '">' + (D.GearArt ? D.GearArt.img(it, '', 52) : '') +
         '<span class="eqv2-item-rar">' + rarityLabel(it.rarity) + '</span><b>' + esc(it.name||it.legacyId||it.id) + '</b>' +
         '<small>' + esc(slotName(it.slot)) + ' ・ ' + status + (it.locked?' ・ 已鎖定':'') + '</small>' +
         '<small>' + esc(statText(it.mainStat)) + '</small><small>' + esc(subStatText(it.subStats||[])) + '</small>' + actions + '</div>';
@@ -231,7 +231,7 @@
       const where = equipped[it.id], owner = where && D.charById[where.charId];
       const state = where ? '穿戴中・' + (owner ? owner.name : where.charId) : '背包可用';
       return '<button type="button" class="eqv2-pick-card r-' + esc(it.rarity || 'R') + '" data-act="eqv2inspect" data-uid="' + esc(it.id) + '" data-slot="' + esc(slotId) + '">' +
-        '<span class="eqv2-pick-icon">' + esc(slot.icon) + '</span><i>' + rarityLabel(it.rarity) + '</i><b>' + esc(it.name || it.legacyId || it.id) + '</b>' +
+        '<span class="eqv2-pick-icon">' + (D.GearArt ? D.GearArt.img(it, '', 48) : esc(slot.icon)) + '</span><i>' + rarityLabel(it.rarity) + '</i><b>' + esc(it.name || it.legacyId || it.id) + '</b>' +
         '<small>' + esc(state) + '</small><small>' + esc(statText(it.mainStat)) + '</small>' +
         (it.locked ? '<em>已鎖定</em>' : '<em>查看詳情 ›</em>') + '</button>';
     }).join('') : '<div class="eqv2-pick-empty"><span>✧</span><b>目前沒有符合此部位的裝備</b><small>取得裝備後會顯示在這裡。</small></div>';
@@ -251,7 +251,7 @@
     pendingGearId = uid;
     const where = V.equippedIndex(ps.gear)[uid], owner = where && D.charById[where.charId];
     const detail = document.getElementById('eqv2-item-detail');
-    if (detail) detail.innerHTML = '<span class="eqv2-detail-rarity">' + rarityLabel(it.rarity) + '</span><b>' + esc(it.name || it.legacyId || it.id) + '</b>' +
+    if (detail) detail.innerHTML = (D.GearArt ? D.GearArt.img(it, '', 72) : '') + '<span class="eqv2-detail-rarity">' + rarityLabel(it.rarity) + '</span><b>' + esc(it.name || it.legacyId || it.id) + '</b>' +
       '<small>部位：' + esc(slotName(it.slot)) + ' ・ ' + (where ? '目前穿戴：' + esc(owner && owner.name || where.charId) : '尚未穿戴') + '</small>' +
       '<div class="eqv2-detail-stats"><div><small>主屬性</small><strong>' + esc(statText(it.mainStat)) + '</strong></div>' +
       '<div><small>副屬性</small><strong>' + esc(subStatText(it.subStats || it.substats)) + '</strong></div></div>' +

@@ -10,3 +10,9 @@
 `equipment-sets.manifest.json` 對應現有 `DC.EquipV2Draft` 的六個 setId 與六個 slot id。此素材工作不改變裝備數值、掉落率、套裝效果、存檔或戰鬥規則。
 
 圖檔已完成切割並另行打包。正式接入前，需將 `assets/equipment/sets/` 目錄匯入 repository；manifest 的 `prepared-local` 狀態表示素材已切好，但尚未成為 GitHub repository 內的正式資產。
+
+## 遊戲內顯示（2026-12-20）
+
+- `equipment-art.js`（`DC.GearArt`）負責每件裝備的圖。有正式美術就用 `assets/equipment/sets/<set>/<set>-<slot>.webp`，還沒有的部位先用 `assets/equipment/slots/<slot>.webp`（由 UI kit 的部位圖示轉成 128px WebP）。
+- 會顯示裝備圖的地方：裝備工坊的六個部位格、背包的裝備卡、選裝備視窗與詳情、活動／秘境／主線的掉落結算。
+- 匯入正式美術：`python3 scripts/slice_equipment_sheet.py <6×6 聯絡表>`。這會切出 36 張圖，把 manifest 的狀態改成 `ready`，並更新 `equipment-art.js` 的 READY 清單；之後記得更新 index.html／sw.js 的 `?v=` 版本號。

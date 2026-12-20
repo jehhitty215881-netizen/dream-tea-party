@@ -111,7 +111,7 @@
   UI.gearDropHTML = r => {
     const ids = (r && r.gearDrops) || [], save = G().s; if (!ids.length && !(r && r.gearDropError)) return '';
     const names = { hp: '生命', atk: '攻擊', def: '防禦' };
-    const rows = ids.map(id => save.gear && save.gear.items[id]).filter(Boolean).map(it => `<div class="ev-drop r-${it.rarity}"><span class="rar r${it.rarity}">${it.rarity}</span><span class="bi">${ICON[it.setId] || '✦'}</span><b>${esc(it.name)}</b><small>${esc(Object.entries(it.mainStat || {}).map(([k, v]) => (names[k] || k) + ' +' + v + '%').join('・'))}</small></div>`).join('');
+    const rows = ids.map(id => save.gear && save.gear.items[id]).filter(Boolean).map(it => `<div class="ev-drop r-${it.rarity}"><span class="rar r${it.rarity}">${it.rarity}</span>${D.GearArt ? D.GearArt.img(it, '', 36) : `<span class="bi">${ICON[it.setId] || '✦'}</span>`}<b>${esc(it.name)}</b><small>${esc(Object.entries(it.mainStat || {}).map(([k, v]) => (names[k] || k) + ' +' + v + '%').join('・'))}</small></div>`).join('');
     return `<div class="ev-res"><div class="sub">${D.L('🎁 首通掉落', '🎁 First-clear drop')}</div>${rows ? `<div class="ev-drops">${rows}</div>` : ''}${r.gearDropError ? `<div class="sub" style="color:#f2c29a">${D.L('⚠ 裝備庫已滿，這次的裝備沒有放進背包。', '⚠ Inventory full: this drop was not added.')}</div>` : ''}</div>`;
   };
 

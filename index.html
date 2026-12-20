@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-dg1">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-art1">
 <link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261219-royal-violet1">
 <link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261219-pages-polish1">
 
@@ -34,7 +34,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-dg1">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-art1">
 </head>
 <body>
 <div id="app">
@@ -6002,7 +6002,7 @@
     const save = Gm().s, V = D.EquipV2Draft;
     const items = (e.items || []).map(id => {
       const v2 = V && save.eqv >= 2 && save.gear && save.gear.items && save.gear.items[id];
-      if (v2) { const main = Object.entries(v2.mainStat || {}).map(([k,v]) => ({hp:'生命',atk:'攻擊',def:'防禦'}[k] || k) + ' +' + v + '%').join('・'); return { rar: v2.rarity, icon: '✦', name: v2.name, stat: main }; }
+      if (v2) { const main = Object.entries(v2.mainStat || {}).map(([k,v]) => ({hp:'生命',atk:'攻擊',def:'防禦'}[k] || k) + ' +' + v + '%').join('・'); return { rar: v2.rarity, icon: '✦', img: D.GearArt ? D.GearArt.img(v2, '', 36) : '', name: v2.name, stat: main }; }
       const it = EQ.item(id); return it ? { rar: it.rar, icon: it.icon, name: it.name, stat: EQ.pct(it.stat) } : null;
     }).filter(Boolean);
     const head = ev.dg && D.Dungeon ? D.L(`🗝 ${D.Dungeon.name(ev.dg)}・第 ${ev.i} 層`, `🗝 Dungeon · Tier ${ev.i}`) + (e.first ? D.L('・首通!', ' · First clear!') : '') : ev.tw ? D.L(`🗼 挑戰塔・第 ${ev.i} 層`, `🗼 Tower · Floor ${ev.i}`) + (e.first ? D.L('・新紀錄!', ' · New record!') : (r.win ? D.L('・練習(沒有獎勵)', ' · Practice (no rewards)') : '')) : D.L(`🎪 活動・第 ${ev.i} / ${ev.n} 關`, `🎪 Event · Stage ${ev.i} / ${ev.n}`) + (e.first ? D.L('・首通!', ' · First clear!') : '') + (e.all ? D.L('・全部通關!', ' · All cleared!') : '');
@@ -6010,7 +6010,7 @@
     return `<div class="ev-res"><div class="sub">${head}</div>
       <div class="rew">${chips.map(x => `<span class="chip">${x}</span>`).join('')}</div>
       ${dropWarning}
-      ${items.length ? `<div class="ev-drops">${items.map(it => `<div class="ev-drop r-${it.rar}"><span class="rar r${it.rar}">${it.rar}</span><span class="bi">${esc(it.icon)}</span><b>${esc(it.name)}</b><small>${esc(it.stat || '')}</small></div>`).join('')}</div>` : (r.win && !e.first && !ev.tw ? `<div class="sub">${D.L('這次沒有掉裝備', 'No gear this time')}</div>` : '')}</div>`;
+      ${items.length ? `<div class="ev-drops">${items.map(it => `<div class="ev-drop r-${it.rar}"><span class="rar r${it.rar}">${it.rar}</span>${it.img || `<span class="bi">${esc(it.icon)}</span>`}<b>${esc(it.name)}</b><small>${esc(it.stat || '')}</small></div>`).join('')}</div>` : (r.win && !e.first && !ev.tw ? `<div class="sub">${D.L('這次沒有掉裝備', 'No gear this time')}</div>` : '')}</div>`;
   };
 
   /* ---------- 裝備庫 ---------- */
@@ -8055,7 +8055,8 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261220-dg1"></script>
+<script src="equipment-v2-draft.js?v=20261220-art1"></script>
+<script src="./equipment-art.js?v=20261220-art1"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8081,8 +8082,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261220-dg1"></script>
-<script src="./equipment-dungeon.js?v=20261220-dg1"></script>
+<script src="./equipment-v2-ui.js?v=20261220-art1"></script>
+<script src="./equipment-dungeon.js?v=20261220-art1"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>
