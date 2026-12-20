@@ -7,7 +7,7 @@ if (!hostElement) throw new Error('Missing #equipment-ui-root');
 const host: HTMLElement = hostElement;
 
 const DESIGN_WIDTH = 750;
-const DESIGN_HEIGHT = 1500;
+const DESIGN_HEIGHT = 1600;
 const app = new Application();
 const root = new Container();
 let resizeObserver: ResizeObserver | undefined;
@@ -59,7 +59,7 @@ async function mount(): Promise<void> {
     return item;
   };
 
-  const mainPanel = await createEquipmentPanel('panel-main', 690, 1450);
+  const mainPanel = await createEquipmentPanel('panel-main', 690, 1550);
   mainPanel.position.set(30, 20);
   root.addChild(mainPanel);
   addText('夢境茶會｜裝備／背包素材驗證', 375, 62, 27);
