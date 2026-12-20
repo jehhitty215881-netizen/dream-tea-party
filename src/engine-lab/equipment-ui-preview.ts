@@ -2,8 +2,9 @@ import '../styles/equipment-ui-preview.css';
 import { Application, Container, Sprite, Text } from 'pixi.js';
 import { loadEquipmentUiAtlas } from '../renderer/EquipmentUiAssets';
 
-const host = document.querySelector<HTMLElement>('#equipment-ui-root');
-if (!host) throw new Error('Missing #equipment-ui-root');
+const hostElement = document.querySelector<HTMLElement>('#equipment-ui-root');
+if (!hostElement) throw new Error('Missing #equipment-ui-root');
+const host: HTMLElement = hostElement;
 
 const app = new Application();
 const root = new Container();
