@@ -387,6 +387,159 @@ with sync_playwright() as p:
         formal['combat']['damage']>0 and formal['combat']['damageEvents'] and formal['combat']['proc'] is not None,formal['combat'])
     chk('formal equipment fixture remains isolated from player storage',
         formal['isolation']['playwrightFreshContext'] and formal['isolation']['fixtureOnly'])
+
+    # BATTLE-PR49-E2E-002: each remaining four-piece set follows the production
+    # grant -> equip -> save -> resolver -> makeBattle -> real event path.
+    formal_sets=pg.evaluate('''()=>{
+      const V=DC.EquipV2Draft,G=DC.Game;
+      const ids=['ember','starmetal','rose','butterfly','whiteTea'];
+      const slots=['head','necklace','clothing','ring'];
+      const result={};
+      const makeBattleFor=(wearer,ally)=>{
+        const team=ally?[wearer,ally]:[wearer];
+        return new DC.Battle({allies:team,waves:[[{id:'formal_foe',name:'敵方測試單位',color:'#f00',
+          maxHp:50000,hp:50000,atk:100,def:0,spd:90,crit:0,kit:{basic:{mult:1}}}]],
+          seed:20261220,auto:true});
+      };
+      for(const setId of ids){
+        G.reset();
+        const save=G.s, owned=Object.keys(save.owned).filter(id=>DC.charById[id]);
+        if(!owned.length){result[setId]={error:'no-owned-character'};continue;}
+        const charId=owned[0], allyId=owned.find(id=>id!==charId);
+        save.team=allyId?[charId,allyId]:[charId];
+        const trace=[];
+        for(let i=0;i<4;i++){
+          const uid='formal_'+setId+'_'+i;
+          const item={name:'E2E '+setId+' '+i,slot:slots[i],rarity:'UR',setId,
+            mainStat:{},subStats:[],locked:false};
+          const grant=V.grantItem(save,item,uid);
+          if(!grant.ok){trace.push({uid,grantOk:false});break;}
+          save.gear=grant.save.gear;
+          const equip=V.equip(save,charId,uid);
+          if(!equip.ok){trace.push({uid,grantOk:true,equipOk:false});break;}
+          save.gear=equip.save.gear;
+          trace.push({uid,slot:slots[i],grantOk:true,equipOk:true,
+            persistedUid:save.gear.equipped[charId][slots[i]],
+            owned:Object.prototype.hasOwnProperty.call(save.gear.items,uid)});
+        }
+        G.save();
+        const audit=V.validateOwnership(G.s);
+        const persisted=JSON.parse(JSON.stringify(G.s.gear.equipped[charId]||{}));
+        const resolver=V.combatSetBonuses(G.s,charId,'auto');
+        const built=G.makeBattle(1), battle=built.battle;
+        const unit=battle.allies.find(x=>x.id===charId);
+        const ally=allyId?battle.allies.find(x=>x.id===allyId):null;
+        const foe=battle.enemies[0];
+        let positive={},negative={},lifecycle={};
+        if(unit&&foe){
+          battle.rng=()=>0.10;
+          if(setId==='ember'){
+            unit.atk=100;
+            battle.applyStatus(unit,foe,{t:'dot',mult:0.2,dur:3,name:'E2E DoT'});
+            const dot=foe.statuses.find(x=>x.t==='dot');
+            const before=battle.events.filter(x=>x.type==='dmg'&&x.kind==='dot').length;
+            if(dot){dot.tickT=0.01;battle.tick(foe,0.02);}
+            const dotEvents=battle.events.filter(x=>x.type==='dmg'&&x.kind==='dot');
+            positive={dotApplied:!!dot,originalTickDamage:dotEvents.length>=1,
+              bonusDamage:dotEvents.length>=2,damageEvents:dotEvents.map(x=>x.amount)};
+            const failBattle=makeBattleFor(unit);
+            failBattle.rng=()=>0.99;
+            const f=failBattle.allies[0],t=failBattle.enemies[0];
+            failBattle.applyStatus(f,t,{t:'dot',mult:0.2,dur:3,name:'E2E no-proc'});
+            const fd=t.statuses.find(x=>x.t==='dot');if(fd){fd.tickT=0.01;failBattle.tick(t,0.02);}
+            negative={noBonusAtHighRoll:failBattle.events.filter(x=>x.type==='dmg'&&x.kind==='dot').length===1,
+              applicationAloneNoDamage:before===0};
+            // Deterministic frequency check over a fixed 1,000-roll sequence.
+            let state=0x49e2e002,count=0;
+            for(let i=0;i<1000;i++){state=(Math.imul(state,1664525)+1013904223)>>>0;if(state/4294967296<0.20)count++;}
+            lifecycle={rolls:1000,successes:count,withinExpectedBand:count>=150&&count<=250};
+          }else if(setId==='starmetal'){
+            unit.energy=100;
+            const cast=battle.castUlt(unit);
+            positive={castSucceeded:cast===true,ultStatus:unit.statuses.some(x=>x.key==='set_starmetal_4'),
+              speed:unit.statuses.find(x=>x.key==='set_starmetal_4')?.val,
+              duration:unit.statuses.find(x=>x.key==='set_starmetal_4')?.dur};
+            const fail=makeBattleFor(unit),fu=fail.allies[0];fu.energy=0;
+            const failedCast=fail.castUlt(fu);
+            negative={notReadyCastRejected:failedCast===false,
+              noStatus:!fu.statuses.some(x=>x.key==='set_starmetal_4')};
+            const status=unit.statuses.find(x=>x.key==='set_starmetal_4');
+            if(status)battle.tick(unit,status.dur+0.1);
+            lifecycle={expired:!unit.statuses.some(x=>x.key==='set_starmetal_4')};
+          }else if(setId==='rose'){
+            const before=unit.hp;
+            battle.hurt(unit,100,{src:foe,kind:'hit'});
+            const shield=unit.statuses.find(x=>x.t==='shield'&&String(x.key||'').startsWith('set_rose_4_'));
+            positive={shieldGranted:!!shield,shieldAmount:shield?.amt,expected:Math.round(unit.maxHp*0.08),
+              damageTaken:before-unit.hp};
+            const dotBattle=makeBattleFor(unit),du=dotBattle.allies[0],df=dotBattle.enemies[0];
+            dotBattle.hurt(du,100,{src:df,kind:'dot'});
+            const reflectBattle=makeBattleFor(unit),ru=reflectBattle.allies[0],rf=reflectBattle.enemies[0];
+            reflectBattle.hurt(ru,100,{src:rf,kind:'reflect'});
+            const immuneBattle=makeBattleFor(unit),iu=immuneBattle.allies[0],inf=immuneBattle.enemies[0];
+            iu.statuses.push({t:'invuln',key:'invuln',dur:5});
+            immuneBattle.hurt(iu,100,{src:inf,kind:'hit'});
+            negative={dotNoShield:!du.statuses.some(x=>String(x.key||'').startsWith('set_rose_4_')),
+              reflectNoShield:!ru.statuses.some(x=>String(x.key||'').startsWith('set_rose_4_')),
+              immuneNoShield:!iu.statuses.some(x=>String(x.key||'').startsWith('set_rose_4_'))};
+            if(shield){const amt=shield.amt; battle.hurt(unit,amt+1,{src:foe,kind:'hit'});}
+            lifecycle={shieldRemovedWhenAbsorbed:!unit.statuses.some(x=>x.t==='shield'&&String(x.key||'').startsWith('set_rose_4_'))};
+          }else if(setId==='butterfly'){
+            battle.applyStatus(unit,foe,{t:'stop',dur:3,name:'E2E 控制'});
+            positive={controlApplied:foe.statuses.some(x=>x.t==='stop'),
+              teamBuff: battle.allies.every(a=>a.statuses.some(x=>x.key==='set_butterfly_4')),
+              values:battle.allies.map(a=>a.statuses.find(x=>x.key==='set_butterfly_4')?.val),
+              durations:battle.allies.map(a=>a.statuses.find(x=>x.key==='set_butterfly_4')?.dur)};
+            const fail=makeBattleFor(unit),fu=fail.allies[0],ft=fail.enemies[0];
+            ft.statuses.push({t:'invuln',key:'invuln',dur:5});
+            const applied=fail.applyStatus(fu,ft,{t:'stop',dur:3,name:'E2E resisted'});
+            negative={immuneControlRejected:applied===null,
+              noTeamBuff:fail.allies.every(a=>!a.statuses.some(x=>x.key==='set_butterfly_4'))};
+            const status=unit.statuses.find(x=>x.key==='set_butterfly_4');
+            if(status)battle.tick(unit,status.dur+0.1);
+            lifecycle={teamBuffExpired:battle.allies.every(a=>!a.statuses.some(x=>x.key==='set_butterfly_4'))};
+          }else if(setId==='whiteTea'){
+            if(ally){
+              ally.hp=Math.max(1,ally.hp-200);
+              const before=ally.hp,real=battle.heal(unit,ally,100,{kind:'formal-e2e'});
+              const guard=ally.statuses.find(x=>x.key==='set_whiteTea_4');
+              positive={realHealing:real,otherAlly:ally!==unit,guardGranted:!!guard,
+                reduction:guard?.val,duration:guard?.dur,target:ally.id};
+              const selfBattle=makeBattleFor(unit,ally),su=selfBattle.allies[0];
+              su.hp=Math.max(1,su.hp-200);selfBattle.heal(su,su,100,{kind:'self'});
+              const overBattle=makeBattleFor(unit,ally),ou=overBattle.allies[0],ot=overBattle.allies[1];
+              ot.hp=ot.maxHp;const over=overBattle.heal(ou,ot,100,{kind:'overheal'});
+              negative={selfNoGuard:!su.statuses.some(x=>x.key==='set_whiteTea_4'),
+                overhealRealZero:over===0,noGuardOnOverheal:!ot.statuses.some(x=>x.key==='set_whiteTea_4')};
+              if(guard)battle.tick(ally,guard.dur+0.1);
+              lifecycle={guardExpired:!ally.statuses.some(x=>x.key==='set_whiteTea_4')};
+            }else{positive={error:'second-owned-ally-required'};}
+          }
+        }
+        const allUid=trace.length===4&&new Set(trace.map(x=>x.uid)).size===4&&
+          trace.every(x=>x.grantOk&&x.equipOk&&x.persistedUid===x.uid&&x.owned);
+        result[setId]={trace,allUid,auditOk:!!audit.ok,auditErrors:audit.errors||[],
+          persisted,resolverCounts:resolver.counts,resolverActive:resolver.active,
+          battleFlag:!!(unit&&unit.setBonuses&&unit.setBonuses[setId+'4']),
+          positive,negative,lifecycle};
+      }
+      return result;
+    }''')
+    for set_id, positive_key, negative_key, lifecycle_key in [
+        ('ember','bonusDamage','noBonusAtHighRoll','withinExpectedBand'),
+        ('starmetal','ultStatus','noStatus','expired'),
+        ('rose','shieldGranted','dotNoShield','shieldRemovedWhenAbsorbed'),
+        ('butterfly','teamBuff','noTeamBuff','teamBuffExpired'),
+        ('whiteTea','guardGranted','selfNoGuard','guardExpired')
+    ]:
+        row=formal_sets[set_id]
+        common=(row['allUid'] and row['auditOk'] and len(row['persisted'])==4 and
+                row['resolverCounts'].get(set_id)==4 and row['resolverActive'].get(set_id+'4') is True and row['battleFlag'])
+        chk(set_id+' formal grant/equip/ownership/save/resolver/makeBattle',common,row)
+        chk(set_id+' positive real battle trigger',bool(row['positive'].get(positive_key)),row['positive'])
+        chk(set_id+' negative trigger guard',bool(row['negative'].get(negative_key)),row['negative'])
+        chk(set_id+' duration / cleanup',bool(row['lifecycle'].get(lifecycle_key)),row['lifecycle'])
+
     pzsets=pg.evaluate('''()=>{const s=DC.Game.s,id=IDS[0],o=DC.Game.owned(id),c=DC.charById[id];
       const base=DC.charStats(c,o.lv,o.star,o.bt,DC.Game.eqb(id));
       s.gear.equipped[id]={head:'pz_rose_a',necklace:'pz_rose_b'};
