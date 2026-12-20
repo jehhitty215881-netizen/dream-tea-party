@@ -124,7 +124,7 @@ with sync_playwright() as p:
     m=pg.evaluate("()=>{const o={};for(const md of ['puzzle','chain','tap','auto']){o[md]={};const t=DC.Equip.setSupport(md);for(const k in t)o[md][k]=[t[k].two.active,t[k].four.active]}return o}")
     exp={'moonflower':[False,False],'ember':[True,False],'starmetal':[False,False],'rose':[True,False],'butterfly':[False,False],'whiteTea':[True,False]}
     chk('setSupport puzzle matches verified hooks',m['puzzle']==exp,m['puzzle'])
-    auto_exp={'moonflower':[True,True],'ember':[True,True],'starmetal':[False,True],'rose':[True,True],'butterfly':[False,True],'whiteTea':[True,True]}
+    auto_exp={'moonflower':[True,True],'ember':[True,True],'starmetal':[True,True],'rose':[True,True],'butterfly':[True,True],'whiteTea':[True,True]}
     chk('setSupport auto exposes only wired effects',m['auto']==auto_exp,m['auto'])
     # Real auto-battle set hooks: stats, DoT, crit proc, shield, healing, speed and control trigger.
     sets=pg.evaluate('''()=>{
