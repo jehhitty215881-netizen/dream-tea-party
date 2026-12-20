@@ -372,8 +372,8 @@
   const SLOT_IDS = new Set(SLOTS.map(x => x.id));
   function v2Ready(save) {
     return !!(save && Number(save.eqv) >= VERSION && save.gear && Number(save.gear.version) >= VERSION &&
-      save.gear.items && typeof save.gear.items === 'object' &&
-      save.gear.equipped && typeof save.gear.equipped === 'object');
+      save.gear.items && typeof save.gear.items === 'object' && !Array.isArray(save.gear.items) &&
+      save.gear.equipped && typeof save.gear.equipped === 'object' && !Array.isArray(save.gear.equipped));
   }
   function locateUid(equipped, uid) {
     const found = [];
@@ -388,16 +388,37 @@
   function validateOwnership(save) {
     const errors = [], refs = Object.create(null);
     if (!v2Ready(save)) return { ok: false, errors: ['v2-save-not-ready'] };
+    if (!save.owned || typeof save.owned !== 'object' || Array.isArray(save.owned)) {
+      return { ok: false, errors: ['invalid-owned-map'] };
+    }
+
     Object.keys(save.gear.equipped).sort().forEach(charId => {
-      const slots = save.gear.equipped[charId] || {};
-      if (!save.owned || !Object.prototype.hasOwnProperty.call(save.owned, charId)) {
+      const slots = save.gear.equipped[charId];
+      if (!slots || typeof slots !== 'object' || Array.isArray(slots)) {
+        errors.push('invalid-equipped-slot-map:' + charId);
+        return;
+      }
+      if (!Object.prototype.hasOwnProperty.call(save.owned, charId)) {
         errors.push('unknown-character:' + charId);
       }
       Object.keys(slots).sort().forEach(slot => {
-        const uid = slots[slot], item = save.gear.items[uid];
+        const uid = slots[slot];
+        if (typeof uid !== 'string' || !uid.trim()) {
+          errors.push('invalid-equipped-uid:' + charId + ':' + slot);
+          return;
+        }
         if (!SLOT_IDS.has(slot)) errors.push('invalid-equipped-slot:' + charId + ':' + slot);
-        if (!item) errors.push('missing-equipped-item:' + charId + ':' + slot + ':' + uid);
-        else if (item.slot !== slot) errors.push('equipped-slot-mismatch:' + charId + ':' + slot + ':' + uid);
+        if (!Object.prototype.hasOwnProperty.call(save.gear.items, uid)) {
+          errors.push('missing-equipped-item:' + charId + ':' + slot + ':' + uid);
+          return;
+        }
+        const item = save.gear.items[uid];
+        if (!item || typeof item !== 'object' || Array.isArray(item)) {
+          errors.push('invalid-equipped-item-record:' + charId + ':' + slot + ':' + uid);
+          return;
+        }
+        if (item.id !== uid) errors.push('equipped-item-id-mismatch:' + charId + ':' + slot + ':' + uid);
+        if (item.slot !== slot) errors.push('equipped-slot-mismatch:' + charId + ':' + slot + ':' + uid);
         (refs[uid] = refs[uid] || []).push(charId + ':' + slot);
       });
     });
@@ -411,6 +432,9 @@
     if (!save.owned || !Object.prototype.hasOwnProperty.call(save.owned, characterId)) return { ok: false, err: 'character-not-owned' };
     const item = save.gear.items[uid];
     if (!item) return { ok: false, err: 'item-not-owned' };
+    if (typeof uid !== 'string' || !uid.trim() || !item || typeof item !== 'object' || Array.isArray(item) || item.id !== uid) {
+      return { ok: false, err: 'item-identity-mismatch' };
+    }
     if (!SLOT_IDS.has(item.slot)) return { ok: false, err: 'invalid-item-slot' };
     if (item.locked === true) return { ok: false, err: 'locked' };
     const audit = validateOwnership(save);
@@ -449,7 +473,13 @@
   function setLocked(save, uid, locked) {
     if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
     if (!Object.prototype.hasOwnProperty.call(save.gear.items, uid)) return { ok: false, err: 'item-not-owned' };
+    const item = save.gear.items[uid];
+    if (typeof uid !== 'string' || !uid.trim() || !item || typeof item !== 'object' || Array.isArray(item) || item.id !== uid) {
+      return { ok: false, err: 'item-identity-mismatch' };
+    }
     if (typeof locked !== 'boolean') return { ok: false, err: 'invalid-lock-value' };
+    const audit = validateOwnership(save);
+    if (!audit.ok) return { ok: false, err: 'equipment-ownership-corrupt', details: audit.errors };
     const next = clone(save);
     next.gear.items[uid].locked = locked;
     return { ok: true, save: next, uid, locked };
@@ -572,6 +602,8 @@
     const f = filter && typeof filter === 'object' ? filter : {};
     const rarity = f.rarity || null;
     if (rarity && !Object.prototype.hasOwnProperty.call(SALVAGE, rarity)) return { ok: false, err: 'rarity-not-salvageable' };
+    const audit = validateOwnership(save);
+    if (!audit.ok) return { ok: false, err: 'equipment-ownership-corrupt', details: audit.errors };
     const used = equippedUidSet(save.gear);
     const candidates = Object.keys(save.gear.items).sort().filter(uid => {
       const item = save.gear.items[uid];
@@ -608,6 +640,8 @@
     if (!Number.isFinite(limit)) return { ok: false, err: 'invalid-limit' };
     const ids = Object.keys(save.gear.items);
     if (ids.length <= limit) return { ok: true, save: clone(save), removed: [], count: ids.length };
+    const audit = validateOwnership(save);
+    if (!audit.ok) return { ok: false, err: 'equipment-ownership-corrupt', details: audit.errors };
     const equipped = equippedUidSet(save.gear);
     const locked = ids.filter(uid => save.gear.items[uid] && save.gear.items[uid].locked === true);
     const protectedCount = ids.filter(uid => equipped.has(uid) || (save.gear.items[uid] && save.gear.items[uid].locked === true)).length;

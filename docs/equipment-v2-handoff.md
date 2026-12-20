@@ -135,3 +135,10 @@ Implementation order should follow the mode support matrix and add deterministic
 - Positive auto-battle energy gains are scaled by 1 + energyRegen, with total equipment regeneration capped at +100%. This applies to basic attacks, skills, first damaging hit per action, explicit energy effects and wave-clear energy rewards. Spending / resetting energy is not scaled.
 - This integration is auto-battle only. Puzzle / chain / tap modes have no corresponding effect-hit / effect-resist status chance or fixed-point energy meter hook, so those stats remain informational there until those mode mechanics are separately audited.
 - Tests cover chance boundaries, energy scaling, live Battle status application / resistance and +50% energy gain. The V2 migration flag remains OFF; no save format or legacy inventory changes.
+
+## Equipment ownership audit hardening (2026-12-20)
+- Strengthened V2 readiness checks to reject array-shaped item/equipped maps.
+- Ownership validation now rejects malformed per-character slot maps, non-string or blank UIDs, missing item keys, non-object item records, and equipped dictionary keys whose item's canonical `id` differs.
+- Equip and lock operations now fail closed on UID/item identity mismatch; lock, batch salvage, and inventory trimming also refuse to act when equipped ownership references are corrupt.
+- These checks are validation-only: no saved fields, item values, slot IDs, set effects, rarity rates, or migration rules changed.
+- Added deterministic Node regression tests for mismatched IDs, malformed UIDs/slot maps and no-mutation rejection paths.
