@@ -221,3 +221,41 @@ input::placeholder,textarea::placeholder{
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* 2026-12-20 LIVE MOBILE VISUAL FIX
+   This file loads after the page-polish styles. Keep the overrides here so
+   the collection art and mobile dock are not re-dimmed by earlier layers. */
+#s-dex .card.dex-card .card-art{
+  filter:none!important;
+  -webkit-filter:none!important;
+  opacity:1!important;
+}
+#s-dex .card.dex-card::after{
+  background:linear-gradient(180deg,
+    rgba(18,9,29,.02) 0%,
+    rgba(18,9,29,.04) 62%,
+    rgba(18,9,29,.78) 100%)!important;
+}
+#s-dex .card.dex-card.locked .card-art{
+  filter:none!important;
+  -webkit-filter:none!important;
+}
+#s-dex .card.dex-card.locked .card-name{
+  opacity:1!important;
+}
+@media(max-width:480px){
+  #s-home>.scroll{
+    padding-bottom:calc(196px + env(safe-area-inset-bottom,0px))!important;
+    scroll-padding-bottom:calc(196px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #nav .nav-sum .ns-ring{
+    top:-14px!important;width:64px!important;height:64px!important;margin-left:-32px!important;
+  }
+  #nav .nav-sum .ns-core{
+    top:-9px!important;width:54px!important;height:54px!important;margin-left:-27px!important;
+  }
+  #nav .nav-sum .ns-t{
+    top:43px!important;bottom:auto!important;font-size:11px!important;
+  }
+}
