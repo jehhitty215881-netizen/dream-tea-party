@@ -5575,3 +5575,22 @@ html body #app #s-team .slot.team-slot .card .card-stars{bottom:12px!important;f
     scroll-padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important;
   }
 }
+
+
+/* Integrated from mobile-home-dock branch: compact the central summon dock on phones.
+   Keep the mainline's larger scroll clearance so the last home card remains reachable. */
+@media(max-width:480px){
+  #nav{
+    height:calc(76px + env(safe-area-inset-bottom,0px))!important;
+    min-height:76px!important;
+    padding:7px 3px calc(6px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #nav .nav-sum .ns-ring{
+    top:-17px!important;width:74px!important;height:74px!important;margin-left:-37px!important;
+  }
+  #nav .nav-sum .ns-core{top:-11px!important;width:62px!important;height:62px!important}
+  #nav .nav-sum .ns-t{top:49px!important;font-size:12px!important}
+}
+@media(max-width:480px) and (max-height:720px){
+  #nav{height:calc(72px + env(safe-area-inset-bottom,0px))!important;min-height:72px!important}
+}
