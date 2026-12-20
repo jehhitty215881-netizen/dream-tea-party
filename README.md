@@ -43,7 +43,11 @@
 - `equipment-v2-draft.js`、`equipment-v2-ui.js`：裝備系統 V2 模組。
 - `manifest.webmanifest`、`sw.js`：PWA 安裝資訊與離線快取。
 - `img/`、`assets/`、`audio/`：角色、介面素材與音訊。
+- `src/systems/`：純 TypeScript 邏輯（裝備、抽卡、存檔、音效聲道），可在 Node 測試；`src/contracts/`：跨模組契約與 EventBus。
+- `scripts/check_assets.py`：檢查頁面引用的素材是否都存在。
 - `tests/`：自動化測試。
+
+整體架構、接線順序、部署與跨裝置驗收：見 [全量整合 v1](docs/integration-v1.md)。
 
 這是純靜態網頁專案，不需要建置伺服器即可直接以靜態主機發布；目前儲存庫沒有原生 Android／iOS App 專案。
 
@@ -65,6 +69,16 @@ node tests/equipment_v2_drop_bridge.js
 node tests/equipment_v2_sets.js
 python -m http.server 8765
 python tests/equipment_v2_e2e.py
+```
+
+TS 模組與素材檢查：
+
+```sh
+npm install
+npm run typecheck
+npm run test:equipment && npm run test:gacha && npm run test:audio
+python scripts/check_assets.py
+python tests/gacha_parity.py   # 需要上面的 http.server
 ```
 
 ## 發行狀態
