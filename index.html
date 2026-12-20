@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-worn2">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261220-bfcard1">
 <link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261219-royal-violet1">
 <link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261219-pages-polish1">
 
@@ -34,7 +34,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-worn2">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261220-bfcard1">
 </head>
 <body>
 <div id="app">
@@ -199,7 +199,8 @@
   "top": "#4b3e55",
   "bot": "#6d6575",
   "cut": "img/cut/butterfly.78e6bb8a.webp",
-  "pos": "50% 22%"
+  "pos": "50% 22%",
+  "card": { "size": "auto 92%", "pos": "100% 100%" }
  },
  "petalboy": {
   "src": "img/chars/petalboy.b9366db4.webp",
@@ -4899,7 +4900,7 @@
 
   /* ---------- 共用:立繪 / 卡牌 ---------- */
   /* a.pos:立繪不是置中構圖時(R 角色的主角在畫面右側),卡片這類直式視窗要靠右取景 */
-  function artStyle(c) { const a = D.art[c.id]; return a ? `background-image:url(${a.src}),linear-gradient(${a.top},${a.bot})${a.pos ? `;background-position:${a.pos},center` : ''}` : ''; }
+  function artStyle(c) { const a = D.art[c.id]; if (!a) return ''; if (a.card) return `background-image:url(${a.src}),linear-gradient(${a.top},${a.top})` + `;background-size:${a.card.size},cover!important;background-position:${a.card.pos},center!important;background-repeat:no-repeat!important`; return `background-image:url(${a.src}),linear-gradient(${a.top},${a.bot})${a.pos ? `;background-position:${a.pos},center` : ''}`; }   // a.card:卡片專用的縮放 / 位置(臉被角標擋住的角色)
   function hasArt(c) { return !!D.art[c.id]; }
   function starStr(n) { return n > 0 ? '<img class="kit-star" src="assets/ui/kit/star.webp" alt="★" draggable="false">'.repeat(n) : ''; }   // UI 素材的金星(assets/ui/kit,scripts/slice_ui_kit.py)
   function rc(c) { return c.kind ? D.SUBS[c.kind].color : D.ROLES[c.role].color; }
@@ -8095,7 +8096,7 @@
 })();
 </script>
 <script src="equipment-v2-draft.js?v=20261220-sub1"></script>
-<script src="./equipment-art.js?v=20261220-worn2"></script>
+<script src="./equipment-art.js?v=20261220-bfcard1"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8121,9 +8122,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261220-worn2"></script>
-<script src="./equipment-dungeon.js?v=20261220-worn2"></script>
-<script src="./monsters.js?v=20261220-worn2"></script>
+<script src="./equipment-v2-ui.js?v=20261220-bfcard1"></script>
+<script src="./equipment-dungeon.js?v=20261220-bfcard1"></script>
+<script src="./monsters.js?v=20261220-bfcard1"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>
