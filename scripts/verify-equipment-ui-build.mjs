@@ -52,7 +52,7 @@ for (const file of pngFiles) {
   assert.ok(statSync(path).size > 100, `PNG unexpectedly small: ${file}`);
 }
 for (const item of manifest.nineSlice) {
-  const { width, height } = frames[item.key].sourceSize;
+  const { w: width, h: height } = frames[item.key].sourceSize;
   const inset = item.insets;
   assert.ok(inset.left + inset.right < width, `Invalid horizontal 9-slice insets: ${item.key}`);
   assert.ok(inset.top + inset.bottom < height, `Invalid vertical 9-slice insets: ${item.key}`);
