@@ -171,6 +171,62 @@ with sync_playwright() as p:
     chk('starmetal 4pc ultimate grants initiative speed',sets['starSpeed'],sets)
     chk('butterfly 4pc successful control grants team speed',sets['butterflySpeed'],sets)
 
+    # Full 6-set x 6-trigger matrix: only the matching set may proc from each real event path.
+    trigger_matrix=pg.evaluate('''()=>{
+      const ids=['moonflower','ember','starmetal','rose','butterfly','whiteTea'];
+      const expected={crit:'moonflower',dotTick:'ember',ultimate:'starmetal',hitTaken:'rose',controlSuccess:'butterfly',healAlly:'whiteTea'};
+      const resolve=(setId)=>{
+        const items={},equipped={probe:{}};
+        ['head','necklace','clothing','ring'].forEach((slot,i)=>{
+          const uid=setId+'_matrix_'+i;items[uid]={id:uid,slot,rarity:'UR',setId};equipped.probe[slot]=uid;
+        });
+        return DC.EquipV2Draft.combatSetBonuses(
+          {eqv:2,owned:{probe:{}},gear:{version:2,items,equipped}},'probe','auto'
+        ).active;
+      };
+      const mk=(id,setId)=>({id,name:id,color:'#fff',maxHp:1000,atk:100,def:0,spd:100,crit:0.95,setBonuses:resolve(setId),
+        kit:{basic:{mult:1},skill:{cd:100,fx:[]},ult:{name:'測試大招',fx:[]}}});
+      const foe={id:'matrix_foe',name:'敵人',color:'#f00',maxHp:50000,atk:10,def:0,spd:90,crit:0,kit:{basic:{mult:1}}};
+      const make=(allies)=>new DC.Battle({allies,waves:[[Object.assign({},foe)]],seed:987,auto:true});
+      const matrix={};
+      for(const setId of ids){
+        matrix[setId]={};
+        for(const trigger of Object.keys(expected)){
+          const wearer=mk('matrix_'+setId+'_'+trigger,setId);
+          const target=mk('matrix_target_'+setId+'_'+trigger,'moonflower');
+          const battle=make(trigger==='healAlly'?[wearer,target]:[wearer]);
+          battle.rng=()=>0;
+          let fired=false;
+          if(trigger==='crit'){
+            battle.dealDamage(battle.allies[0],battle.enemies[0],{mult:1},{skill:false});
+            fired=battle.allies[0].statuses.some(x=>x.key==='set_moonflower_4');
+          }else if(trigger==='dotTick'){
+            battle.applyStatus(battle.allies[0],battle.enemies[0],{t:'dot',mult:0.1,dur:3,name:'矩陣燃燒'});
+            const dot=battle.enemies[0].statuses.find(x=>x.t==='dot');dot.tickT=0.01;
+            battle.tick(battle.enemies[0],0.02);
+            fired=battle.events.filter(x=>x.type==='dmg'&&x.kind==='dot').length===2;
+          }else if(trigger==='ultimate'){
+            battle.allies[0].energy=100;battle.castUlt(battle.allies[0]);
+            fired=battle.allies[0].statuses.some(x=>x.key==='set_starmetal_4');
+          }else if(trigger==='hitTaken'){
+            battle.hurt(battle.allies[0],50,{src:battle.enemies[0],kind:'hit'});
+            fired=battle.allies[0].statuses.some(x=>x.key&&x.key.startsWith('set_rose_4_'));
+          }else if(trigger==='controlSuccess'){
+            battle.applyStatus(battle.allies[0],battle.enemies[0],{t:'stop',dur:3,name:'矩陣控制'});
+            fired=battle.allies[0].statuses.some(x=>x.key==='set_butterfly_4');
+          }else if(trigger==='healAlly'){
+            battle.allies[1].hp=500;battle.heal(battle.allies[0],battle.allies[1],100,{kind:'matrix'});
+            fired=battle.allies[1].statuses.some(x=>x.key==='set_whiteTea_4');
+          }
+          matrix[setId][trigger]={fired,expected:setId===expected[trigger]};
+        }
+      }
+      return matrix;
+    }''')
+    chk('six-set by six-trigger event matrix',all(
+      row['fired']==row['expected'] for row in trigger_matrix.values() for row in row.values()
+    ),trigger_matrix)
+
     # Negative paths: failed conditions must not proc any of the six effects.
     negative=pg.evaluate('''()=>{
       const resolve=(setId)=>{
