@@ -174,7 +174,7 @@
       const where=equippedIndex[it.id], owner=where&&D.charById[where.charId];
       const status=where?'已裝備：'+(owner?owner.name:where.charId):'背包';
       const actions=v2On?'<div class="eqv2-item-actions">' +
-        '<button class="btn gold" data-act="eqv2equip" data-uid="' + esc(it.id) + '">裝備給目前角色</button>' +
+        '<button class="btn gold" data-act="eqv2equip" data-uid="' + esc(it.id) + '" ' + (it.locked?'disabled':'') + '>' + (it.locked?'已鎖定':'裝備給目前角色') + '</button>' +
         '<button class="btn" data-act="eqv2lock" data-uid="' + esc(it.id) + '" data-locked="' + (it.locked?'0':'1') + '">' + (it.locked?'解除鎖定':'鎖定') + '</button>' +
         (!where&&!it.locked&&V.SALVAGE[it.rarity]?'<button class="btn" data-act="eqv2salvageone" data-uid="' + esc(it.id) + '">分解</button>':'') +
         '</div>':'';
