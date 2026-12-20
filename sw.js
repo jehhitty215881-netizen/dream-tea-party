@@ -18,7 +18,7 @@ const CORE = [
   './assets/dtp-nav-ornament.svg',
   './img/ui/gothic-castle-bg.svg',
   './img/ui/dream-garden-bg.svg',
-  './equipment-v2-ui.js?v=20261220-art2',
+  './equipment-v2-ui.js?v=20261220-scroll1',
   './equipment-dungeon.js?v=20261220-art2',
   './equipment-art.js?v=20261220-art2',
   './assets/equipment/slots/head.webp',

@@ -59,6 +59,8 @@
     if (G.s.gear && G.s.gear.version >= V.version) return G.s;
     return V.migratePreview(G.s, EQ.ITEMS, EQ.ENH).save;
   }
+  /* 同一畫面重畫(篩選、排序、鎖定、穿戴…):經過 UI.RENDER 的 keepScroll,保留捲動位置,也會補上頁籤 */
+  function rerenderGear() { if (UI.cur === 'gear' && UI.RENDER && UI.RENDER.gear) UI.RENDER.gear(); else renderGear(); }
   function renderGear() {
     const screen = document.getElementById('s-gear');
     if (!screen) return;
@@ -336,7 +338,7 @@
           G.save();
           const layer = document.getElementById('layer'); if (layer) layer.classList.remove('on');
           pendingGearId = null;
-          renderGear();
+          rerenderGear();
           UI.updateRes && UI.updateRes();
           UI.toast('裝備資料已安全轉換，舊資料備份已保留');
         } }
@@ -350,7 +352,7 @@
       if (!r.ok) return UI.toast('裝備失敗：' + r.err);
       G.s.gear = r.save.gear; G.save();
       const layer = document.getElementById('layer'); if (layer) layer.classList.remove('on');
-      pendingGearId = null; renderGear(); UI.toast('已為目前角色穿戴裝備');
+      pendingGearId = null; rerenderGear(); UI.toast('已為目前角色穿戴裝備');
     };
     UI.ACT.eqv2pickitem = d => {
       if (!v2Live()) return UI.toast('目前僅供安全預覽，尚未啟用正式遷移');
@@ -360,7 +362,7 @@
       G.save();
       const layer = document.getElementById('layer');
       if (layer) layer.classList.remove('on');
-      renderGear();
+      rerenderGear();
       UI.toast('已為目前角色穿戴裝備');
     };
 
@@ -369,42 +371,42 @@
       const r = V.equip(G.s, selected, d.uid);
       if (!r.ok) return UI.toast('裝備失敗：' + r.err);
       G.s.gear = r.save.gear;
-      G.save(); renderGear(); UI.toast('已更新裝備');
+      G.save(); rerenderGear(); UI.toast('已更新裝備');
     };
     UI.ACT.eqv2unequip = d => {
       if (!v2Live()) return UI.toast('目前僅供安全預覽');
       const r = V.unequip(G.s, selected, d.slot);
       if (!r.ok) return UI.toast('卸下失敗：' + r.err);
       G.s.gear = r.save.gear;
-      G.save(); renderGear(); UI.toast('已卸下裝備');
+      G.save(); rerenderGear(); UI.toast('已卸下裝備');
     };
     UI.ACT.eqv2lock = d => {
       if (!v2Live()) return UI.toast('目前僅供安全預覽');
       const r = V.setLocked(G.s, d.uid, d.locked === '1');
       if (!r.ok) return UI.toast('操作失敗：' + r.err);
       G.s.gear = r.save.gear;
-      G.save(); renderGear(); UI.toast(r.locked ? '已鎖定裝備' : '已解除鎖定');
+      G.save(); rerenderGear(); UI.toast(r.locked ? '已鎖定裝備' : '已解除鎖定');
     };
 
-    UI.ACT.eqv2dismissTrimNotice = () => { delete G.s.eqTrimNotice; G.save(); renderGear(); };
+    UI.ACT.eqv2dismissTrimNotice = () => { delete G.s.eqTrimNotice; G.save(); rerenderGear(); };
     UI.ACT.eqv2filter = d => {
       const key=d.k, value=d.v;
       if(key==='clear') gearPrefs=Object.assign({},DEFAULT_PREFS);
       else if(key==='sort') gearPrefs.sort=['rarity','newest','totalStat'].includes(value)?value:'rarity';
       else if(key==='rarity'||key==='setId') gearPrefs[key]=value;
       else if(key==='locked'||key==='unworn'||key==='groupBySet') gearPrefs[key]=value==='1';
-      savePrefs(); renderGear();
+      savePrefs(); rerenderGear();
     };
     UI.ACT.eqv2pref = d => {
       if(d.k==='preference') gearPrefs.preference=['output','survival','support'].includes(d.v)?d.v:'output';
       if(d.k==='allowTakeFromOthers') gearPrefs.allowTakeFromOthers=d.v==='1';
-      savePrefs(); renderGear();
+      savePrefs(); rerenderGear();
     };
     function applyOptimization(result,label) {
       if(!result.ok) return UI.toast('最佳化失敗：'+result.err);
       if(!result.changes.length) return UI.toast('目前配置已是最佳化結果，沒有需要調整的部位');
       lastOptimization={beforeGear:result.beforeGear,afterGear:result.afterGear};
-      G.s.gear=result.save.gear; G.save(); renderGear();
+      G.s.gear=result.save.gear; G.save(); rerenderGear();
       UI.toast(label+'完成，已調整 '+result.changes.length+' 個部位；可按「復原上次最佳化」');
     }
     UI.ACT.eqv2optimize = () => {
@@ -421,8 +423,8 @@
     UI.ACT.eqv2undo = () => {
       if(!lastOptimization) return UI.toast('沒有可復原的最佳化紀錄');
       const r=V.restoreOptimization(G.s,lastOptimization.beforeGear,lastOptimization.afterGear);
-      if(!r.ok) { lastOptimization=null; renderGear(); return UI.toast('無法復原：最佳化後裝備已再次變更'); }
-      G.s.gear=r.save.gear; G.save(); lastOptimization=null; renderGear();
+      if(!r.ok) { lastOptimization=null; rerenderGear(); return UI.toast('無法復原：最佳化後裝備已再次變更'); }
+      G.s.gear=r.save.gear; G.save(); lastOptimization=null; rerenderGear();
       UI.toast('已復原最佳化前的整套穿戴紀錄');
     };
     UI.ACT.eqv2salvage = d => {
@@ -435,7 +437,7 @@
           const result=V.salvageMany(G.s,{rarity});
           if(!result.ok) return UI.toast('分解失敗：'+result.err);
           G.s.gear=result.save.gear; G.s.gold=result.save.gold; G.s.leaf=result.save.leaf; G.save();
-          UI.updateRes&&UI.updateRes(); renderGear();
+          UI.updateRes&&UI.updateRes(); rerenderGear();
           UI.toast('已分解 '+result.count+' 件，回收 '+(result.gold?'🪙 '+result.gold+' ':'')+(result.leaf?'🍃 '+result.leaf:''));
         }}
       ]);
@@ -448,7 +450,7 @@
           const result=V.salvageItem(G.s,d.uid);
           if(!result.ok) return UI.toast('分解失敗：'+result.err);
           G.s.gear=result.save.gear; G.s.gold=result.save.gold; G.s.leaf=result.save.leaf; G.save();
-          UI.updateRes&&UI.updateRes(); renderGear(); UI.toast('已分解裝備');
+          UI.updateRes&&UI.updateRes(); rerenderGear(); UI.toast('已分解裝備');
         }}
       ]);
     };
