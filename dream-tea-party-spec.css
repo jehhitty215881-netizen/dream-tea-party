@@ -603,3 +603,43 @@ html body #app#app#app#app#app #nav .nav-sum .ns-core .nav-img{transform:none!im
 
 /* 戰鬥頂部:三顆鈕小一點,標題有空間排成兩行 */
 html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="pquit"],[data-act="bquit"],[data-act="peinfo"],[data-act="beinfo"],[data-act="pspeed"],[data-act="bspeed"]){width:50px!important;height:27px!important;flex:0 0 auto!important}
+
+/* ===== 2026-12-21 月光寶石珠 + 血條 / 時間條(assets/ui/moon/orb-*.webp, bar-*.webp;scripts/slice_ui_moon_orbs.py) ===== */
+html body #app#app#app#app#app .orb > i{background:center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;background-color:transparent!important}
+html body #app#app#app#app#app .orb > i > svg{opacity:0!important}
+html body #app#app#app#app#app .orb.o0 > i{background-image:url(assets/ui/moon/orb-red.webp?v=1)!important}
+html body #app#app#app#app#app .orb.o1 > i{background-image:url(assets/ui/moon/orb-blue.webp?v=1)!important}
+html body #app#app#app#app#app .orb.o2 > i{background-image:url(assets/ui/moon/orb-gold.webp?v=1)!important}
+html body #app#app#app#app#app .orb.o3 > i{background-image:url(assets/ui/moon/orb-purple.webp?v=1)!important}
+html body #app#app#app#app#app .orb.o4 > i{background-image:url(assets/ui/moon/orb-dark.webp?v=1)!important}
+html body #app#app#app#app#app .orb.o5 > i{background-image:url(assets/ui/moon/orb-heart.webp?v=1)!important}
+html body #app#app#app#app#app .orb.o6 > i{background-image:url(assets/ui/moon/orb-poison.webp?v=1)!important}
+html body #app#app#app#app#app .orb.enh.o0 > i{background-image:url(assets/ui/moon/orb-red-enh.webp?v=1)!important}
+html body #app#app#app#app#app .orb.enh.o1 > i{background-image:url(assets/ui/moon/orb-blue-enh.webp?v=1)!important}
+html body #app#app#app#app#app .orb.enh.o2 > i{background-image:url(assets/ui/moon/orb-gold-enh.webp?v=1)!important}
+html body #app#app#app#app#app .orb.enh.o3 > i{background-image:url(assets/ui/moon/orb-purple-enh.webp?v=1)!important}
+html body #app#app#app#app#app .orb.enh.o4 > i{background-image:url(assets/ui/moon/orb-dark-enh.webp?v=1)!important}
+html body #app#app#app#app#app .orb.enh.o5 > i{background-image:url(assets/ui/moon/orb-heart-enh.webp?v=1)!important}
+html body #app#app#app#app#app .orb.enh > i{transform:scale(1.06)}
+html body #app#app#app#app#app .orb > em.bd.e{display:none!important}
+html body #app#app#app#app#app .orb.burn::before{content:"";position:absolute;inset:-6%;background:url(assets/ui/moon/orb-burn.webp?v=1) center/contain no-repeat;z-index:-1;pointer-events:none}
+html body #app#app#app#app#app .orb.burn{isolation:isolate}
+html body #app#app#app#app#app .orb > em.bd.f{display:none!important}
+html body #app#app#app#app#app .orb > em.bd.l{font-size:0!important;width:46%!important;height:46%!important;right:-2%!important;top:-2%!important;left:auto!important;bottom:auto!important;background:url(assets/ui/moon/orb-lock.webp?v=1) center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer){position:relative!important;height:30px!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;background:none!important}
+html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer)::before{content:"";position:absolute;inset:0;background:url(assets/ui/moon/bar-hp-green.webp?v=1) center/100% 100% no-repeat;filter:grayscale(.85) brightness(.32);pointer-events:none}
+html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer)::after{content:"";position:absolute;inset:0;background:url(assets/ui/moon/bar-hp-green.webp?v=1) center/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,#000 0 6%,transparent 6% 94%,#000 94%);mask:linear-gradient(90deg,#000 0 6%,transparent 6% 94%,#000 94%);pointer-events:none;z-index:2}
+html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer) > i{position:absolute!important;left:5.6%!important;top:24%!important;bottom:24%!important;height:auto!important;border-radius:8px!important;background:url(assets/ui/moon/bar-hp-green-mid.webp?v=1) center/100% 100% no-repeat!important;box-shadow:none!important;transform-origin:left center;z-index:1}
+html body #app#app#app#app#app #s-puzzle .pz-hp > i{width:calc(var(--hp,100) * .888%)!important;transition:width .3s}
+html body #app#app#app#app#app #s-puzzle .pz-timer > i{width:88.8%!important;background-image:url(assets/ui/moon/bar-hp-yellow-mid.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp.mid > i{background-image:url(assets/ui/moon/bar-hp-yellow-mid.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp.low > i{background-image:url(assets/ui/moon/bar-hp-red-mid.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer) > span{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;z-index:3!important;color:#fff!important;font-weight:800!important;text-shadow:0 1px 2px #000,0 0 4px #000a!important}
+/* 元素徽章(卡片左上、抽卡結果)也換成新的寶石珠 */
+html body #app#app#app :is(.orb-dot,.rt-orb).o-red{background-image:url(assets/ui/moon/orb-red.webp?v=1)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-blue{background-image:url(assets/ui/moon/orb-blue.webp?v=1)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-gold{background-image:url(assets/ui/moon/orb-gold.webp?v=1)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-purple{background-image:url(assets/ui/moon/orb-purple.webp?v=1)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-dark{background-image:url(assets/ui/moon/orb-dark.webp?v=1)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-heart{background-image:url(assets/ui/moon/orb-heart.webp?v=1)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-poison{background-image:url(assets/ui/moon/orb-poison.webp?v=1)!important}

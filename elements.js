@@ -487,7 +487,7 @@
 
 
   /* ---------------- 元素反應指南(科普頁):圖鑑入口 + 戰鬥「敵情」裡的按鈕 ---------------- */
-  const BADGE_IMG = { fire: 'el-red', water: 'el-blue', thunder: 'el-gold', wind: 'el-purple', ice: 'el-dark', grass: 'el-heart' };
+  const BADGE_IMG = { fire: 'orb-red', water: 'orb-blue', thunder: 'orb-gold', wind: 'orb-purple', ice: 'orb-dark', grass: 'orb-heart' };   // 2026-12-21 換成月光寶石珠
   const ORB_TXT = { fire: '♦ 紅珠', water: '✦ 藍珠', thunder: '☾ 金珠', wind: '♣ 紫珠', ice: '♠ 暗珠', grass: '♥ 愛心' };
   const EL_TXT = {
     fire: ['熱情的火焰,跟潮、霜、雷、花都能起反應,是最好搭的元素。', 'Passionate flame; reacts with Tide, Frost, Thunder and Bloom.'],
@@ -509,7 +509,7 @@
   };
   const RX_PAIR = { steam: ['fire', 'water'], melt: ['fire', 'ice'], blast: ['fire', 'thunder'], freeze: ['water', 'ice'], shock: ['water', 'thunder'], swirl: ['wind', 'fire'], blaze: ['grass', 'fire'], bloom: ['grass', 'water'] };
   // 屬性珠 = 元素,徽章就用珠子的寶石圖
-  const badgeImg = (el, cls) => EL[el] ? `<img class="eg-b ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=4" alt="${elName(el)}" draggable="false">` : '';
+  const badgeImg = (el, cls) => EL[el] ? `<img class="eg-b ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=1" alt="${elName(el)}" draggable="false">` : '';
   function seen() { try { return (D.Game && D.Game.s && D.Game.s.elemSeen) || {}; } catch (e) { return {}; } }
   function markSeen(r) { try { const s = D.Game && D.Game.s; if (!s) return; s.elemSeen = s.elemSeen || {}; s.elemSeen[r] = (s.elemSeen[r] || 0) + 1; } catch (e) { /* ignore */ } }
   function guideHTML() {
@@ -590,7 +590,7 @@
   }
 
   /** 角色元素小徽章(卡片 / 圖鑑 / 抽卡結果用) */
-  function chip(id, cls) { const el = charEl(id); return el ? `<img class="el-chip ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=4" alt="${elName(el)}" draggable="false">` : ''; }
+  function chip(id, cls) { const el = charEl(id); return el ? `<img class="el-chip ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=1" alt="${elName(el)}" draggable="false">` : ''; }
   /** 一個標籤講完:寶石 + 元素 + 屬性珠(例如「炎・玫瑰紅珠」) */
   function tagHTML(id) {
     const el = charEl(id); if (!el) return '';

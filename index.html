@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem23">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem23">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem23">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem24">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem24">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem24">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem23">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem23">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem23">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem24">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem24">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem24">
 </head>
 <body>
 <div id="app">
@@ -7083,8 +7083,9 @@
   /* ---------- 同步顯示 ---------- */
   function syncHp(hp) {
     const h = $('#pz-hp'); if (!h) return; const v = hp != null ? hp : P.hp;
-    $('i', h).style.width = clamp(v / P.maxHp * 100, 0, 100) + '%'; $('span', h).textContent = `${Math.max(0, Math.round(v))} / ${P.maxHp}`;
-    h.classList.toggle('low', v / P.maxHp < 0.3);
+    const pc = clamp(v / P.maxHp * 100, 0, 100);
+    $('i', h).style.width = pc + '%'; h.style.setProperty('--hp', pc); $('span', h).textContent = `${Math.max(0, Math.round(v))} / ${P.maxHp}`;
+    h.classList.toggle('low', v / P.maxHp < 0.3); h.classList.toggle('mid', v / P.maxHp >= 0.3 && v / P.maxHp < 0.6);
   }
   function syncEnemy(e, hp) { const c = eCard(e.idx); if (!c) return; $('.u-hp i', c).style.width = clamp((hp != null ? hp : e.hp) / e.maxHp * 100, 0, 100) + '%'; }
   function syncCds(ecd, ucd, esk) {
@@ -8046,8 +8047,8 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261221-elem23"></script>
-<script src="./equipment-art.js?v=20261221-elem23"></script>
+<script src="equipment-v2-draft.js?v=20261221-elem24"></script>
+<script src="./equipment-art.js?v=20261221-elem24"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8073,10 +8074,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261221-elem23"></script>
-<script src="./equipment-dungeon.js?v=20261221-elem23"></script>
-<script src="./monsters.js?v=20261221-elem23"></script>
-<script src="./elements.js?v=20261221-elem23"></script>
+<script src="./equipment-v2-ui.js?v=20261221-elem24"></script>
+<script src="./equipment-dungeon.js?v=20261221-elem24"></script>
+<script src="./monsters.js?v=20261221-elem24"></script>
+<script src="./elements.js?v=20261221-elem24"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>
