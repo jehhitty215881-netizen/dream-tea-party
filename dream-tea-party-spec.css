@@ -697,3 +697,10 @@ html body #app#app#app#app#app .orb.enh > i{transform:scale(.92)!important}
   html body #app#app#app#app#app #s-puzzle .pz-st{height:0!important;min-height:0!important;margin:0!important;overflow:visible!important;align-items:flex-end!important}
   html body #app#app#app#app#app #s-puzzle .pz-st em{position:relative!important;top:-4px!important;box-shadow:0 2px 6px #000a!important}
 }
+/* 2026-12-21 修:結算按鈕區的深色底變成一大塊方形、蓋到框和掉落物 → 底色左右淡出、不往外伸;三個按鈕排成一排 */
+html body #app#app#app#app#app #layer .result > .res-actions{margin:10px 0 0!important;bottom:0!important;padding:14px 4px 8px!important;border-radius:0!important;
+  background:linear-gradient(180deg,rgba(40,26,69,0),rgba(40,26,69,.96) 28%,rgba(36,23,62,.98))!important;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  flex-wrap:nowrap!important;gap:6px!important}
+html body #app#app#app#app#app #layer .result > .res-actions .btn{flex:1 1 0!important;min-width:0!important;padding-left:6px!important;padding-right:6px!important;font-size:14px!important;white-space:nowrap!important;margin:0!important}
+html body #app#app#app#app#app #layer .result > .mvp{margin-left:4%!important;margin-right:7%!important}
