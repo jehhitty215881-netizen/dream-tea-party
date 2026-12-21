@@ -113,6 +113,15 @@
     violetring: { rx: ['bloom'], v: 0.4, t: ['紫花香氣', 'Violet scent'] },
     glassbox: { heal: 0.02, t: ['肉桂花茶替隊伍回血', 'Cinnamon tea heals the team'] }
   };
+  /* 元素特性(2026-12-21):同元素的角色共用,「自己觸發反應時」發動。讓每個元素玩起來不一樣。 */
+  const EL_PASSIVE = {
+    fire: { name: ['餘燼', 'Embers'], text: ['觸發反應後,目標下一次受到的傷害 +15%', 'after a reaction the target takes +15% from the next hit'] },
+    water: { name: ['回潮', 'Undertow'], text: ['觸發反應後,目標身上重新留下潮,可以馬上再起一次反應', 'after a reaction Tide stays on the target, ready for another'] },
+    thunder: { name: ['連鎖', 'Chain'], text: ['觸發反應後,電流跳到另一個敵人,造成 30% 傷害', 'after a reaction lightning jumps to another enemy for 30%'] },
+    wind: { name: ['回旋', 'Backdraft'], text: ['觸發夢旋時,捲起的元素再打目標一下(30%)', 'Whirl hits the target once more for 30%'] },
+    ice: { name: ['寒心', 'Frostheart'], text: ['觸發反應後,自己攻擊 +20%,持續 2 回合', 'after a reaction your attack +20% for 2 turns'] },
+    grass: { name: ['花蔭', 'Bower'], text: ['觸發反應後,全隊受到的傷害 -15%,持續 1 回合', 'after a reaction the team takes -15% damage for 1 turn'] }
+  };
   const idOf = u => u && (u.cid || u.id || (u.spec && (u.spec.cid || u.spec.id)));
   const charEl = id => (D.PZ && D.PZ.orbOf && D.charById && D.charById[id] ? ORB_EL[D.PZ.orbOf(id)] : CHAR_EL[id]) || null;   // 屬性珠就是元素(index.html ORB_OF);沒有遊戲本體時(測試)看 CHAR_EL
   const traitOf = u => TRAIT[idOf(u)] || null;
@@ -146,6 +155,8 @@
       e.el = e.el || skinEl(e.skin);
       const elite = wi === last && !e.boss;
       if (e.el && (e.boss || elite) && !e.shield && !e.barrier && !e.eshield) e.eshield = { el: e.el, pct: e.boss ? 0.25 : 0.15 };
+      // 元素秘境的首領 = 「元素首領」:名字帶元素、元素護盾 35%,而且一定有盾(就算原本有別種盾也換成元素護盾)
+      if (force && e.boss) { e.eshield = { el: force, pct: 0.35 }; e.shield = null; e.barrier = null; if (!e._elBoss) { e._elBoss = true; e.name = elName(force) + L('之主・', ' Lord · ') + e.name; } }
     }));
     stage._elem = true; return stage;
   }
@@ -191,7 +202,7 @@
    * 潮元素能配炎(沸茶)、霜(糖封)、雷(月漣)、愛心的花(花香)四種反應,最吃香;純靠特定隊友的角色(引爆、治療)變弱。 */
   /* 2026-12-21 全角色平衡:各模式模擬,UR 低於前 10 名 / ×1.2 的拉到 T1 以上;其他角色倍率 < 0.65 的攻擊上修、> 1.75 的小砍;
    * 點消的 UR 主要靠生命(活下來才有效);自動戰鬥倍率是相對值,主C 在自動裡天生比較低。 */
-  const TUNE0 = { violetring: { atk: 0.9, puzzle: { atk: 1.72 }, auto: { atk: 1.37 } }, bouquet: { atk: 0.85, puzzle: { atk: 2.95 }, auto: { atk: 1.21 }, tap: { atk: 1.56, hp: 1.3 } }, rosegoth: { atk: 1.1, puzzle: { atk: 1.57 }, chain: { atk: 1.39 }, tap: { atk: 1.17 } }, petalboy: { atk: 1.1, puzzle: { atk: 1.25 }, auto: { atk: 1.24 } }, hanatati: { atk: 2.2, hp: 1.4, auto: { atk: 5.53, hp: 1.25 }, puzzle: { atk: 1.88 }, chain: { atk: 2.8 }, tap: { atk: 4.22, hp: 1.5 } }, butterfly: { atk: 1.3, hp: 1.2, chain: { atk: 2.56 }, tap: { atk: 0.85 }, auto: { atk: 1.18 } }, mushroom: { atk: 1.2, chain: { atk: 2.56 } }, crimson: { atk: 1.2, tap: { atk: 1.45, hp: 1.3 } }, moon: { atk: 1.2, hp: 1.3, puzzle: { atk: 1.5 }, chain: { atk: 4.16, hp: 2.52 }, tap: { atk: 1.76, hp: 1.5 } }, dreameater: { atk: 1.3, auto: { atk: 2.54, hp: 1.35 }, tap: { atk: 1.85, hp: 1.3 } }, glassbox: { atk: 1.2 }, witch: { atk: 1.1 }, xingyu: { atk: 1.1, auto: { atk: 1.21 }, chain: { atk: 0.9 } }, bookstore: { atk: 1.1, auto: { atk: 1.78, hp: 1.3 } }, lovesick: { atk: 1.1, auto: { atk: 1.98, hp: 1.3 } }, qiqi: { auto: { atk: 2.25, hp: 1.25 }, tap: { atk: 4.13, hp: 1.95 } }, qqxmas: { atk: 1.25, auto: { atk: 1.95, hp: 1.15 }, tap: { atk: 1.4, hp: 1.5 }, chain: { atk: 1.2 } }, yanran: { puzzle: { atk: 3.96 }, chain: { atk: 3.72, hp: 1.15 }, tap: { atk: 3.04, hp: 2.54 } }, stardeer: { auto: { atk: 2.98 }, puzzle: { atk: 1.82 }, tap: { atk: 2.3, hp: 1.5 }, chain: { atk: 1.1, hp: 1.15 } }, bluerose: { puzzle: { atk: 3.43 }, chain: { atk: 7.97, hp: 1.8 }, tap: { atk: 6.38, hp: 1.95 }, auto: { atk: 1.1 } }, tita: { atk: 1.2, puzzle: { atk: 2.34 }, chain: { atk: 2.64, hp: 1.2 }, tap: { atk: 3.44, hp: 1.8 } }, alice: { puzzle: { atk: 2.43 }, chain: { atk: 3.15 }, tap: { atk: 3.67, hp: 2.3 } }, clockgoth: { atk: 1.15, auto: { atk: 1.43 }, puzzle: { atk: 1.47 }, tap: { atk: 1.76, hp: 1.3 } }, candy: { auto: { atk: 1.24 }, chain: { atk: 2.54 } }, magician: { auto: { atk: 1.27 }, chain: { atk: 0.79 }, tap: { atk: 1.8 } }, imp: { auto: { atk: 1.72 } }, nightwing: { auto: { atk: 1.8 }, tap: { atk: 1.17 } }, heartgoth: { auto: { atk: 1.85, hp: 1.3 }, tap: { atk: 1.37 } }, idolduo: { puzzle: { atk: 1.22 }, tap: { hp: 1.2 } }, tatiduo: { chain: { atk: 1.21 } }, tang: { chain: { atk: 1.23 } }, bluebox: { chain: { atk: 1.41 }, puzzle: { atk: 1.18 } }, mermaid: { chain: { atk: 2.56 } } };   // 2026-12-21 UR 上修到 T0/T1(各模式分開調);延遲改成 2 回合一次後再調一次   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)
+  const TUNE0 = { violetring: { atk: 0.9, puzzle: { atk: 1.72 }, auto: { atk: 1.37 } }, bouquet: { atk: 0.85, puzzle: { atk: 2.95 }, auto: { atk: 1.21 }, tap: { atk: 1.56, hp: 1.3 } }, rosegoth: { atk: 1.1, puzzle: { atk: 1.57 }, chain: { atk: 1.39 }, tap: { atk: 1.17 } }, petalboy: { atk: 1.1, puzzle: { atk: 1.25 }, auto: { atk: 1.24 } }, hanatati: { atk: 2.2, hp: 1.4, auto: { atk: 5.53, hp: 1.25 }, puzzle: { atk: 1.88 }, chain: { atk: 3.14, hp: 1.1 }, tap: { atk: 4.22, hp: 1.5 } }, butterfly: { atk: 1.3, hp: 1.2, chain: { atk: 2.56 }, tap: { atk: 0.85 }, auto: { atk: 1.18 } }, mushroom: { atk: 1.2, chain: { atk: 2.56 } }, crimson: { atk: 1.2, tap: { atk: 1.45, hp: 1.3 } }, moon: { atk: 1.2, hp: 1.3, puzzle: { atk: 1.5 }, chain: { atk: 4.16, hp: 2.82 }, tap: { atk: 1.76, hp: 1.5 } }, dreameater: { atk: 1.3, auto: { atk: 2.54, hp: 1.35 }, tap: { atk: 1.85, hp: 1.3 } }, glassbox: { atk: 1.2 }, witch: { atk: 1.1 }, xingyu: { atk: 1.1, auto: { atk: 1.21 }, chain: { atk: 0.9 } }, bookstore: { atk: 1.1, auto: { atk: 1.78, hp: 1.3 } }, lovesick: { atk: 1.1, auto: { atk: 1.98, hp: 1.3 } }, qiqi: { auto: { atk: 2.25, hp: 1.4 }, tap: { atk: 4.13, hp: 1.95 } }, qqxmas: { atk: 1.25, auto: { atk: 1.95, hp: 1.15 }, tap: { atk: 1.4, hp: 1.5 }, chain: { atk: 1.2 } }, yanran: { puzzle: { atk: 3.96 }, chain: { atk: 3.72, hp: 1.34 }, tap: { atk: 3.04, hp: 2.54 } }, stardeer: { auto: { atk: 2.98 }, puzzle: { atk: 1.82 }, tap: { atk: 2.3, hp: 1.72 }, chain: { atk: 1.1, hp: 1.26 } }, bluerose: { puzzle: { atk: 3.43 }, chain: { atk: 7.97, hp: 1.98 }, tap: { atk: 6.38, hp: 1.95 }, auto: { atk: 1.1 } }, tita: { atk: 1.2, puzzle: { atk: 2.34 }, chain: { atk: 2.64, hp: 1.34 }, tap: { atk: 3.44, hp: 1.8 } }, alice: { puzzle: { atk: 2.43 }, chain: { atk: 3.15, hp: 1.08 }, tap: { atk: 3.67, hp: 2.3 } }, clockgoth: { atk: 1.15, auto: { atk: 1.43 }, puzzle: { atk: 1.47 }, tap: { atk: 1.76, hp: 1.3 } }, candy: { auto: { atk: 1.24 }, chain: { atk: 2.54 } }, magician: { auto: { atk: 1.27 }, chain: { atk: 0.79 }, tap: { atk: 1.8 } }, imp: { auto: { atk: 1.72 } }, nightwing: { auto: { atk: 1.8 }, tap: { atk: 1.17 } }, heartgoth: { auto: { atk: 1.85, hp: 1.3 }, tap: { atk: 1.37 } }, idolduo: { puzzle: { atk: 1.22 }, tap: { hp: 1.2 } }, tatiduo: { chain: { atk: 1.21 } }, tang: { chain: { atk: 1.23 } }, bluebox: { chain: { atk: 1.41 }, puzzle: { atk: 1.18 } }, mermaid: { chain: { atk: 2.56 } } };   // 2026-12-21 UR 上修到 T0/T1(各模式分開調);延遲改成 2 回合一次後再調一次   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)
   const tuneOf = id => (D.ELEM_TUNE || TUNE0)[id];
   /** 各模式的係數 = 共通 × 該模式(例如 { atk: 1.2, chain: { atk: 1.5 } } 在連線是 ×1.8) */
   function tuneMode(id, mode) {
@@ -260,6 +271,12 @@
       const dealt = hit.call(this, ev, e, amount * rx.mult, realSrc, tick);
       this._elemInner = true;
       try {
+        if (su && !tick) {   // 元素特性
+          if (el === 'thunder') { const o = this.alive.find(x => x !== e && !(x.esh && x.esh.left > 0)); if (o) hit.call(this, ev, o, amount * 0.3, realSrc, true); }
+          else if (el === 'wind' && r === 'swirl' && e.alive) hit.call(this, ev, e, amount * 0.3, realSrc, true);
+          else if (el === 'ice' && !this.buffs.some(b => b.tag === 'ice_' + su.idx)) this.buffs.push({ k: 'atk', who: su.idx, val: 0.2, turns: 2, tag: 'ice_' + su.idx });
+          else if (el === 'grass' && !this.buffs.some(b => b.tag === 'el_bower')) this.buffs.push({ k: 'guard', pct: 0.15, turns: 1, tag: 'el_bower' });
+        }
         if (rx.aoe) for (const o of this.alive.slice()) if (!(o.esh && o.esh.left > 0)) hit.call(this, ev, o, amount * rx.aoe, realSrc, true);
         if (rx.spread) {
           const sp = el === 'wind' ? auraEl : el;
@@ -270,7 +287,9 @@
         if (rx.heal && this.hp > 0) this._heal(ev, this.maxHp * rx.heal, null, true);
         if (rx.atkUp && !this.buffs.some(b => b.tag === 'el_bloom')) this.buffs.push({ k: 'atk', who: 'team', val: rx.atkUp, turns: 2, tag: 'el_bloom' });
       } finally { this._elemInner = false; }
-      if (e.alive) ev.push({ t: 'aura', e: e.idx, el: null });
+      if (su && !tick && e.alive && el === 'fire') e.vuln = Math.max(e.vuln || 0, 0.15);   // 餘燼
+      if (su && !tick && e.alive && el === 'water' && !e.aura) { e.aura = { el: 'water', turns: 2 }; ev.push({ t: 'aura', e: e.idx, el: 'water' }); }   // 回潮
+      else if (e.alive) ev.push({ t: 'aura', e: e.idx, el: null });
       return dealt;
     };
 
@@ -374,6 +393,14 @@
       if (rx.spread) { const sp = el === 'wind' ? auraEl : el; for (const o of this.friends(t)) if (o !== t && o.alive && !(o.esh && o.esh.left > 0)) setAura(this, o, sp); }
       if (rx.dot && t.alive) this.applyStatus(src, t, { t: 'dot', key: 'el_' + r, mult: rx.dot * 0.6, dur: rx.turns * 2 });
       if (rx.freeze && t.alive) { this.applyStatus(src, t, { t: 'stop', key: 'el_freeze', dur: 2 * rx.delay }); t._vuln = rx.vuln; }
+      if (src.side === 'A') {   // 元素特性
+        if (el === 'fire' && t.alive) t._vuln = Math.max(t._vuln || 0, 0.15);
+        else if (el === 'water' && t.alive) setAura(this, t, 'water');
+        else if (el === 'thunder') { const o = this.friends(t).find(x => x !== t && x.alive && !(x.esh && x.esh.left > 0)); if (o) dd.call(this, src, o, Object.assign({}, sub, { mult: sub.mult * 0.3 }), ctx); }
+        else if (el === 'wind' && r === 'swirl' && t.alive) dd.call(this, src, t, Object.assign({}, sub, { mult: sub.mult * 0.3 }), ctx);
+        else if (el === 'ice') this.applyStatus(src, src, { t: 'atkup', key: 'el_frostheart', val: 0.20, dur: 4, name: L('寒心', 'Frostheart') });
+        else if (el === 'grass') for (const a of this.friends(src)) if (a.alive) this.applyStatus(src, a, { t: 'dmgdown', key: 'el_bower', val: 0.15, dur: 2, name: L('花蔭', 'Bower') });
+      }
       if (rx.heal) { const fr = this.friends(src).filter(x => x.alive).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if (fr) this.heal(src, fr, fr.maxHp * 0.05 * (rx.heal / R.bloom.heal), { kind: 'bloom' }); if (rx.atkUp) for (const a of this.friends(src)) if (a.alive) this.applyStatus(src, a, { t: 'atkup', key: 'el_bloom', val: rx.atkUp, dur: 2, name: rName('bloom') }); }
       return dealt;
     };
@@ -439,6 +466,15 @@
   .tag.el-tag{display:inline-flex;align-items:center;gap:4px}.tag.el-tag .el-chip{width:18px;height:18px}
   .el-trait h4 .el-em{display:inline-flex;align-items:center;gap:3px}
   .el-trait .el-fl{color:#a9c4ef;font-size:12px}
+  .el-tune table{width:100%;border-collapse:collapse;font-size:12.5px;margin:2px 0 4px}.el-tune th,.el-tune td{padding:3px 6px;text-align:center}
+  .el-tune tr+tr{border-top:1px solid rgba(255,255,255,.07)}.el-tune th{color:#a9bbdc;font-weight:600}.el-tune td{color:#e9f1ff}.el-tune td.up{color:#9be8a8}.el-tune td.dn{color:#ffab9b}
+  .el-tut h3{margin:0 0 8px;text-align:center;color:#ffe3a3}
+  .el-tut-shield{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;font-size:14px}.el-tut-shield b{color:#ffe3a3}
+  .el-tut-step{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(120,165,255,.08)}
+  .el-tut-step em{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:#f0c86a;color:#3a2508}
+  .el-tut-step b{color:#fff3cf;font-size:14px}.el-tut-step p{margin:3px 0 0;font-size:12px;color:#c9d6ef;display:flex;flex-wrap:wrap;align-items:center;gap:3px}
+  .eg-pass{margin-top:4px!important;font-size:12px;color:#d8e2f6}.eg-pass b{color:#ffe3a3;margin-right:5px}
+  .el-trait .el-pass{margin-bottom:4px!important}.el-trait .el-pass b{color:#ffe3a3}
   .el-can{margin-top:5px!important;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
   .el-rx{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;background:rgba(255,255,255,.07);color:#8ea3c8}
   .el-can .el-rx,.el-rx.on{background:rgba(232,194,122,.18);color:#ffe7a8;font-weight:700}
@@ -478,7 +514,7 @@
   function markSeen(r) { try { const s = D.Game && D.Game.s; if (!s) return; s.elemSeen = s.elemSeen || {}; s.elemSeen[r] = (s.elemSeen[r] || 0) + 1; } catch (e) { /* ignore */ } }
   function guideHTML() {
     const sn = seen(), found = Object.keys(R).filter(r => sn[r] > 0).length;
-    const els = ORB_EL.map(el => `<div class="eg-el">${badgeImg(el)}<b>${elName(el)}</b><small>${ORB_TXT[el]}</small><p>${L(EL_TXT[el][0], EL_TXT[el][1])}</p></div>`).join('');
+    const els = ORB_EL.map(el => `<div class="eg-el">${badgeImg(el)}<b>${elName(el)}</b><small>${ORB_TXT[el]}</small><p>${L(EL_TXT[el][0], EL_TXT[el][1])}</p><p class="eg-pass"><b>${L(EL_PASSIVE[el].name[0], EL_PASSIVE[el].name[1])}</b>${L(EL_PASSIVE[el].text[0], EL_PASSIVE[el].text[1])}</p></div>`).join('');
     const rxs = Object.keys(R).map(r => {
       const [a, b] = RX_PAIR[r], t = RX_TXT[r], n = sn[r] || 0;
       const pair = r === 'swirl' ? `${badgeImg('wind')}<i>+</i><span class="eg-any">${['fire', 'water', 'thunder', 'ice'].map(x => badgeImg(x, 'sm')).join('')}</span>` : `${badgeImg(a)}<i>+</i>${badgeImg(b)}`;
@@ -566,8 +602,16 @@
     const el = charEl(id), t = traitText(id); if (!el) return '';
     const pairs = Object.keys(R).filter(r => { const p = RX_PAIR[r]; return r === 'swirl' ? (el === 'wind' || SWIRLABLE.has(el)) : p.includes(el); });
     return `<div class="skill el-trait"><h4><em class="el-em el-${el}">${badgeImg(el, 'sm')}${elName(el)}</em>${L('元素天賦', 'Element talent')}</h4>
-      <p>${t ? `<b>${t.eff}</b>${L('。', '. ')}<span class="el-fl">${t.flavor}</span>` : ''}</p>
-      <p class="el-can">${L('能參與的反應:', 'Reactions: ')}${pairs.map(r => `<span class="el-rx">${rName(r)}</span>`).join('')}</p></div>`;
+      <p class="el-pass"><b>${L('元素特性・', 'Element trait: ')}${L(EL_PASSIVE[el].name[0], EL_PASSIVE[el].name[1])}</b>${L(':', ': ')}${L(EL_PASSIVE[el].text[0], EL_PASSIVE[el].text[1])}</p>
+      <p>${t ? `<b>${L('個人天賦:', 'Talent: ')}${t.eff}</b>${L('。', '. ')}<span class="el-fl">${t.flavor}</span>` : ''}</p>
+      <p class="el-can">${L('能參與的反應:', 'Reactions: ')}${pairs.map(r => `<span class="el-rx">${rName(r)}</span>`).join('')}</p></div>${tuneHTML(id)}`;
+  }
+  /** 角色詳情:各模式的平衡調整(玩家看得到角色在每個模式被調了多少) */
+  function tuneHTML(id) {
+    const M = [['auto', L('自動', 'Auto')], ['puzzle', L('轉珠', 'Puzzle')], ['chain', L('連線', 'Chain')], ['tap', L('點消', 'Tap')]];
+    const f = x => '×' + (Math.round(x * 100) / 100).toFixed(2);
+    const rows = M.map(([m, n]) => { const t = tuneMode(id, m) || { atk: 1, hp: 1 }; return `<tr><th>${n}</th><td class="${t.atk > 1.005 ? 'up' : t.atk < 0.995 ? 'dn' : ''}">${f(t.atk)}</td><td class="${t.hp > 1.005 ? 'up' : t.hp < 0.995 ? 'dn' : ''}">${f(t.hp)}</td></tr>`; }).join('');
+    return `<div class="skill el-tune"><h4>${L('各模式平衡調整', 'Balance per mode')}</h4><table><tr><th></th><th>${L('攻擊', 'ATK')}</th><th>${L('生命', 'HP')}</th></tr>${rows}</table><p class="el-fl">${L('已經算進戰鬥數值裡,×1.00 是沒有調整。', 'Already included in battle stats; ×1.00 means unchanged.')}</p></div>`;
   }
   /** 編隊頁:這一隊能打出的反應 */
   function teamHTML(ids) {
@@ -576,14 +620,34 @@
     return `<div class="el-team"><div class="el-team-els">${t.els.map(el => badgeImg(el, 'sm')).join('')}<b>${L('這隊的反應', 'Team reactions')}</b></div>
       <div class="el-team-rx">${t.rx.length ? t.rx.map(r => `<span class="el-rx on">${rName(r)}</span>`).join('') : `<small>${L('目前沒有能互相反應的元素,換一個不同元素的角色試試。', 'No reacting elements yet; try a character of another element.')}</small>`}${miss.map(r => `<span class="el-rx">${rName(r)}</span>`).join('')}</div></div>`;
   }
-  D.Elem = { EL, R, ORB_EL, CHAR_EL, chip, tagHTML, charHTML, teamHTML, TRAIT, charEl, traitText, teamReactions, react, shieldMul, skinEl, dressStage, ui, elName, rName, guideHTML, markSeen, reactPower, SET_OF_EL };
+  /* 新手教學:第一次遇到元素護盾時跳 3 步驟說明(只跳一次,存在 S.elemTut) */
+  function tutorialHTML(el) {
+    const ok = Object.keys(EL).filter(x => x !== el && shieldMul(el, x) > 1);
+    const step = (n, t, d) => `<div class="el-tut-step"><em>${n}</em><div><b>${t}</b><p>${d}</p></div></div>`;
+    return `<div class="el-tut"><h3>${L('元素護盾', 'Element shield')}</h3><div class="el-tut-shield">${badgeImg(el)}<span>${L('這隻怪身上有', 'This foe has a ')}<b>${elName(el)}${L('盾', ' shield')}</b></span></div>
+      ${step(1, L('盾沒破,只會削盾', 'Until it breaks, you only chip the shield'), L('打在盾上的傷害不會扣血。用同一種元素打,削得很慢。', 'Hits do not reach HP. The same element barely scratches it.'))}
+      ${step(2, L('換會起反應的元素', 'Use an element that reacts'), L('這些元素削盾比較快:', 'These cut it faster: ') + ok.map(x => badgeImg(x, 'sm')).join(''))}
+      ${step(3, L('破盾後打出反應', 'Break it, then react'), L('打中會留下元素,再換另一種元素打就起反應(沸茶、煙花…)。', 'A hit leaves its element; another element sets off a reaction.'))}
+      <div class="row mt"><button class="btn grow" data-act="elemguide">${L('看元素反應指南', 'Reaction guide')}</button><button class="btn gold grow" data-act="eltutclose">${L('知道了', 'Got it')}</button></div></div>`;
+  }
+  function maybeTutorial(m) {
+    try {
+      const S = D.Game && D.Game.s, UI = D.UI;
+      if (!S || S.elemTut || !UI || !UI.sheet || typeof navigator === 'undefined' || navigator.webdriver) return;
+      const st = m && m.stage, e = st && st.waves && st.waves.flat().find(x => x && x.eshield);
+      if (!e) return;
+      S.elemTut = 1; D.Game.save && D.Game.save();
+      setTimeout(() => { const ov = UI.sheet(tutorialHTML(e.eshield.el)); if (UI.ACT) UI.ACT.eltutclose = () => UI.close(ov); }, 900);
+    } catch (_) {}
+  }
+  D.Elem = { EL, R, ORB_EL, CHAR_EL, EL_PASSIVE, tutorialHTML, chip, tagHTML, charHTML, teamHTML, TRAIT, charEl, traitText, teamReactions, react, shieldMul, skinEl, dressStage, ui, elName, rName, guideHTML, markSeen, reactPower, SET_OF_EL };
   function init() {
     wrapMaker(D, 'makeStage'); if (D.PZ) wrapMaker(D.PZ, 'makePuzzleStage');
     if (D.Tower && D.Tower.make && !D.Tower.make._elem) { const mk = D.Tower.make; const g = function () { return dressStage(mk.apply(this, arguments)); }; g._elem = true; D.Tower.make = g; }
     patchUnits(); patchPuzzle(); patchBattle(); hookGuide();
     const Gm = D.Game;
     if (Gm) for (const k of ['makePuzzle', 'makeBattle']) if (typeof Gm[k] === 'function' && !Gm[k]._elem) {
-      const f = Gm[k]; const g = function (n, ev) { D.Elem._force = ev && ev.dgEl ? ev.dgEl : null; try { return f.apply(this, arguments); } finally { D.Elem._force = null; } }; g._elem = true; Gm[k] = g;
+      const f = Gm[k]; const g = function (n, ev) { D.Elem._force = ev && ev.dgEl ? ev.dgEl : null; let out; try { out = f.apply(this, arguments); } finally { D.Elem._force = null; } maybeTutorial(out); return out; }; g._elem = true; Gm[k] = g;
     }
     if (typeof document !== 'undefined') addCss();
   }

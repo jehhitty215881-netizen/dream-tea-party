@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem22">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem22">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem22">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem23">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem23">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem23">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem22">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem22">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem22">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem23">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem23">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem23">
 </head>
 <body>
 <div id="app">
@@ -6406,21 +6406,21 @@
   'use strict';
   const D = globalThis.DC, UI = D && D.UI; if (!UI || !D.PZ) return;
   const esc = UI.esc, ACT = UI.ACT, Gm = () => D.Game;
-  const TIER_DATE = '2026-12-21';   // 屬性珠照元素重配 + 元素天賦 + 溢出回復轉傷害 + 花系技能補愛心後重新統計;之前:加入元素反應 + 元素平衡修正後重新統計(每模式 5000 隊隨機組隊 × 3 關)
+  const TIER_DATE = '2026-12-21';   // 元素特性 + 溢出回復轉傷害 + 花系技能補愛心後重新統計;之前:加入元素反應 + 元素平衡修正後重新統計(每模式 5000 隊隨機組隊 × 3 關)
   const RATE = {
-    auto: { yanran: 2.09, alice: 2.02, moon: 1.91, tita: 1.73, idolduo: 1.70, bluerose: 1.69, mermaid: 1.50, bluebox: 1.43, stardeer: 1.43, hanatati: 1.41, qqxmas: 1.26, qiqi: 1.20, rosegoth: 1.11, tang: 1.00, crimson: 0.93, witch: 0.88, mushroom: 0.86, tatiduo: 0.86, butterfly: 0.85, candy: 0.82, lovesick: 0.76, glassbox: 0.70, dreameater: 0.65, bookstore: 0.63, petalboy: 0.63, bouquet: 0.61, magician: 0.59, violetring: 0.59, heartgoth: 0.58, blackcat: 0.57, clockgoth: 0.56, xingyu: 0.56, steam: 0.53, imp: 0.51, nightwing: 0.48 },
-    puzzle: { moon: 1.64, qiqi: 1.62, hanatati: 1.56, heartgoth: 1.33, qqxmas: 1.33, bluerose: 1.32, magician: 1.30, alice: 1.28, yanran: 1.27, tita: 1.25, idolduo: 1.25, stardeer: 1.22, mushroom: 1.19, witch: 1.12, candy: 1.03, bouquet: 1.00, xingyu: 0.98, blackcat: 0.97, rosegoth: 0.93, violetring: 0.92, butterfly: 0.84, glassbox: 0.83, petalboy: 0.82, steam: 0.81, crimson: 0.79, lovesick: 0.78, imp: 0.77, tatiduo: 0.77, tang: 0.70, bookstore: 0.66, mermaid: 0.66, dreameater: 0.64, bluebox: 0.63, nightwing: 0.62, clockgoth: 0.51 }
+    auto: { yanran: 2.09, alice: 1.83, idolduo: 1.83, tita: 1.79, moon: 1.78, mermaid: 1.74, bluerose: 1.70, bluebox: 1.41, hanatati: 1.34, qiqi: 1.34, stardeer: 1.33, qqxmas: 1.21, rosegoth: 1.17, tang: 0.99, witch: 0.95, crimson: 0.92, mushroom: 0.91, tatiduo: 0.87, candy: 0.76, lovesick: 0.74, glassbox: 0.70, butterfly: 0.68, clockgoth: 0.65, petalboy: 0.64, bouquet: 0.64, violetring: 0.64, blackcat: 0.63, xingyu: 0.62, bookstore: 0.61, steam: 0.61, heartgoth: 0.59, dreameater: 0.54, magician: 0.52, nightwing: 0.48, imp: 0.45 },
+    puzzle: { qiqi: 1.62, hanatati: 1.56, moon: 1.49, qqxmas: 1.36, magician: 1.32, yanran: 1.32, heartgoth: 1.30, bluerose: 1.29, alice: 1.28, tita: 1.27, idolduo: 1.25, mushroom: 1.20, stardeer: 1.20, witch: 1.05, candy: 1.04, bouquet: 1.04, xingyu: 1.03, blackcat: 0.99, rosegoth: 0.93, violetring: 0.91, glassbox: 0.84, lovesick: 0.81, butterfly: 0.80, petalboy: 0.80, crimson: 0.80, tatiduo: 0.78, steam: 0.77, imp: 0.77, bluebox: 0.71, tang: 0.71, nightwing: 0.66, bookstore: 0.65, dreameater: 0.63, mermaid: 0.63, clockgoth: 0.53 }
   };
-  RATE.chain = { idolduo: 1.48, qiqi: 1.43, magician: 1.42, qqxmas: 1.38, steam: 1.36, xingyu: 1.36, alice: 1.33, stardeer: 1.29, yanran: 1.24, hanatati: 1.23, lovesick: 1.20, dreameater: 1.18, tita: 1.17, moon: 1.14, petalboy: 1.14, bluerose: 1.13, bouquet: 1.11, glassbox: 1.03, violetring: 1.01, clockgoth: 0.99, witch: 0.99, nightwing: 0.98, imp: 0.90, blackcat: 0.88, heartgoth: 0.81, rosegoth: 0.81, crimson: 0.78, tang: 0.77, tatiduo: 0.72, bookstore: 0.71, bluebox: 0.50, candy: 0.48, mushroom: 0.46, butterfly: 0.42, mermaid: 0.34 };
-  RATE.tap = { qqxmas: 1.84, yanran: 1.73, butterfly: 1.71, qiqi: 1.64, moon: 1.61, hanatati: 1.51, alice: 1.42, bluerose: 1.37, stardeer: 1.32, idolduo: 1.27, glassbox: 1.26, tita: 1.22, steam: 1.15, candy: 1.00, witch: 1.00, violetring: 1.00, petalboy: 0.99, bluebox: 0.86, lovesick: 0.85, mushroom: 0.83, xingyu: 0.83, nightwing: 0.78, rosegoth: 0.73, tatiduo: 0.73, tang: 0.72, blackcat: 0.71, imp: 0.69, bookstore: 0.66, crimson: 0.66, dreameater: 0.64, bouquet: 0.61, magician: 0.58, clockgoth: 0.58, mermaid: 0.58, heartgoth: 0.53 };
+  RATE.chain = { idolduo: 1.49, magician: 1.42, moon: 1.38, bluerose: 1.32, qiqi: 1.32, steam: 1.29, tita: 1.25, qqxmas: 1.21, stardeer: 1.20, alice: 1.19, petalboy: 1.18, bouquet: 1.18, yanran: 1.17, xingyu: 1.17, lovesick: 1.17, witch: 1.16, hanatati: 1.16, dreameater: 1.14, glassbox: 1.14, violetring: 1.09, nightwing: 1.00, clockgoth: 0.97, blackcat: 0.86, imp: 0.85, rosegoth: 0.82, tang: 0.82, heartgoth: 0.79, tatiduo: 0.73, crimson: 0.69, bookstore: 0.67, candy: 0.56, bluebox: 0.55, mushroom: 0.53, mermaid: 0.37, butterfly: 0.37 };
+  RATE.tap = { yanran: 1.63, qqxmas: 1.60, hanatati: 1.56, butterfly: 1.54, qiqi: 1.51, glassbox: 1.46, moon: 1.44, bluerose: 1.41, stardeer: 1.35, alice: 1.29, tita: 1.24, petalboy: 1.21, idolduo: 1.20, witch: 1.16, violetring: 1.16, steam: 1.05, bouquet: 0.94, candy: 0.90, rosegoth: 0.89, mushroom: 0.79, bluebox: 0.79, nightwing: 0.78, lovesick: 0.78, xingyu: 0.76, blackcat: 0.72, mermaid: 0.72, crimson: 0.71, bookstore: 0.69, dreameater: 0.68, tang: 0.68, imp: 0.67, tatiduo: 0.67, heartgoth: 0.63, clockgoth: 0.55, magician: 0.53 };
   const MODES = [['auto', '⚔', '自動'], ['puzzle', '🔮', '轉珠'], ['chain', '🔗', '連線'], ['tap', '👆', '點消']];
   /* 推薦隊伍:tools/rec_teams.js 窮舉各模式分級前 12 名的 4 人組合(轉珠類連隊長一起窮舉),打較難的關卡比分數。
      第一位 = 隊長(轉珠 / 連線 / 點消才有隊長技能)。k:'best' 全角色前兩名、'noUR' 不含 UR 第一名 */
   const TEAMS = {
-    auto: { st: '50・65・80', list: [['best', ['yanran', 'alice', 'bluerose', 'qqxmas']], ['best', ['yanran', 'moon', 'tita', 'qqxmas']], ['noUR', ['mermaid', 'bluebox', 'tang', 'witch']]] },
-    puzzle: { st: '55・70・85', list: [['best', ['qiqi', 'qqxmas', 'bluerose', 'stardeer']], ['best', ['qiqi', 'hanatati', 'heartgoth', 'magician']], ['noUR', ['mushroom', 'heartgoth', 'witch', 'candy']]] },
-    chain: { st: '100・120・140', list: [['best', ['qqxmas', 'steam', 'stardeer', 'hanatati']], ['best', ['steam', 'magician', 'alice', 'hanatati']], ['noUR', ['petalboy', 'dreameater', 'bouquet', 'clockgoth']]] },
-    tap: { st: '65・80・95', list: [['best', ['qqxmas', 'yanran', 'butterfly', 'glassbox']], ['best', ['butterfly', 'qqxmas', 'qiqi', 'hanatati']], ['noUR', ['steam', 'butterfly', 'glassbox', 'lovesick']]] }
+    auto: { st: '50・65・80', list: [['best', ['yanran', 'alice', 'mermaid', 'qqxmas']], ['best', ['yanran', 'idolduo', 'bluerose', 'qqxmas']], ['noUR', ['mermaid', 'bluebox', 'tang', 'mushroom']]] },
+    puzzle: { st: '55・70・85', list: [['best', ['qiqi', 'hanatati', 'moon', 'magician']], ['best', ['qiqi', 'qqxmas', 'magician', 'tita']], ['noUR', ['mushroom', 'heartgoth', 'witch', 'candy']]] },
+    chain: { st: '100・120・140', list: [['best', ['idolduo', 'magician', 'moon', 'bluerose']], ['best', ['steam', 'idolduo', 'moon', 'qqxmas']], ['noUR', ['violetring', 'magician', 'witch', 'dreameater']]] },
+    tap: { st: '65・80・95', list: [['best', ['yanran', 'qqxmas', 'butterfly', 'glassbox']], ['best', ['petalboy', 'yanran', 'qqxmas', 'bluerose']], ['noUR', ['violetring', 'petalboy', 'witch', 'rosegoth']]] }
   };
   /* 專長(balance.js SPEC):每位角色的主場模式;有加成的會寫出加成 */
   const specOf = c => D.SPEC && D.SPEC[c.id];
@@ -8046,8 +8046,8 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261221-elem22"></script>
-<script src="./equipment-art.js?v=20261221-elem22"></script>
+<script src="equipment-v2-draft.js?v=20261221-elem23"></script>
+<script src="./equipment-art.js?v=20261221-elem23"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8073,10 +8073,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261221-elem22"></script>
-<script src="./equipment-dungeon.js?v=20261221-elem22"></script>
-<script src="./monsters.js?v=20261221-elem22"></script>
-<script src="./elements.js?v=20261221-elem22"></script>
+<script src="./equipment-v2-ui.js?v=20261221-elem23"></script>
+<script src="./equipment-dungeon.js?v=20261221-elem23"></script>
+<script src="./monsters.js?v=20261221-elem23"></script>
+<script src="./elements.js?v=20261221-elem23"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>

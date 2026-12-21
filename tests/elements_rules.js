@@ -24,4 +24,6 @@ ok(['steam', 'melt', 'freeze', 'blaze', 'bloom'].every(r => tr.rx.includes(r)) &
 const base = E.reactPower({ id: 'crimson' }, [], 'ice', 'fire', 'melt'), other = E.reactPower({ id: 'crimson' }, [], 'thunder', 'fire', 'blast');
 ok(Math.abs(base - 1.4) < 1e-9 && other === 1, 'talent boosts only its reactions');
 ok(E.traitText('steam').eff.includes('護盾') && E.traitText('mermaid').eff.includes('回復'), 'talent text');
+ok(['fire', 'water', 'thunder', 'wind', 'ice', 'grass'].every(el => E.EL_PASSIVE[el] && E.EL_PASSIVE[el].text[0]), 'every element has a passive');
+ok(E.tutorialHTML('fire').includes('eltutclose'), 'tutorial renders');
 console.log('elements rules ok:', n, 'checks');
