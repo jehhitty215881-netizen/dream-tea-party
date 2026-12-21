@@ -478,7 +478,7 @@ html body #app#app#app#app#app #s-home .home-hero{
 html body #app#app#app#app#app #s-home .home-hero .hero-art{inset:7.5% 7.5% 6.5%!important;border-radius:50%!important;border:0!important;box-shadow:none!important}
 html body #app#app#app#app#app #s-home .home-hero::after{
   content:""!important;display:block!important;position:absolute!important;inset:-4% -4% -6%!important;z-index:3!important;pointer-events:none!important;
-  background:url(assets/ui/moon/hero-ring.webp?v=5) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;
+  background:url(assets/ui/moon/hero-ring.webp?v=6) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;
 }
 html body #app#app#app#app#app #s-home .home-hero::before{display:none!important}
 html body #app#app#app#app#app #s-home .home-hero .hero-name{z-index:4!important}

@@ -49,7 +49,7 @@ ring = piece((884, 242, 1172, 552)); a = np.asarray(ring).copy(); h, w = a.shape
 yy, xx = np.mgrid[:h, :w]; cy, cx = h * 0.5, w * 0.5; r = min(h, w) * 0.405
 d = np.sqrt(((yy - cy) / (h / w if h > w else 1)) ** 2 + (xx - cx) ** 2)
 a[..., 3] = (a[..., 3] * np.clip((d - r) / 2.5, 0, 1)).astype('uint8')
-S['hero-ring'] = put('hero-ring', Image.fromarray(a, 'RGBA'))
+# S['hero-ring'] = put('hero-ring', Image.fromarray(a, 'RGBA'))   # 2026-12-21 使用者比較喜歡舊的人物外框
 S['arrow-l'] = put('arrow-l', piece((1180, 278, 1280, 376)))
 S['arrow-r'] = put('arrow-r', piece((1282, 278, 1382, 376)))
 S['arrow-l-down'] = put('arrow-l-down', piece((1178, 378, 1281, 480)))
