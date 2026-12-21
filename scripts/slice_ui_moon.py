@@ -93,3 +93,9 @@ for k, (box, glow) in {'panel': ((330, 338, 582, 421), False), 'panel-glow': ((5
     sizes[k] = save(Image.fromarray(arr, 'RGBA').resize((262, 120), Image.LANCZOS), k)
 print(sizes)
 
+
+# text tags (the words are part of the art): 出戰中 / 穿戴中 / 期間限定 / NEW
+for k, (x0, x1, y0, y1) in {'tag-team': (1025, 1142, 626, 670), 'tag-worn': (1148, 1264, 626, 670),
+                            'tag-lim': (1274, 1395, 626, 670), 'tag-new-word': (1405, 1510, 624, 678)}.items():
+    sizes[k] = save(cut((x0, y0, x1, y1), thr=26), k)
+print({k: sizes[k] for k in sizes if k.startswith('tag')})

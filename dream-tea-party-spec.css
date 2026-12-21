@@ -540,3 +540,19 @@ html body #app#app#app#app#app .rs .rs-title{margin:12px auto 6px!important;padd
 html body #app#app#app#app#app .rs-grid:not(.n1) .rt-orb[class*=" o-"]{width:17px!important;height:16px!important;left:1px!important;top:1px!important}
 html body #app#app#app#app#app .rs-grid:not(.n1) .rt-r{width:28px!important;height:13px!important;right:1px!important;top:3px!important}
 html body #app#app#app#app#app .rs-grid:not(.n1) .rt-b{font-size:10px!important;padding:2px 7px 3px!important;bottom:2px!important;left:50%!important;transform:translateX(-50%)!important;white-space:nowrap}
+
+/* 文字標籤用規格圖的成品(字畫在圖上):期間限定、出戰中、NEW;滿星 = 金色桂冠三星牌 */
+html body #app#app#app#app#app :is(.up-tag.lim,.tag.lim,.cfc-up.lim,em.lim,.badge-team,.team-in,.rt-b){
+  background-color:transparent!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  color:transparent!important;text-shadow:none!important;font-size:0!important;padding:0!important;display:inline-block!important;
+}
+html body #app#app#app#app#app :is(.up-tag.lim,.tag.lim,.cfc-up.lim,em.lim){background-image:url(assets/ui/spec/tag-lim.webp?v=4)!important;width:76px!important;height:27px!important;vertical-align:middle}
+html body #app#app#app#app#app #s-summon .cfc-up.lim{width:68px!important;height:24px!important}
+html body #app#app#app#app#app :is(.badge-team,.team-in){background-image:url(assets/ui/spec/tag-team.webp?v=4)!important;width:52px!important;height:19px!important}
+html body #app#app#app#app#app .rt-b.new{background-image:url(assets/ui/spec/tag-new-word.webp?v=4)!important;width:46px!important;height:23px!important}
+html body #app#app#app#app#app .rt-b:not(.new):not(.up){background-image:url(assets/ui/moon/tag-max.webp?v=4)!important;width:52px!important;height:24px!important}
+html body #app#app#app#app#app .rt-b.up{background-image:url(assets/ui/moon/tag-up.webp?v=4)!important;width:46px!important;height:21px!important;
+  color:#fff3d6!important;font-size:10px!important;font-weight:900!important;text-shadow:0 1px 2px #000!important;padding:0 0 0 10px!important;line-height:21px!important;text-align:center}
+html body #app#app#app#app#app .rs-grid:not(.n1) .rt-b{padding:0!important}
+html body #app#app#app#app#app .rs-grid:not(.n1) .rt-b.up{padding-left:9px!important}
+html body #app#app#app#app#app .rs-grid.n1 .rt-b{transform:scale(1.35);transform-origin:left bottom}
