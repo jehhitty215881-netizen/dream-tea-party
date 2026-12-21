@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem6">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem6">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem6">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem7">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem7">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem7">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem6">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem6">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem6">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem7">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem7">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem7">
 </head>
 <body>
 <div id="app">
@@ -724,10 +724,10 @@
       basic: { name: '撲克牌', mult: 0.9 },
       skill: {
         name: '被書寫的命運', cd: 6, target: 'foeHigh',
-        desc: '改寫生命最多的敵人的命運:造成 200% 傷害,定身 1 回合、沉默 2 回合、行動延遲(減速 40%,2 回合);全隊獲得 70% 攻擊的護盾(3 回合)。',
+        desc: '改寫生命最多的敵人的命運:造成 180% 傷害,定身 1 回合、沉默 2 回合、行動延遲(減速 40%,2 回合);全隊獲得 50% 攻擊的護盾(3 回合)。',
         fx: [
-          { k: 'dmg', to: 'foe', mult: 2.0 },
-          { k: 'shield', to: 'allies', mult: 0.7, dur: 5 },
+          { k: 'dmg', to: 'foe', mult: 1.8 },
+          { k: 'shield', to: 'allies', mult: 0.5, dur: 5 },
           { k: 'status', to: 'foe', t: 'stop', dur: 1.5, name: '定身' },
           { k: 'status', to: 'foe', t: 'silence', dur: 3, name: '沉默' },
           { k: 'status', to: 'foe', t: 'slow', val: 0.4, dur: 4, name: '行動延遲' }
@@ -735,14 +735,14 @@
       },
       ult: {
         name: '故事書領域',
-        desc: '展開故事書領域 5 回合,改寫戰場規則:敵方技能冷卻速度 -40%,全體敵人行動延遲 4 回合;每 1 回合飛出撲克牌(80%),隨機敵人沉默或定身。全隊獲得 150% 攻擊的「劇情護盾」並短暫無敵 1 回合。',
+        desc: '展開故事書領域 5 回合,改寫戰場規則:敵方技能冷卻速度 -40%,全體敵人行動延遲 3 回合;每 1 回合飛出撲克牌(55%),隨機敵人沉默或定身。全隊獲得 110% 攻擊的「劇情護盾」並短暫無敵 1 回合。',
         fx: [
           {
             k: 'field', id: 'storybook', name: '故事書領域', dur: 9, tick: 2.5, color: '#7fc8e8', mods: [{ side: 'foes', key: 'cdRate', val: 0.6 }],
-            fx: [{ k: 'dmg', to: 'foes', mult: 0.8 }, { k: 'status', to: 'foeRand', t: 'silence', dur: 2.5, name: '沉默' }, { k: 'status', to: 'foeRand', t: 'stop', dur: 1.2, name: '定身' }]
+            fx: [{ k: 'dmg', to: 'foes', mult: 0.55 }, { k: 'status', to: 'foeRand', t: 'silence', dur: 2.5, name: '沉默' }, { k: 'status', to: 'foeRand', t: 'stop', dur: 1.2, name: '定身' }]
           },
-          { k: 'status', to: 'foes', t: 'slow', val: 0.4, dur: 8, name: '行動延遲' },
-          { k: 'shield', to: 'allies', mult: 1.5, dur: 6 },
+          { k: 'status', to: 'foes', t: 'slow', val: 0.4, dur: 6, name: '行動延遲' },   // 2026-12-21 元素平衡:撲克牌 80%→55%、延遲 8→6 秒、護盾 150%→110%
+          { k: 'shield', to: 'allies', mult: 1.1, dur: 6 },
           { k: 'status', to: 'allies', t: 'invuln', dur: 1.0, name: '劇情庇護' }
         ]
       }
@@ -904,13 +904,14 @@
       basic: { name: '齒輪輕敲', mult: 1.0 },
       skill: {
         name: '單點引爆', cd: 7, target: 'foe',
-        desc: '引爆目標身上剩餘的持續傷害(持續傷害、詛咒):結算剩餘傷害的 150% 並移除,再把造成傷害的 15% 回復給生命最低的隊友。目標沒有持續傷害時無效。',
-        fx: [{ k: 'detonate', to: 'foe', mult: 1.5, leech: 0.15 }]
+        desc: '對目標造成 160% 攻擊的傷害,再引爆牠身上剩餘的持續傷害(持續傷害、詛咒):結算剩餘傷害的 150% 並移除,把造成傷害的 15% 回復給生命最低的隊友。(2026-12-21 加上基本傷害:沒有持續傷害也有用)',
+        fx: [{ k: 'dmg', to: 'foe', mult: 1.6 }, { k: 'detonate', to: 'foe', mult: 1.5, leech: 0.15 }]
       },
       ult: {
         name: '全場連爆',
-        desc: '引爆全體敵人身上剩餘的持續傷害:結算剩餘傷害的 130% 並移除;全隊回復 60% 攻擊的生命。',
+        desc: '對全體敵人造成 120% 攻擊的傷害,再引爆全體敵人身上剩餘的持續傷害:結算剩餘傷害的 130% 並移除;全隊回復 60% 攻擊的生命。',
         fx: [
+          { k: 'dmg', to: 'foes', mult: 1.2 },
           { k: 'detonate', to: 'foes', mult: 1.3 },
           { k: 'heal', to: 'allies', mult: 0.6 }
         ]
@@ -1988,7 +1989,7 @@
     moon: { cd: 10, fx: [{ k: 'heal', pct: 0.55 }, { k: 'convert', to: HEART, n: 6, enh: true }, { k: 'guard', pct: 0.5, turns: 1 }] },
     mushroom: { cd: 9, fx: [{ k: 'heal', pct: 0.30 }, { k: 'buff', who: 'team', val: 0.3, turns: 3 }, { k: 'guard', pct: 0.2, turns: 3 }, { k: 'enhance', to: HEART, n: 3 }] },
     witch: { cd: 8, fx: [{ k: 'unshield', to: 'all' }, { k: 'guard', pct: 1.0, turns: 1 }, { k: 'heal', pct: 0.25 }, { k: 'cdCut', n: 1 }, { k: 'time', sec: 2, turns: 3 }, { k: 'purify' }] },
-    alice: { cd: 9, fx: [{ k: 'delay', n: 3 }, { k: 'dmgAll', mult: 1.0 }, { k: 'guard', pct: 0.4, turns: 2 }, { k: 'ignite', to: 'self', n: 3 }] },
+    alice: { cd: 9, fx: [{ k: 'delay', n: 2 }, { k: 'dmgAll', mult: 0.8 }, { k: 'guard', pct: 0.3, turns: 2 }, { k: 'ignite', to: 'self', n: 3 }] },   // 2026-12-21 元素平衡:延遲 3→2、全體傷害 1.0→0.8、減傷 40%→30%
     steam: { cd: 9, fx: [{ k: 'unshield', to: 'target' }, { k: 'cdCut', n: 2 }, { k: 'buff', who: 'team', val: 0.15, turns: 3 }, { k: 'weak', val: 0.3, turns: 3 }, { k: 'guard', pct: 0.3, turns: 2 }, { k: 'enhance', to: 'self', n: 3 }] },
     bluerose: { cd: 10, fx: [{ k: 'heal', pct: 0.40 }, { k: 'buff', who: 'team', val: 0.35, turns: 3 }, { k: 'cdCut', n: 1 }, { k: 'enhance', to: 'self', n: 4 }] },
     tita: { cd: 9, fx: [{ k: 'dmgAll', mult: 0.9 }, { k: 'delay', n: 2 }, { k: 'weak', val: 0.25, turns: 3 }, { k: 'purify' }] },
@@ -1999,7 +2000,7 @@
     lovesick: { cd: 8, fx: [{ k: 'dmgAll', mult: 1.8 }, { k: 'dot', mult: 1.0, turns: 4 }, { k: 'delay', n: 1 }, { k: 'weak', val: 0.15, turns: 3 }, { k: 'enhance', to: 'self', n: 3 }] },
     violetring: { cd: 9, fx: [{ k: 'unshield', to: 'all' }, { k: 'time', sec: 2, turns: 3 }, { k: 'cdCut', n: 1 }, { k: 'weak', val: 0.2, turns: 3 }, { k: 'buff', who: 'team', val: 0.2, turns: 3 }] },
     tatiduo: { cd: 8, fx: [{ k: 'dmgAll', mult: 2.8 }, { k: 'dot', mult: 0.8, turns: 4 }, { k: 'delay', n: 1 }, { k: 'ignite', to: 'self', n: 3 }] },   // 紅藍聯動:彼岸花持續傷害 + 故障延遲
-    hanatati: { cd: 8, fx: [{ k: 'detonate', mult: 1.5, leech: 0.15 }, { k: 'detonate', all: true, mult: 1.3 }, { k: 'healAtk', mult: 0.6 }] },   // 棉＆提塔子(UR):引爆目標 ×1.5(回復造成傷害 15%)+ 引爆其餘敵人 ×1.3 + 回復 60% 攻擊
+    hanatati: { cd: 8, fx: [{ k: 'dmgAll', mult: 1.4 }, { k: 'detonate', mult: 1.5, leech: 0.15 }, { k: 'detonate', all: true, mult: 1.3 }, { k: 'healAtk', mult: 0.6 }] },   // 棉＆提塔子(UR):引爆目標 ×1.5(回復造成傷害 15%)+ 引爆其餘敵人 ×1.3 + 回復 60% 攻擊
     tang: { cd: 7, fx: [{ k: 'dmgAll', mult: 2.2 }, { k: 'delay', n: 1 }, { k: 'dot', mult: 0.5, turns: 3 }] },   // 墨之書審判:全體 220% + 全體延遲 1 回合 + 墨蝕
     bluebox: { cd: 9, fx: [{ k: 'dmgAll', mult: 1.5 }, { k: 'regen', pct: 0.08, turns: 4 }, { k: 'buff', who: 'team', val: 0.25, turns: 3 }, { k: 'guard', pct: 0.2, turns: 3 }] },   // 玩偶出擊 + 玩偶陪伴(每手回血)
     qiqi: { cd: 8, fx: [{ k: 'dmgAll', mult: 1.6 }, { k: 'buff', who: 'team', val: 0.3, turns: 3 }, { k: 'chase', val: 0.25, turns: 3 }, { k: 'guard', pct: 0.25, turns: 3 }, { k: 'delay', n: 1 }, { k: 'weak', val: 0.2, turns: 3 }, { k: 'enhance', to: 'self', n: 4 }] },   // 星月審判:全體傷害 + 全隊增傷 + 星月追擊強化 + 減傷 / 延遲 / 易傷 + 月光金珠變強化珠
@@ -6393,21 +6394,21 @@
   'use strict';
   const D = globalThis.DC, UI = D && D.UI; if (!UI || !D.PZ) return;
   const esc = UI.esc, ACT = UI.ACT, Gm = () => D.Game;
-  const TIER_DATE = '2026-12-21';   // 加入元素反應後重新統計(每模式 5000 隊隨機組隊 × 3 關)
+  const TIER_DATE = '2026-12-21';   // 加入元素反應 + 元素平衡修正後重新統計(每模式 5000 隊隨機組隊 × 3 關)
   const RATE = {
-    auto: { alice: 2.69, yanran: 2.15, idolduo: 1.99, bluebox: 1.88, bluerose: 1.67, mermaid: 1.59, tang: 1.43, tita: 1.33, moon: 1.30, tatiduo: 1.22, rosegoth: 1.18, qqxmas: 1.06, violetring: 1.01, stardeer: 1.01, witch: 0.94, qiqi: 0.94, crimson: 0.90, bouquet: 0.85, blackcat: 0.79, candy: 0.78, nightwing: 0.78, imp: 0.78, glassbox: 0.74, steam: 0.72, clockgoth: 0.68, xingyu: 0.65, mushroom: 0.64, petalboy: 0.58, bookstore: 0.55, magician: 0.52, butterfly: 0.51, lovesick: 0.51, heartgoth: 0.44, dreameater: 0.33, hanatati: 0.31 },
-    puzzle: { qiqi: 1.95, heartgoth: 1.86, magician: 1.47, idolduo: 1.42, qqxmas: 1.39, candy: 1.35, alice: 1.33, mushroom: 1.28, blackcat: 1.22, xingyu: 1.16, witch: 1.07, tang: 1.05, steam: 1.01, tatiduo: 1.01, stardeer: 0.96, violetring: 0.94, petalboy: 0.92, glassbox: 0.91, imp: 0.88, bluebox: 0.85, moon: 0.84, nightwing: 0.83, lovesick: 0.83, mermaid: 0.82, bluerose: 0.80, tita: 0.79, rosegoth: 0.79, bouquet: 0.78, crimson: 0.78, bookstore: 0.76, dreameater: 0.66, butterfly: 0.65, clockgoth: 0.61, yanran: 0.61, hanatati: 0.30 }
+    auto: { alice: 2.44, yanran: 2.34, idolduo: 1.96, bluebox: 1.78, bluerose: 1.64, mermaid: 1.58, moon: 1.52, tang: 1.35, tita: 1.26, tatiduo: 1.25, rosegoth: 1.20, crimson: 1.11, witch: 1.07, qqxmas: 1.06, violetring: 1.00, qiqi: 0.89, stardeer: 0.88, bouquet: 0.76, imp: 0.76, nightwing: 0.75, glassbox: 0.75, steam: 0.73, blackcat: 0.71, clockgoth: 0.67, butterfly: 0.67, hanatati: 0.66, candy: 0.65, mushroom: 0.64, xingyu: 0.62, bookstore: 0.59, petalboy: 0.58, magician: 0.46, heartgoth: 0.44, lovesick: 0.42, dreameater: 0.31 },
+    puzzle: { qiqi: 1.85, heartgoth: 1.77, mushroom: 1.52, qqxmas: 1.38, candy: 1.36, magician: 1.34, idolduo: 1.24, xingyu: 1.23, blackcat: 1.17, witch: 1.11, hanatati: 1.05, tang: 1.03, glassbox: 1.01, tatiduo: 0.98, stardeer: 0.97, moon: 0.96, alice: 0.95, steam: 0.92, petalboy: 0.92, imp: 0.91, butterfly: 0.89, rosegoth: 0.88, lovesick: 0.88, bluerose: 0.84, violetring: 0.82, bluebox: 0.82, nightwing: 0.81, crimson: 0.79, bouquet: 0.78, bookstore: 0.74, tita: 0.73, mermaid: 0.66, dreameater: 0.58, clockgoth: 0.56, yanran: 0.52 }
   };
-  RATE.chain = { bouquet: 2.44, alice: 2.10, nightwing: 1.79, imp: 1.71, violetring: 1.70, clockgoth: 1.45, stardeer: 1.34, dreameater: 1.26, idolduo: 1.21, lovesick: 1.19, magician: 1.18, steam: 1.16, qiqi: 1.14, tang: 1.11, tatiduo: 1.07, blackcat: 1.02, qqxmas: 0.96, xingyu: 0.94, bluebox: 0.88, tita: 0.87, heartgoth: 0.85, bluerose: 0.82, petalboy: 0.79, candy: 0.72, mermaid: 0.66, yanran: 0.65, bookstore: 0.64, glassbox: 0.61, rosegoth: 0.58, crimson: 0.52, witch: 0.41, moon: 0.32, hanatati: 0.30, mushroom: 0.25, butterfly: 0.20 };
-  RATE.tap = { alice: 2.36, violetring: 2.06, bouquet: 1.73, idolduo: 1.58, tang: 1.56, imp: 1.45, bluebox: 1.45, candy: 1.35, nightwing: 1.30, clockgoth: 1.27, tatiduo: 1.23, steam: 1.20, bookstore: 1.18, mermaid: 1.16, blackcat: 1.15, bluerose: 1.14, qiqi: 1.00, glassbox: 0.91, tita: 0.81, butterfly: 0.79, yanran: 0.75, petalboy: 0.72, lovesick: 0.71, xingyu: 0.69, qqxmas: 0.69, dreameater: 0.68, witch: 0.68, moon: 0.51, hanatati: 0.51, stardeer: 0.51, magician: 0.49, rosegoth: 0.44, crimson: 0.40, heartgoth: 0.39, mushroom: 0.37 };
+  RATE.chain = { bouquet: 2.22, violetring: 1.68, nightwing: 1.66, dreameater: 1.61, imp: 1.59, lovesick: 1.45, stardeer: 1.45, idolduo: 1.43, magician: 1.34, clockgoth: 1.30, qiqi: 1.27, alice: 1.26, xingyu: 1.19, steam: 1.18, qqxmas: 1.02, tang: 1.01, blackcat: 0.93, petalboy: 0.93, heartgoth: 0.89, tatiduo: 0.84, tita: 0.80, glassbox: 0.77, bluebox: 0.75, crimson: 0.73, rosegoth: 0.72, bookstore: 0.66, yanran: 0.64, bluerose: 0.61, hanatati: 0.61, candy: 0.52, witch: 0.48, mermaid: 0.40, mushroom: 0.34, moon: 0.28, butterfly: 0.25 };
+  RATE.tap = { butterfly: 1.99, idolduo: 1.93, steam: 1.68, violetring: 1.65, tang: 1.54, candy: 1.34, bluebox: 1.31, glassbox: 1.27, bouquet: 1.27, alice: 1.22, qiqi: 1.19, bookstore: 1.06, tatiduo: 1.02, petalboy: 1.00, qqxmas: 0.99, imp: 0.96, blackcat: 0.94, nightwing: 0.93, bluerose: 0.92, mermaid: 0.90, lovesick: 0.83, stardeer: 0.81, witch: 0.80, clockgoth: 0.74, moon: 0.70, yanran: 0.70, xingyu: 0.70, tita: 0.69, mushroom: 0.66, dreameater: 0.64, heartgoth: 0.63, rosegoth: 0.63, magician: 0.61, hanatati: 0.56, crimson: 0.52 };
   const MODES = [['auto', '⚔', '自動'], ['puzzle', '🔮', '轉珠'], ['chain', '🔗', '連線'], ['tap', '👆', '點消']];
   /* 推薦隊伍:tools/rec_teams.js 窮舉各模式分級前 12 名的 4 人組合(轉珠類連隊長一起窮舉),打較難的關卡比分數。
      第一位 = 隊長(轉珠 / 連線 / 點消才有隊長技能)。k:'best' 全角色前兩名、'noUR' 不含 UR 第一名 */
   const TEAMS = {
-    auto: { st: '50・65・80', list: [['best', ['alice', 'yanran', 'idolduo', 'tang']], ['best', ['alice', 'yanran', 'bluebox', 'tatiduo']], ['noUR', ['bluebox', 'tang', 'violetring', 'witch']]] },
-    puzzle: { st: '55・70・85', list: [['best', ['qiqi', 'heartgoth', 'alice', 'blackcat']], ['best', ['qiqi', 'idolduo', 'alice', 'tang']], ['noUR', ['candy', 'heartgoth', 'xingyu', 'tang']]] },
-    chain: { st: '100・120・140', list: [['best', ['bouquet', 'alice', 'nightwing', 'magician']], ['best', ['bouquet', 'alice', 'imp', 'steam']], ['noUR', ['nightwing', 'bouquet', 'imp', 'tang']]] },
-    tap: { st: '65・80・95', list: [['best', ['alice', 'violetring', 'bouquet', 'tang']], ['best', ['violetring', 'alice', 'idolduo', 'imp']], ['noUR', ['violetring', 'bouquet', 'tang', 'imp']]] }
+    auto: { st: '50・65・80', list: [['best', ['alice', 'yanran', 'idolduo', 'tang']], ['best', ['alice', 'yanran', 'bluebox', 'tatiduo']], ['noUR', ['mermaid', 'tang', 'violetring', 'bouquet']]] },
+    puzzle: { st: '55・70・85', list: [['best', ['qiqi', 'heartgoth', 'magician', 'hanatati']], ['best', ['qiqi', 'heartgoth', 'xingyu', 'blackcat']], ['noUR', ['candy', 'tang', 'glassbox', 'tatiduo']]] },
+    chain: { st: '100・120・140', list: [['best', ['magician', 'lovesick', 'clockgoth', 'alice']], ['best', ['clockgoth', 'violetring', 'imp', 'idolduo']], ['noUR', ['imp', 'bouquet', 'dreameater', 'steam']]] },
+    tap: { st: '65・80・95', list: [['best', ['idolduo', 'butterfly', 'steam', 'tang']], ['best', ['violetring', 'butterfly', 'tang', 'bluebox']], ['noUR', ['bluebox', 'butterfly', 'steam', 'tang']]] }
   };
   /* 專長(balance.js SPEC):每位角色的主場模式;有加成的會寫出加成 */
   const specOf = c => D.SPEC && D.SPEC[c.id];
@@ -8032,8 +8033,8 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261221-elem6"></script>
-<script src="./equipment-art.js?v=20261221-elem6"></script>
+<script src="equipment-v2-draft.js?v=20261221-elem7"></script>
+<script src="./equipment-art.js?v=20261221-elem7"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8059,10 +8060,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261221-elem6"></script>
-<script src="./equipment-dungeon.js?v=20261221-elem6"></script>
-<script src="./monsters.js?v=20261221-elem6"></script>
-<script src="./elements.js?v=20261221-elem6"></script>
+<script src="./equipment-v2-ui.js?v=20261221-elem7"></script>
+<script src="./equipment-dungeon.js?v=20261221-elem7"></script>
+<script src="./monsters.js?v=20261221-elem7"></script>
+<script src="./elements.js?v=20261221-elem7"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>

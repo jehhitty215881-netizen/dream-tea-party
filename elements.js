@@ -35,7 +35,7 @@
     shock: { name: '月漣', en: 'Ripple', mult: 1, dot: 0.25, turns: 2 },
     swirl: { name: '夢旋', en: 'Whirl', mult: 1, aoe: 0.25, spread: true },
     blaze: { name: '玫焰', en: 'Rosefire', mult: 1, dot: 0.20, turns: 3 },
-    bloom: { name: '花香', en: 'Blossom', mult: 1.3, heal: 0.03, atkUp: 0.10 }
+    bloom: { name: '花香', en: 'Blossom', mult: 1.0, heal: 0.03, atkUp: 0.10 }
   };
   const PAIR = { 'fire+water': 'steam', 'fire+ice': 'melt', 'fire+thunder': 'blast', 'ice+water': 'freeze', 'thunder+water': 'shock', 'fire+grass': 'blaze', 'grass+water': 'bloom' };
   const SWIRLABLE = new Set(['fire', 'water', 'thunder', 'ice']);
@@ -115,15 +115,19 @@
     o.delay = 1 + (sbOf(u).butterfly4 ? 1 : 0);
     return o;
   }
+  /* 元素平衡修正(2026-12-21):加入元素反應後重新模擬,偏離太多的角色調整攻擊 / 生命(技能傷害、回復跟著攻擊走)。
+   * 潮元素能配炎(沸茶)、霜(糖封)、雷(月漣)、愛心的花(花香)四種反應,最吃香;純靠特定隊友的角色(引爆、治療)變弱。 */
+  const TUNE0 = { violetring: { atk: 0.9 }, bouquet: { atk: 0.85 }, hanatati: { atk: 2.2, hp: 1.4 }, butterfly: { atk: 1.3, hp: 1.2 }, mushroom: { atk: 1.2 }, crimson: { atk: 1.2 }, moon: { atk: 1.2, hp: 1.1 }, dreameater: { atk: 1.15 }, glassbox: { atk: 1.2 }, rosegoth: { atk: 1.1 }, witch: { atk: 1.1 }, xingyu: { atk: 1.1 }, bookstore: { atk: 1.1 }, petalboy: { atk: 1.1 }, lovesick: { atk: 1.1 } };
+  const tuneOf = id => (D.ELEM_TUNE || TUNE0)[id];
   function patchUnits() {
     if (D.PZ && D.PZ.pzUnit && !D.PZ.pzUnit._elem) {
       const f = D.PZ.pzUnit;
-      const g = function (c, lv, star, sk, bt, eq) { const u = f.apply(this, arguments); u.reactDmg = (eq && eq.reactDmg) || 0; if (u.setBonuses && u.setBonuses.elGrass2) u.rec = Math.round(u.rec * 1.2); return u; };
+      const g = function (c, lv, star, sk, bt, eq) { const u = f.apply(this, arguments); const tn = tuneOf(c && c.id); if (tn && !D.ELEM_OFF) { if (tn.atk) { u.atk = Math.round(u.atk * tn.atk); if (u.rec) u.rec = Math.round(u.rec * tn.atk); } if (tn.hp) u.maxHp = Math.round(u.maxHp * tn.hp); } u.reactDmg = (eq && eq.reactDmg) || 0; if (u.setBonuses && u.setBonuses.elGrass2) u.rec = Math.round(u.rec * 1.2); return u; };
       g._elem = true; D.PZ.pzUnit = g;
     }
     if (D.unitSpec && !D.unitSpec._elem) {
       const f = D.unitSpec;
-      const g = function (c, lv, star, sk, bt, eq) { const s = f.apply(this, arguments); s.reactDmg = (eq && eq.reactDmg) || 0; if (s.setBonuses && s.setBonuses.elGrass2) s.healingBonus = (s.healingBonus || 0) + 0.2; return s; };
+      const g = function (c, lv, star, sk, bt, eq) { const s = f.apply(this, arguments); const tn = tuneOf(c && c.id); if (tn && !D.ELEM_OFF) { if (tn.atk) s.atk = Math.round(s.atk * tn.atk); if (tn.hp) s.maxHp = Math.round(s.maxHp * tn.hp); } s.reactDmg = (eq && eq.reactDmg) || 0; if (s.setBonuses && s.setBonuses.elGrass2) s.healingBonus = (s.healingBonus || 0) + 0.2; return s; };
       g._elem = true; D.unitSpec = g;
     }
   }
@@ -179,7 +183,7 @@
           for (const o of this.alive) if (o !== e && !(o.esh && o.esh.left > 0)) { o.aura = { el: sp, turns: 2 }; ev.push({ t: 'aura', e: o.idx, el: sp }); }
         }
         if (rx.dot && e.alive) e.dots.push({ dmg: Math.max(1, Math.round(amount * rx.dot)), turns: rx.turns, src: realSrc });
-        if (rx.freeze && e.alive && this.turn - (e.frozeT | 0) >= 2) { e.frozeT = this.turn; e.cd += rx.delay; e.vuln = rx.vuln; ev.push({ t: 'efreeze', e: e.idx, cd: e.cd }); }
+        if (rx.freeze && e.alive && this.turn - (e.frozeT | 0) >= 2) { e.frozeT = this.turn; if (e.cd <= 2) e.cd += rx.delay;   /* 已經被延後很久的敵人不再疊加(避免控場角色 + 糖封把敵人鎖死) */ e.vuln = rx.vuln; ev.push({ t: 'efreeze', e: e.idx, cd: e.cd }); }
         if (rx.heal && this.hp > 0) this._heal(ev, this.maxHp * rx.heal, null, true);
         if (rx.atkUp && !this.buffs.some(b => b.tag === 'el_bloom')) this.buffs.push({ k: 'atk', who: 'team', val: rx.atkUp, turns: 2, tag: 'el_bloom' });
       } finally { this._elemInner = false; }
