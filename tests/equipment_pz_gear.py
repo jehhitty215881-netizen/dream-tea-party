@@ -78,7 +78,7 @@ def main():
           { const P = __mk({ sets: i => i === 0 ? { rose4: true } : {} }); const ev = [];
             const hp0 = P.hp; P._teamHit(ev, 100); const sh1 = P.gshield; const hp1 = P.hp;
             P._teamHit(ev, 10); const sh2 = P.gshield;
-            out.rose = { lost1: hp0 - hp1, sh1, expect: Math.round(P.units[0].maxHp * 0.08), sh2, hp2: P.hp === hp1 }; }
+            out.rose = { lost1: hp0 - hp1, sh1, expect: Math.round(P.units[0].maxHp * 0.04), sh2, hp2: P.hp === hp1 }; }
           // white tea 4: heal → guard 10% for this turn, not stacking
           { const P = __mk({ sets: i => i === 2 ? { whiteTea4: true } : {} }); const ev = []; P._whiteTea(ev); P._whiteTea(ev);
             out.wt = { guard: 1 - P.guardMul(), n: P.buffs.filter(b => b.tag === 'wt4').length };
@@ -126,17 +126,17 @@ def main():
         chk('moonflower 4pc: +10% atk on crit, refreshes instead of stacking, holder only',
             abs(r['mf4']['ratio'] - 1.10) < 1e-9 and r['mf4']['buffs'] == 1, r['mf4'])
         chk('speed/energy: 50% charge = one extra cooldown step per 2 turns', r['charge'] == [7, 7, 7, 7] and r['noCharge'] == [8, 8, 8, 8], r)
-        chk('rose 4pc: shield 8% holder HP after a real hit; absorbed hit does not retrigger',
+        chk('rose 4pc: shield 4% holder HP after a real hit; absorbed hit does not retrigger',
             r['rose']['lost1'] == 100 and abs(r['rose']['sh1'] - r['rose']['expect']) <= 1 and r['rose']['hp2'] and abs(r['rose']['sh2'] - (r['rose']['sh1'] - 10)) < 1e-6, r['rose'])
         chk('white tea 4pc: heal → 10% damage reduction this turn, no stacking, expires', abs(r['wt']['guard'] - 0.10) < 1e-9 and r['wt']['n'] == 1 and r['wtAfter'] == 0, r)
         chk('healing bonus +20% raises heart recovery', abs(r['hb'] - 1.2) < 0.01, r['hb'])
-        chk('ember 4pc: extra DoT tick about 20% of the time', 0.13 < r['ember'] < 0.27, r['ember'])
+        chk('ember 4pc: extra DoT tick about 35% of the time', 0.27 < r['ember'] < 0.43, r['ember'])
         chk('effect resist: capped at 60% vs enemy debuffs', 0.5 < r['resist'] < 0.7, r['resist'])
         chk('effect hit +30% raises skill DoT damage', abs(r['eh'] - 1.3) < 0.02, r['eh'])
-        chk('starmetal 4pc (2 turns) and butterfly 4pc (1 turn) on cast/control', r['sm'] == {'smTurns': 2, 'bf': 1}, r['sm'])
+        chk('starmetal 4pc (2 turns) and butterfly 4pc (2 turns) on cast/control', r['sm'] == {'smTurns': 2, 'bf': 2}, r['sm'])
         chk('all six sets active in all four modes', r['support'], r['support'])
         ms = r['ms']
-        chk('mode set: combo +2%/combo and +30% at 6 combos (holder only)', abs(ms['combo8'] - 1.14 * 1.3) < 1e-9 and abs(ms['combo3'] - 1.04) < 1e-9 and ms['other'] == 1, ms)
+        chk('mode set: combo +3%/combo and +30% at 6 combos (holder only)', abs(ms['combo8'] - 1.21 * 1.3) < 1e-9 and abs(ms['combo3'] - 1.06) < 1e-9 and ms['other'] == 1, ms)
         chk('mode set: boss hunter only against bosses', abs(ms['boss'] - 1.12 * 1.25) < 1e-9 and ms['mob'] == 1, ms)
         chk('mode set: +1.5 s move time (puzzle), +0.5 s chain time (2pc)', abs(ms['time'] - 1.5) < 1e-9 and abs(ms['chain'] - 0.5) < 1e-9, ms)
         chk('mode set: tap +1 tap per turn, FEVER +1 turn', ms['taps'] == [1, 1], ms)

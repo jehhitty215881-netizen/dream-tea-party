@@ -115,7 +115,7 @@
     if (o.mult > 1) o.mult = 1 + (o.mult - 1) * p;
     if (o.aoe) o.aoe *= p; if (o.dot) o.dot *= p * (sbOf(u).ember4 ? 1.15 : 1); if (o.heal) o.heal *= p * ((team || []).some(x => sbOf(x).whiteTea4) ? 2 : 1);
     if (o.vuln) o.vuln *= p; if (o.atkUp) o.atkUp *= p;
-    o.delay = 1 + (sbOf(u).butterfly4 ? 1 : 0);
+    o.delay = 1; if (o.vuln && sbOf(u).butterfly4) o.vuln *= 2;   // 幻蝶 4 件:糖封的易傷加倍(原本是多延後 1 回合,點消太強)
     return o;
   }
   /* 元素平衡修正(2026-12-21):加入元素反應後重新模擬,偏離太多的角色調整攻擊 / 生命(技能傷害、回復跟著攻擊走)。

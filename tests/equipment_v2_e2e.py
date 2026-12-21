@@ -170,18 +170,18 @@ with sync_playwright() as p:
       const butterfly=mk('butterfly','butterfly'), bf=make([butterfly]); bf.applyStatus(bf.allies[0],bf.enemies[0],{t:'stop',dur:3,name:'測試控制'});
       return {
         moonCritBuff:bm.allies[0].statuses.some(x=>x.key==='set_moonflower_4'),
-        emberDot:Math.abs(dotVal-11)<1e-6,dotHits,dotHitsBefore,
-        roseShield:br.allies[0].statuses.some(x=>x.t==='shield'&&x.amt===80),
-        teaHeal:bt.allies[1].hp===500+Math.round(100*1.10*((DC.CFG&&DC.CFG.autoHeal)||1)),teaGuard:bt.allies[1].statuses.some(x=>x.key==='set_whiteTea_4'),
+        emberDot:Math.abs(dotVal-12)<1e-6,dotHits,dotHitsBefore,
+        roseShield:br.allies[0].statuses.some(x=>x.t==='shield'&&x.amt===50),
+        teaHeal:bt.allies[1].hp===500+Math.round(100*1.15*((DC.CFG&&DC.CFG.autoHeal)||1)),teaGuard:bt.allies[1].statuses.some(x=>x.key==='set_whiteTea_4'),
         starSpeed:bs.allies[0].statuses.some(x=>x.key==='set_starmetal_4'),
         butterflySpeed:bf.allies[0].statuses.some(x=>x.key==='set_butterfly_4')
       };
     }''')
     chk('moonflower 4pc crit trigger applies ATK buff',sets['moonCritBuff'],sets)
-    chk('ember 2pc DoT +10% and 4pc bonus tick',sets['emberDot'] and sets['dotHits']==2,sets)
+    chk('ember 2pc DoT +20% and 4pc bonus tick',sets['emberDot'] and sets['dotHits']==2,sets)
     chk('ember DoT application alone does not trigger before a tick',sets['dotHitsBefore']==0,sets)
-    chk('rose 4pc hit trigger grants 8% max-HP shield',sets['roseShield'],sets)
-    chk('white tea 2pc healing +10% and 4pc ally guard',sets['teaHeal'] and sets['teaGuard'],sets)
+    chk('rose 4pc hit trigger grants 5% max-HP shield',sets['roseShield'],sets)
+    chk('white tea 2pc healing +15% and 4pc ally guard',sets['teaHeal'] and sets['teaGuard'],sets)
     chk('starmetal 4pc ultimate grants initiative speed',sets['starSpeed'],sets)
     chk('butterfly 4pc successful control grants team speed',sets['butterflySpeed'],sets)
 
@@ -587,7 +587,7 @@ with sync_playwright() as p:
       s.gear.equipped[id]={head:'pz_ember_a',necklace:'pz_ember_b'};
       for(const [uid,slot] of [['pz_ember_a','head'],['pz_ember_b','necklace']])s.gear.items[uid]={id:uid,slot,rarity:'UR',setId:'ember',mainStat:{},subStats:[],locked:false};
       const ember=DC.PZ.pzUnit(c,o.lv,o.star,o.sk,o.bt,DC.Game.eqb(id),'puzzle');
-      return {rose:rose.maxHp===Math.round(base.hp*1.12),tea:tea.rec>0&&tea.setBonuses.whiteTea2,ember:ember.setBonuses.ember2};}''')
+      return {rose:rose.maxHp===Math.round(base.hp*1.06),tea:tea.rec>0&&tea.setBonuses.whiteTea2,ember:ember.setBonuses.ember2};}''')
     chk('puzzle modes apply rose HP, white tea healing and ember DoT set flags',pzsets['rose'] and pzsets['tea'] and pzsets['ember'],pzsets)
     # import path: raw old save with dirty items
     pg.evaluate("DC.EquipV2Draft.flags.enabled=false"); pg.evaluate('(x)=>{window.IDS=x}',ids)

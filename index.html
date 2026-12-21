@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem11">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem11">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem11">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem12">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem12">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem12">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem11">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem11">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem11">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem12">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem12">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem12">
 </head>
 <body>
 <div id="app">
@@ -1624,14 +1624,14 @@
       ? G.DC.EquipV2Draft.combatSetBonuses(G.DC.Game.s, c.id, 'auto') : { active: {} };
     const set = setInfo.active || {};
     if (sp) { s.atk = Math.round(s.atk * sp.atk); s.hp = Math.round(s.hp * sp.hp); }
-    if (set.rose2) s.hp = Math.round(s.hp * 1.12);
+    if (set.rose2) s.hp = Math.round(s.hp * 1.06);   // 2026-12-21 裝備平衡 12% → 6%(自動戰鬥很吃生命)
     // Two-piece set stats feed the same live combat fields as equivalent substats.
-    if (set.starmetal2) s.energyRegen += 0.10;
-    if (set.butterfly2) s.effectHit += 0.10;
+    if (set.starmetal2) s.energyRegen += 0.15;   // 2026-12-21 裝備平衡 10% → 15%
+    if (set.butterfly2) s.effectHit += 0.15;
     return {
       id: c.id, cid: c.id, name: c.name, color: c.color, role: c.role, lv, star, bt: bt | 0, orb: G.DC.PZ && G.DC.PZ.orbOf ? G.DC.PZ.orbOf(c.id) : undefined,
       maxHp: s.hp, atk: s.atk, def: s.def, spd: Math.max(1, Math.round(s.spd * (1 + (s.speed || 0)))),
-      crit: (s.crit != null ? s.crit : 0.08) + (s.critRate || 0) + (set.moonflower2 ? 0.05 : 0),
+      crit: (s.crit != null ? s.crit : 0.08) + (s.critRate || 0) + (set.moonflower2 ? 0.08 : 0),
       critDamageMult: 1.5 + (s.critDamage || 0),
       healingBonus: s.healingBonus || 0,
       effectHit: s.effectHit || 0, effectResist: s.effectResist || 0, energyRegen: s.energyRegen || 0,
@@ -2167,15 +2167,15 @@
     const setInfo = D.EquipV2Draft && D.Game && D.Game.s
       ? D.EquipV2Draft.combatSetBonuses(D.Game.s, c.id, mode || 'puzzle') : { active: {} };
     const set = setInfo.active || {};
-    if (set.rose2) s.hp = Math.round(s.hp * 1.12);
+    if (set.rose2) s.hp = Math.round(s.hp * 1.06);   // 2026-12-21 裝備平衡 12% → 6%(自動戰鬥很吃生命)
     /* 裝備副屬性 + 2 件套數值(轉珠 / 連線 / 點消,2026-12-20):沒有裝備時全部是 0,戰鬥結果與亂數序列和以前完全一樣 */
     const gear = {
-      critRate: Math.min(0.95, (s.critRate || 0) + (set.moonflower2 ? 0.05 : 0)),
+      critRate: Math.min(0.95, (s.critRate || 0) + (set.moonflower2 ? 0.08 : 0)),
       critDamage: s.critDamage || 0,
-      charge: Math.min(1, (s.speed || 0) + (s.energyRegen || 0) + (set.starmetal2 ? 0.10 : 0)),   // 速度 + 能量回復 → 技能冷卻額外縮短
-      effectHit: (s.effectHit || 0) + (set.butterfly2 ? 0.10 : 0),
+      charge: Math.min(1, (s.speed || 0) + (s.energyRegen || 0) + (set.starmetal2 ? 0.15 : 0)),   // 速度 + 能量回復 → 技能冷卻額外縮短
+      effectHit: (s.effectHit || 0) + (set.butterfly2 ? 0.15 : 0),
       effectResist: s.effectResist || 0,
-      healingBonus: (s.healingBonus || 0) + (set.whiteTea2 ? 0.10 : 0)
+      healingBonus: (s.healingBonus || 0) + (set.whiteTea2 ? 0.15 : 0)
     };
     const rec = Math.round((0.35 * s.atk + 0.05 * s.hp) * k * (1 + gear.healingBonus) * (set.pzHeart2 || set.chHeart2 || set.tpHeart2 ? 1.2 : 1));   // 模式專屬愛心套 2 件:回復力 +20%
     const sk = SK[c.id] || { cd: 9, fx: [{ k: 'heal', pct: 0.3 }] };
@@ -2486,8 +2486,8 @@
       if (this.gshield > 0 && left > 0) { const a = Math.min(this.gshield, left); this.gshield -= a; left -= a; ev.push({ t: 'gshield', absorb: a, left: Math.round(this.gshield) }); }
       this.hp = Math.max(0, this.hp - left);
       if (left > 0 && this.hp > 0) {
-        let add = 0; for (const u of this.units) if (this._set(u, 'rose4')) add += u.maxHp * 0.08;
-        if (add > 0) { this.gshield = Math.min(this.maxHp * 0.3, this.gshield + add); ev.push({ t: 'gearfx', set: 'rose', what: 'shield', shield: Math.round(this.gshield) }); }
+        let add = 0; for (const u of this.units) if (this._set(u, 'rose4')) add += u.maxHp * 0.04;   // 2026-12-21 裝備平衡:8% → 5%、上限 30% → 20%
+        if (add > 0) { this.gshield = Math.min(this.maxHp * 0.2, this.gshield + add); ev.push({ t: 'gearfx', set: 'rose', what: 'shield', shield: Math.round(this.gshield) }); }
       }
       return left;
     }
@@ -2495,14 +2495,15 @@
     _modeSetMul(u, e, combos, groups) {
       const b = u && u.setBonuses; if (!b) return 1;
       const has = k => !!b[k]; let m = 1;
-      if (has('pzCombo2') || has('tpCombo2')) m *= 1 + 0.02 * Math.max(0, combos - 1);
+      if (has('pzCombo2') || has('tpCombo2')) m *= 1 + (has('pzCombo2') ? 0.03 : 0.02) * Math.max(0, combos - 1);
       if ((has('pzCombo4') && combos >= 6) || (has('tpCombo4') && combos >= 10)) m *= 1.30;
       if (has('pzColor2')) m *= 1.12;
       if (has('pzColor4') && groups.some(g => g.t === u.orb && g.n >= 5)) m *= 1.40;
-      if (has('pzShield2') && e && e.shield && !shDead(e) && e.shield.k !== 'forbid') m *= 1.15;
+      if (has('pzShield2') && e && e.shield && !shDead(e) && e.shield.k !== 'forbid') m *= 1.25;
       if (e && e.boss) {
         if (has('pzBoss2') || has('chBoss2') || has('tpBoss2')) m *= 1.12;
-        if (has('pzBoss4') || has('chBoss4') || has('tpBoss4')) m *= 1.25;
+        if (has('pzBoss4') || has('chBoss4')) m *= 1.25;
+        if (has('tpBoss4')) m *= 1.15;   // 2026-12-21 點消打首領的機會多,+25% → +15%
       }
       const longest = groups.reduce((a, g) => Math.max(a, g.n || 0), 0);
       if (has('chLong2') && longest >= 6) m *= 1.15;
@@ -2511,7 +2512,7 @@
       if (this.turn === (this._waveTurn | 0)) { if (has('chFirst2')) m *= 1.2; if (has('chFirst4')) m *= 1.3; }
       if (has('tpBig2') && groups.some(g => g.n >= 5)) m *= 1.10;
       if (this._fever && has('tpFever2')) m *= 1.15;
-      if (this.hp < this.maxHp * 0.5) { if (has('tpRage2')) m *= 1.2; if (has('tpRage4')) m *= 1.3; }
+      if (this.hp < this.maxHp * 0.7) { if (has('tpRage2')) m *= 1.2; if (has('tpRage4')) m *= 1.3; }
       return m;
     }
     /* 聖潔白茶 4 件:隊伍回血時,下一次敵人行動傷害 -10%(本回合,不疊加) */
@@ -2730,7 +2731,7 @@
       this.units.forEach(u => { if (u.cd > 0) u.cd--; });
       /* 速度 + 能量回復(+ 星月秘銀 4 件 / 幻蝶夢境 4 件的暫時加速):累積滿 1 再多減 1 回合冷卻,最快每回合多 1 */
       this.units.forEach(u => {
-        const rate = Math.min(1, (this._gearOf(u).charge || 0) + (u.smTurns > 0 ? 0.10 : 0) + (this.bfTurns > 0 ? 0.05 : 0));
+        const rate = Math.min(1, (this._gearOf(u).charge || 0) + (u.smTurns > 0 ? 0.20 : 0) + (this.bfTurns > 0 ? 0.15 : 0));
         if (u.smTurns > 0) u.smTurns--;
         if (!(rate > 0)) return;
         u.charge = (u.charge || 0) + rate;
@@ -2744,7 +2745,7 @@
           for (const d of e.dots) {
             if (!e.alive) break; this._hit(ev, e, d.dmg, d.src, true); d.turns--;
             const su = d.src != null ? this.units[d.src] : null;   // 赤焰茶晶 4 件:持續傷害結算時 20% 機率再追加一次
-            if (e.alive && this._set(su, 'ember4') && this.rng.next() < 0.2) { ev.push({ t: 'gearfx', u: su.idx, set: 'ember', what: 'dot' }); this._hit(ev, e, d.dmg, d.src, true); }
+            if (e.alive && this._set(su, 'ember4') && this.rng.next() < 0.35) { ev.push({ t: 'gearfx', u: su.idx, set: 'ember', what: 'dot' }); this._hit(ev, e, d.dmg, d.src, true); }
           }
           e.dots = e.dots.filter(d => d.turns > 0);
         }
@@ -2896,7 +2897,7 @@
         switch (f.k) {
           case 'dmgAll': { const d = this._crit(ev, u, this.atkOf(u) * f.mult * this.weakMul()); for (const e of this.alive) this._hit(ev, e, d, i); break; }
           case 'dmgOne': { const e = this._tgt(); if (e) this._hit(ev, e, this._crit(ev, u, this.atkOf(u) * f.mult * this.weakMul()), i); break; }
-          case 'dot': { const d = Math.round(this.atkOf(u) * f.mult * (u.setBonuses && u.setBonuses.ember2 ? 1.10 : 1) * (1 + (gq.effectHit || 0))); for (const e of this.alive) e.dots.push({ dmg: d, turns: f.turns, src: i }); ev.push({ t: 'status', what: 'dot', turns: f.turns }); break; }
+          case 'dot': { const d = Math.round(this.atkOf(u) * f.mult * (u.setBonuses && u.setBonuses.ember2 ? 1.20 : 1) * (1 + (gq.effectHit || 0))); for (const e of this.alive) e.dots.push({ dmg: d, turns: f.turns, src: i }); ev.push({ t: 'status', what: 'dot', turns: f.turns }); break; }
           case 'detonate': {   // 引爆:目標(all = 全體)身上剩餘的持續傷害一次結算 × mult 並移除;leech = 造成傷害的 N% 回復隊伍
             const list = f.all ? this.alive.slice() : [this._tgt()].filter(Boolean); let total = 0;
             for (const t of list) {
@@ -2917,7 +2918,7 @@
           case 'encore': this.buffs.push({ k: 'encore', val: f.val, turns: f.turns }); ev.push({ t: 'status', what: 'encore', turns: f.turns }); break;   // 應援追擊(珜＆甯):演唱期間每一手追加一次全體傷害
           case 'time': this.buffs.push({ k: 'time', sec: f.sec, turns: f.turns }); ev.push({ t: 'status', what: 'time', turns: f.turns, sec: f.sec }); break;
           case 'delay': for (const e of this.alive) if (this.turn - (e.dlyT == null ? -9 : e.dlyT) >= 2) { e.cd += f.n; e.dlyT = this.turn; } ev.push   /* 2026-12-21:同一隻敵人 2 回合內只會被延遲一次(延遲 / 持續傷害隊靠疊延遲讓敵人整場不動) */({ t: 'status', what: 'delay', n: f.n });
-            if (this._set(u, 'butterfly4') && this.alive.length) { this.bfTurns = 1; ev.push({ t: 'gearfx', u: i, set: 'butterfly', what: 'charge' }); }   // 幻蝶夢境 4 件:控制成功 → 全隊下回合技能冷卻加速
+            if (this._set(u, 'butterfly4') && this.alive.length) { this.bfTurns = 2; ev.push({ t: 'gearfx', u: i, set: 'butterfly', what: 'charge' }); }   // 幻蝶夢境 4 件:控制成功 → 全隊下回合技能冷卻加速
             break;
           case 'cdCut': this.units.forEach(o => { if (o !== u && o.cd > 0) o.cd = Math.max(0, o.cd - f.n); }); ev.push({ t: 'status', what: 'cdCut', n: f.n }); break;
           case 'convert': {
@@ -3183,7 +3184,7 @@
               const dotSrc = this.unit(s.src);
               const tickDealt = this.hurt(u, Math.max(1, Math.round(v)), { src: dotSrc, kind: 'dot' });
               // Ember 4pc rolls only after this tick actually resolves damage (not when blocked or immune).
-              if (s.t === 'dot' && tickDealt > 0 && dotSrc && dotSrc.setBonuses && dotSrc.setBonuses.ember4 && this.rng() < 0.20) {
+              if (s.t === 'dot' && tickDealt > 0 && dotSrc && dotSrc.setBonuses && dotSrc.setBonuses.ember4 && this.rng() < 0.35) {
                 this.hurt(u, Math.max(1, Math.round(v)), { src: dotSrc, kind: 'dot', setBonus: 'ember4' });
               }
             }
@@ -3367,7 +3368,7 @@
       this.run(u, ult.fx, this.primaryFor(u, ult), { skill: true, ult: true });
       // Starmetal 4pc: ultimate grants +10% initiative speed for the next two rounds.
       if (u.side === 'A' && u.setBonuses && u.setBonuses.starmetal4) {
-        this.applyStatus(u, u, { t: 'spdUp', key: 'set_starmetal_4', val: 0.10, dur: ROUND_SEC * 2 + 0.01, name: '星月秘銀' });
+        this.applyStatus(u, u, { t: 'spdUp', key: 'set_starmetal_4', val: 0.20, dur: ROUND_SEC * 2 + 0.01, name: '星月秘銀' });
       }
       return true;
     }
@@ -3560,7 +3561,7 @@
       if (bad && src && src.passive && src.passive.debuffDurMult) dur *= src.passive.debuffDurMult;
       if (CC.has(sp.t)) dur *= (1 - (t.ccResist || 0));
       const val = (sp.t === 'dot' || sp.t === 'curse' || sp.t === 'hot')
-        ? this.atkOf(src) * sp.mult * (sp.t === 'dot' && src && src.setBonuses && src.setBonuses.ember2 ? 1.10 : 1)
+        ? this.atkOf(src) * sp.mult * (sp.t === 'dot' && src && src.setBonuses && src.setBonuses.ember2 ? 1.20 : 1)
           * (sp.t === 'hot' && src.side ? (this.mod(src.side, 'skillPower')) : 1)
         : (sp.val || 0);
       const key = sp.key || sp.t;
@@ -3578,7 +3579,7 @@
       // Butterfly 4pc: a successfully applied control effect grants the whole team a brief initiative boost.
       if (CC.has(sp.t) && src && src.side === 'A' && src.setBonuses && src.setBonuses.butterfly4) {
         for (const ally of this.friends(src)) this.applyStatus(src, ally, {
-          t: 'spdUp', key: 'set_butterfly_4', val: 0.05, dur: ROUND_SEC + 0.01, name: '幻蝶夢境'
+          t: 'spdUp', key: 'set_butterfly_4', val: 0.15, dur: ROUND_SEC * 2 + 0.01, name: '幻蝶夢境'
         });
       }
       return s;
@@ -3662,7 +3663,8 @@
       if (t.alive && rem > 0 && info.src && info.src.side !== t.side &&
           info.kind !== 'dot' && info.kind !== 'reflect' && t.side === 'A' &&
           t.setBonuses && t.setBonuses.rose4) {
-        const shield = Math.max(1, Math.round(t.maxHp * 0.08));
+        const shield = Math.max(1, Math.round(t.maxHp * 0.05));   // 2026-12-21 裝備平衡:8% → 5%,同時只留一層(以前每次受擊都疊一層)
+        if (!t.statuses.some(x => x.t === 'shield' && String(x.key).startsWith('set_rose_4_')))   // 盾還在就不再給
         t.statuses.push({ t: 'shield', key: 'set_rose_4_' + this._shieldSeq++, amt: shield, dur: ROUND_SEC * 2, val: 0, stacks: 1, src: t.uid });
         this.emit({ type: 'status', tgt: t.uid, t: 'shield', amt: shield, name: '皇家薔薇' });
       }
@@ -3672,7 +3674,7 @@
     heal(src, t, amt, info) {
       if (!t.alive) return 0;
       amt *= 1 + this.mod(t.side, 'healTaken');
-      if (src && src.setBonuses && src.setBonuses.whiteTea2) amt *= 1.10;
+      if (src && src.setBonuses && src.setBonuses.whiteTea2) amt *= 1.15;
       if (src && Number.isFinite(src.healingBonus) && src.healingBonus > 0) amt *= 1 + src.healingBonus;
       amt *= (G.DC.CFG && G.DC.CFG.autoHeal) || 1;          // 全域治療倍率(平衡用)
       const real = Math.min(t.maxHp - t.hp, Math.round(amt));
@@ -8033,8 +8035,8 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261221-elem11"></script>
-<script src="./equipment-art.js?v=20261221-elem11"></script>
+<script src="equipment-v2-draft.js?v=20261221-elem12"></script>
+<script src="./equipment-art.js?v=20261221-elem12"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8060,10 +8062,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261221-elem11"></script>
-<script src="./equipment-dungeon.js?v=20261221-elem11"></script>
-<script src="./monsters.js?v=20261221-elem11"></script>
-<script src="./elements.js?v=20261221-elem11"></script>
+<script src="./equipment-v2-ui.js?v=20261221-elem12"></script>
+<script src="./equipment-dungeon.js?v=20261221-elem12"></script>
+<script src="./monsters.js?v=20261221-elem12"></script>
+<script src="./elements.js?v=20261221-elem12"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>

@@ -31,37 +31,37 @@
   const SETS = ({
     moonflower: {
       name: '月影花冠',
-      two: { stat: 'critRate', value: 5, unit: '%' },
+      two: { stat: 'critRate', value: 8, unit: '%' },
       four: { trigger: 'crit', effect: 'attackUp', value: 10, turns: 2, react: '觸發元素反應時也會觸發(自身攻擊 +10%,2 回合)' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     ember: {
       name: '赤焰茶晶',
-      two: { stat: 'dotDamage', value: 10, unit: '%' },
-      four: { trigger: 'dotTick', chance: 20, effect: 'bonusDotHit', value: 1, react: '玫焰、月漣的持續傷害 +15%' },
+      two: { stat: 'dotDamage', value: 20, unit: '%' },
+      four: { trigger: 'dotTick', chance: 35, effect: 'bonusDotHit', value: 1, react: '玫焰、月漣的持續傷害 +15%' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     starmetal: {
       name: '星月秘銀',
-      two: { stat: 'energyRegen', value: 10, unit: '%' },
-      four: { trigger: 'ultimate', effect: 'speedUp', value: 10, turns: 2, react: '自身觸發的元素反應效果 +20%' },
+      two: { stat: 'energyRegen', value: 15, unit: '%' },
+      four: { trigger: 'ultimate', effect: 'speedUp', value: 20, turns: 2, react: '自身觸發的元素反應效果 +20%' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     rose: {
       name: '皇家薔薇',
-      two: { stat: 'hpPct', value: 12, unit: '%' },
-      four: { trigger: 'hitTaken', effect: 'shield', value: 8, basis: 'maxHpPct', react: '受到怪物的元素反應傷害 -30%' },
+      two: { stat: 'hpPct', value: 6, unit: '%' },
+      four: { trigger: 'hitTaken', effect: 'shield', value: 4, basis: 'maxHpPct', react: '受到怪物的元素反應傷害 -30%' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     butterfly: {
       name: '幻蝶夢境',
-      two: { stat: 'effectHit', value: 10, unit: '%' },
-      four: { trigger: 'controlSuccess', effect: 'teamSpeedUp', value: 5, turns: 1, react: '糖封多延後 1 回合' },
+      two: { stat: 'effectHit', value: 15, unit: '%' },
+      four: { trigger: 'controlSuccess', effect: 'teamSpeedUp', value: 15, turns: 2, react: '糖封的易傷加倍(下一次受傷 +40%)' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     whiteTea: {
       name: '聖潔白茶',
-      two: { stat: 'healingBonus', value: 10, unit: '%' },
+      two: { stat: 'healingBonus', value: 15, unit: '%' },
       four: { trigger: 'healAlly', effect: 'targetDamageReduction', value: 10, turns: 1, react: '花香的回復 ×2' },
       // 2026-12-20: puzzle / chain / tap hooks live in the Puzzle engine (index.html, _crit/_teamHit/_whiteTea/_endTurn/cast).
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
@@ -72,11 +72,11 @@
    * kind:dmg 傷害倍率類、time 時間、heart 愛心、shield 破盾、taps 點擊次數、fever 狂熱。 */
   const MODE_SET_DEFS = {
     puzzle: [
-      ['pzCombo', '連擊花環', '每多 1 連擊，自身傷害 +2%', '一手 6 連擊以上，自身傷害再 +30%'],
+      ['pzCombo', '連擊花環', '每多 1 連擊，自身傷害 +3%', '一手 6 連擊以上，自身傷害再 +30%'],
       ['pzTime', '時之沙漏', '轉珠時間 +0.5 秒', '轉珠時間再 +1 秒'],
       ['pzHeart', '心之守護', '自身回復力 +20%', '一手消 5 顆以上愛心：本回合受到傷害 -15%'],
       ['pzColor', '珠色共鳴', '自身攻擊 +12%', '自身顏色一組消 5 顆以上：自身傷害再 +40%'],
-      ['pzShield', '破盾之刃', '對有盾的敵人傷害 +15%', '盾沒滿足時被擋掉的傷害少一半'],
+      ['pzShield', '破盾之刃', '對有盾的敵人傷害 +25%', '盾沒滿足時被擋掉的傷害少一半'],
       ['pzBoss', '首領獵手', '對首領傷害 +12%', '對首領傷害再 +25%']
     ],
     chain: [
@@ -92,8 +92,8 @@
       ['tpFever', '狂熱節拍', 'FEVER 時自身傷害 +15%', 'FEVER 多 1 回合'],
       ['tpCombo', '連點迴旋', '每多 1 連擊，自身傷害 +2%', '10 連擊以上，自身傷害再 +30%'],
       ['tpHeart', '甜心點點', '自身回復力 +20%', '一次點掉 5 顆以上愛心：本回合受到傷害 -15%'],
-      ['tpRage', '逆境之刃', '隊伍生命低於 50%：自身傷害 +20%', '隊伍生命低於 50%：自身傷害再 +30%'],
-      ['tpBoss', '星墜獵手', '對首領傷害 +12%', '對首領傷害再 +25%']
+      ['tpRage', '逆境之刃', '隊伍生命低於 70%：自身傷害 +20%', '隊伍生命低於 70%：自身傷害再 +30%'],
+      ['tpBoss', '星墜獵手', '對首領傷害 +12%', '對首領傷害再 +15%']
     ]
   };
   const CORE_SET_IDS = Object.freeze(Object.keys(SETS));
