@@ -15,4 +15,13 @@ ok(E.skinEl('dragon-boss') === 'fire' && E.skinEl('beast-ice') === 'ice' && E.sk
 ok(E.ORB_EL.length === 6 && E.ORB_EL[5] === 'grass', 'orb → element');
 const st = E.dressStage({ waves: [[{ skin: 'plant-normal' }], [{ skin: 'plant-boss', boss: true }, { skin: 'plant-elite' }]] });
 ok(st.waves[1][0].eshield && st.waves[1][0].eshield.pct === 0.25 && st.waves[1][1].eshield.pct === 0.15 && !st.waves[0][0].eshield, 'boss / elite element shields');
+// 2026-12-21 角色元素:每個角色都有元素和天賦,六種元素都有角色
+const ids = Object.keys(E.CHAR_EL);
+ok(ids.length === 35 && ids.every(id => E.TRAIT[id]) && ['fire', 'water', 'thunder', 'wind', 'ice', 'grass'].every(el => ids.some(id => E.CHAR_EL[id] === el)), 'every character has an element and a talent');
+ok(E.charEl('mermaid') === 'water' && E.charEl('petalboy') === 'grass' && E.charEl('nope') === null, 'character element lookup');
+const tr = E.teamReactions(['crimson', 'mermaid', 'petalboy', 'clockgoth']);
+ok(['steam', 'melt', 'freeze', 'blaze', 'bloom'].every(r => tr.rx.includes(r)) && !tr.rx.includes('blast'), 'team reactions');
+const base = E.reactPower({ id: 'crimson' }, [], 'ice', 'fire', 'melt'), other = E.reactPower({ id: 'crimson' }, [], 'thunder', 'fire', 'blast');
+ok(Math.abs(base - 1.4) < 1e-9 && other === 1, 'talent boosts only its reactions');
+ok(E.traitText('steam').eff.includes('護盾') && E.traitText('mermaid').eff.includes('回復'), 'talent text');
 console.log('elements rules ok:', n, 'checks');

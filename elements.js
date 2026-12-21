@@ -1,6 +1,7 @@
 /* 夢境茶會 — 元素反應(DC.Elem)
  *
- * 六種元素沿用珠子顏色:♦紅=炎、✦藍=潮、☾金=雷、♣紫=風、♠暗=霜、♥愛心=花(消愛心時對目標掛上花元素)。
+ * 六種元素:炎潮雷風霜花。2026-12-21 起每個角色有自己的元素(CHAR_EL)和一句元素天賦(TRAIT),不再照珠子顏色;
+ * 珠子顏色只決定轉珠時誰出手。愛心不再掛花(D.Elem.heartGrass 可打開舊規則)。
  * 打中敵人會掛上「附著」(風不會附著);下一種會起反應的元素打上去,就消耗附著、觸發反應:
  *   沸茶(炎+潮)、糖融(炎+霜):這一下 ×1.5
  *   煙花(炎+雷):全體敵人追加 35% 傷害
@@ -63,9 +64,76 @@
     if (kind === 'dark') return 'thunder';
     return FAM_EL[fam] || null;
   }
+  /* ---------------- 角色元素 + 元素天賦(2026-12-21) ----------------
+   * 元素看角色本身(外型、技能、原本的屬性描述),不再直接照珠子顏色。轉珠仍然是「消哪種珠子、哪個角色出手」,
+   * 出手打下去帶的是角色自己的元素。每個角色另外有一句「元素天賦」。 */
+  const CHAR_EL = {
+    crimson: 'fire', heartgoth: 'fire', imp: 'fire', lovesick: 'fire', hanatati: 'fire', tatiduo: 'fire', xingyu: 'fire',
+    mermaid: 'water', bluerose: 'water', mushroom: 'water', witch: 'water', tita: 'water',
+    moon: 'thunder', qiqi: 'thunder', qqxmas: 'thunder', stardeer: 'thunder', idolduo: 'thunder', steam: 'thunder',
+    dreameater: 'wind', magician: 'wind', yanran: 'wind', bookstore: 'wind', butterfly: 'wind', nightwing: 'wind',
+    clockgoth: 'ice', blackcat: 'ice', candy: 'ice', alice: 'ice', bluebox: 'ice', tang: 'ice',
+    petalboy: 'grass', rosegoth: 'grass', bouquet: 'grass', violetring: 'grass', glassbox: 'grass'
+  };
+  /* rx = 自己觸發這些反應時效果 +v;any = 自己觸發的所有反應 +v;sh = 打元素護盾 +sh;heal = 自己觸發反應時全隊回復 heal(每回合一次) */
+  const TRAIT = {
+    crimson: { rx: ['melt', 'steam'], v: 0.4, t: ['玫瑰之刺遇上冰與水會更痛', 'The rose thorn bites harder on frost and tide'] },
+    heartgoth: { rx: ['blaze'], v: 0.5, t: ['詛咒的心燃成玫焰', 'Cursed hearts burn into Rosefire'] },
+    imp: { rx: ['blast'], v: 0.5, t: ['惡作劇最愛放煙花', 'Pranks are best with fireworks'] },
+    lovesick: { rx: ['steam'], v: 0.5, t: ['辣到讓茶沸騰', 'Hot enough to boil the tea'] },
+    hanatati: { rx: ['blast'], v: 0.4, t: ['單點引爆,連煙花一起炸', 'Detonations set off fireworks too'] },
+    tatiduo: { any: 0.2, t: ['紅藍聯動,什麼反應都接得上', 'Red and blue in sync: any reaction lands'] },
+    xingyu: { heal: 0.02, t: ['彼岸花綻放時替隊伍回血', 'Spider lilies bloom and heal the team'] },
+    mermaid: { heal: 0.02, t: ['潮汐反應時替隊伍回血', 'The tide heals the team as it reacts'] },
+    bluerose: { rx: ['bloom'], v: 0.5, t: ['藍玫瑰泡進花茶', 'Blue roses steep into the tea'] },
+    mushroom: { rx: ['steam'], v: 0.4, t: ['午後茶會的熱茶', 'Hot tea for the afternoon party'] },
+    witch: { rx: ['freeze'], v: 0.4, t: ['月光魔藥把對手封住', 'Moon potion seals the foe'] },
+    tita: { rx: ['shock'], v: 0.5, t: ['茶會審判掀起漣漪', 'The tea-party verdict sends ripples'] },
+    moon: { heal: 0.02, t: ['月光雷電落下時替隊伍回血', 'Moonlit thunder heals the team'] },
+    qiqi: { rx: ['blast', 'shock'], v: 0.3, t: ['星月照亮煙花和漣漪', 'Star and moon light up fireworks and ripples'] },
+    qqxmas: { rx: ['blast'], v: 0.4, t: ['聖誕星光煙火秀', 'A Christmas starlight show'] },
+    stardeer: { any: 0.2, t: ['星鹿的祝福讓每種反應都更強', 'The star deer blesses every reaction'] },
+    idolduo: { rx: ['blast'], v: 0.4, t: ['舞台煙火', 'Stage fireworks'] },
+    steam: { sh: 0.5, t: ['機械齒輪專拆元素護盾', 'Gears pry element shields apart'] },
+    dreameater: { rx: ['swirl'], v: 0.4, t: ['吞下的夢捲成夢旋', 'Eaten dreams whirl out again'] },
+    magician: { rx: ['swirl'], v: 0.4, t: ['撲克牌風暴捲起元素', 'The card storm whips up elements'] },
+    yanran: { any: 0.2, t: ['一暗一亮,反應更強', 'Dark and light make every reaction stronger'] },
+    bookstore: { rx: ['swirl'], v: 0.4, t: ['書頁把元素吹向全體', 'Flying pages carry elements to all'] },
+    butterfly: { heal: 0.02, t: ['蝶舞起風時替隊伍回血', 'Butterfly wind heals the team'] },
+    nightwing: { sh: 0.5, t: ['黑翼撕開元素護盾', 'Black wings tear element shields'] },
+    clockgoth: { rx: ['freeze'], v: 0.5, t: ['把時間凍成糖封', 'Freezes time into a Sugarlock'] },
+    blackcat: { rx: ['melt'], v: 0.4, t: ['黑影融化糖霜', 'Shadows melt the frost'] },
+    candy: { heal: 0.02, t: ['冰糖祝福替隊伍回血', 'Sugar blessing heals the team'] },
+    alice: { rx: ['freeze'], v: 0.4, t: ['被寫好的命運:封住', 'A written fate: sealed'] },
+    bluebox: { rx: ['melt'], v: 0.4, t: ['收藏箱裡的冰糖', 'Sugar crystals from the collection box'] },
+    tang: { sh: 0.5, t: ['墨水滲透元素護盾', 'Ink seeps through element shields'] },
+    petalboy: { rx: ['bloom'], v: 0.5, t: ['白花泡成花香', 'White petals steep into Blossom'] },
+    rosegoth: { rx: ['blaze'], v: 0.5, t: ['荊棘燃成玫焰', 'Thorns burn into Rosefire'] },
+    bouquet: { any: 0.2, t: ['花粉讓每種反應都更香', 'Pollen sweetens every reaction'] },
+    violetring: { rx: ['bloom'], v: 0.4, t: ['紫花香氣', 'Violet scent'] },
+    glassbox: { heal: 0.02, t: ['肉桂花茶替隊伍回血', 'Cinnamon tea heals the team'] }
+  };
+  const idOf = u => u && (u.cid || u.id || (u.spec && (u.spec.cid || u.spec.id)));
+  const charEl = id => CHAR_EL[id] || null;
+  const traitOf = u => TRAIT[idOf(u)] || null;
   const L = (zh, en) => (D.L ? D.L(zh, en) : zh);
   const elName = el => (EL[el] ? L(EL[el].name, EL[el].en) : '');
   const rName = r => (R[r] ? L(R[r].name, R[r].en) : '');
+  function traitText(id) {
+    const t = TRAIT[id]; if (!t) return '';
+    const pct = x => Math.round(x * 100) + '%';
+    const eff = t.rx ? L(`自己觸發${t.rx.map(r => rName(r)).join('、')}時,反應效果 +${pct(t.v)}`, `${t.rx.map(r => rName(r)).join(' / ')} you trigger: +${pct(t.v)} effect`)
+      : t.any ? L(`自己觸發的所有反應效果 +${pct(t.any)}`, `+${pct(t.any)} to every reaction you trigger`)
+      : t.sh ? L(`打元素護盾的傷害 +${pct(t.sh)}`, `+${pct(t.sh)} damage to element shields`)
+      : L(`自己觸發反應時,全隊回復 ${pct(t.heal)} 生命(每回合一次)`, `When you trigger a reaction the team heals ${pct(t.heal)} (once a turn)`);
+    return { flavor: L(t.t[0], t.t[1]), eff };
+  }
+  /** 隊伍能打出的反應(看隊伍裡的元素兩兩配對) */
+  function teamReactions(ids) {
+    const els = [...new Set((ids || []).map(charEl).filter(Boolean))], out = new Set();
+    for (const a of els) for (const b of els) { const r = react(a, b); if (r) out.add(r); }
+    return { els, rx: Object.keys(R).filter(r => out.has(r)) };
+  }
 
   /* ---------------- 怪物:元素 + 首領 / 精英的元素護盾 ---------------- */
   function dressStage(stage) {
@@ -98,16 +166,17 @@
   const SET_OF_EL = { fire: 'elFire', water: 'elWater', thunder: 'elThunder', wind: 'elWind', ice: 'elIce', grass: 'elGrass' };
   const sbOf = u => (u && (u.setBonuses || (u.spec && u.spec.setBonuses))) || {};
   const rdOf = u => (u && (u.reactDmg != null ? u.reactDmg : u.spec && u.spec.reactDmg)) || 0;
-  function ownElBoost(u, el) { const k = SET_OF_EL[el]; return k && k !== 'elGrass' && sbOf(u)[k + '2'] ? 1.2 : 1; }
+  function ownElBoost(u, el) { const k = SET_OF_EL[el]; return k && sbOf(u)[k + '2'] ? 1.2 : 1; }
   /** 反應效果加成:u = 觸發的角色(花 = null),team = 我方全部,a / b = 參與的兩個元素 */
   function hasEl4(u, a, b, team) {
-    return [a, b].some(el => { const k = SET_OF_EL[el]; return k && (k === 'elGrass' ? (team || []).some(x => sbOf(x).elGrass4) : sbOf(u)[k + '4']); });
+    return [a, b].some(el => { const k = SET_OF_EL[el]; return k && sbOf(u)[k + '4']; });
   }
-  function reactPower(u, team, a, b) {
+  function reactPower(u, team, a, b, r) {
     let p = 1 + rdOf(u);
     const sb = sbOf(u);
-    for (const el of [a, b]) { const k = SET_OF_EL[el]; if (!k) continue; if (k === 'elGrass' ? (team || []).some(x => sbOf(x).elGrass4) : sb[k + '4']) { p += 0.8; break; } }
+    for (const el of [a, b]) { const k = SET_OF_EL[el]; if (!k) continue; if (sb[k + '4']) { p += 0.8; break; } }
     if (sb.starmetal4) p += 0.2;
+    const t = traitOf(u); if (t && r) { if (t.any) p += t.any; else if (t.rx && t.rx.includes(r)) p += t.v; }   // 角色元素天賦
     return p;
   }
   function scaled(rx, p, u, team) {
@@ -146,7 +215,7 @@
     const P = D.PZ && D.PZ.Puzzle; if (!P || P.prototype._elemPatched) return;
     const proto = P.prototype; proto._elemPatched = true;
     const off = () => !!D.ELEM_OFF;
-    const unitEl = (pz, src) => (src != null && src >= 0 && pz.units[src] ? ORB_EL[pz.units[src].orb] || null : null);
+    const unitEl = (pz, src) => { const u = src != null && src >= 0 && pz.units[src]; return u ? charEl(idOf(u)) || ORB_EL[u.orb] || null : null; };
 
     const spawn = proto._spawn;
     proto._spawn = function (i) {
@@ -165,7 +234,8 @@
       const realSrc = src === 'grass' ? null : src;
       // 元素護盾:盾沒破之前,傷害只削盾
       if (e.esh && e.esh.left > 0) {
-        const cut = Math.max(1, Math.round(amount * shieldMul(e.esh.el, el) * (tick ? 0.5 : 1)));
+        const tr = realSrc != null && realSrc >= 0 ? traitOf(this.units[realSrc]) : null;
+        const cut = Math.max(1, Math.round(amount * shieldMul(e.esh.el, el) * (tick ? 0.5 : 1) * (tr && tr.sh ? 1 + tr.sh : 1)));
         e.esh.left = Math.max(0, e.esh.left - cut);
         ev.push({ t: 'esh', e: e.idx, el: e.esh.el, left: e.esh.left, max: e.esh.max, cut, hitEl: el, broke: e.esh.left <= 0 });
         if (e.esh.left <= 0) e.esh = null;
@@ -180,7 +250,8 @@
         if (el !== 'wind') { e.aura = { el, turns: 2 }; ev.push({ t: 'aura', e: e.idx, el }); }
         return hit.call(this, ev, e, amount, realSrc, tick);
       }
-      const auraEl = e.aura.el, rx = scaled(R[r], reactPower(su, this.units, auraEl, el), su, this.units); e.aura = null;
+      const auraEl = e.aura.el, rx = scaled(R[r], reactPower(su, this.units, auraEl, el, r), su, this.units); e.aura = null;
+      const trH = traitOf(su); if (trH && trH.heal && this.hp > 0) { this._trH = this._trH || {}; if (this._trH[su.idx] !== this.turn) { this._trH[su.idx] = this.turn; this._heal(ev, this.maxHp * trH.heal, null, true); } }
       ev.push({ t: 'react', e: e.idx, r, a: auraEl, b: el });
       if (su && sbOf(su).moonflower4 && !this.buffs.some(b => b.tag === 'mf4' && b.who === su.idx)) this.buffs.push({ k: 'atk', who: su.idx, val: 0.10, turns: 2, tag: 'mf4' });
       if (su && hasEl4(su, auraEl, el, this.units) && !this.buffs.some(b => b.tag === 'el4team')) this.buffs.push({ k: 'atk', who: 'team', val: 0.10, turns: 2, tag: 'el4team' });   // 元素套裝 4 件:觸發反應時全隊下一回合攻擊 +10%
@@ -204,7 +275,7 @@
     // 消愛心 = 對目標掛上花元素(在這一手的攻擊之前),所以炎 / 潮角色接著打就會燃花 / 綻放
     const settle = proto._settle;
     proto._settle = function (ev, res, endTurn) {
-      if (!off() && res && res.rounds) {
+      if (!off() && D.Elem.heartGrass && res && res.rounds) {   // 2026-12-21:花改由角色帶,愛心不再掛花(留著開關給測試)
         const hearts = res.rounds.reduce((a, r) => a + r.groups.reduce((s, g) => s + (g.t === D.PZ.HEART ? g.n : 0), 0), 0);
         const tg = hearts > 0 && this._tgt();
         if (tg && !(tg.esh && tg.esh.left > 0)) {
@@ -265,7 +336,7 @@
     const B = D.Battle; if (!B || B.prototype._elemPatched) return;
     const proto = B.prototype; proto._elemPatched = true;
     const AURA_SEC = 5;
-    const elOf = u => (!u ? null : u.side === 'A' ? ORB_EL[u.orb] || null : (u.spec && u.spec.el) || null);
+    const elOf = u => (!u ? null : u.side === 'A' ? charEl(idOf(u)) || ORB_EL[u.orb] || null : (u.spec && u.spec.el) || null);
     const auraOf = (bt, t) => t.statuses.find(s => s.t === 'el');
     const setAura = (bt, t, el) => {
       t.statuses = t.statuses.filter(s => s.t !== 'el');
@@ -277,7 +348,8 @@
       const el = elOf(src);
       if (t.spec && t.spec.eshield && !t._eshInit) { t._eshInit = true; t.esh = { el: t.spec.eshield.el, left: Math.round(t.maxHp * t.spec.eshield.pct), max: Math.round(t.maxHp * t.spec.eshield.pct) }; }
       if (t.esh && t.esh.left > 0) {
-        const cut = Math.max(1, Math.round(this.atkOf(src) * (e.mult || 1) * shieldMul(t.esh.el, el)));
+        const tr = src.side === 'A' ? traitOf(src) : null;
+        const cut = Math.max(1, Math.round(this.atkOf(src) * (e.mult || 1) * shieldMul(t.esh.el, el) * (tr && tr.sh ? 1 + tr.sh : 1)));
         t.esh.left = Math.max(0, t.esh.left - cut);
         if (t.esh.left <= 0) { t.esh = null; this.emit({ type: 'text', tgt: t.uid, text: '💥 ' + L('元素護盾破了!', 'Element shield broken!') }); }
         else this.emit({ type: 'dmg', tgt: t.uid, src: src.uid, amount: 0, blocked: true });
@@ -288,7 +360,9 @@
       if (!el) return dd.call(this, src, t, e, ctx);
       const au = auraOf(this, t), r = react(au && au.el, el);
       if (!r) { setAura(this, t, el); return dd.call(this, src, t, e, ctx); }
-      const auraEl = au.el, team = src.side === 'A' ? this.friends(src) : [], rx = src.side === 'A' ? scaled(R[r], reactPower(src, team, auraEl, el), src, team) : Object.assign({ delay: 1 }, R[r]); setAura(this, t, null);
+      const auraEl = au.el, team = src.side === 'A' ? this.friends(src) : [], rx = src.side === 'A' ? scaled(R[r], reactPower(src, team, auraEl, el, r), src, team) : Object.assign({ delay: 1 }, R[r]); setAura(this, t, null);
+      const trH = src.side === 'A' ? traitOf(src) : null;
+      if (trH && trH.heal && src._trR !== this.round) { src._trR = this.round; for (const a of this.friends(src)) if (a.alive) this.heal(src, a, a.maxHp * trH.heal, { kind: 'bloom' }); }
       if (src.side === 'A' && hasEl4(src, auraEl, el, team)) for (const a of team) if (a.alive) this.applyStatus(src, a, { t: 'atkup', key: 'el4team', val: 0.10, dur: 2, name: L('元素共鳴', 'Resonance') });
       if (src.side === 'A' && sbOf(src).moonflower4) this.applyStatus(src, src, { t: 'atkup', key: 'mf4_react', val: 0.10, dur: 4, name: '月影花冠' });
       this.emit({ type: 'text', tgt: t.uid, text: '✦ ' + rName(r) }); if (src.side === 'A') markSeen(r);
@@ -333,7 +407,7 @@
         ['shock', 'water', 'thunder', L('2 回合持續傷害', 'damage over 2 turns')], ['swirl', 'wind', 'fire', L('風 + 炎/潮/雷/霜:元素擴散到其他敵人、全體追加 25%', 'Wind + Flame/Tide/Thunder/Frost: spreads to the others, +25% to all')],
         ['blaze', 'grass', 'fire', L('3 回合持續傷害', 'damage over 3 turns')], ['bloom', 'grass', 'water', L('這一下 ×1.3、隊伍回復 3%、下回合攻擊 +10%', 'this hit ×1.3, team heals 3%, +10% attack next turn')]];
       return `<div class="skill"><h4>✦ ${L('元素反應', 'Element reactions')}</h4>
-        <p>${L('珠子 = 元素:♦炎 ✦潮 ☾雷 ♣風 ♠霜,消 ♥ 愛心會對目標掛上花。打中敵人會留下元素(頭上的小圖示),下一種元素打上去就起反應。', 'Orbs are elements: ♦Flame ✦Tide ☾Thunder ♣Wind ♠Frost; clearing ♥ hearts puts Bloom on the target. A hit leaves its element on the enemy (the small icon); the next element sets off a reaction.')}</p>
+        <p>${L('每個角色有自己的元素(角色卡左上角)。打中敵人會留下元素(頭上的小圖示),換另一種元素的角色打上去就起反應。', 'Each character has an element (badge on their card). A hit leaves it on the enemy (the small icon); a character of another element sets off a reaction.')}</p>
         ${rows.map(([r, a, b, t]) => `<p><b>${rName(r)}</b> ${e(a)} + ${e(b)}:${t}</p>`).join('')}
         <p>${L('首領 / 精英帶元素護盾:盾破前打不到生命。能跟盾起反應的元素打盾 ×2,同元素只有 ×0.25。怪物的攻擊也帶元素,消愛心回血可以洗掉。', 'Bosses and elites carry an element shield: no HP damage until it breaks. Reacting elements hit it ×2, the same element only ×0.25. Monster attacks carry elements too; healing with hearts washes them off.')}</p></div>`;
     },
@@ -354,6 +428,21 @@
   #pz-hp{position:relative}
   #pz-hp > .el-aura{top:50%;left:auto;right:6px;transform:translateY(-50%)}
   .tags .el-aura,.tags .el-sh{position:static;transform:none;display:inline-grid;width:auto;min-width:18px;height:18px;padding:0 4px;border-radius:9px;font-size:11px;animation:none}
+  .el-ic{display:inline-grid;place-items:center;vertical-align:middle;border-radius:50%;font-style:normal;line-height:1;color:#fff;
+    background:radial-gradient(circle at 38% 32%,#fff9,transparent 58%),var(--elc);box-shadow:0 0 0 1.5px #ffe6b0,0 1px 3px #000a;text-shadow:0 1px 1px #0006}
+  .eg-b.el-ic{width:34px;height:34px;font-size:18px}.eg-b.el-ic.sm{width:22px;height:22px;font-size:12px}.eg-el .eg-b.el-ic{width:40px;height:40px;font-size:21px}
+  .el-chip{width:19px;height:19px;font-size:10.5px;pointer-events:none}
+  .card>.el-chip{position:absolute;z-index:4;left:5px;top:27px}
+  .rt-art>.el-chip{position:absolute;z-index:4;left:4px;top:27px;width:19px;height:19px;font-size:10.5px}
+  .tag.el-tag{display:inline-flex;align-items:center;gap:4px}.tag.el-tag .el-chip{width:16px;height:16px;font-size:9px}
+  .el-trait h4 .el-em{display:inline-flex;align-items:center;gap:3px}
+  .el-trait .el-fl{color:#a9c4ef;font-size:12px}
+  .el-can{margin-top:5px!important;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
+  .el-rx{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;background:rgba(255,255,255,.07);color:#8ea3c8}
+  .el-can .el-rx,.el-rx.on{background:rgba(232,194,122,.18);color:#ffe7a8;font-weight:700}
+  .el-team{margin:6px 14px;padding:8px 10px;border-radius:12px;background:rgba(120,165,255,.08);box-shadow:inset 0 0 0 1px rgba(232,199,143,.25)}
+  .el-team-els{display:flex;align-items:center;gap:3px;margin-bottom:5px}.el-team-els b{margin-left:6px;color:#ffe3a3;font-size:13px}
+  .el-team-rx{display:flex;flex-wrap:wrap;gap:4px}.el-team-rx small{color:#a9c4ef;font-size:11px}
   .tags .el-sh{display:inline-block;color:#fff;line-height:18px;bottom:auto}
   `;
   function addCss() { if (document.getElementById('el-css')) return; const s = document.createElement('style'); s.id = 'el-css'; s.textContent = CSS + GUIDE_CSS; document.head.appendChild(s); }
@@ -368,7 +457,7 @@
     thunder: ['月光下的雷電,配炎炸煙花、配潮泛漣漪。', 'Moonlit thunder; fireworks with Flame, ripples with Tide.'],
     wind: ['夢之風不會留下元素,但能把別的元素捲起來吹向全體。', 'Dream wind leaves nothing behind but whirls other elements onto everyone.'],
     ice: ['冰糖般的霜,配炎融化、配潮封住敵人。', 'Sugar frost; glazes with Flame, seals with Tide.'],
-    grass: ['消愛心時掛上的花香,配炎燒成玫焰、配潮泡成花茶。', 'Bloom from cleared hearts; Rosefire with Flame, Blossom with Tide.']
+    grass: ['花系角色帶來的花香,配炎燒成玫焰、配潮泡成花茶。', 'Bloom from flower characters; Rosefire with Flame, Blossom with Tide.']
   };
   const RX_TXT = {
     steam: ['這一下 ×1.5', '熱茶遇上茶水,咕嘟一聲沸騰。', 'this hit ×1.5', 'Hot tea meets tea: it boils over.'],
@@ -381,12 +470,13 @@
     bloom: ['這一下 ×1.3、隊伍回復 3%、下回合攻擊 +10%', '花茶泡開,香氣讓隊伍打起精神。', 'this hit ×1.3, team heals 3%, +10% attack next turn', 'Flower tea steeps; the scent lifts the team.']
   };
   const RX_PAIR = { steam: ['fire', 'water'], melt: ['fire', 'ice'], blast: ['fire', 'thunder'], freeze: ['water', 'ice'], shock: ['water', 'thunder'], swirl: ['wind', 'fire'], blaze: ['grass', 'fire'], bloom: ['grass', 'water'] };
-  const badgeImg = (el, cls) => `<img class="eg-b ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=4" alt="${elName(el)}">`;
+  // 2026-12-21:元素徽章改成圓形圖示,不再借用珠子寶石圖(元素跟珠子顏色已經分開了)
+  const badgeImg = (el, cls) => EL[el] ? `<i class="eg-b el-ic el-${el} ${cls || ''}" title="${elName(el)}">${EL[el].icon}</i>` : '';
   function seen() { try { return (D.Game && D.Game.s && D.Game.s.elemSeen) || {}; } catch (e) { return {}; } }
   function markSeen(r) { try { const s = D.Game && D.Game.s; if (!s) return; s.elemSeen = s.elemSeen || {}; s.elemSeen[r] = (s.elemSeen[r] || 0) + 1; } catch (e) { /* ignore */ } }
   function guideHTML() {
     const sn = seen(), found = Object.keys(R).filter(r => sn[r] > 0).length;
-    const els = ORB_EL.map(el => `<div class="eg-el">${badgeImg(el)}<b>${elName(el)}</b><small>${ORB_TXT[el]}</small><p>${L(EL_TXT[el][0], EL_TXT[el][1])}</p></div>`).join('');
+    const els = ORB_EL.map(el => `<div class="eg-el">${badgeImg(el)}<b>${elName(el)}</b><small>${Object.keys(CHAR_EL).filter(id => CHAR_EL[id] === el).map(id => D.charById && D.charById[id] ? D.charById[id].name : id).join('、')}</small><p>${L(EL_TXT[el][0], EL_TXT[el][1])}</p></div>`).join('');
     const rxs = Object.keys(R).map(r => {
       const [a, b] = RX_PAIR[r], t = RX_TXT[r], n = sn[r] || 0;
       const pair = r === 'swirl' ? `${badgeImg('wind')}<i>+</i><span class="eg-any">${['fire', 'water', 'thunder', 'ice'].map(x => badgeImg(x, 'sm')).join('')}</span>` : `${badgeImg(a)}<i>+</i>${badgeImg(b)}`;
@@ -396,14 +486,14 @@
     const grid = `<table class="eg-grid"><tr><th></th>${order.map(x => `<th>${badgeImg(x, 'sm')}</th>`).join('')}</tr>${order.map(a => `<tr><th>${badgeImg(a, 'sm')}</th>${order.map(b => { const r = react(a, b); return `<td class="${r ? 'y' : ''}">${r ? rName(r) : a === b ? '·' : ''}</td>`; }).join('')}</tr>`).join('')}</table>`;
     return `<div class="eg">
       <h3 class="pick-title">✦ ${L('元素反應指南', 'Element reactions')}</h3>
-      <p class="eg-lead">${L(`珠子就是元素。打中敵人會在牠頭上留下元素的小圖示,<b>換另一種元素再打</b>就會起反應。已發現 ${found} / 8 種反應。`, `Orbs are elements. A hit leaves its element on the enemy (the small icon); <b>hit it with another element</b> to set off a reaction. Found ${found} / 8.`)}</p>
+      <p class="eg-lead">${L(`每個角色都有自己的元素(角色卡左上角的徽章)。打中敵人會在牠頭上留下元素,<b>換另一種元素的角色再打</b>就會起反應。轉珠時消哪種珠子決定誰出手,打下去帶的是那個角色的元素。已發現 ${found} / 8 種反應。`, `Every character has an element (the badge on their card). A hit leaves that element on the enemy; <b>hit it with a character of another element</b> to set off a reaction. In puzzle modes the orb colour decides who attacks; the hit carries that character's element. Found ${found} / 8.`)}</p>
       <h4>${L('六種元素', 'Six elements')}</h4><div class="eg-els">${els}</div>
       <h4>${L('八種反應', 'Eight reactions')}</h4><div class="eg-rxs">${rxs}</div>
       <h4>${L('反應表', 'Reaction chart')}</h4>${grid}<p class="eg-note">${L('左邊 = 已經在敵人身上的元素,上面 = 打過去的元素。', 'Left: the element already on the enemy · top: the element you hit with.')}</p>
       <h4>${L('戰鬥小技巧', 'Tips')}</h4>
       <ul class="eg-tips">
-        <li>${L('隊伍放兩種會反應的屬性(例如 ♦ 炎 + ✦ 潮),同一手一起消,就會一直觸發沸茶。', 'Pair two reacting elements in the team (e.g. ♦ Flame + ✦ Tide) and clear them together to keep brewing.')}</li>
-        <li>${L('消 ♥ 愛心會先替目標掛上花,接著炎、潮角色打下去就是玫焰、花香。', 'Clearing ♥ hearts puts Bloom on the target first, so Flame and Tide hits turn into Rosefire and Blossom.')}</li>
+        <li>${L('隊伍放兩種會反應的元素(例如炎 + 潮的角色),同一手一起出手,就會一直觸發沸茶。編隊頁會列出這一隊能打出的反應。', 'Put two reacting elements in the team (e.g. a Flame and a Tide character) and attack together to keep brewing. The Team page lists the reactions your team can make.')}</li>
+        <li>${L('每個角色有一句「元素天賦」(角色詳情頁):有的讓某種反應更強,有的專拆元素護盾,有的觸發反應時替隊伍回血。', 'Every character has an Element talent (see their details): some boost a reaction, some break shields, some heal the team on a reaction.')}</li>
         <li>${L('首領和精英有元素護盾:盾破前打不到血。用能跟盾起反應的元素打 ×2,同元素只有 ×0.25。', 'Bosses and elites carry an element shield: no HP damage until it breaks. Reacting elements hit it ×2, the same element only ×0.25.')}</li>
         <li>${L('怪物的攻擊也帶元素,會留在隊伍血條上;再被能反應的元素打到會更痛。消愛心回血可以洗掉。', 'Monster attacks leave their element on your HP bar; a reacting hit hurts more. Healing with hearts washes it off.')}</li>
         <li>${L('戰鬥中點「敵情」可以看每隻怪的元素和護盾。', 'Tap “Enemy info” in battle to see each enemy’s element and shield.')}</li>
@@ -461,7 +551,24 @@
     }
   }
 
-  D.Elem = { EL, R, ORB_EL, react, shieldMul, skinEl, dressStage, ui, elName, rName, guideHTML, markSeen, reactPower, SET_OF_EL };
+  /** 角色元素小徽章(卡片 / 圖鑑 / 抽卡結果用) */
+  function chip(id, cls) { const el = charEl(id); return el ? `<i class="el-chip el-ic el-${el} ${cls || ''}" title="${elName(el)}">${EL[el].icon}</i>` : ''; }
+  /** 角色詳情:元素 + 元素天賦 */
+  function charHTML(id) {
+    const el = charEl(id), t = traitText(id); if (!el) return '';
+    const pairs = Object.keys(R).filter(r => { const p = RX_PAIR[r]; return r === 'swirl' ? (el === 'wind' || SWIRLABLE.has(el)) : p.includes(el); });
+    return `<div class="skill el-trait"><h4><em class="el-em el-${el}">${badgeImg(el, 'sm')}${elName(el)}</em>${L('元素天賦', 'Element talent')}</h4>
+      <p>${t ? `<b>${t.eff}</b>${L('。', '. ')}<span class="el-fl">${t.flavor}</span>` : ''}</p>
+      <p class="el-can">${L('能參與的反應:', 'Reactions: ')}${pairs.map(r => `<span class="el-rx">${rName(r)}</span>`).join('')}</p></div>`;
+  }
+  /** 編隊頁:這一隊能打出的反應 */
+  function teamHTML(ids) {
+    const t = teamReactions(ids); if (!t.els.length) return '';
+    const miss = Object.keys(R).filter(r => !t.rx.includes(r));
+    return `<div class="el-team"><div class="el-team-els">${t.els.map(el => badgeImg(el, 'sm')).join('')}<b>${L('這隊的反應', 'Team reactions')}</b></div>
+      <div class="el-team-rx">${t.rx.length ? t.rx.map(r => `<span class="el-rx on">${rName(r)}</span>`).join('') : `<small>${L('目前沒有能互相反應的元素,換一個不同元素的角色試試。', 'No reacting elements yet; try a character of another element.')}</small>`}${miss.map(r => `<span class="el-rx">${rName(r)}</span>`).join('')}</div></div>`;
+  }
+  D.Elem = { EL, R, ORB_EL, CHAR_EL, chip, charHTML, teamHTML, TRAIT, charEl, traitText, teamReactions, react, shieldMul, skinEl, dressStage, ui, elName, rName, guideHTML, markSeen, reactPower, SET_OF_EL };
   function init() {
     wrapMaker(D, 'makeStage'); if (D.PZ) wrapMaker(D.PZ, 'makePuzzleStage');
     if (D.Tower && D.Tower.make && !D.Tower.make._elem) { const mk = D.Tower.make; const g = function () { return dressStage(mk.apply(this, arguments)); }; g._elem = true; D.Tower.make = g; }
