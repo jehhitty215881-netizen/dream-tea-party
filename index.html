@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem3">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem3">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem3">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem4">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem4">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem4">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem3">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem3">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem3">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem4">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem4">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem4">
 </head>
 <body>
 <div id="app">
@@ -7435,7 +7435,7 @@
           else { anim(c, 'shbl', 240); float(c, '-' + e.cut, 'shd'); await sleep(110); }
           break;
         }
-        case 'react': { const c = eCard(e.e); D.sfx('combo', { n: 8 }); if (c) { float(c, D.Elem.ui.reactText(e.r), 'skn', (D.Elem.EL[e.b] || {}).color); anim(c, 'hit', 260); } await sleep(320); break; }
+        case 'react': { const c = eCard(e.e); D.sfx('combo', { n: 8 }); D.Elem.markSeen(e.r); if (c) { float(c, D.Elem.ui.reactText(e.r), 'skn', (D.Elem.EL[e.b] || {}).color); anim(c, 'hit', 260); } await sleep(320); break; }
         case 'efreeze': { const c = eCard(e.e); if (c) { float(c, '❄ ' + D.L('行動延後', 'delayed'), 'txt'); c.classList.add('el-frozen'); setTimeout(() => c.classList.remove('el-frozen'), 900); } await sleep(200); break; }
         case 'taura': { if (D.Elem) D.Elem.ui.setTeam($('#pz-hp'), e.el); if (e.washed) float($('#pz-hp'), '✨ ' + D.L('洗掉元素', 'element washed off'), 'heal'); break; }
         case 'treact': { D.sfx('debuff'); float($('#pz-hp'), D.Elem.ui.teamReactText(e.r), 'crit'); await sleep(300); break; }
@@ -7568,7 +7568,7 @@
       const en = (e.enrage ? `<p>💢 血量剩一半時狂暴,攻擊力 +${Math.round((e.enrage.mult - 1) * 100)}%。</p>` : '') + (e.revive ? `<p>💫 倒下時${e.revived ? '(已復活過)' : `會以 ${Math.round(e.revive.pct * 100)}% 生命復活一次(復活時盾也會消失)`}。</p>` : '') + (e.fuse ? `<p>💣 ${e.fuse.n} 回合後自爆!在那之前打倒它。</p>` : '') + (e.reflect ? `<p>🪞 反擊中:受到傷害的 ${Math.round(e.reflect.pct * 100)}% 反彈給隊伍。</p>` : '') + (e.absorb ? `<p>🧲 屬性吸收中:${PZ().ORBS[e.absorb.orb].name}珠角色的攻擊會變成它的回復。</p>` : '');
       return `<div class="skill ei"><h4><span class="ei-art">${D.BattleUI.enemySvg(e.id, e.color, e.skin)}</span><em class="${e.boss ? 'ld' : ''}">${e.boss ? '首領' : '小怪'}</em>${esc(e.name)}<small>每 ${e.cdMax} 回合攻擊</small></h4>${shl}${elx}${lines}${en}</div>`;
     }).join('');
-    UI().overlay(`<div class="sheet"><div><h3 style="margin:0 0 8px;text-align:center">敵情・第 ${P.waveIdx + 1} 波</h3>${rows}${D.Elem ? D.Elem.ui.helpHTML() : ''}<div class="sub" style="text-align:center;margin-top:6px">敵人頭上的數字是倒數回合;顯示 ⚡ 代表下一次行動會使用技能</div>${orbLegend()}</div></div>`);
+    UI().overlay(`<div class="sheet"><div><h3 style="margin:0 0 8px;text-align:center">敵情・第 ${P.waveIdx + 1} 波</h3>${rows}${D.Elem ? `<button type="button" class="btn sm" data-act="elemguide" style="display:block;margin:10px auto 0">✦ ${D.L('元素反應指南', 'Element reactions')}</button>` : ''}<div class="sub" style="text-align:center;margin-top:6px">敵人頭上的數字是倒數回合;顯示 ⚡ 代表下一次行動會使用技能</div>${orbLegend()}</div></div>`);
   }
 
   /* ---------- 放歌(像崩鐵的知更鳥):角色有 song 時,開技能 → 戰鬥 BGM 換成她的歌,從副歌一路唱到整首結束(BGM.songToEnd = false 時改成增益結束就收) ---------- */
@@ -8116,7 +8116,7 @@
 })();
 </script>
 <script src="equipment-v2-draft.js?v=20261220-sub1"></script>
-<script src="./equipment-art.js?v=20261221-elem3"></script>
+<script src="./equipment-art.js?v=20261221-elem4"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8142,10 +8142,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261221-elem3"></script>
-<script src="./equipment-dungeon.js?v=20261221-elem3"></script>
-<script src="./monsters.js?v=20261221-elem3"></script>
-<script src="./elements.js?v=20261221-elem3"></script>
+<script src="./equipment-v2-ui.js?v=20261221-elem4"></script>
+<script src="./equipment-dungeon.js?v=20261221-elem4"></script>
+<script src="./monsters.js?v=20261221-elem4"></script>
+<script src="./elements.js?v=20261221-elem4"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>

@@ -229,7 +229,7 @@
       const au = auraOf(this, t), r = react(au && au.el, el);
       if (!r) { setAura(this, t, el); return dd.call(this, src, t, e, ctx); }
       const rx = R[r], auraEl = au.el; setAura(this, t, null);
-      this.emit({ type: 'text', tgt: t.uid, text: '✦ ' + rName(r) });
+      this.emit({ type: 'text', tgt: t.uid, text: '✦ ' + rName(r) }); if (src.side === 'A') markSeen(r);
       const dealt = dd.call(this, src, t, Object.assign({}, e, { mult: (e.mult || 1) * rx.mult }), ctx);
       const sub = { mult: (e.mult || 1), noCrit: true, noElem: true };
       if (rx.aoe) for (const o of this.friends(t).slice()) if (o.alive && !(o.esh && o.esh.left > 0)) dd.call(this, src, o, Object.assign({}, sub, { mult: sub.mult * rx.aoe }), ctx);
@@ -294,13 +294,116 @@
   .tags .el-aura,.tags .el-sh{position:static;transform:none;display:inline-grid;width:auto;min-width:18px;height:18px;padding:0 4px;border-radius:9px;font-size:11px;animation:none}
   .tags .el-sh{display:inline-block;color:#fff;line-height:18px;bottom:auto}
   `;
-  function addCss() { if (document.getElementById('el-css')) return; const s = document.createElement('style'); s.id = 'el-css'; s.textContent = CSS; document.head.appendChild(s); }
+  function addCss() { if (document.getElementById('el-css')) return; const s = document.createElement('style'); s.id = 'el-css'; s.textContent = CSS + GUIDE_CSS; document.head.appendChild(s); }
 
-  D.Elem = { EL, R, ORB_EL, react, shieldMul, skinEl, dressStage, ui, elName, rName };
+
+  /* ---------------- 元素反應指南(科普頁):圖鑑入口 + 戰鬥「敵情」裡的按鈕 ---------------- */
+  const BADGE_IMG = { fire: 'el-red', water: 'el-blue', thunder: 'el-gold', wind: 'el-purple', ice: 'el-dark', grass: 'el-heart' };
+  const ORB_TXT = { fire: '♦ 紅珠', water: '✦ 藍珠', thunder: '☾ 金珠', wind: '♣ 紫珠', ice: '♠ 暗珠', grass: '♥ 愛心' };
+  const EL_TXT = {
+    fire: ['熱情的火焰,跟潮、霜、雷、花都能起反應,是最好搭的元素。', 'Passionate flame; reacts with Tide, Frost, Thunder and Bloom.'],
+    water: ['溫柔的茶水,配炎沸騰、配霜封住、配雷起漣漪。', 'Gentle tea; boils with Flame, seals with Frost, ripples with Thunder.'],
+    thunder: ['月光下的雷電,配炎炸煙花、配潮泛漣漪。', 'Moonlit thunder; fireworks with Flame, ripples with Tide.'],
+    wind: ['夢之風不會留下元素,但能把別的元素捲起來吹向全體。', 'Dream wind leaves nothing behind but whirls other elements onto everyone.'],
+    ice: ['冰糖般的霜,配炎融化、配潮封住敵人。', 'Sugar frost; glazes with Flame, seals with Tide.'],
+    grass: ['消愛心時掛上的花香,配炎燒成玫焰、配潮泡成花茶。', 'Bloom from cleared hearts; Rosefire with Flame, Blossom with Tide.']
+  };
+  const RX_TXT = {
+    steam: ['這一下 ×1.5', '熱茶遇上茶水,咕嘟一聲沸騰。', 'this hit ×1.5', 'Hot tea meets tea: it boils over.'],
+    melt: ['這一下 ×1.5', '火焰把糖霜融成甜漿。', 'this hit ×1.5', 'Flame melts the sugar frost into syrup.'],
+    blast: ['全體敵人追加 35% 傷害', '雷光點燃火藥,茶會上空炸開煙花。', '+35% damage to every enemy', 'Thunder lights the powder: fireworks over the party.'],
+    freeze: ['敵人行動延後 1 回合,下一次受傷 +20%', '冰糖把對手封在甜甜的殼裡。', 'enemy acts 1 turn later, takes +20% next', 'Sugar seals the foe in a sweet shell.'],
+    shock: ['2 回合持續傷害(每回合 25%)', '月光雷電在水面泛起漣漪。', 'damage over 2 turns (25% each)', 'Moon thunder ripples across the water.'],
+    swirl: ['元素擴散到其他敵人,全體追加 25%', '夢之風捲起元素,吹向所有敵人。', 'spreads the element to the others, +25% to all', 'The dream wind carries the element to everyone.'],
+    blaze: ['3 回合持續傷害(每回合 20%)', '玫瑰花瓣著火,慢慢燃燒。', 'damage over 3 turns (20% each)', 'Rose petals catch fire and smoulder.'],
+    bloom: ['這一下 ×1.3、隊伍回復 3%、下回合攻擊 +10%', '花茶泡開,香氣讓隊伍打起精神。', 'this hit ×1.3, team heals 3%, +10% attack next turn', 'Flower tea steeps; the scent lifts the team.']
+  };
+  const RX_PAIR = { steam: ['fire', 'water'], melt: ['fire', 'ice'], blast: ['fire', 'thunder'], freeze: ['water', 'ice'], shock: ['water', 'thunder'], swirl: ['wind', 'fire'], blaze: ['grass', 'fire'], bloom: ['grass', 'water'] };
+  const badgeImg = (el, cls) => `<img class="eg-b ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=4" alt="${elName(el)}">`;
+  function seen() { try { return (D.Game && D.Game.s && D.Game.s.elemSeen) || {}; } catch (e) { return {}; } }
+  function markSeen(r) { try { const s = D.Game && D.Game.s; if (!s) return; s.elemSeen = s.elemSeen || {}; s.elemSeen[r] = (s.elemSeen[r] || 0) + 1; } catch (e) { /* ignore */ } }
+  function guideHTML() {
+    const sn = seen(), found = Object.keys(R).filter(r => sn[r] > 0).length;
+    const els = ORB_EL.map(el => `<div class="eg-el">${badgeImg(el)}<b>${elName(el)}</b><small>${ORB_TXT[el]}</small><p>${L(EL_TXT[el][0], EL_TXT[el][1])}</p></div>`).join('');
+    const rxs = Object.keys(R).map(r => {
+      const [a, b] = RX_PAIR[r], t = RX_TXT[r], n = sn[r] || 0;
+      const pair = r === 'swirl' ? `${badgeImg('wind')}<i>+</i><span class="eg-any">${['fire', 'water', 'thunder', 'ice'].map(x => badgeImg(x, 'sm')).join('')}</span>` : `${badgeImg(a)}<i>+</i>${badgeImg(b)}`;
+      return `<div class="eg-rx${n ? '' : ' new'}"><div class="eg-pair">${pair}</div><div class="eg-txt"><h5>${rName(r)}${n ? `<em>${L('觸發過', 'seen')} ${n}</em>` : `<em class="no">${L('還沒觸發', 'not yet')}</em>`}</h5><b>${L(t[0], t[2])}</b><small>${L(t[1], t[3])}</small></div></div>`;
+    }).join('');
+    const order = ORB_EL;
+    const grid = `<table class="eg-grid"><tr><th></th>${order.map(x => `<th>${badgeImg(x, 'sm')}</th>`).join('')}</tr>${order.map(a => `<tr><th>${badgeImg(a, 'sm')}</th>${order.map(b => { const r = react(a, b); return `<td class="${r ? 'y' : ''}">${r ? rName(r) : a === b ? '·' : ''}</td>`; }).join('')}</tr>`).join('')}</table>`;
+    return `<div class="eg">
+      <h3 class="pick-title">✦ ${L('元素反應指南', 'Element reactions')}</h3>
+      <p class="eg-lead">${L(`珠子就是元素。打中敵人會在牠頭上留下元素的小圖示,<b>換另一種元素再打</b>就會起反應。已發現 ${found} / 8 種反應。`, `Orbs are elements. A hit leaves its element on the enemy (the small icon); <b>hit it with another element</b> to set off a reaction. Found ${found} / 8.`)}</p>
+      <h4>${L('六種元素', 'Six elements')}</h4><div class="eg-els">${els}</div>
+      <h4>${L('八種反應', 'Eight reactions')}</h4><div class="eg-rxs">${rxs}</div>
+      <h4>${L('反應表', 'Reaction chart')}</h4>${grid}<p class="eg-note">${L('左邊 = 已經在敵人身上的元素,上面 = 打過去的元素。', 'Left: the element already on the enemy · top: the element you hit with.')}</p>
+      <h4>${L('戰鬥小技巧', 'Tips')}</h4>
+      <ul class="eg-tips">
+        <li>${L('隊伍放兩種會反應的屬性(例如 ♦ 炎 + ✦ 潮),同一手一起消,就會一直觸發沸茶。', 'Pair two reacting elements in the team (e.g. ♦ Flame + ✦ Tide) and clear them together to keep brewing.')}</li>
+        <li>${L('消 ♥ 愛心會先替目標掛上花,接著炎、潮角色打下去就是玫焰、花香。', 'Clearing ♥ hearts puts Bloom on the target first, so Flame and Tide hits turn into Rosefire and Blossom.')}</li>
+        <li>${L('首領和精英有元素護盾:盾破前打不到血。用能跟盾起反應的元素打 ×2,同元素只有 ×0.25。', 'Bosses and elites carry an element shield: no HP damage until it breaks. Reacting elements hit it ×2, the same element only ×0.25.')}</li>
+        <li>${L('怪物的攻擊也帶元素,會留在隊伍血條上;再被能反應的元素打到會更痛。消愛心回血可以洗掉。', 'Monster attacks leave their element on your HP bar; a reacting hit hurts more. Healing with hearts washes it off.')}</li>
+        <li>${L('戰鬥中點「敵情」可以看每隻怪的元素和護盾。', 'Tap “Enemy info” in battle to see each enemy’s element and shield.')}</li>
+      </ul></div>`;
+  }
+  const GUIDE_CSS = `
+  .eg h4{margin:14px 2px 6px;color:#ffe3a3;font-size:15px;letter-spacing:.1em}
+  .eg-lead{margin:4px 2px 2px;color:#e6efff;line-height:1.6}
+  .eg-b{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 1px 2px #0009);vertical-align:middle}
+  .eg-b.sm{width:22px;height:22px}
+  .eg-els{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .eg-el{background:rgba(120,165,255,.08);border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
+  .eg-el .eg-b{grid-row:span 2;width:40px;height:40px}
+  .eg-el b{font-size:16px;color:#fff3da}.eg-el small{color:#a9c4ef}
+  .eg-el p{grid-column:1/-1;margin:6px 0 0;font-size:12px;line-height:1.5;color:#d6e4ff}
+  .eg-rxs{display:grid;gap:8px}
+  .eg-rx{display:flex;gap:10px;align-items:center;background:rgba(120,165,255,.08);border-radius:12px;padding:8px 10px}
+  .eg-rx.new{opacity:.85}
+  .eg-pair{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+  .eg-pair i{font-style:normal;color:#ffe3a3;font-weight:900;margin:0 1px}
+  .eg-any{display:grid;grid-template-columns:repeat(2,22px);gap:1px}
+  .eg-txt{flex:1;min-width:0}
+  .eg-txt h5{margin:0;font-size:17px;color:#ffe7a8;letter-spacing:.15em;display:flex;align-items:center;gap:8px}
+  .eg-txt h5 em{font-style:normal;font-size:10px;letter-spacing:0;color:#bfe9c9;background:rgba(80,200,120,.15);border-radius:8px;padding:1px 6px}
+  .eg-txt h5 em.no{color:#c9d5ee;background:rgba(255,255,255,.08)}
+  .eg-txt b{display:block;font-size:13px;color:#fff;margin-top:2px}
+  .eg-txt small{display:block;color:#a9c4ef;font-size:11.5px;margin-top:2px}
+  .eg-grid{width:100%;border-collapse:separate;border-spacing:2px;font-size:11px;text-align:center}
+  .eg-grid th{padding:2px}
+  .eg-grid td{background:rgba(255,255,255,.04);border-radius:6px;height:26px;color:#7f93b8}
+  .eg-grid td.y{background:rgba(232,194,122,.16);color:#ffe7a8;font-weight:900}
+  .eg-note{font-size:11px;color:#a9c4ef;margin:4px 2px}
+  .eg-tips{margin:0;padding-left:18px;color:#e2ecff;font-size:13px;line-height:1.6}
+  .eg-tips li{margin:3px 0}
+  .el-guide-entry{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0}
+  `;
+  function hookGuide() {
+    const UI = D.UI; if (!UI || UI._elemGuide) return;
+    UI._elemGuide = true;
+    UI.elemGuideHTML = guideHTML;
+    if (UI.ACT) UI.ACT.elemguide = () => UI.sheet(guideHTML());
+    const prev = UI.RENDER && UI.RENDER.dex;
+    if (typeof prev === 'function') {
+      UI.RENDER.dex = function () {
+        const r = prev.apply(this, arguments);
+        const scr = document.querySelector('#s-dex .scroll');
+        if (scr && !scr.querySelector('.el-guide-entry')) {
+          const n = Object.keys(R).filter(k => seen()[k] > 0).length;
+          const html = `<button type="button" class="btn el-guide-entry" data-act="elemguide">${badgeImg('fire', 'sm')}${badgeImg('water', 'sm')}<span style="flex:1;text-align:left"><b>✦ ${L('元素反應指南', 'Element reactions')}</b><br><small>${L('已發現', 'Found')} ${n} / 8</small></span><span>›</span></button>`;
+          const mon = scr.querySelector('.mon-entry');
+          if (mon) mon.insertAdjacentHTML('afterend', html); else scr.insertAdjacentHTML('afterbegin', html);
+        }
+        return r;
+      };
+    }
+  }
+
+  D.Elem = { EL, R, ORB_EL, react, shieldMul, skinEl, dressStage, ui, elName, rName, guideHTML, markSeen };
   function init() {
     wrapMaker(D, 'makeStage'); if (D.PZ) wrapMaker(D.PZ, 'makePuzzleStage');
     if (D.Tower && D.Tower.make && !D.Tower.make._elem) { const mk = D.Tower.make; const g = function () { return dressStage(mk.apply(this, arguments)); }; g._elem = true; D.Tower.make = g; }
-    patchPuzzle(); patchBattle();
+    patchPuzzle(); patchBattle(); hookGuide();
     if (typeof document !== 'undefined') addCss();
   }
   init();
