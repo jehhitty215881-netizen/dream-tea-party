@@ -17,7 +17,7 @@ html body #app#app#app .eqv2-page-tabs button,
 html body #app#app#app button.bn-tab{
   background:none!important;border-radius:0!important;box-shadow:none!important;
   border:0 solid transparent!important;
-  border-image:url(assets/ui/spec/btn.webp?v=14) 0 164 0 164 fill / 0 calc(var(--bh,44px) * 1.12) 0 calc(var(--bh,44px) * 1.12) stretch!important;
+  border-image:url(assets/ui/spec/btn.webp?v=20) 0 164 0 164 fill / 0 calc(var(--bh,44px) * 1.12) 0 calc(var(--bh,44px) * 1.12) stretch!important;
   min-height:var(--bh,44px)!important;box-sizing:border-box!important;
   padding:2px calc(var(--bh,44px) * .78) 2px calc(var(--bh,44px) * .62)!important;
   color:var(--sp-ink)!important;text-shadow:var(--sp-shadow)!important;font-weight:800!important;
@@ -26,10 +26,10 @@ html body #app#app#app button.bn-tab{
 }
 html body #app#app#app .btn.primary,html body #app#app#app .btn.gold,
 html body #app#app#app .eqv2-page-tabs button.on,html body #app#app#app button.bn-tab.on{
-  border-image-source:url(assets/ui/spec/btn-on.webp?v=14)!important;color:#fffaf0!important;
+  border-image-source:url(assets/ui/spec/btn-on.webp?v=20)!important;color:#fffaf0!important;
 }
 html body #app#app#app .btn:active,html body #app#app#app .eqv2-page-tabs button:active,html body #app#app#app button.bn-tab:active{
-  border-image-source:url(assets/ui/spec/btn-down.webp?v=16)!important;transform:translateY(1px)!important;
+  border-image-source:url(assets/ui/spec/btn-down.webp?v=20)!important;transform:translateY(1px)!important;
 }
 html body #app#app#app .btn.big{--bh:54px;font-size:15px!important;border-image-width:0 46px 0 46px!important;padding-left:30px!important;padding-right:40px!important}
 html body #app#app#app .btn.big small{font-family:inherit;font-size:13px!important;opacity:.95}
@@ -707,3 +707,16 @@ html body #app#app#app#app#app #layer .result > .mvp{margin-left:4%!important;ma
 /* 2026-12-21 修:UP 橫幅右上「還剩 N 天」被角落的百合花蓋住 → 往內收 */
 html body #app#app#app#app#app #s-summon .upbox .up-h{padding-right:22px!important}
 html body #app#app#app#app#app #s-summon .upbox .up-h em{white-space:nowrap!important}
+
+/* 2026-12-22 修:鑽石 / 金幣數字頂到右邊的寶石裝飾 → 右側多留一點 */
+html body #app#app#app#app#app .topbar .chip{padding:0 15px 0 29px!important;font-size:11.5px!important;min-width:90px!important}
+/* 2026-12-22 修:字擠到按鈕裝飾 / 超出按鈕 */
+html body #app#app#app#app#app :is(.mon-entry,.el-guide-entry){--bh:56px!important;min-height:56px!important;height:auto!important;padding:6px 26px!important;line-height:1.3!important}
+html body #app#app#app#app#app :is(.mon-entry,.el-guide-entry) small{line-height:1.3!important;margin:0!important}
+html body #app#app#app#app#app .mon-entry img{width:36px!important;height:36px!important}
+html body #app#app#app#app#app #s-summon .btn.freepull{letter-spacing:0!important;font-size:15px!important;white-space:nowrap!important}
+html body #app#app#app#app#app #s-summon .btn.freepull small{font-size:10.5px!important;margin-left:4px!important;letter-spacing:0!important}
+html body #app#app#app#app#app #s-summon .bn-tabs.n3 .bn-tab{letter-spacing:0!important}
+html body #app#app#app#app#app :is(.mon-entry,.el-guide-entry) span > b{display:block!important;line-height:1.25!important}
+html body #app#app#app#app#app :is(.mon-entry,.el-guide-entry) span > br{display:none!important}
+html body #app#app#app#app#app #s-dex .colbox .colh{padding:4px 10px 0!important}

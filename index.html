@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-lav11">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-lav11">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-lav11">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261222-lav12">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261222-lav12">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261222-lav12">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-lav11">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-lav11">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-lav11">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261222-lav12">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261222-lav12">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261222-lav12">
 </head>
 <body>
 <div id="app">
@@ -4972,7 +4972,7 @@
       $('#screens').innerHTML = ['home', 'team', 'dex', 'summon', 'quest', 'battle', 'puzzle'].map(n => `<section class="screen${n === 'battle' || n === 'puzzle' ? '' : ' has-nav'}" id="s-${n}"></section>`).join('');
       // 召喚放在正中間,做成凸起的圓形按鈕(外圈旋轉光環)
       // 2026-12-20:圖示換成美術圖(assets/ui/nav/*.webp,scripts/slice_nav_icons.py 從 assets/ui/source/nav-icons.png 切出)
-      const navImg = k => `<img class="nav-img off" src="assets/ui/moon/nav-${k}.webp?v=14" alt="" draggable="false"><img class="nav-img on" src="assets/ui/moon/nav-${k}-on.webp?v=14" alt="" draggable="false">`;
+      const navImg = k => `<img class="nav-img off" src="assets/ui/moon/nav-${k}.webp?v=20" alt="" draggable="false"><img class="nav-img on" src="assets/ui/moon/nav-${k}-on.webp?v=20" alt="" draggable="false">`;
       $('#nav').innerHTML = [['home', navImg('battle'), '戰鬥'], ['team', navImg('team'), '編隊'], ['summon', navImg('summon'), '召喚'], ['dex', navImg('dex'), '圖鑑'], ['quest', navImg('quest'), '任務']]
         .map(([n, i, t]) => n === 'summon'
           ? `<button class="nav-sum" data-act="nav" data-to="${n}"><b class="ns-ring"></b><b class="ns-core"><i>${i}</i></b><span class="ns-t">${t}</span><span class="dot" hidden></span></button>`
@@ -5022,12 +5022,14 @@
     top(title, extra) {
       const s = Gm().s;
       return `<div class="topbar"><h1${title && [...String(title).replace(/<[^>]*>/g, '')].length > 2 ? ' class="long"' : ''}>${title || `<button class="pill lang-pill" data-act="swlang" aria-label="Language"><i class="ri globe"></i> ${D.lang === 'en' ? '中文' : 'EN'}</button>`}</h1>${extra || ''}
-        <span class="chip"><i class="ri gem"></i> <span data-res="gems">${s.gems}</span></span>
-        <span class="chip"><i class="ri coin"></i> <span data-res="gold">${s.gold}</span></span>
+        <span class="chip"><i class="ri gem"></i> <span data-res="gems">${UI.fmtRes(s.gems)}</span></span>
+        <span class="chip"><i class="ri coin"></i> <span data-res="gold">${UI.fmtRes(s.gold)}</span></span>
         ${D.BGM && D.BGM.has ? `<button class="icon-btn" data-act="bgmq" aria-label="音樂開關"><i class="ri music${D.BGM.st.on ? '' : ' off'}"></i></button>` : ''}
         <button class="icon-btn" data-act="settings" aria-label="設定"><i class="ri gear"></i></button></div>`;
     },
-    updateRes() { const s = Gm().s; $$('[data-res="gems"]').forEach(e => { e.textContent = s.gems; }); $$('[data-res="gold"]').forEach(e => { e.textContent = s.gold; }); },
+    /* 2026-12-22:上方資源條放不下 7 位數 → 100 萬以上用「240.9萬」/「2.40M」 */
+    fmtRes(n) { n = Math.floor(+n || 0); if (n < 1e6) return String(n); const f = (v, d) => (Math.floor(v * 10 ** d) / 10 ** d).toFixed(d); return D.lang === 'en' ? f(n / 1e6, n < 1e8 ? 2 : 0) + 'M' : n < 1e8 ? f(n / 1e4, n < 1e7 ? 1 : 0) + '萬' : f(n / 1e8, 2) + '億'; },
+    updateRes() { const s = Gm().s; $$('[data-res="gems"]').forEach(e => { e.textContent = UI.fmtRes(s.gems); }); $$('[data-res="gold"]').forEach(e => { e.textContent = UI.fmtRes(s.gold); }); },
     toast(msg) {
       if (/不足|還要|已達|滿級|還在冷卻/.test(msg)) D.sfx && D.sfx('nope');
       const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; $('#app').appendChild(t);
@@ -5302,7 +5304,7 @@
         carouselChars = [ ...(upChar ? [upChar] : []), ...D.CHARS.filter(c => hasArt(c) && (!upChar || c.id !== upChar.id)) ];
       }
       const lb = g.limBans(), short = id => { const nm = D.charById[id].name; return nm.length > 6 ? nm.replace(/（.*）|\(.*\)/, '') : nm; };   // 2026-12-21:每位限定角色一個限定池
-      const tabs = limOn ? `<div class="bn-tabs${lb.length > 1 ? ' n3' : ''}">${lb.map(b => `<button class="bn-tab${bn === b ? ' on' : ''}" data-act="sumbn" data-b="${b}">✨ ${lb.length > 1 ? esc(short(b.slice(4))) : '限定池'}</button>`).join('')}<button class="bn-tab${bn === 'std' ? ' on' : ''}" data-act="sumbn" data-b="std">🍵 普通池</button></div>` : '';
+      const tabs = limOn ? `<div class="bn-tabs${lb.length > 1 ? ' n3' : ''}">${lb.map(b => `<button class="bn-tab${bn === b ? ' on' : ''}" data-act="sumbn" data-b="${b}">${lb.length > 1 ? esc(short(b.slice(4))) : '✨ 限定池'}</button>`).join('')}<button class="bn-tab${bn === 'std' ? ' on' : ''}" data-act="sumbn" data-b="std">${lb.length > 1 ? '' : '🍵 '}普通池</button></div>` : '';
       $('#s-summon').innerHTML = UI.top('召喚') + `<div class="scroll">
         ${tabs}<div class="cf">${carouselChars.map((c, i) => `<div class="cfc" data-act="cfgo" data-i="${i}" data-id="${c.id}" style="--cc:${c.color};--rc:${rc(c)}">
           <div class="cfc-rays"></div><img src="${D.art[c.id].src}" data-fallback="${D.art[c.id].src}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="${esc(c.name)}" draggable="false">
@@ -8073,8 +8075,8 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261221-lav11"></script>
-<script src="./equipment-art.js?v=20261221-lav11"></script>
+<script src="equipment-v2-draft.js?v=20261222-lav12"></script>
+<script src="./equipment-art.js?v=20261222-lav12"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8100,10 +8102,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261221-lav11"></script>
-<script src="./equipment-dungeon.js?v=20261221-lav11"></script>
-<script src="./monsters.js?v=20261221-lav11"></script>
-<script src="./elements.js?v=20261221-lav11"></script>
+<script src="./equipment-v2-ui.js?v=20261222-lav12"></script>
+<script src="./equipment-dungeon.js?v=20261222-lav12"></script>
+<script src="./monsters.js?v=20261222-lav12"></script>
+<script src="./elements.js?v=20261222-lav12"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>
