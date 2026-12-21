@@ -643,3 +643,18 @@ html body #app#app#app :is(.orb-dot,.rt-orb).o-purple{background-image:url(asset
 html body #app#app#app :is(.orb-dot,.rt-orb).o-dark{background-image:url(assets/ui/moon/orb-dark.webp?v=1)!important}
 html body #app#app#app :is(.orb-dot,.rt-orb).o-heart{background-image:url(assets/ui/moon/orb-heart.webp?v=1)!important}
 html body #app#app#app :is(.orb-dot,.rt-orb).o-poison{background-image:url(assets/ui/moon/orb-poison.webp?v=1)!important}
+
+/* 2026-12-21 修:轉珠隊伍卡的屬性徽章換寶石珠;強化珠不放大;不限時的字回來;血條數字小一點 */
+html body #app#app#app#app#app #s-puzzle .pc .pc-orb{background:center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;background-color:transparent!important}
+html body #app#app#app#app#app #s-puzzle .pc .pc-orb > b{opacity:0!important}
+html body #app#app#app#app#app #s-puzzle .pc.o0 .pc-orb{background-image:url(assets/ui/moon/orb-red.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle .pc.o1 .pc-orb{background-image:url(assets/ui/moon/orb-blue.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle .pc.o2 .pc-orb{background-image:url(assets/ui/moon/orb-gold.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle .pc.o3 .pc-orb{background-image:url(assets/ui/moon/orb-purple.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle .pc.o4 .pc-orb{background-image:url(assets/ui/moon/orb-dark.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle .pc.o5 .pc-orb{background-image:url(assets/ui/moon/orb-heart.webp?v=1)!important}
+html body #app#app#app#app#app .orb.enh > i{transform:none!important}
+html body #app#app#app#app#app #s-puzzle .pz-timer.free > i{opacity:.6!important}
+html body #app#app#app#app#app #s-puzzle .pz-timer.free > span::after{content:"不限時";font-size:12px}
+html[lang=en] body #app#app#app#app#app #s-puzzle .pz-timer.free > span::after{content:"No limit"}
+html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer) > span{font-size:13px!important;line-height:1!important}
