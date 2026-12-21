@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem4">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem4">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem4">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem5">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem5">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem5">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem4">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem4">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem4">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem5">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem5">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem5">
 </head>
 <body>
 <div id="app">
@@ -6393,21 +6393,21 @@
   'use strict';
   const D = globalThis.DC, UI = D && D.UI; if (!UI || !D.PZ) return;
   const esc = UI.esc, ACT = UI.ACT, Gm = () => D.Game;
-  const TIER_DATE = '2026-12-16';
+  const TIER_DATE = '2026-12-21';   // 加入元素反應後重新統計(每模式 5000 隊隨機組隊 × 3 關)
   const RATE = {
-    auto: { qqxmas: 1.75, yanran: 1.99, hanatati: 1.45, idolduo: 1.92, bluerose: 1.81, alice: 1.77, mermaid: 1.62, moon: 1.52, tita: 1.47, bluebox: 1.37, rosegoth: 1.35, crimson: 1.27, stardeer: 1.26, tatiduo: 1.21, tang: 1.20, witch: 1.08, qiqi: 0.95, glassbox: 0.88, steam: 0.85, candy: 0.82, violetring: 0.82, mushroom: 0.81, petalboy: 0.78, blackcat: 0.77, xingyu: 0.77, clockgoth: 0.63, butterfly: 0.59, nightwing: 0.58, bouquet: 0.58, heartgoth: 0.54, lovesick: 0.53, imp: 0.51, magician: 0.48, dreameater: 0.47, bookstore: 0.45 },
-    puzzle: { qqxmas: 1.20, qiqi: 1.77, hanatati: 1.05, witch: 1.59, mushroom: 1.45, magician: 1.41, glassbox: 1.41, idolduo: 1.41, xingyu: 1.32, steam: 1.31, candy: 1.28, heartgoth: 1.26, moon: 1.26, blackcat: 1.25, petalboy: 1.19, alice: 1.14, mermaid: 1.01, bluerose: 0.99, stardeer: 0.98, bluebox: 0.88, nightwing: 0.86, lovesick: 0.84, tang: 0.83, tita: 0.81, tatiduo: 0.79, butterfly: 0.79, violetring: 0.79, bouquet: 0.77, imp: 0.73, yanran: 0.69, dreameater: 0.64, crimson: 0.64, clockgoth: 0.59, rosegoth: 0.44, bookstore: 0.43 }
+    auto: { alice: 2.69, yanran: 2.15, idolduo: 1.99, bluebox: 1.88, bluerose: 1.67, mermaid: 1.59, tang: 1.43, tita: 1.33, moon: 1.30, tatiduo: 1.22, rosegoth: 1.18, qqxmas: 1.06, violetring: 1.01, stardeer: 1.01, witch: 0.94, qiqi: 0.94, crimson: 0.90, bouquet: 0.85, blackcat: 0.79, candy: 0.78, nightwing: 0.78, imp: 0.78, glassbox: 0.74, steam: 0.72, clockgoth: 0.68, xingyu: 0.65, mushroom: 0.64, petalboy: 0.58, bookstore: 0.55, magician: 0.52, butterfly: 0.51, lovesick: 0.51, heartgoth: 0.44, dreameater: 0.33, hanatati: 0.31 },
+    puzzle: { qiqi: 1.95, heartgoth: 1.86, magician: 1.47, idolduo: 1.42, qqxmas: 1.39, candy: 1.35, alice: 1.33, mushroom: 1.28, blackcat: 1.22, xingyu: 1.16, witch: 1.07, tang: 1.05, steam: 1.01, tatiduo: 1.01, stardeer: 0.96, violetring: 0.94, petalboy: 0.92, glassbox: 0.91, imp: 0.88, bluebox: 0.85, moon: 0.84, nightwing: 0.83, lovesick: 0.83, mermaid: 0.82, bluerose: 0.80, tita: 0.79, rosegoth: 0.79, bouquet: 0.78, crimson: 0.78, bookstore: 0.76, dreameater: 0.66, butterfly: 0.65, clockgoth: 0.61, yanran: 0.61, hanatati: 0.30 }
   };
-  RATE.chain = { qqxmas: 1.35, idolduo: 1.80, hanatati: 1.00, qiqi: 1.67, stardeer: 1.60, lovesick: 1.50, nightwing: 1.46, imp: 1.45, dreameater: 1.44, clockgoth: 1.33, alice: 1.24, bouquet: 1.24, yanran: 1.15, magician: 1.09, steam: 1.09, tatiduo: 0.99, tita: 0.99, blackcat: 0.92, xingyu: 0.92, moon: 0.89, violetring: 0.88, petalboy: 0.87, tang: 0.81, crimson: 0.80, candy: 0.76, heartgoth: 0.74, mushroom: 0.71, glassbox: 0.65, mermaid: 0.64, rosegoth: 0.61, witch: 0.60, bluebox: 0.58, butterfly: 0.51, bluerose: 0.47, bookstore: 0.44 };
-  RATE.tap = { qqxmas: 1.10, butterfly: 1.71, hanatati: 0.90, violetring: 1.56, steam: 1.54, glassbox: 1.46, bookstore: 1.45, candy: 1.40, idolduo: 1.37, petalboy: 1.24, witch: 1.08, blackcat: 1.07, tang: 1.05, bluebox: 1.04, imp: 1.02, mushroom: 0.96, qiqi: 0.92, dreameater: 0.90, heartgoth: 0.90, xingyu: 0.89, nightwing: 0.87, stardeer: 0.87, tatiduo: 0.85, lovesick: 0.85, magician: 0.82, alice: 0.82, rosegoth: 0.81, moon: 0.80, tita: 0.79, bouquet: 0.79, bluerose: 0.78, crimson: 0.74, mermaid: 0.71, clockgoth: 0.63, yanran: 0.56 };
+  RATE.chain = { bouquet: 2.44, alice: 2.10, nightwing: 1.79, imp: 1.71, violetring: 1.70, clockgoth: 1.45, stardeer: 1.34, dreameater: 1.26, idolduo: 1.21, lovesick: 1.19, magician: 1.18, steam: 1.16, qiqi: 1.14, tang: 1.11, tatiduo: 1.07, blackcat: 1.02, qqxmas: 0.96, xingyu: 0.94, bluebox: 0.88, tita: 0.87, heartgoth: 0.85, bluerose: 0.82, petalboy: 0.79, candy: 0.72, mermaid: 0.66, yanran: 0.65, bookstore: 0.64, glassbox: 0.61, rosegoth: 0.58, crimson: 0.52, witch: 0.41, moon: 0.32, hanatati: 0.30, mushroom: 0.25, butterfly: 0.20 };
+  RATE.tap = { alice: 2.36, violetring: 2.06, bouquet: 1.73, idolduo: 1.58, tang: 1.56, imp: 1.45, bluebox: 1.45, candy: 1.35, nightwing: 1.30, clockgoth: 1.27, tatiduo: 1.23, steam: 1.20, bookstore: 1.18, mermaid: 1.16, blackcat: 1.15, bluerose: 1.14, qiqi: 1.00, glassbox: 0.91, tita: 0.81, butterfly: 0.79, yanran: 0.75, petalboy: 0.72, lovesick: 0.71, xingyu: 0.69, qqxmas: 0.69, dreameater: 0.68, witch: 0.68, moon: 0.51, hanatati: 0.51, stardeer: 0.51, magician: 0.49, rosegoth: 0.44, crimson: 0.40, heartgoth: 0.39, mushroom: 0.37 };
   const MODES = [['auto', '⚔', '自動'], ['puzzle', '🔮', '轉珠'], ['chain', '🔗', '連線'], ['tap', '👆', '點消']];
   /* 推薦隊伍:tools/rec_teams.js 窮舉各模式分級前 12 名的 4 人組合(轉珠類連隊長一起窮舉),打較難的關卡比分數。
      第一位 = 隊長(轉珠 / 連線 / 點消才有隊長技能)。k:'best' 全角色前兩名、'noUR' 不含 UR 第一名 */
   const TEAMS = {
-    auto: { st: '50・65・80', list: [['best', ['yanran', 'mermaid', 'tita', 'tatiduo']], ['best', ['idolduo', 'yanran', 'crimson', 'bluebox']], ['noUR', ['mermaid', 'crimson', 'bluebox', 'violetring']]] },
-    puzzle: { st: '55・70・85', list: [['best', ['qiqi', 'magician', 'heartgoth', 'blackcat']], ['best', ['qiqi', 'idolduo', 'heartgoth', 'witch']], ['noUR', ['candy', 'witch', 'mushroom', 'blackcat']]] },
-    chain: { st: '100・120・140', list: [['best', ['tita', 'dreameater', 'alice', 'bouquet']], ['best', ['qiqi', 'alice', 'bouquet', 'clockgoth']], ['noUR', ['magician', 'dreameater', 'bouquet', 'heartgoth']]] },
-    tap: { st: '65・80・95', list: [['best', ['bookstore', 'idolduo', 'petalboy', 'nightwing']], ['best', ['steam', 'idolduo', 'bookstore', 'imp']], ['noUR', ['candy', 'butterfly', 'steam', 'nightwing']]] }
+    auto: { st: '50・65・80', list: [['best', ['alice', 'yanran', 'idolduo', 'tang']], ['best', ['alice', 'yanran', 'bluebox', 'tatiduo']], ['noUR', ['bluebox', 'tang', 'violetring', 'witch']]] },
+    puzzle: { st: '55・70・85', list: [['best', ['qiqi', 'heartgoth', 'alice', 'blackcat']], ['best', ['qiqi', 'idolduo', 'alice', 'tang']], ['noUR', ['candy', 'heartgoth', 'xingyu', 'tang']]] },
+    chain: { st: '100・120・140', list: [['best', ['bouquet', 'alice', 'nightwing', 'magician']], ['best', ['bouquet', 'alice', 'imp', 'steam']], ['noUR', ['nightwing', 'bouquet', 'imp', 'tang']]] },
+    tap: { st: '65・80・95', list: [['best', ['alice', 'violetring', 'bouquet', 'tang']], ['best', ['violetring', 'alice', 'idolduo', 'imp']], ['noUR', ['violetring', 'bouquet', 'tang', 'imp']]] }
   };
   /* 專長(balance.js SPEC):每位角色的主場模式;有加成的會寫出加成 */
   const specOf = c => D.SPEC && D.SPEC[c.id];
@@ -6418,85 +6418,9 @@
     const b = sp.atk ? D.L(`在這個模式攻擊 +${pc(sp.atk)}%、生命 +${pc(sp.hp)}%${c.role === '輔助' ? '(回復也跟著攻擊提升)' : ''}。`, `In this mode: ATK +${pc(sp.atk)}%, HP +${pc(sp.hp)}%${c.role === '輔助' ? ' (healing scales with ATK too)' : ''}.`) : D.L('本來就在這個模式表現最好。', 'Already performs best in this mode.');
     return `<div class="gd-sec">專長</div><p><b class="gd-sp">⭐ ${MNAME(sp.m)}</b> ${b}</p>`;
   }
-  /* ───── 用我的角色推薦隊伍(2026-12-16):在手機上直接模擬。候選 = 我擁有的角色裡「該模式分級 × 等級 × 星級」前 9 名,
-     窮舉 4 人組合(轉珠類連隊長一起窮舉),用我的等級 / 星級 / 技能 / 突破 / 裝備,打「下一關」與「下一關 +10」各 2 次。
-     分批跑(每批約 25 毫秒)不卡畫面;結果只存在這次開遊戲期間。 */
-  const MY = {};
-  const isDmg = id => ['主C', '副C'].includes(D.charById[id].role);
-  function myPool(m) {
-    const G = Gm(), ids = Object.keys(G.s.owned).filter(i => D.charById[i]); if (ids.length < 4) return null;
-    const lvMax = Math.max(...ids.map(i => G.owned(i).lv || 1));
-    const val = id => { const o = G.owned(id); return (RATE[m][id] || 0.8) * Math.pow(((o.lv || 1) + 5) / (lvMax + 5), 1.5) * (1 + 0.15 * (o.star || 0)); };
-    const pool = ids.sort((a, b) => val(b) - val(a)).slice(0, 9);
-    if (!pool.some(isDmg)) { const d = ids.filter(isDmg).sort((a, b) => val(b) - val(a))[0]; if (d) pool[pool.length - 1] = d; }
-    return pool;
-  }
-  function mySim(m, team, n, seed) {
-    const G = Gm(), B = D.Bots;
-    if (m === 'auto') {
-      const b = new D.Battle({ allies: team.map(id => { const o = G.owned(id); return D.unitSpec(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id)); }), waves: D.makeStage(n).waves, seed, auto: true });
-      b.runToEnd(); return B.scoreOf(b, b.result === 'win', b.allies.reduce((a, u) => a + u.hp, 0) / b.allies.reduce((a, u) => a + u.maxHp, 0));
-    }
-    const P = new D.PZ.Puzzle({ allies: team.map(id => { const o = G.owned(id); return D.PZ.pzUnit(D.charById[id], o.lv, o.star, o.sk, o.bt, G.eqb(id), m); }), waves: D.PZ.makePuzzleStage(n).waves, seed, leader: team[0], style: m === 'puzzle' ? 'drag' : m });
-    B.playBoard(m, P, seed); return B.scoreOf(P, P.result === 'win', P.hp / P.maxHp);
-  }
-  function myRun(m) {
-    const pool = myPool(m); if (!pool || !D.Bots) return;
-    const n = Math.min(D.MAX_STAGE, Gm().prog(m).cleared + 1), st = [n, Math.min(D.MAX_STAGE, n + 10)];
-    const cfgs = [];
-    for (let a = 0; a < pool.length; a++) for (let b = a + 1; b < pool.length; b++) for (let c = b + 1; c < pool.length; c++) for (let d = c + 1; d < pool.length; d++) {
-      const t = [pool[a], pool[b], pool[c], pool[d]]; if (!t.some(isDmg)) continue;
-      (m === 'auto' ? [t] : t.map(l => [l, ...t.filter(x => x !== l)])).forEach(x => cfgs.push(x));
-    }
-    const cur = Gm().s.team.slice(); if (cur.length === 4) cfgs.push(cur);
-    const R = MY[m] = { run: true, p: 0, st, res: [], cur: null }; let i = 0;
-    const evalT = (team, sts) => { let s = 0, w = 0, k = 0; for (const x of sts || st) for (let j = 0; j < 2; j++) { const v = mySim(m, team, x, x * 977 + j * 131 + 5); s += v; if (v >= 1) w++; k++; } return { team, s: s / k, w: w / k }; };
-    let phase = 1, hard = null, top = null, j = 0;
-    const step = () => {
-      if (MY[m] !== R) return;
-      const t0 = performance.now();
-      if (phase === 1) {
-        while (i < cfgs.length && performance.now() - t0 < 25) { const r = evalT(cfgs[i]); if (i === cfgs.length - 1 && cur.length === 4) R.cur = r; else R.res.push(r); i++; }
-        R.p = i / cfgs.length * 0.8;
-        if (i >= cfgs.length) {
-          R.res.sort((x, y) => y.s - x.s || y.w - x.w);
-          // 前幾名都穩贏 → 再拿前 20 組(和目前隊伍)打更難的兩關分高下
-          if (R.res.length > 3 && R.res.slice(0, 5).every(r => r.w >= 1) && n < D.MAX_STAGE) {
-            hard = [Math.min(D.MAX_STAGE, n + 20), Math.min(D.MAX_STAGE, n + 35)]; top = R.res.slice(0, 20); if (R.cur) top.push(R.cur); phase = 2;
-          } else phase = 3;
-        }
-      } else if (phase === 2) {
-        while (j < top.length && performance.now() - t0 < 25) { const r = evalT(top[j].team, hard); top[j].s2 = r.s; top[j].w2 = r.w; j++; }
-        R.p = 0.8 + j / top.length * 0.2;
-        if (j >= top.length) { R.res = top.filter(r => r !== R.cur).sort((x, y) => y.s2 - x.s2 || y.s - x.s); R.hard = hard; phase = 3; }
-      }
-      const el = document.getElementById('gd-myp'); if (el) el.textContent = D.L(`計算中… ${Math.round(R.p * 100)}%`, `Calculating… ${Math.round(R.p * 100)}%`);
-      if (phase < 3) { setTimeout(step, 0); return; }
-      R.run = false;
-      const pick = []; for (const r of R.res) { if (pick.every(q => r.team.filter(x => q.team.includes(x)).length <= 2)) pick.push(r); if (pick.length >= 3) break; }
-      for (const r of R.res) { if (pick.length >= 3) break; if (!pick.includes(r) && pick.every(q => q.team.slice().sort().join() !== r.team.slice().sort().join())) pick.push(r); }   // 不夠 3 組:放寬成「成員不完全相同」
-      R.top = pick;
-      const sh = document.querySelector('.sheet'); if (sh && sh.querySelector('#gd-my') && mode === m) { const y = sh.scrollTop; sh.innerHTML = UI.guideHTML(); sh.scrollTop = y; }
-    };
-    setTimeout(step, 30);
-  }
-  function myHTML(m) {
-    const R = MY[m], own = Object.keys(Gm().s.owned).length;
-    if (own < 4) return `<div class="gd-team" id="gd-my"><div class="gd-tl">🧪 用我的角色推薦</div><p class="sub">至少要有 4 位角色才能算。</p></div>`;
-    if (!R) return `<div class="gd-team" id="gd-my"><div class="gd-tl">🧪 用我的角色推薦<button class="btn sm primary" data-act="gdmy" data-m="${m}">開始計算</button></div><p class="sub">用你現在的等級、星級和裝備,讓電腦把你最強的 9 位角色各種組合都打一遍(約 10~30 秒)。</p></div>`;
-    if (R.run) return `<div class="gd-team" id="gd-my"><div class="gd-tl">🧪 用我的角色推薦<small id="gd-myp" class="dim">計算中… ${Math.round(R.p * 100)}%</small></div></div>`;
-    const pct = v => Math.round(v * 100) + '%';
-    const row = (r, i) => { const same = r.team.join() === Gm().s.team.join();
-      return `<div class="gd-tl" style="margin-top:6px">${['🥇', '🥈', '🥉'][i] || ''} ${D.L(`預估勝率 ${pct(r.w)}`, `Est. win rate ${pct(r.w)}`)}${R.hard ? `<small class="dim">${D.L(`難關 ${pct(r.w2)}`, `hard ${pct(r.w2)}`)}</small>` : ''}${same ? '<small class="dim">目前隊伍</small>' : `<button class="btn sm" data-act="gdmyteam" data-m="${m}" data-i="${i}">套用</button>`}</div>
-        <div class="gd-cs">${r.team.map((id, j) => { const c = D.charById[id]; return `<div class="gd-c" data-act="gdone" data-id="${id}">${face(c)}<span>${m !== 'auto' && j === 0 ? '👑' : ''}${esc(c.name)}</span><small>Lv${Gm().owned(id).lv}</small></div>`; }).join('')}</div>`; };
-    return `<div class="gd-team" id="gd-my"><div class="gd-tl">🧪 用我的角色推薦<button class="btn sm" data-act="gdmy" data-m="${m}">重新計算</button></div>
-      ${(R.top || []).map(row).join('')}
-      ${R.cur ? `<p class="sub">${D.L(`目前隊伍:預估勝率 ${pct(R.cur.w)}`, `Current team: est. win rate ${pct(R.cur.w)}`)}${R.hard && R.cur.w2 != null ? D.L(`、難關 ${pct(R.cur.w2)}`, `, hard ${pct(R.cur.w2)}`) : ''}</p>` : ''}
-      <p class="sub">${D.L(`預估勝率 = 第 ${R.st[0]}、${R.st[1]} 關各模擬 2 次。`, `Est. win rate = 2 simulated runs each on stages ${R.st[0]} and ${R.st[1]}. `)}${R.hard ? D.L(`前幾名都穩贏,所以再用第 ${R.hard[0]}、${R.hard[1]} 關(難關)排名。`, `The top teams all won, so they were ranked on harder stages ${R.hard[0]} and ${R.hard[1]}. `) : ''}${D.L('只是參考。', 'Just a guide.')}</p></div>`;
-  }
   function teamsHTML(m) {
     const T = TEAMS[m]; if (!T) return '';
-    return `<div class="gd-sec">推薦隊伍</div>${myHTML(m)}${T.list.map(([k, ids], i) => {
+    return `<div class="gd-sec">推薦隊伍</div>${T.list.map(([k, ids], i) => {
       const have = ids.every(id => Gm().owned(id));
       return `<div class="gd-team"><div class="gd-tl">${k === 'noUR' ? '🌱 不用 UR' : i === 0 ? '🥇 最推薦' : '🥈 次推薦'}${have ? `<button class="btn sm" data-act="gdteam" data-m="${m}" data-i="${i}">套用</button>` : '<small class="dim">還沒湊齊</small>'}</div>
         <div class="gd-cs">${ids.map((id, j) => { const c = D.charById[id]; return `<div class="gd-c${Gm().owned(id) ? '' : ' no'}" data-act="gdone" data-id="${id}">${face(c)}<span>${m !== 'auto' && j === 0 ? '👑' : ''}${esc(c.name)}</span>${chip(m, c)}</div>`; }).join('')}</div></div>`;
@@ -6541,7 +6465,7 @@
     const L = D.CHARS.slice().sort((a, b) => (RATE[mode][b.id] || 0) - (RATE[mode][a.id] || 0));
     let h = `<h3 style="margin:0 0 4px;letter-spacing:.15em">📖 角色攻略</h3>
       <div class="seg seg4" style="margin:6px 0">${MODES.map(([m, ic, nm]) => `<button class="${mode === m ? 'on' : ''}" data-act="gdmode" data-m="${m}">${ic} ${nm}</button>`).join('')}</div>
-      <div class="sub" style="margin:0 0 8px">依「強隊裡出現的比例」分級(${TIER_DATE} 統計,星級 0、建議等級、隨機組隊)。養成、星級、裝備和搭配都會改變強弱,僅供參考。點角色看攻略。⭐ = 這個模式是他的專長。</div>` + teamsHTML(mode) + `<div class="gd-sec">強度分級</div>`;
+      <div class="sub" style="margin:0 0 8px">依「強隊裡出現的比例」分級(${TIER_DATE} 加入元素反應後重新統計,星級 0、建議等級、隨機組隊)。養成、星級、裝備和搭配都會改變強弱,僅供參考。點角色看攻略。⭐ = 這個模式是他的專長。</div>` + teamsHTML(mode) + `<div class="gd-sec">強度分級</div>`;
     for (const [name, , col] of TIERS) {
       const list = L.filter(c => tierOf(mode, c.id) && tierOf(mode, c.id)[0] === name); if (!list.length) continue;
       h += `<div class="gd-row"><b class="gd-tn" style="--tc:${col}">${name}</b><div class="gd-cs">${list.map(c => { const o = Gm().owned(c.id);
@@ -6563,13 +6487,6 @@
   };
   Object.assign(ACT, {
     guide(d, el) { const sh = el && el.closest && el.closest('.sheet'); if (sh && sh.querySelector('.gd-head')) { sh.innerHTML = UI.guideHTML(); sh.scrollTop = 0; return; } UI.sheet(UI.guideHTML()); },
-    gdmy(d, el) { myRun(d.m); const sh = el.closest('.sheet'); if (sh) { const y = sh.scrollTop; sh.innerHTML = UI.guideHTML(); sh.scrollTop = y; } },
-    gdmyteam(d, el) {
-      const R = MY[d.m], r = R && R.top && R.top[+d.i]; if (!r || !r.team.every(id => Gm().owned(id))) return;
-      Gm().s.team = r.team.slice(0, D.CFG.teamSize); Gm().save(); D.sfx && D.sfx('tap'); UI.toast(D.L('已套用推薦隊伍', 'Recommended team applied'));
-      const sh = el.closest('.sheet'); if (sh) { const y = sh.scrollTop; sh.innerHTML = UI.guideHTML(); sh.scrollTop = y; }
-      if (UI.cur === 'team' || UI.cur === 'home') UI.refresh();
-    },
     gdteam(d, el) {
       const T = TEAMS[d.m], ids = T && T.list[+d.i] && T.list[+d.i][1]; if (!ids || !ids.every(id => Gm().owned(id))) return;
       Gm().s.team = ids.slice(0, D.CFG.teamSize); Gm().save(); D.sfx && D.sfx('tap');
@@ -8116,7 +8033,7 @@
 })();
 </script>
 <script src="equipment-v2-draft.js?v=20261220-sub1"></script>
-<script src="./equipment-art.js?v=20261221-elem4"></script>
+<script src="./equipment-art.js?v=20261221-elem5"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8142,10 +8059,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261221-elem4"></script>
-<script src="./equipment-dungeon.js?v=20261221-elem4"></script>
-<script src="./monsters.js?v=20261221-elem4"></script>
-<script src="./elements.js?v=20261221-elem4"></script>
+<script src="./equipment-v2-ui.js?v=20261221-elem5"></script>
+<script src="./equipment-dungeon.js?v=20261221-elem5"></script>
+<script src="./monsters.js?v=20261221-elem5"></script>
+<script src="./elements.js?v=20261221-elem5"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>
