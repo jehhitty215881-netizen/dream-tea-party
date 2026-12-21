@@ -33,15 +33,18 @@ def glow_cut(box, core=70):
     x0, y0, x1, y1 = box
     a = A[y0:y1, x0:x1].astype(float)
     edge = np.concatenate([a[:2].reshape(-1, 3), a[-2:].reshape(-1, 3), a[:, :2].reshape(-1, 3), a[:, -2:].reshape(-1, 3)])
-    bg = np.median(edge, 0)
+    bg = np.percentile(edge, 8, axis=0)   # the sheet colour, not the glow that reaches the crop edge
     dist = np.sqrt(((a - bg) ** 2).sum(2))
-    solid = ndimage.binary_fill_holes(ndimage.binary_opening(dist > core, iterations=1))
+    lum = a.mean(2); solid = ndimage.binary_fill_holes(ndimage.binary_opening((dist > core) & (lum > bg.mean() + 40), iterations=1))
     al = np.clip(((a - bg) / np.maximum(255 - bg, 1)).max(2), 0, 1)
     al = np.where(al < 0.06, 0, al)
     fg = np.clip(bg + (a - bg) / np.maximum(al, 1e-3)[..., None], 0, 255)
     rgb = np.where(solid[..., None], a, fg)
     alpha = np.where(solid, 1.0, al)
     alpha = np.maximum(alpha, ndimage.uniform_filter(solid.astype(float), 3) * 0.999)
+    h, w = alpha.shape                                   # fade the halo out before the crop edge, so no box shows
+    yy, xx = np.mgrid[:h, :w]; edge_d = np.minimum.reduce([yy, xx, h - 1 - yy, w - 1 - xx]).astype(float)
+    alpha = np.where(solid, alpha, alpha * np.clip(edge_d / 12, 0, 1))
     rgb = np.where((alpha > 0)[..., None], rgb, 0)
     return Image.fromarray(np.dstack([rgb, alpha * 255]).astype('uint8'), 'RGBA')
 
@@ -71,7 +74,7 @@ def white_cut(box, hollow=False):
     to the middle): white lily petals stay opaque."""
     x0, y0, x1, y1 = box
     a = SRC1[y0:y1, x0:x1]
-    white = a.min(2) > 238
+    white = a.min(2) > 226
     lab, n = ndimage.label(white)
     keep = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])))
     if hollow:
@@ -79,7 +82,7 @@ def white_cut(box, hollow=False):
         keep |= set(np.unique(lab[h // 3:2 * h // 3, w // 4:3 * w // 4]))
     keep.discard(0)
     bg = np.isin(lab, list(keep))
-    bg = ndimage.binary_dilation(bg, iterations=1) & (a.min(2) > 215) | bg
+    bg = ndimage.binary_dilation(bg, iterations=2) & (a.min(2) > 200) | bg
     al = 1 - ndimage.uniform_filter(bg.astype(float), 3)
     al[~ndimage.binary_dilation(bg, iterations=2)] = 1
     return Image.fromarray(np.dstack([a, al * 255]).astype('uint8'), 'RGBA')

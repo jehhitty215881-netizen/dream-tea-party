@@ -33,15 +33,18 @@ def glow_cut(box, core=70):
     x0, y0, x1, y1 = box
     a = A[y0:y1, x0:x1].astype(float)
     edge = np.concatenate([a[:2].reshape(-1, 3), a[-2:].reshape(-1, 3), a[:, :2].reshape(-1, 3), a[:, -2:].reshape(-1, 3)])
-    bg = np.median(edge, 0)
+    bg = np.percentile(edge, 8, axis=0)   # the sheet colour, not the glow that reaches the crop edge
     dist = np.sqrt(((a - bg) ** 2).sum(2))
-    solid = ndimage.binary_fill_holes(ndimage.binary_opening(dist > core, iterations=1))
+    lum = a.mean(2); solid = ndimage.binary_fill_holes(ndimage.binary_opening((dist > core) & (lum > bg.mean() + 40), iterations=1))
     al = np.clip(((a - bg) / np.maximum(255 - bg, 1)).max(2), 0, 1)
     al = np.where(al < 0.06, 0, al)
     fg = np.clip(bg + (a - bg) / np.maximum(al, 1e-3)[..., None], 0, 255)
     rgb = np.where(solid[..., None], a, fg)
     alpha = np.where(solid, 1.0, al)
     alpha = np.maximum(alpha, ndimage.uniform_filter(solid.astype(float), 3) * 0.999)
+    h, w = alpha.shape                                   # fade the halo out before the crop edge, so no box shows
+    yy, xx = np.mgrid[:h, :w]; edge_d = np.minimum.reduce([yy, xx, h - 1 - yy, w - 1 - xx]).astype(float)
+    alpha = np.where(solid, alpha, alpha * np.clip(edge_d / 12, 0, 1))
     rgb = np.where((alpha > 0)[..., None], rgb, 0)
     return Image.fromarray(np.dstack([rgb, alpha * 255]).astype('uint8'), 'RGBA')
 
@@ -68,7 +71,7 @@ sizes['crown'] = save(cut((872, 800, 932, 850), thr=30), 'crown')
 # buttons: left cap / one clean column / right cap (the fleur-de-lis in the middle is dropped; the label goes there)
 # every piece is rebuilt at the same layout as the purple sheet (cap 82 + 16 + cap 82, height ~61) so the CSS slices still fit
 for k, (box, lcap, col, rcap, glow) in {
-        'btn': ((326, 176, 484, 242), 382, 384, 428, False),
+        'btn': ((326, 176, 482, 242), 382, 384, 428, False),
         'btn-on': ((484, 168, 652, 248), 540, 543, 590, True),
         'btn-down': ((649, 176, 797, 242), 695, 697, 745, False)}.items():
     full = glow_cut(box) if glow else cut(box, thr=24)
