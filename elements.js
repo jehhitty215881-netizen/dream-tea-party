@@ -117,17 +117,23 @@
   }
   /* 元素平衡修正(2026-12-21):加入元素反應後重新模擬,偏離太多的角色調整攻擊 / 生命(技能傷害、回復跟著攻擊走)。
    * 潮元素能配炎(沸茶)、霜(糖封)、雷(月漣)、愛心的花(花香)四種反應,最吃香;純靠特定隊友的角色(引爆、治療)變弱。 */
-  const TUNE0 = { violetring: { atk: 0.9 }, bouquet: { atk: 0.85 }, hanatati: { atk: 2.2, hp: 1.4 }, butterfly: { atk: 1.3, hp: 1.2 }, mushroom: { atk: 1.2 }, crimson: { atk: 1.2 }, moon: { atk: 1.2, hp: 1.1 }, dreameater: { atk: 1.15 }, glassbox: { atk: 1.2 }, rosegoth: { atk: 1.1 }, witch: { atk: 1.1 }, xingyu: { atk: 1.1 }, bookstore: { atk: 1.1 }, petalboy: { atk: 1.1 }, lovesick: { atk: 1.1 } };
+  const TUNE0 = { violetring: { atk: 0.9 }, bouquet: { atk: 0.85 }, hanatati: { atk: 2.2, hp: 1.4, auto: { atk: 3.5 }, puzzle: { atk: 1.88 }, chain: { atk: 2.5 }, tap: { atk: 4.22, hp: 1.5 } }, butterfly: { atk: 1.3, hp: 1.2 }, mushroom: { atk: 1.2 }, crimson: { atk: 1.2 }, moon: { atk: 1.2, hp: 1.3, puzzle: { atk: 1.5 }, chain: { atk: 3.45, hp: 2.1 }, tap: { atk: 2.2, hp: 1.5 } }, dreameater: { atk: 1.15 }, glassbox: { atk: 1.2 }, rosegoth: { atk: 1.1 }, witch: { atk: 1.1 }, xingyu: { atk: 1.1 }, bookstore: { atk: 1.1 }, petalboy: { atk: 1.1 }, lovesick: { atk: 1.1 }, qiqi: { auto: { atk: 2.25 }, tap: { atk: 2.09, hp: 1.5 } }, qqxmas: { atk: 1.25, auto: { atk: 1.63 }, tap: { atk: 1.4, hp: 1.5 }, chain: { atk: 1.2 } }, yanran: { puzzle: { atk: 3.29 }, chain: { atk: 2.52 }, tap: { atk: 2.64, hp: 1.95 } }, stardeer: { auto: { atk: 2.08 }, puzzle: { atk: 1.6 }, tap: { atk: 2.3, hp: 1.5 }, chain: { atk: 1.1 } }, bluerose: { puzzle: { atk: 3.43 }, chain: { atk: 4.37, hp: 1.5 }, tap: { atk: 2.81, hp: 1.5 }, auto: { atk: 1.1 } }, tita: { atk: 1.2, puzzle: { atk: 2.34 }, chain: { atk: 1.8 }, tap: { atk: 2.99, hp: 1.8 } }, alice: { puzzle: { atk: 1.92 }, chain: { atk: 1.56 }, tap: { atk: 1.2, hp: 1.5 } } };   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)
   const tuneOf = id => (D.ELEM_TUNE || TUNE0)[id];
+  /** 各模式的係數 = 共通 × 該模式(例如 { atk: 1.2, chain: { atk: 1.5 } } 在連線是 ×1.8) */
+  function tuneMode(id, mode) {
+    const t = tuneOf(id); if (!t) return null;
+    const m = t[mode] || {};
+    return { atk: (t.atk || 1) * (m.atk || 1), hp: (t.hp || 1) * (m.hp || 1) };
+  }
   function patchUnits() {
     if (D.PZ && D.PZ.pzUnit && !D.PZ.pzUnit._elem) {
       const f = D.PZ.pzUnit;
-      const g = function (c, lv, star, sk, bt, eq) { const u = f.apply(this, arguments); const tn = tuneOf(c && c.id); if (tn && !D.ELEM_OFF) { if (tn.atk) { u.atk = Math.round(u.atk * tn.atk); if (u.rec) u.rec = Math.round(u.rec * tn.atk); } if (tn.hp) u.maxHp = Math.round(u.maxHp * tn.hp); } u.reactDmg = (eq && eq.reactDmg) || 0; if (u.setBonuses && u.setBonuses.elGrass2) u.rec = Math.round(u.rec * 1.2); return u; };
+      const g = function (c, lv, star, sk, bt, eq) { const u = f.apply(this, arguments); const tn = tuneMode(c && c.id, arguments[6] || 'puzzle'); if (tn && !D.ELEM_OFF) { if (tn.atk !== 1) { u.atk = Math.round(u.atk * tn.atk); if (u.rec) u.rec = Math.round(u.rec * tn.atk); } if (tn.hp !== 1) u.maxHp = Math.round(u.maxHp * tn.hp); } u.reactDmg = (eq && eq.reactDmg) || 0; if (u.setBonuses && u.setBonuses.elGrass2) u.rec = Math.round(u.rec * 1.2); return u; };
       g._elem = true; D.PZ.pzUnit = g;
     }
     if (D.unitSpec && !D.unitSpec._elem) {
       const f = D.unitSpec;
-      const g = function (c, lv, star, sk, bt, eq) { const s = f.apply(this, arguments); const tn = tuneOf(c && c.id); if (tn && !D.ELEM_OFF) { if (tn.atk) s.atk = Math.round(s.atk * tn.atk); if (tn.hp) s.maxHp = Math.round(s.maxHp * tn.hp); } s.reactDmg = (eq && eq.reactDmg) || 0; if (s.setBonuses && s.setBonuses.elGrass2) s.healingBonus = (s.healingBonus || 0) + 0.2; return s; };
+      const g = function (c, lv, star, sk, bt, eq) { const s = f.apply(this, arguments); const tn = tuneMode(c && c.id, 'auto'); if (tn && !D.ELEM_OFF) { if (tn.atk !== 1) s.atk = Math.round(s.atk * tn.atk); if (tn.hp !== 1) s.maxHp = Math.round(s.maxHp * tn.hp); } s.reactDmg = (eq && eq.reactDmg) || 0; if (s.setBonuses && s.setBonuses.elGrass2) s.healingBonus = (s.healingBonus || 0) + 0.2; return s; };
       g._elem = true; D.unitSpec = g;
     }
   }
