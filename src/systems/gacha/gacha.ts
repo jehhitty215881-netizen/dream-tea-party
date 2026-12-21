@@ -55,6 +55,8 @@ export interface BannerContext {
   urOrder: readonly string[];
   /** Current UP id, or null when there is no UP. */
   upId: string | null;
+  /** All UP ids when several limited URs overlap (2026-12-21); they split upRate evenly. Defaults to [upId]. */
+  upIds?: readonly string[];
   /** True on the limited banner while a limited UR is live. */
   limited: boolean;
 }
@@ -85,22 +87,25 @@ export function rarityOf(ctx: BannerContext, id: string): Rarity | undefined {
 
 /** Share of a UR result each UR character gets (UP = upRate, the rest split evenly). */
 export function urShare(ctx: BannerContext, cfg: GachaConfig, id: string): number {
-  const ord = ctx.urOrder, up = ctx.upId;
-  if (ctx.limited && up) return id === up ? cfg.upRate : ord.includes(id) ? (1 - cfg.upRate) / ord.length : 0;
+  const ord = ctx.urOrder, up = ctx.upId, ups = upsOf(ctx);
+  if (ctx.limited && up) return ups.includes(id) ? cfg.upRate / ups.length : ord.includes(id) ? (1 - cfg.upRate) / ord.length : 0;
   if (!ord.includes(id)) return 0;
   if (!up || ord.length < 2) return 1 / ord.length;
   return id === up ? cfg.upRate : (1 - cfg.upRate) / (ord.length - 1);
 }
 
+const upsOf = (ctx: BannerContext): readonly string[] => (ctx.upIds && ctx.upIds.length ? ctx.upIds : ctx.upId ? [ctx.upId] : []);
+
 export function pickUR(ctx: BannerContext, cfg: GachaConfig, state: PityState, rng: Rng): { id: string | null; state: PityState } {
   const ord = ctx.urOrder, up = ctx.upId;
   if (!ord.length) return { id: null, state };
   if (!up || (ord.length < 2 && !ctx.limited)) return { id: pickFrom(ord, rng), state };
+  const ups = ctx.limited ? upsOf(ctx) : [up], one = () => (ups.length === 1 ? ups[0]! : pickFrom(ups, rng));   // overlapping limited UPs split evenly
   let id: string;
-  if (cfg.spark && state.spark) id = up;
-  else if (rng() < cfg.upRate) id = up;
-  else id = pickFrom(ord.filter(x => x !== up), rng);
-  const next: PityState = cfg.spark ? { ...state, spark: id === up ? 0 : 1 } : state;
+  if (cfg.spark && state.spark) id = one();
+  else if (rng() < cfg.upRate) id = one();
+  else id = pickFrom(ord.filter(x => !ups.includes(x)), rng);
+  const next: PityState = cfg.spark ? { ...state, spark: ups.includes(id) ? 0 : 1 } : state;
   return { id, state: next };
 }
 

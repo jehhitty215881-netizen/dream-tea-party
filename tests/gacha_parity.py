@@ -16,7 +16,7 @@ JS = r'''
   for (const bn of args.banners) {
     const up = G.bnUp(undefined, bn);
     const ctx = { allChars, pool: ['UR', 'SR', 'R'].flatMap(r => G.pool(r, undefined, bn).map(c => ({ id: c.id, rarity: r, limited: !!c.limited }))),
-                  urOrder: G.upOrder(), upId: up ? up.id : null, limited: !!(up && up.limited) };
+                  urOrder: G.upOrder(), upId: up ? up.id : null, upIds: up ? (up.ids || [up.id]) : [], limited: !!(up && up.limited) };
     // keep pools in D.CHARS order, as G.pool does
     const order = new Map(D.CHARS.map((c, i) => [c.id, i])); ctx.pool.sort((a, b) => order.get(a.id) - order.get(b.id));
     const K = G.bnOf(bn) === 'lim' ? ['pityL', 'upGL'] : ['pity', 'upG'];
@@ -44,7 +44,10 @@ JS = r'''
 
 def main():
     with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(); pg.goto(URL); pg.wait_for_timeout(1200)
+        b = p.chromium.launch(); ctx = b.new_context(timezone_id='Asia/Taipei')
+        when = os.environ.get('DTP_NOW')   # e.g. 2026-12-23T12:00:00+08:00 → check a day with two limited UPs
+        if when: ctx.add_init_script("(()=>{const T=new Date('%s').getTime(),off=T-Date.now();const N=Date.now;const O=Date;window.Date=class extends O{constructor(...a){super(...(a.length?a:[N()+off]))}static now(){return N()+off}};})()" % when)
+        pg = ctx.new_page(); pg.goto(URL); pg.wait_for_timeout(1200)
         src = pg.evaluate('DC.Game.summon.toString()')
         data = pg.evaluate(JS, {'banners': ['std', 'lim'], 'seed': 20261220, 'singles': 3000, 'tens': 40})
         b.close()

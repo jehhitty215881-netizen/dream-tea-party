@@ -82,3 +82,7 @@ jobs:
         run: python tests/equipment_dungeon.py
       - name: Gacha parity (live game vs TS module)
         run: python tests/gacha_parity.py
+      - name: Gacha parity on a day with two limited UPs
+        run: python tests/gacha_parity.py
+        env:
+          DTP_NOW: '2026-12-23T12:00:00+08:00'
