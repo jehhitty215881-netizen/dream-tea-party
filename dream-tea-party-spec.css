@@ -29,7 +29,7 @@ html body #app#app#app .eqv2-page-tabs button.on,html body #app#app#app button.b
   border-image-source:url(assets/ui/spec/btn-on.webp?v=14)!important;color:#fffaf0!important;
 }
 html body #app#app#app .btn:active,html body #app#app#app .eqv2-page-tabs button:active,html body #app#app#app button.bn-tab:active{
-  border-image-source:url(assets/ui/spec/btn-down.webp?v=14)!important;transform:translateY(1px)!important;
+  border-image-source:url(assets/ui/spec/btn-down.webp?v=16)!important;transform:translateY(1px)!important;
 }
 html body #app#app#app .btn.big{--bh:54px;font-size:15px!important;border-image-width:0 46px 0 46px!important;padding-left:30px!important;padding-right:40px!important}
 html body #app#app#app .btn.big small{font-family:inherit;font-size:13px!important;opacity:.95}
@@ -135,7 +135,7 @@ html body #app#app#app .info{
 /* ---------- 6. 資訊框:金框 + 右下玫瑰(一般 / 發光) ---------- */
 html body #app#app#app .lead-panel,html body #app#app#app .upbox,html body #app#app#app .sp-panel{
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 26px 70px 44px 49px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=16) 70 190 120 132 fill / 26px 70px 44px 49px stretch!important;
   background:none!important;
 }
 html body #app#app#app .upbox{border-image-source:url(assets/ui/spec/panel-glow.webp?v=14)!important;padding:12px 30px 18px 14px!important}
@@ -146,7 +146,7 @@ html body #app#app#app .upbox::before,html body #app#app#app .upbox::after{displ
 /* summon result box = glowing panel */
 html body #app#app#app .rs{
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 34px 92px 58px 64px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=16) 70 190 120 132 fill / 34px 92px 58px 64px stretch!important;
   padding:26px 14px 26px!important;filter:drop-shadow(0 0 10px #d0b4ffaa) drop-shadow(0 0 2px #f8f4ff)!important;
 }
 html body #app#app#app .rs::before,html body #app#app#app .rs::after{display:none!important}
@@ -285,20 +285,20 @@ html body #app#app#app #s-team .slot.team-slot .card .info{display:none!importan
 html body #app#app#app #s-team .slot.team-slot.lead .card::before{
   content:""!important;display:block!important;position:absolute!important;z-index:3!important;left:3px!important;top:25px!important;
   width:21px!important;height:19px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
-  background:url(assets/ui/spec/crown.webp?v=14) center/contain no-repeat!important;filter:drop-shadow(0 1px 2px #000c)!important;
+  background:url(assets/ui/spec/crown.webp?v=16) center/contain no-repeat!important;filter:drop-shadow(0 1px 2px #000c)!important;
 }
 
 /* ---------- 6. 資訊框 everywhere (方案 B):金框 + 右下白百合。一般框 / 小框 / 彈窗框 / 場景框 ---------- */
 html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs){
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 24px 64px 40px 45px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=16) 70 190 120 132 fill / 24px 64px 40px 45px stretch!important;
 }
 html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs)::before,
 html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs)::after{display:none!important}
 /* compact boxes (skills in the character sheet, event rows, button rows): smaller corners so they never overlap */
 html body #app#app#app :is(.sheet .skill,.evs,.ev-card,.ev-lock,.ev-res,.ev-empty,.lead-line,.row.mt:has(> .btn),.summon-actions,.bn-tabs){
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 16px 44px 27px 30px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=16) 70 190 120 132 fill / 16px 44px 27px 30px stretch!important;
 }
 html body #app#app#app :is(.sheet .skill,.ev-card,.ev-lock,.ev-res,.ev-empty)::before,html body #app#app#app :is(.sheet .skill,.ev-card,.ev-lock,.ev-res,.ev-empty)::after{display:none!important}
 html body #app#app#app .ev-card.past{filter:saturate(.5) brightness(.8)}
@@ -307,7 +307,7 @@ html body #app#app#app .evs.lock{filter:saturate(.5) brightness(.8)}
 /* the sheet (popup) = big glowing frame */
 html body #app#app#app #layer .sheet{
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 30px 80px 50px 56px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=16) 70 190 120 132 fill / 30px 80px 50px 56px stretch!important;
   filter:drop-shadow(0 0 12px #b88fff66)!important;
 }
 html body #app#app#app #layer .sheet::before,html body #app#app#app #layer .sheet::after{display:none!important}
@@ -500,7 +500,7 @@ html body #app#app#app#app#app #layer .result{
 }
 html body #app#app#app#app#app #layer .dialog{
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 24px 64px 40px 45px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=16) 70 190 120 132 fill / 24px 64px 40px 45px stretch!important;
 }
 html body #app#app#app#app#app #layer :is(.result,.dialog) :is(.ev-res,.row,.comp,.lead-line,.skill,.evs,.ev-card,.ev-empty,.colbox,.eq-effect-summary){
   border-image:none!important;border:0!important;box-shadow:none!important;background:none!important;filter:none!important;
@@ -546,10 +546,10 @@ html body #app#app#app#app#app :is(.up-tag.lim,.tag.lim,.cfc-up.lim,em.lim,.badg
   background-color:transparent!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;
   color:transparent!important;text-shadow:none!important;font-size:0!important;padding:0!important;display:inline-block!important;
 }
-html body #app#app#app#app#app :is(.up-tag.lim,.tag.lim,.cfc-up.lim,em.lim){background-image:url(assets/ui/spec/tag-lim.webp?v=14)!important;width:76px!important;height:27px!important;vertical-align:middle}
+html body #app#app#app#app#app :is(.up-tag.lim,.tag.lim,.cfc-up.lim,em.lim){background-image:url(assets/ui/spec/tag-lim.webp?v=15)!important;width:76px!important;height:27px!important;vertical-align:middle}
 html body #app#app#app#app#app #s-summon .cfc-up.lim{width:68px!important;height:24px!important}
-html body #app#app#app#app#app :is(.badge-team,.team-in){background-image:url(assets/ui/spec/tag-team.webp?v=14)!important;width:52px!important;height:19px!important}
-html body #app#app#app#app#app .rt-b.new{background-image:url(assets/ui/spec/tag-new-word.webp?v=14)!important;width:46px!important;height:23px!important}
+html body #app#app#app#app#app :is(.badge-team,.team-in){background-image:url(assets/ui/spec/tag-team.webp?v=16)!important;width:52px!important;height:19px!important}
+html body #app#app#app#app#app .rt-b.new{background-image:url(assets/ui/spec/tag-new-word.webp?v=16)!important;width:46px!important;height:23px!important}
 html body #app#app#app#app#app .rt-b:not(.new):not(.up){background-image:url(assets/ui/moon/tag-max.webp?v=14)!important;width:52px!important;height:24px!important}
 html body #app#app#app#app#app .rt-b.up{background-image:url(assets/ui/moon/tag-up.webp?v=14)!important;width:46px!important;height:21px!important;
   color:#fff3d6!important;font-size:10px!important;font-weight:900!important;text-shadow:0 1px 2px #000!important;padding:0 0 0 10px!important;line-height:21px!important;text-align:center}
