@@ -558,3 +558,30 @@ html body #app#app#app#app#app .rs-grid:not(.n1) .rt-b.up{padding-left:9px!impor
 html body #app#app#app#app#app .rs-grid.n1 .rt-b{transform:scale(1.35);transform-origin:left bottom}
 /* 上方四格本來就是出戰隊伍:不顯示「出戰中」 */
 html body #app#app#app#app#app #s-team .slot.team-slot .team-in.team-in{display:none!important}
+
+/* 底部導覽:五格等寬、圖示同一高度同一大小、字都在底條正中,兩端避開百合 */
+html body #app#app#app#app#app #nav{display:flex!important;align-items:flex-end!important;padding:0 20px!important;height:78px!important;box-sizing:border-box!important}
+html body #app#app#app#app#app #nav > button{
+  flex:1 1 0!important;min-width:0!important;position:relative!important;height:78px!important;margin:0!important;padding:0!important;
+  display:block!important;transform:none!important;
+}
+html body #app#app#app#app#app #nav > button:not(.nav-sum) > i{
+  position:absolute!important;left:50%!important;bottom:25px!important;transform:translateX(-50%)!important;
+  width:44px!important;height:44px!important;display:block!important;margin:0!important;
+}
+html body #app#app#app#app#app #nav > button:not(.nav-sum) .nav-img{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;transform:none!important;
+}
+html body #app#app#app#app#app #nav > button:not(.nav-sum) .nav-img.on{transform:scale(.9)!important;transform-origin:center bottom!important}
+html body #app#app#app#app#app #nav > button .nav-label,html body #app#app#app#app#app #nav .nav-sum .ns-t{
+  position:absolute!important;left:0!important;right:0!important;bottom:5px!important;top:auto!important;margin:0!important;transform:none!important;
+  text-align:center!important;font-size:12px!important;line-height:14px!important;letter-spacing:.1em!important;white-space:nowrap!important;
+}
+html body #app#app#app#app#app #nav .nav-sum{overflow:visible!important}
+html body #app#app#app#app#app #nav .nav-sum .ns-core{
+  position:absolute!important;left:50%!important;bottom:22px!important;top:auto!important;transform:translateX(-50%)!important;
+  width:68px!important;height:68px!important;margin:0!important;
+}
+html body #app#app#app#app#app #nav .nav-sum .ns-core i{display:block!important;width:100%!important;height:100%!important;position:relative!important}
+html body #app#app#app#app#app #nav .nav-sum .ns-core .nav-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;transform:scale(1.15)!important;transform-origin:center bottom!important}
+html body #app#app#app#app#app #nav .nav-sum .ns-t{color:#ffe7a8!important;font-weight:900!important}
