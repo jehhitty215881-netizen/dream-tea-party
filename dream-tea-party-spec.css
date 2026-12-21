@@ -704,3 +704,6 @@ html body #app#app#app#app#app #layer .result > .res-actions{margin:10px 0 0!imp
   flex-wrap:nowrap!important;gap:6px!important}
 html body #app#app#app#app#app #layer .result > .res-actions .btn{flex:1 1 0!important;min-width:0!important;padding-left:6px!important;padding-right:6px!important;font-size:14px!important;white-space:nowrap!important;margin:0!important}
 html body #app#app#app#app#app #layer .result > .mvp{margin-left:4%!important;margin-right:7%!important}
+/* 2026-12-21 修:UP 橫幅右上「還剩 N 天」被角落的百合花蓋住 → 往內收 */
+html body #app#app#app#app#app #s-summon .upbox .up-h{padding-right:22px!important}
+html body #app#app#app#app#app #s-summon .upbox .up-h em{white-space:nowrap!important}
