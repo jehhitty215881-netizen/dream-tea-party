@@ -204,7 +204,7 @@
       sortControls + rarityControls + setControls + toggleControls + trimNotice + warning + salvageControls + inventory + '</section>';
     const migrationBanner = v2On ? '' :
       '<section class="eqv2-migration-callout"><div><b>✧ 首次啟用裝備穿戴</b><p>目前舊版裝備資料仍在安全預覽模式，因此穿戴按鈕尚未開放。先檢查轉換內容，確認後系統會備份舊背包、穿戴紀錄與強化等級，再啟用正式穿戴。</p></div><button class="btn gold" data-act="eqv2preview">檢查並啟用</button></section>';
-    screen.innerHTML = UI.top('🎒 裝備工坊') + '<div class="scroll eqv2-scroll">' +
+    screen.innerHTML = UI.top('裝備工坊') + '<div class="scroll eqv2-scroll">' +
       migrationBanner +
       '<section class="eqv2-panel"><div class="eqv2-section-head"><b>選擇角色</b><span>' + ids.length + ' 位出戰角色</span></div><div class="eqv2-char-row">' + (tabs || '<span class="sub">尚無可選角色</span>') + '</div></section>' +
       '<section class="eqv2-panel eqv2-character-panel"><div class="eqv2-section-head"><b>' + (char ? esc(char.name) : '角色') + '・裝備配置</b><span>6 SLOTS</span></div>' +
