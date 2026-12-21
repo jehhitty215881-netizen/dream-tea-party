@@ -2,13 +2,13 @@
  *
  * 六種元素沿用珠子顏色:♦紅=炎、✦藍=潮、☾金=雷、♣紫=風、♠暗=霜、♥愛心=花(消愛心時對目標掛上花元素)。
  * 打中敵人會掛上「附著」(風不會附著);下一種會起反應的元素打上去,就消耗附著、觸發反應:
- *   蒸騰(炎+潮)、融霜(炎+霜):這一下 ×1.5
- *   爆鳴(炎+雷):全體敵人追加 35% 傷害
- *   凍結(潮+霜):敵人行動延後 1 回合(同一隻 2 回合內只會被凍一次)
- *   感電(潮+雷):2 回合持續傷害,每回合 = 這一下的 25%
- *   擴散(風+炎/潮/雷/霜):把那種元素擴散到其他敵人身上,全體追加 25% 傷害
- *   燃花(花+炎):3 回合持續傷害,每回合 = 這一下的 20%
- *   綻放(花+潮):這一下 ×1.3,隊伍回復 3% 最大生命
+ *   沸茶(炎+潮)、糖融(炎+霜):這一下 ×1.5
+ *   煙花(炎+雷):全體敵人追加 35% 傷害
+ *   糖封(潮+霜):敵人行動延後 1 回合(同一隻 2 回合內只會被封一次),下一次受到的傷害 +20%
+ *   月漣(潮+雷):2 回合持續傷害,每回合 = 這一下的 25%
+ *   夢旋(風+炎/潮/雷/霜):把那種元素擴散到其他敵人身上,全體追加 25% 傷害
+ *   玫焰(花+炎):3 回合持續傷害,每回合 = 這一下的 20%
+ *   花香(花+潮):這一下 ×1.3,隊伍回復 3% 最大生命,下一回合攻擊 +10%
  * 首領 / 精英帶「元素護盾」:盾沒破之前打不到生命;能跟盾起反應的元素打盾 ×2、風 ×1.5、同元素 ×0.25、其他 ×0.6。
  * 怪物攻擊也帶元素:掛在我方身上,下一個能反應的元素打過來就觸發(傷害 ×1.3 / 凍結 = 下回合時間 -1.5 秒 / 感電・燃花 = 隊伍持續傷害)。
  * 消愛心(回血)會洗掉我方身上的附著。
@@ -28,14 +28,14 @@
   };
   const ORB_EL = ['fire', 'water', 'thunder', 'wind', 'ice', 'grass'];   // 珠子編號 0~5 → 元素(毒珠 6 沒有元素)
   const R = {
-    steam: { name: '蒸騰', en: 'Steam', mult: 1.5 },
-    melt: { name: '融霜', en: 'Thaw', mult: 1.5 },
-    blast: { name: '爆鳴', en: 'Blast', mult: 1, aoe: 0.35 },
-    freeze: { name: '凍結', en: 'Freeze', mult: 1, freeze: true },
-    shock: { name: '感電', en: 'Shock', mult: 1, dot: 0.25, turns: 2 },
-    swirl: { name: '擴散', en: 'Swirl', mult: 1, aoe: 0.25, spread: true },
-    blaze: { name: '燃花', en: 'Blaze', mult: 1, dot: 0.20, turns: 3 },
-    bloom: { name: '綻放', en: 'Bloom', mult: 1.3, heal: 0.03 }
+    steam: { name: '沸茶', en: 'Brew', mult: 1.5 },
+    melt: { name: '糖融', en: 'Glaze', mult: 1.5 },
+    blast: { name: '煙花', en: 'Fireworks', mult: 1, aoe: 0.35 },
+    freeze: { name: '糖封', en: 'Sugarlock', mult: 1, freeze: true, vuln: 0.2 },
+    shock: { name: '月漣', en: 'Ripple', mult: 1, dot: 0.25, turns: 2 },
+    swirl: { name: '夢旋', en: 'Whirl', mult: 1, aoe: 0.25, spread: true },
+    blaze: { name: '玫焰', en: 'Rosefire', mult: 1, dot: 0.20, turns: 3 },
+    bloom: { name: '花香', en: 'Blossom', mult: 1.3, heal: 0.03, atkUp: 0.10 }
   };
   const PAIR = { 'fire+water': 'steam', 'fire+ice': 'melt', 'fire+thunder': 'blast', 'ice+water': 'freeze', 'thunder+water': 'shock', 'fire+grass': 'blaze', 'grass+water': 'bloom' };
   const SWIRLABLE = new Set(['fire', 'water', 'thunder', 'ice']);
@@ -116,6 +116,7 @@
         if (e.esh.left <= 0) e.esh = null;
         return 0;
       }
+      if (e.vuln && !tick) { amount *= 1 + e.vuln; e.vuln = 0; }
       if (!el) return hit.call(this, ev, e, amount, realSrc, tick);
       const r = react(e.aura && e.aura.el, el);
       if (!r) {
@@ -133,8 +134,9 @@
           for (const o of this.alive) if (o !== e && !(o.esh && o.esh.left > 0)) { o.aura = { el: sp, turns: 2 }; ev.push({ t: 'aura', e: o.idx, el: sp }); }
         }
         if (rx.dot && e.alive) e.dots.push({ dmg: Math.max(1, Math.round(amount * rx.dot)), turns: rx.turns, src: realSrc });
-        if (rx.freeze && e.alive && this.turn - (e.frozeT | 0) >= 2) { e.frozeT = this.turn; e.cd += 1; ev.push({ t: 'efreeze', e: e.idx, cd: e.cd }); }
+        if (rx.freeze && e.alive && this.turn - (e.frozeT | 0) >= 2) { e.frozeT = this.turn; e.cd += 1; e.vuln = rx.vuln; ev.push({ t: 'efreeze', e: e.idx, cd: e.cd }); }
         if (rx.heal && this.hp > 0) this._heal(ev, this.maxHp * rx.heal, null, true);
+        if (rx.atkUp && !this.buffs.some(b => b.tag === 'el_bloom')) this.buffs.push({ k: 'atk', who: 'team', val: rx.atkUp, turns: 2, tag: 'el_bloom' });
       } finally { this._elemInner = false; }
       if (e.alive) ev.push({ t: 'aura', e: e.idx, el: null });
       return dealt;
@@ -222,6 +224,7 @@
         else this.emit({ type: 'dmg', tgt: t.uid, src: src.uid, amount: 0, blocked: true });
         return 0;
       }
+      if (t._vuln) { e = Object.assign({}, e, { mult: (e.mult || 1) * (1 + t._vuln) }); t._vuln = 0; }
       if (!el) return dd.call(this, src, t, e, ctx);
       const au = auraOf(this, t), r = react(au && au.el, el);
       if (!r) { setAura(this, t, el); return dd.call(this, src, t, e, ctx); }
@@ -232,8 +235,8 @@
       if (rx.aoe) for (const o of this.friends(t).slice()) if (o.alive && !(o.esh && o.esh.left > 0)) dd.call(this, src, o, Object.assign({}, sub, { mult: sub.mult * rx.aoe }), ctx);
       if (rx.spread) { const sp = el === 'wind' ? auraEl : el; for (const o of this.friends(t)) if (o !== t && o.alive && !(o.esh && o.esh.left > 0)) setAura(this, o, sp); }
       if (rx.dot && t.alive) this.applyStatus(src, t, { t: 'dot', key: 'el_' + r, mult: rx.dot * 0.6, dur: rx.turns * 2 });
-      if (rx.freeze && t.alive) this.applyStatus(src, t, { t: 'stop', key: 'el_freeze', dur: 2 });
-      if (rx.heal) { const fr = this.friends(src).filter(x => x.alive).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if (fr) this.heal(src, fr, fr.maxHp * 0.05, { kind: 'bloom' }); }
+      if (rx.freeze && t.alive) { this.applyStatus(src, t, { t: 'stop', key: 'el_freeze', dur: 2 }); t._vuln = rx.vuln; }
+      if (rx.heal) { const fr = this.friends(src).filter(x => x.alive).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if (fr) this.heal(src, fr, fr.maxHp * 0.05, { kind: 'bloom' }); if (rx.atkUp) for (const a of this.friends(src)) if (a.alive) this.applyStatus(src, a, { t: 'atkup', key: 'el_bloom', val: rx.atkUp, dur: 2, name: rName('bloom') }); }
       return dealt;
     };
   }
@@ -264,9 +267,9 @@
     helpHTML() {
       const e = k => `${EL[k].icon}${elName(k)}`;
       const rows = [['steam', 'fire', 'water', L('這一下 ×1.5', 'this hit ×1.5')], ['melt', 'fire', 'ice', L('這一下 ×1.5', 'this hit ×1.5')],
-        ['blast', 'fire', 'thunder', L('全體敵人追加 35%', '+35% to every enemy')], ['freeze', 'water', 'ice', L('敵人行動延後 1 回合', 'enemy acts 1 turn later')],
+        ['blast', 'fire', 'thunder', L('全體敵人追加 35%', '+35% to every enemy')], ['freeze', 'water', 'ice', L('敵人行動延後 1 回合,下一次受傷 +20%', 'enemy acts 1 turn later and takes +20% next')],
         ['shock', 'water', 'thunder', L('2 回合持續傷害', 'damage over 2 turns')], ['swirl', 'wind', 'fire', L('風 + 炎/潮/雷/霜:元素擴散到其他敵人、全體追加 25%', 'Wind + Flame/Tide/Thunder/Frost: spreads to the others, +25% to all')],
-        ['blaze', 'grass', 'fire', L('3 回合持續傷害', 'damage over 3 turns')], ['bloom', 'grass', 'water', L('這一下 ×1.3、隊伍回復 3%', 'this hit ×1.3, team heals 3%')]];
+        ['blaze', 'grass', 'fire', L('3 回合持續傷害', 'damage over 3 turns')], ['bloom', 'grass', 'water', L('這一下 ×1.3、隊伍回復 3%、下回合攻擊 +10%', 'this hit ×1.3, team heals 3%, +10% attack next turn')]];
       return `<div class="skill"><h4>✦ ${L('元素反應', 'Element reactions')}</h4>
         <p>${L('珠子 = 元素:♦炎 ✦潮 ☾雷 ♣風 ♠霜,消 ♥ 愛心會對目標掛上花。打中敵人會留下元素(頭上的小圖示),下一種元素打上去就起反應。', 'Orbs are elements: ♦Flame ✦Tide ☾Thunder ♣Wind ♠Frost; clearing ♥ hearts puts Bloom on the target. A hit leaves its element on the enemy (the small icon); the next element sets off a reaction.')}</p>
         ${rows.map(([r, a, b, t]) => `<p><b>${rName(r)}</b> ${e(a)} + ${e(b)}:${t}</p>`).join('')}
