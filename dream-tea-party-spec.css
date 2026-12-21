@@ -17,7 +17,7 @@ html body #app#app#app .eqv2-page-tabs button,
 html body #app#app#app button.bn-tab{
   background:none!important;border-radius:0!important;box-shadow:none!important;
   border:0 solid transparent!important;
-  border-image:url(assets/ui/spec/btn.webp) 0 164 0 164 fill / 0 calc(var(--bh,44px) * 1.12) 0 calc(var(--bh,44px) * 1.12) stretch!important;
+  border-image:url(assets/ui/spec/btn.webp?v=3) 0 164 0 164 fill / 0 calc(var(--bh,44px) * 1.12) 0 calc(var(--bh,44px) * 1.12) stretch!important;
   min-height:var(--bh,44px)!important;box-sizing:border-box!important;
   padding:2px calc(var(--bh,44px) * .78) 2px calc(var(--bh,44px) * .62)!important;
   color:var(--sp-ink)!important;text-shadow:var(--sp-shadow)!important;font-weight:800!important;
@@ -26,10 +26,10 @@ html body #app#app#app button.bn-tab{
 }
 html body #app#app#app .btn.primary,html body #app#app#app .btn.gold,
 html body #app#app#app .eqv2-page-tabs button.on,html body #app#app#app button.bn-tab.on{
-  border-image-source:url(assets/ui/spec/btn-on.webp)!important;color:#fffaf0!important;
+  border-image-source:url(assets/ui/spec/btn-on.webp?v=3)!important;color:#fffaf0!important;
 }
 html body #app#app#app .btn:active,html body #app#app#app .eqv2-page-tabs button:active,html body #app#app#app button.bn-tab:active{
-  border-image-source:url(assets/ui/spec/btn-down.webp)!important;transform:translateY(1px)!important;
+  border-image-source:url(assets/ui/spec/btn-down.webp?v=3)!important;transform:translateY(1px)!important;
 }
 html body #app#app#app .btn.big{--bh:54px;font-size:15px!important;border-image-width:0 46px 0 46px!important;padding-left:30px!important;padding-right:40px!important}
 html body #app#app#app .btn.big small{font-family:inherit;font-size:13px!important;opacity:.95}
@@ -97,21 +97,21 @@ html body #app#app#app .cfc-star .rar.rUR,
 html body #app#app#app .tag.rar.rUR,
 html body #app#app#app .gd-tags .rar.rUR,
 html body #app#app#app .pl-rates .rar.rUR,
-html body #app#app#app .eqm .rar.rUR{background-image:url(assets/ui/spec/rar-UR.webp)!important}
+html body #app#app#app .eqm .rar.rUR{background-image:url(assets/ui/spec/rar-UR.webp?v=3)!important}
 html body #app#app#app .card-rar.rSR,
 html body #app#app#app .rt-r.rSR,
 html body #app#app#app .cfc-star .rar.rSR,
 html body #app#app#app .tag.rar.rSR,
 html body #app#app#app .gd-tags .rar.rSR,
 html body #app#app#app .pl-rates .rar.rSR,
-html body #app#app#app .eqm .rar.rSR{background-image:url(assets/ui/spec/rar-SR.webp)!important}
+html body #app#app#app .eqm .rar.rSR{background-image:url(assets/ui/spec/rar-SR.webp?v=3)!important}
 html body #app#app#app .card-rar.rR,
 html body #app#app#app .rt-r.rR,
 html body #app#app#app .cfc-star .rar.rR,
 html body #app#app#app .tag.rar.rR,
 html body #app#app#app .gd-tags .rar.rR,
 html body #app#app#app .pl-rates .rar.rR,
-html body #app#app#app .eqm .rar.rR{background-image:url(assets/ui/spec/rar-R.webp)!important}
+html body #app#app#app .eqm .rar.rR{background-image:url(assets/ui/spec/rar-R.webp?v=3)!important}
 html body #app#app#app .tag.rar.rUR,html body #app#app#app .tag.rar.rSR,html body #app#app#app .tag.rar.rR,html body #app#app#app .gd-tags .rar.rUR,html body #app#app#app .gd-tags .rar.rSR,html body #app#app#app .gd-tags .rar.rR{width:48px!important;height:23px!important}
 
 /* ---------- 5. 狀態標籤 / Lv / i ---------- */
@@ -135,10 +135,10 @@ html body #app#app#app .info{
 /* ---------- 6. 資訊框:金框 + 右下玫瑰(一般 / 發光) ---------- */
 html body #app#app#app .lead-panel,html body #app#app#app .upbox,html body #app#app#app .sp-panel{
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;
-  border-image:url(assets/ui/spec/panel.webp) 70 190 120 132 fill / 26px 70px 44px 49px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=3) 70 190 120 132 fill / 26px 70px 44px 49px stretch!important;
   background:none!important;
 }
-html body #app#app#app .upbox{border-image-source:url(assets/ui/spec/panel-glow.webp)!important;padding:12px 30px 18px 14px!important}
+html body #app#app#app .upbox{border-image-source:url(assets/ui/spec/panel-glow.webp?v=3)!important;padding:12px 30px 18px 14px!important}
 html body #app#app#app .lead-panel{padding:16px 18px 20px!important}
 html body #app#app#app .lead-panel::before,html body #app#app#app .lead-panel::after,
 html body #app#app#app .upbox::before,html body #app#app#app .upbox::after{display:none!important}
@@ -146,14 +146,14 @@ html body #app#app#app .upbox::before,html body #app#app#app .upbox::after{displ
 /* summon result box = glowing panel */
 html body #app#app#app .rs{
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp) 70 190 120 132 fill / 34px 92px 58px 64px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=3) 70 190 120 132 fill / 34px 92px 58px 64px stretch!important;
   padding:26px 14px 26px!important;filter:drop-shadow(0 0 10px #9fd4ffaa) drop-shadow(0 0 2px #ffe6b0)!important;
 }
 html body #app#app#app .rs::before,html body #app#app#app .rs::after{display:none!important}
 html body #app#app#app .rs .rs-title{
   font-family:"Noto Serif TC","Songti TC",serif!important;letter-spacing:.3em;color:#ffe6ad!important;
   text-shadow:0 2px 4px #010d28,0 0 10px #ffd99055!important;padding-bottom:14px;margin-bottom:2px;
-  background:url(assets/ui/spec/div-scroll.webp) center bottom/auto 16px no-repeat;
+  background:url(assets/ui/spec/div-scroll.webp?v=3) center bottom/auto 16px no-repeat;
 }
 
 /* ---------- 7. 進度條:深紫槽 + 兩端紫鑽 ---------- */
@@ -172,14 +172,14 @@ html body #app#app#app .qrow.on .qbar i,html body #app#app#app .qrow.fin .qbar i
 html body #app#app#app .pb::before,html body #app#app#app .pb::after,
 html body #app#app#app .qbar::before,html body #app#app#app .qbar::after{
   content:"";position:absolute;top:50%;width:18px;height:21px;transform:translateY(-50%);pointer-events:none;
-  background:url(assets/ui/spec/bar-gem.webp) center/contain no-repeat;
+  background:url(assets/ui/spec/bar-gem.webp?v=3) center/contain no-repeat;
 }
 html body #app#app#app .pb::before,html body #app#app#app .qbar::before{left:-13px}
 html body #app#app#app .pb::after,html body #app#app#app .qbar::after{right:-13px}
 
 /* ---------- 3. 任務勾選:桂冠(未完成 / 已完成) ---------- */
-html body #app#app#app #s-quest .qi .qa.pin{background-image:url(assets/ui/spec/laurel.webp)!important;width:42px!important;height:44px!important}
-html body #app#app#app #s-quest .qi .qa.ck{background-image:url(assets/ui/spec/laurel-done.webp)!important;width:44px!important;height:48px!important}
+html body #app#app#app #s-quest .qi .qa.pin{background-image:url(assets/ui/spec/laurel.webp?v=3)!important;width:42px!important;height:44px!important}
+html body #app#app#app #s-quest .qi .qa.ck{background-image:url(assets/ui/spec/laurel-done.webp?v=3)!important;width:44px!important;height:48px!important}
 
 /* switches (設定):關 = 深紫槽,開 = 粉紫發光 */
 html body #app#app#app .sw{
@@ -190,7 +190,7 @@ html body #app#app#app .sw::after{background:radial-gradient(circle at 40% 35%,#
 html body #app#app#app .sw.on{background:linear-gradient(180deg,#8baeff,#2c63e3)!important;box-shadow:0 0 10px #5588ff99,inset 0 1px 2px #fff6!important}
 
 /* ---------- 8. 分隔線:彈窗標題下方 ---------- */
-html body #app#app#app .sheet h3.pick-title{padding-bottom:16px!important;background:url(assets/ui/spec/div-scroll.webp) center bottom/auto 15px no-repeat!important}
+html body #app#app#app .sheet h3.pick-title{padding-bottom:16px!important;background:url(assets/ui/spec/div-scroll.webp?v=3) center bottom/auto 15px no-repeat!important}
 
 /* ---------- 10. 角色卡:左上屬性、右上稀有度、出戰中、名字 + i、星星 ---------- */
 html body #app#app#app .card{
@@ -285,29 +285,29 @@ html body #app#app#app #s-team .slot.team-slot .card .info{display:none!importan
 html body #app#app#app #s-team .slot.team-slot.lead .card::before{
   content:""!important;display:block!important;position:absolute!important;z-index:3!important;left:3px!important;top:25px!important;
   width:21px!important;height:19px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
-  background:url(assets/ui/spec/crown.webp) center/contain no-repeat!important;filter:drop-shadow(0 1px 2px #000c)!important;
+  background:url(assets/ui/spec/crown.webp?v=3) center/contain no-repeat!important;filter:drop-shadow(0 1px 2px #000c)!important;
 }
 
 /* ---------- 6. 資訊框 everywhere (方案 B):金框 + 右下白百合。一般框 / 小框 / 彈窗框 / 場景框 ---------- */
 html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs){
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp) 70 190 120 132 fill / 24px 64px 40px 45px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=3) 70 190 120 132 fill / 24px 64px 40px 45px stretch!important;
 }
 html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs)::before,
 html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs)::after{display:none!important}
 /* compact boxes (skills in the character sheet, event rows, button rows): smaller corners so they never overlap */
 html body #app#app#app :is(.sheet .skill,.evs,.ev-card,.ev-lock,.ev-res,.ev-empty,.lead-line,.row.mt:has(> .btn),.summon-actions,.bn-tabs){
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp) 70 190 120 132 fill / 16px 44px 27px 30px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=3) 70 190 120 132 fill / 16px 44px 27px 30px stretch!important;
 }
 html body #app#app#app :is(.sheet .skill,.ev-card,.ev-lock,.ev-res,.ev-empty)::before,html body #app#app#app :is(.sheet .skill,.ev-card,.ev-lock,.ev-res,.ev-empty)::after{display:none!important}
 html body #app#app#app .ev-card.past{filter:saturate(.5) brightness(.8)}
-html body #app#app#app .evs.next.next.next.next,html body #app#app#app .eqv2-panel.eqv2-character-panel.eqv2-character-panel.eqv2-character-panel{border-image-source:url(assets/ui/spec/panel-glow.webp)!important}
+html body #app#app#app .evs.next.next.next.next,html body #app#app#app .eqv2-panel.eqv2-character-panel.eqv2-character-panel.eqv2-character-panel{border-image-source:url(assets/ui/spec/panel-glow.webp?v=3)!important}
 html body #app#app#app .evs.lock{filter:saturate(.5) brightness(.8)}
 /* the sheet (popup) = big glowing frame */
 html body #app#app#app #layer .sheet{
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp) 70 190 120 132 fill / 30px 80px 50px 56px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=3) 70 190 120 132 fill / 30px 80px 50px 56px stretch!important;
   filter:drop-shadow(0 0 12px #6fa8ff66)!important;
 }
 html body #app#app#app #layer .sheet::before,html body #app#app#app #layer .sheet::after{display:none!important}
@@ -349,23 +349,23 @@ html body #app#app#app .card .orb-dot[class*=" o-"]{width:27px!important;height:
 html body #app#app#app #s-team .slot.team-slot .card .orb-dot[class*=" o-"]{width:23px!important;height:22px!important}
 html body #app#app#app .rt-orb[class*=" o-"]{width:24px!important;height:23px!important;left:2px!important;top:2px!important}
 html body #app#app#app .rs-grid.n1 .rt-orb[class*=" o-"]{width:34px!important;height:33px!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-red{background-image:url(assets/ui/moon/el-red.webp)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-blue{background-image:url(assets/ui/moon/el-blue.webp)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-gold{background-image:url(assets/ui/moon/el-gold.webp)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-purple{background-image:url(assets/ui/moon/el-purple.webp)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-dark{background-image:url(assets/ui/moon/el-dark.webp)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-heart{background-image:url(assets/ui/moon/el-heart.webp)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-poison{background-image:url(assets/ui/moon/el-poison.webp)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-red{background-image:url(assets/ui/moon/el-red.webp?v=3)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-blue{background-image:url(assets/ui/moon/el-blue.webp?v=3)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-gold{background-image:url(assets/ui/moon/el-gold.webp?v=3)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-purple{background-image:url(assets/ui/moon/el-purple.webp?v=3)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-dark{background-image:url(assets/ui/moon/el-dark.webp?v=3)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-heart{background-image:url(assets/ui/moon/el-heart.webp?v=3)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-poison{background-image:url(assets/ui/moon/el-poison.webp?v=3)!important}
 
 /* 召喚結果專用框:提燈 + 百合,中間是夜空藍底;標題放在緞帶上 */
 html body #app#app#app .rs.rs.rs{
   border:0 solid transparent!important;border-radius:16px!important;
   background:radial-gradient(ellipse at 50% 30%,#1d3f86,#0d1f48 60%,#08142f)!important;
-  border-image:url(assets/ui/moon/result-frame.webp) 340 270 280 270 / 124px 98px 102px 98px / 8px stretch!important;
+  border-image:url(assets/ui/moon/result-frame.webp?v=3) 340 270 280 270 / 124px 98px 102px 98px / 8px stretch!important;
   filter:drop-shadow(0 0 14px #6fa8ff77)!important;padding:30px 16px 34px!important;
 }
 html body #app#app#app .rs .rs-title{
-  background:url(assets/ui/moon/title-bar.webp) center/100% 100% no-repeat!important;
+  background:url(assets/ui/moon/title-bar.webp?v=3) center/100% 100% no-repeat!important;
   margin:-14px auto 6px!important;width:78%;padding:9px 0 11px!important;text-align:center;letter-spacing:.3em;
 }
 
@@ -375,48 +375,48 @@ html body #app#app#app .rs .rs-title{
    ===================================================================================================== */
 /* 頂欄 */
 html body #app#app#app#app#app .screen:not(#s-battle):not(#s-puzzle) .topbar{
-  background:url(assets/ui/moon/header.webp) center/100% 100% no-repeat,#091a42!important;
+  background:url(assets/ui/moon/header.webp?v=3) center/100% 100% no-repeat,#091a42!important;
   border-bottom:0!important;box-shadow:0 4px 12px rgba(0,5,17,.55)!important;
 }
 html body #app#app#app#app#app .topbar h1{padding-left:14px!important}
-html body #app#app#app#app#app .ri.gem{background-image:url(assets/ui/moon/ic-gem.webp)!important}
-html body #app#app#app#app#app .ri.coin{background-image:url(assets/ui/moon/ic-coin.webp)!important}
-html body #app#app#app#app#app .ri.globe{background-image:url(assets/ui/moon/ic-globe.webp)!important}
-html body #app#app#app#app#app .ri.music{background-image:url(assets/ui/moon/ic-music.webp)!important}
-html body #app#app#app#app#app .ri.gear{background-image:url(assets/ui/moon/ic-gear.webp)!important}
+html body #app#app#app#app#app .ri.gem{background-image:url(assets/ui/moon/ic-gem.webp?v=3)!important}
+html body #app#app#app#app#app .ri.coin{background-image:url(assets/ui/moon/ic-coin.webp?v=3)!important}
+html body #app#app#app#app#app .ri.globe{background-image:url(assets/ui/moon/ic-globe.webp?v=3)!important}
+html body #app#app#app#app#app .ri.music{background-image:url(assets/ui/moon/ic-music.webp?v=3)!important}
+html body #app#app#app#app#app .ri.gear{background-image:url(assets/ui/moon/ic-gear.webp?v=3)!important}
 /* 資源條:條上自帶鑽石 / 金幣,所以 chip 裡的小圖示藏起來,數字靠右 */
 html body #app#app#app#app#app .topbar .chip{
   border:0!important;border-radius:0!important;box-shadow:none!important;background:center/100% 100% no-repeat!important;
   min-width:86px!important;height:30px!important;padding:0 12px 0 30px!important;display:inline-flex!important;align-items:center!important;justify-content:flex-end!important;
   color:#fff3d6!important;text-shadow:0 1px 2px #020a1f!important;
 }
-html body #app#app#app#app#app .topbar .chip:has(.ri.gem){background-image:url(assets/ui/moon/res-gem.webp)!important}
-html body #app#app#app#app#app .topbar .chip:has(.ri.coin){background-image:url(assets/ui/moon/res-coin.webp)!important}
+html body #app#app#app#app#app .topbar .chip:has(.ri.gem){background-image:url(assets/ui/moon/res-gem.webp?v=3)!important}
+html body #app#app#app#app#app .topbar .chip:has(.ri.coin){background-image:url(assets/ui/moon/res-coin.webp?v=3)!important}
 html body #app#app#app#app#app .topbar .chip .ri{visibility:hidden!important;width:0!important;margin:0!important}
 html body #app#app#app#app#app .topbar .icon-btn,html body #app#app#app#app#app .topbar .lang-pill{background:none!important;border:0!important;box-shadow:none!important}
 
 /* 底部導覽底條(中間凹口放召喚) */
 html body #app#app#app#app#app #nav{
-  background:url(assets/ui/moon/navbar.webp) center bottom/100% auto no-repeat!important;border:0!important;box-shadow:none!important;
+  background:url(assets/ui/moon/navbar.webp?v=3) center bottom/100% auto no-repeat!important;border:0!important;box-shadow:none!important;
 }
 html body #app#app#app#app#app #nav::before,html body #app#app#app#app#app #nav::after{display:none!important}
 
 /* 首頁 */
-html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="events"]{--sb:url(assets/ui/moon/side-events.webp)}
-html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="gear"]{--sb:url(assets/ui/moon/side-gear.webp)}
-html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="tower"]{--sb:url(assets/ui/moon/side-tower.webp)}
+html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="events"]{--sb:url(assets/ui/moon/side-events.webp?v=3)}
+html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="gear"]{--sb:url(assets/ui/moon/side-gear.webp?v=3)}
+html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="tower"]{--sb:url(assets/ui/moon/side-tower.webp?v=3)}
 html body #app#app#app#app#app #s-home .home-title{
-  background:url(assets/ui/moon/logo.webp) center/min(92%,360px) 100% no-repeat!important;padding:26px 0 22px!important;
+  background:url(assets/ui/moon/logo.webp?v=3) center/min(92%,360px) 100% no-repeat!important;padding:26px 0 22px!important;
 }
 html body #app#app#app#app#app #s-home .home-title::before,html body #app#app#app#app#app #s-home .home-title::after{display:none!important}
 html body #app#app#app#app#app #s-home .home-stage-arrow{
   width:38px!important;height:38px!important;border:0!important;border-radius:50%!important;box-shadow:none!important;
   background:center/contain no-repeat!important;color:transparent!important;font-size:0!important;
 }
-html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="-1"]{background-image:url(assets/ui/moon/arrow-l.webp)!important}
-html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="1"]{background-image:url(assets/ui/moon/arrow-r.webp)!important}
-html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="-1"]:active{background-image:url(assets/ui/moon/arrow-l-down.webp)!important}
-html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="1"]:active{background-image:url(assets/ui/moon/arrow-r-down.webp)!important}
+html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="-1"]{background-image:url(assets/ui/moon/arrow-l.webp?v=3)!important}
+html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="1"]{background-image:url(assets/ui/moon/arrow-r.webp?v=3)!important}
+html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="-1"]:active{background-image:url(assets/ui/moon/arrow-l-down.webp?v=3)!important}
+html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="1"]:active{background-image:url(assets/ui/moon/arrow-r-down.webp?v=3)!important}
 
 /* 任務分頁:2 × 2 的膠囊鈕,圖示在左、字在右 */
 html body #app#app#app#app#app #s-quest .qtabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px 8px!important;padding:6px 4px 8px!important}
@@ -426,14 +426,14 @@ html body #app#app#app#app#app #s-quest .qtabs button{
   color:#e8f3ff!important;font-weight:800!important;font-size:14px!important;letter-spacing:.2em;filter:none!important;
 }
 html body #app#app#app#app#app #s-quest .qtabs button.on{background-image:var(--to)!important;color:#fff4cf!important}
-html body #app#app#app#app#app #s-quest .qtabs button[data-k="daily"]{--tn:url(assets/ui/moon/qt-daily.webp);--to:url(assets/ui/moon/qt-daily-on.webp)}
-html body #app#app#app#app#app #s-quest .qtabs button[data-k="login"]{--tn:url(assets/ui/moon/qt-login.webp);--to:url(assets/ui/moon/qt-login-on.webp)}
-html body #app#app#app#app#app #s-quest .qtabs button[data-k="ach"]{--tn:url(assets/ui/moon/qt-ach.webp);--to:url(assets/ui/moon/qt-ach-on.webp)}
-html body #app#app#app#app#app #s-quest .qtabs button[data-k="shop"]{--tn:url(assets/ui/moon/qt-shop.webp);--to:url(assets/ui/moon/qt-shop-on.webp)}
+html body #app#app#app#app#app #s-quest .qtabs button[data-k="daily"]{--tn:url(assets/ui/moon/qt-daily.webp?v=3);--to:url(assets/ui/moon/qt-daily-on.webp?v=3)}
+html body #app#app#app#app#app #s-quest .qtabs button[data-k="login"]{--tn:url(assets/ui/moon/qt-login.webp?v=3);--to:url(assets/ui/moon/qt-login-on.webp?v=3)}
+html body #app#app#app#app#app #s-quest .qtabs button[data-k="ach"]{--tn:url(assets/ui/moon/qt-ach.webp?v=3);--to:url(assets/ui/moon/qt-ach-on.webp?v=3)}
+html body #app#app#app#app#app #s-quest .qtabs button[data-k="shop"]{--tn:url(assets/ui/moon/qt-shop.webp?v=3);--to:url(assets/ui/moon/qt-shop-on.webp?v=3)}
 /* 已領取 = 綠色印章 */
 html body #app#app#app#app#app #s-quest .qdone{
   display:inline-grid!important;place-items:center!important;width:66px!important;height:66px!important;margin:-14px -4px -14px 0!important;
-  background:url(assets/ui/moon/stamp.webp) center/contain no-repeat!important;transform:rotate(-12deg);
+  background:url(assets/ui/moon/stamp.webp?v=3) center/contain no-repeat!important;transform:rotate(-12deg);
   color:#eaffe6!important;font-size:11px!important;font-weight:900!important;letter-spacing:.05em;text-shadow:0 1px 2px #0b3a12!important;
 }
 
@@ -442,19 +442,19 @@ html body #app#app#app#app#app .rt-b.new,html body #app#app#app#app#app .rt-b.ma
   border:0!important;border-radius:0!important;box-shadow:none!important;background:center/100% 100% no-repeat!important;
   padding:3px 10px 4px!important;color:#fff!important;text-shadow:0 1px 2px #0009!important;
 }
-html body #app#app#app#app#app .rt-b.new{background-image:url(assets/ui/moon/tag-new.webp)!important}
-html body #app#app#app#app#app .rt-b.max{background-image:url(assets/ui/moon/tag-max.webp)!important;color:#fff6d8!important}
-html body #app#app#app#app#app .rt-b.up{background-image:url(assets/ui/moon/tag-up.webp)!important;padding-left:18px!important}
+html body #app#app#app#app#app .rt-b.new{background-image:url(assets/ui/moon/tag-new.webp?v=3)!important}
+html body #app#app#app#app#app .rt-b.max{background-image:url(assets/ui/moon/tag-max.webp?v=3)!important;color:#fff6d8!important}
+html body #app#app#app#app#app .rt-b.up{background-image:url(assets/ui/moon/tag-up.webp?v=3)!important;padding-left:18px!important}
 
 /* 戰鬥頂部:撤退・敵情・倍速 */
 html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="pquit"],[data-act="bquit"],[data-act="peinfo"],[data-act="beinfo"],[data-act="pspeed"],[data-act="bspeed"]){
   background:center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;
   width:60px!important;height:32px!important;padding:0!important;color:transparent!important;font-size:0!important;
 }
-html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="pquit"],[data-act="bquit"]){background-image:url(assets/ui/moon/bt-quit.webp)!important}
-html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="peinfo"],[data-act="beinfo"]){background-image:url(assets/ui/moon/bt-info.webp)!important}
+html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="pquit"],[data-act="bquit"]){background-image:url(assets/ui/moon/bt-quit.webp?v=3)!important}
+html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="peinfo"],[data-act="beinfo"]){background-image:url(assets/ui/moon/bt-info.webp?v=3)!important}
 html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="pspeed"],[data-act="bspeed"]){
-  background-image:url(assets/ui/moon/bt-speed.webp)!important;
+  background-image:url(assets/ui/moon/bt-speed.webp?v=3)!important;
   color:#ffe7a8!important;font-size:10px!important;font-weight:900!important;text-align:right!important;padding:14px 7px 0 0!important;text-shadow:0 1px 2px #000!important;
 }
 /* 勝利 / 敗北 緞帶 */
@@ -463,12 +463,12 @@ html body #app#app#app#app#app .result h2.win,html body #app#app#app#app#app .re
   background:center/contain no-repeat!important;color:#fff3cf!important;text-shadow:0 2px 4px #020a1f,0 0 10px #ffd36e99!important;
   width:min(86%,300px);margin:0 auto!important;padding:84px 0 36px!important;font-size:26px!important;
 }
-html body #app#app#app#app#app .result h2.win{background-image:url(assets/ui/moon/win.webp)!important}
-html body #app#app#app#app#app .result h2.lose{background-image:url(assets/ui/moon/lose.webp)!important;color:#e4ecff!important;text-shadow:0 2px 4px #020a1f!important}
+html body #app#app#app#app#app .result h2.win{background-image:url(assets/ui/moon/win.webp?v=3)!important}
+html body #app#app#app#app#app .result h2.lose{background-image:url(assets/ui/moon/lose.webp?v=3)!important;color:#e4ecff!important;text-shadow:0 2px 4px #020a1f!important}
 
 /* 小圓鈕:i、鎖 */
-html body #app#app#app#app#app .info{background:url(assets/ui/moon/rb-info.webp) center/contain no-repeat!important;border:0!important;color:transparent!important;font-size:0!important;box-shadow:none!important}
-html body #app#app#app#app#app .card-lock .kit-lock{content:url(assets/ui/moon/rb-lock.webp)}
+html body #app#app#app#app#app .info{background:url(assets/ui/moon/rb-info.webp?v=3) center/contain no-repeat!important;border:0!important;color:transparent!important;font-size:0!important;box-shadow:none!important}
+html body #app#app#app#app#app .card-lock .kit-lock{content:url(assets/ui/moon/rb-lock.webp?v=3)}
 
 /* 首頁立繪:圓形月光拱窗框 */
 html body #app#app#app#app#app #s-home .home-hero{
@@ -478,7 +478,7 @@ html body #app#app#app#app#app #s-home .home-hero{
 html body #app#app#app#app#app #s-home .home-hero .hero-art{inset:7.5% 7.5% 6.5%!important;border-radius:50%!important;border:0!important;box-shadow:none!important}
 html body #app#app#app#app#app #s-home .home-hero::after{
   content:""!important;display:block!important;position:absolute!important;inset:-4% -4% -6%!important;z-index:3!important;pointer-events:none!important;
-  background:url(assets/ui/moon/hero-ring.webp) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;
+  background:url(assets/ui/moon/hero-ring.webp?v=3) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;
 }
 html body #app#app#app#app#app #s-home .home-hero::before{display:none!important}
 html body #app#app#app#app#app #s-home .home-hero .hero-name{z-index:4!important}
