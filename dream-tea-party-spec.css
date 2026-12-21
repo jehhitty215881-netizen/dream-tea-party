@@ -526,3 +526,17 @@ html body #app#app#app#app#app .result h2.win,html body #app#app#app#app#app .re
   font-size:24px!important;line-height:1!important;letter-spacing:.08em!important;text-indent:.08em!important;
 }
 html body #app#app#app#app#app .result h2.lose{aspect-ratio:370/194!important;padding-top:calc(min(86cqw,300px) * .10)!important}
+
+/* 召喚結果 / 戰鬥結算:深藍底縮進框內(框角外不再露出方角):用透明邊框把底色留在框裡 */
+html body #app#app#app#app#app #layer :is(.rs,.result){
+  border-style:solid!important;border-color:transparent!important;border-width:16px 12px 18px!important;
+  background:radial-gradient(ellipse at 50% 25%,#1d3f86,#0d1f48 60%,#08142f) padding-box!important;border-radius:22px!important;
+}
+html body #app#app#app#app#app #layer .rs{padding:14px 4px 16px!important}
+html body #app#app#app#app#app #layer .result{padding:10px 4px 22px!important}
+html body #app#app#app#app#app #layer :is(.rs,.result)::before{display:none!important}
+html body #app#app#app#app#app .rs .rs-title{margin:12px auto 6px!important;padding:12px 0 10px!important;line-height:1.1!important}
+/* 十連的小卡:屬性章縮小放左上,稀有度牌縮小放右上,互不重疊 */
+html body #app#app#app#app#app .rs-grid:not(.n1) .rt-orb[class*=" o-"]{width:17px!important;height:16px!important;left:1px!important;top:1px!important}
+html body #app#app#app#app#app .rs-grid:not(.n1) .rt-r{width:28px!important;height:13px!important;right:1px!important;top:3px!important}
+html body #app#app#app#app#app .rs-grid:not(.n1) .rt-b{font-size:10px!important;padding:2px 7px 3px!important;bottom:2px!important;left:50%!important;transform:translateX(-50%)!important;white-space:nowrap}
