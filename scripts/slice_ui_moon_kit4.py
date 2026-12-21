@@ -37,7 +37,7 @@ S['res-gem'] = put('res-gem', piece((873, 106, 1200, 174)))
 S['res-coin'] = put('res-coin', piece((1204, 106, 1524, 174)))
 # navbar: the new strip is 10:1 (old 17:1, with the summon notch elsewhere), so the old one stays
 S['lily-line'] = put('lily-line', piece((920, 174, 1446, 262)))
-for n, x0, x1 in [('battle', 20, 158), ('team', 165, 298), ('summon', 300, 460), ('dex', 464, 600), ('quest', 606, 742)]:
+for n, x0, x1 in [] and [('battle', 20, 158), ('team', 165, 298), ('summon', 300, 460), ('dex', 464, 600), ('quest', 606, 742)]:   # 2026-12-21 使用者比較喜歡舊的導覽按鈕,不從這張重切
     y = (262, 407) if n == 'summon' else (282, 402)
     S['nav-' + n] = put('nav-' + n, piece((x0, y[0], x1, y[1])))
     y = (407, 545) if n == 'summon' else (416, 532)
