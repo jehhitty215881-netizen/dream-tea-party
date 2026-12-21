@@ -866,6 +866,12 @@
   /* 名字跟著「套裝 × 部位」的美術走(2026-12-20:原本用舊裝備名,跟圖對不上)。
    * 有套裝:套裝專屬名稱;模式專屬套裝(還沒有美術):套裝名・部位;沒有套裝:部位 × 稀有度的基本款名。 */
   const SET_PIECE_NAMES = {   // 2026-12-20:模式專屬 18 套也有美術了(assets/equipment/source/mode-*-sheet.png)
+    elFire:     { head: '玫焰禮帽', necklace: '紅玉墜鍊', clothing: '熾焰禮服', ring: '焰心戒指', earrings: '赤晶耳墜', relic: '紅茶壺組' },
+    elWater:    { head: '青花禮帽', necklace: '藍淚項鍊', clothing: '青花長袍', ring: '瓷花戒指', earrings: '青瓷耳墜', relic: '珍珠貝殼' },
+    elThunder:  { head: '新月銀冠', necklace: '月星項鍊', clothing: '雷紋披風', ring: '雷光戒指', earrings: '銀鈴耳飾', relic: '雷鳴星儀' },
+    elWind:     { head: '羽翼禮帽', necklace: '旋風項鍊', clothing: '風羽披風', ring: '羽飾戒指', earrings: '白羽耳墜', relic: '夢風羽扇' },
+    elIce:      { head: '冰晶頭冠', necklace: '雪花項鍊', clothing: '霜絨斗篷', ring: '雪花戒指', earrings: '雪晶耳墜', relic: '冰糖水晶' },
+    elGrass:    { head: '玫瑰花冠', necklace: '花露香瓶', clothing: '花瓣禮裙', ring: '玫瑰戒指', earrings: '櫻花耳墜', relic: '花語香囊' },
     moonflower: { head: '新月冠冕', necklace: '月痕項鍊', clothing: '月影禮服', ring: '月輝戒指', earrings: '新月耳墜', relic: '月影天球儀' },
     ember:      { head: '赤焰王冠', necklace: '焰晶項鍊', clothing: '緋焰大衣', ring: '赤晶戒指', earrings: '焰滴耳墜', relic: '熔焰沙漏' },
     starmetal:  { head: '星輝冠冕', necklace: '星芒項鍊', clothing: '星月禮袍', ring: '星環雙戒', earrings: '星芒耳墜', relic: '星環天球' },

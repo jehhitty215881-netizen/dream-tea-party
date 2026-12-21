@@ -18,16 +18,22 @@ SHEETS = {
     'chain': dict(sets=['chTime', 'chLong', 'chRhythm', 'chHeart', 'chFirst', 'chBoss'],
                   XL=[320, 489, 641, 803, 962, 1116], XR=[479, 633, 795, 951, 1106, 1275],
                   YT=[121, 281, 441, 601, 759, 917], YB=[272, 431, 592, 750, 907, 1068]),
+    # 2026-12-21 元素套裝(assets/equipment/source/element-sheet.png;炎 潮 雷 風 霜 花)
+    'element': dict(file='element-sheet.png', ins=16, sets=['elFire', 'elWater', 'elThunder', 'elWind', 'elIce', 'elGrass'],
+                    XL=[37, 247, 456, 665, 867, 1060], XR=[222, 429, 639, 842, 1034, 1230],
+                    YT=[37, 234, 432, 629, 823, 1017], YB=[201, 400, 598, 792, 985, 1191]),
 }
 INS, RAD = 9, 44
 mask = Image.new('L', (1024, 1024), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, 1023, 1023), radius=RAD * 4, fill=255); mask = mask.resize((256, 256), Image.LANCZOS)
 ready = {}
+import sys
 for mode, c in SHEETS.items():
-    src = Image.open(f'assets/equipment/source/mode-{mode}-sheet.png').convert('RGB')
+    if len(sys.argv) > 1 and mode not in sys.argv[1:]: continue
+    src = Image.open('assets/equipment/source/' + c.get('file', f'mode-{mode}-sheet.png')).convert('RGB')
     for r, sid in enumerate(c['sets']):
         os.makedirs(f'assets/equipment/sets/{sid}', exist_ok=True)
         for k, slot in enumerate(SLOTS):
-            cell = src.crop((c['XL'][k] + INS, c['YT'][r] + INS, c['XR'][k] - INS, c['YB'][r] - INS)); w, h = cell.size; S = max(w, h)
+            I = c.get('ins', INS); cell = src.crop((c['XL'][k] + I, c['YT'][r] + I, c['XR'][k] - I, c['YB'][r] - I)); w, h = cell.size; S = max(w, h)
             a = np.asarray(cell).astype(float)
             edge = np.concatenate([a[:4].reshape(-1, 3), a[-4:].reshape(-1, 3), a[:, :4].reshape(-1, 3), a[:, -4:].reshape(-1, 3)])
             lum = edge.mean(1); bg = tuple(int(x) for x in np.median(edge[lum <= np.percentile(lum, 50)], 0))
