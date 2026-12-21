@@ -89,3 +89,23 @@ def white_cut(box, hollow=False):
 sizes['result-frame'] = save(white_cut((632, 666, 1084, 978), hollow=True), 'result-frame')
 sizes['title-bar'] = save(white_cut((1096, 670, 1500, 760)), 'title-bar')
 print(sizes)
+
+# normalise the nav buttons: every frame (alpha > 200) gets the same width and sits centred on the same bottom line,
+# with the glow of the selected version around it, so all ten pictures line up when shown at one size
+def normalise(name, frame_w, canvas):
+    im = Image.open(f'{OUT}/{name}.webp').convert('RGBA'); a = np.asarray(im)
+    lab, n = ndimage.label(a[..., 3] > 200)                   # the frame = biggest solid piece (ignore stray specks)
+    big_id = np.argmax(np.bincount(lab.ravel())[1:]) + 1
+    ys, xs = np.where(lab == big_id)
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    k = frame_w / (x1 - x0)
+    big = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    cx, by = (x0 + x1) / 2 * k, y1 * k
+    W, H = canvas
+    out = Image.new('RGBA', (W, H)); out.alpha_composite(big, (round(W / 2 - cx), round(H - 8 - by)))
+    out.save(f'{OUT}/{name}.webp', 'WEBP', quality=92)
+for k in ['battle', 'team', 'dex', 'quest']:
+    for s in ('', '-on'):
+        normalise(f'nav-{k}{s}', 236, (300, 300))
+for s in ('', '-on'):
+    normalise(f'nav-summon{s}', 380, (440, 440))

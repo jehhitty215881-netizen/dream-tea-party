@@ -594,3 +594,8 @@ html body #app#app#app#app#app .eq-slots.v2 .eq-slot .ic .gear-art{box-shadow:0 
 html body #app#app#app#app#app .eq-slots.v2 .eq-slot > i{color:#f3cf84!important;text-shadow:0 0 6px rgba(255,214,140,.6)!important;font-style:normal!important;opacity:1!important}
 html body #app#app#app#app#app .eq-slots.v2 .eq-slot{border:1px solid rgba(232,194,122,.55)!important;background:rgba(120,165,255,.08)!important;box-shadow:none!important}
 html body #app#app#app#app#app .eq-slots.v2 .eq-slot.has,html body #app#app#app#app#app .eq-slots.v2 .eq-slot.worn{border-color:#ffe2a0!important;background:rgba(120,165,255,.16)!important;box-shadow:0 0 10px rgba(255,214,140,.25)!important}
+/* nav pictures are normalised (same frame size, same bottom line): show them all at one size, no per-state scaling */
+html body #app#app#app#app#app #nav > button:not(.nav-sum) > i{width:56px!important;height:56px!important;bottom:20px!important}
+html body #app#app#app#app#app #nav > button:not(.nav-sum) .nav-img.on,html body #app#app#app#app#app #nav > button:not(.nav-sum) .nav-img.off{transform:none!important;object-position:center!important}
+html body #app#app#app#app#app #nav .nav-sum .ns-core{width:80px!important;height:80px!important;bottom:17px!important}
+html body #app#app#app#app#app #nav .nav-sum .ns-core .nav-img{transform:none!important}
