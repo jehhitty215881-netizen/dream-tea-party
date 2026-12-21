@@ -632,6 +632,8 @@ with sync_playwright() as p:
     # The first-visit tutorial is an intentional modal; dismiss it before clicking gear controls.
     if pg.locator('#layer [data-act="tutskip"]').count():
         pg.click('#layer [data-act="tutskip"]')
+    # 2026-12-21: filters now sit in a collapsible 篩選／排序 panel
+    pg.evaluate("()=>{const d=document.querySelector('#s-gear .eqv2-filters');if(d)d.open=true}")
     pg.click('#s-gear [data-act="eqv2filter"][data-k="sort"][data-v="newest"]')
     pref=pg.evaluate("()=>JSON.parse(localStorage.getItem('dtp_equipment_ui_preferences_v1')||'{}')")
     chk('equipment filters persist in UI preferences, not the player save',pref.get('sort')=='newest',pref)

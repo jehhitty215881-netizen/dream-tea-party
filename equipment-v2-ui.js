@@ -191,7 +191,17 @@
       return '<div class="eqv2-item r-' + esc(it.rarity) + (where ? ' worn' : '') + '">' + wornTag + (D.GearArt ? D.GearArt.img(it, '', 52) : '') +
         '<span class="eqv2-item-rar">' + rarityLabel(it.rarity) + '</span><b>' + esc(it.name||it.legacyId||it.id) + '</b>' +
         '<small>' + esc(slotName(it.slot)) + ' ・ ' + status + (it.locked?' ・ <img class="kit-ico" src="assets/ui/kit/lock.webp" alt="" draggable="false">已鎖定':'') + '</small>' +
-        '<small>' + esc(statText(it.mainStat)) + '</small><small>' + esc(subStatText(it.subStats||[])) + '</small>' + actions + '</div>';
+        '<small>' + esc(statText(it.mainStat)) + '</small><small>' + esc(subStatText(it.subStats||[])) + '</small>' + (it.setId&&V.SETS[it.setId]?'<small>套裝：' + esc(V.SETS[it.setId].name) + '</small>':'') + actions + '</div>';
+    };
+    // 2026-12-21:背包改成圖示格,點一下=穿給目前角色,常按=看屬性(詳細卡片放在 holdDetail 裡)
+    holdDetail = Object.create(null);
+    const renderIcon = it => {
+      const where=equippedIndex[it.id], owner=where&&D.charById[where.charId];
+      holdDetail[it.id] = renderItem(it);
+      const face = where && owner && UI.hasArt && UI.hasArt(owner) ? '<i class="eqv2-icon-face" style="' + UI.faceBg(owner, 2.4, 1, 0.4) + '"></i>' : (where ? '<i class="eqv2-icon-face is-dot"></i>' : '');
+      return '<button type="button" class="eqv2-icon r-' + esc(it.rarity) + (where ? ' worn' : '') + (it.locked ? ' locked' : '') + (where && where.charId===selected ? ' on-me' : '') + '" data-act="eqv2tap" data-uid="' + esc(it.id) + '" aria-label="' + esc(it.name||it.id) + '">' +
+        (D.GearArt ? D.GearArt.img(it, '', 48) : '') + '<span class="eqv2-icon-rar">' + esc(it.rarity) + '</span>' + face +
+        (it.locked ? '<img class="eqv2-icon-lock" src="assets/ui/kit/lock.webp" alt="" draggable="false">' : '') + '</button>';
     };
     let inventory = '';
     if (!inv.length) inventory='<div class="eqv2-empty"><span>✧</span><b>沒有符合條件的裝備</b><small>可清除篩選，或取得更多裝備。</small></div>';
@@ -199,10 +209,11 @@
       const groups=Object.create(null);
       inv.forEach(it=>{const id=it.setId&&V.SETS[it.setId]?it.setId:'none';(groups[id]=groups[id]||[]).push(it);});
       const order=Object.keys(V.SETS).concat('none').filter(id=>groups[id]);
-      inventory=order.map(id=>'<section class="eqv2-set-group"><div class="eqv2-set-group-head"><b>' + esc(id==='none'?'無套裝':V.SETS[id].name) + '</b><span>' + groups[id].length + ' 件</span></div><div class="eqv2-inventory">' + groups[id].map(renderItem).join('') + '</div></section>').join('');
-    } else inventory='<div class="eqv2-inventory">' + inv.map(renderItem).join('') + '</div>';
+      inventory=order.map(id=>'<section class="eqv2-set-group"><div class="eqv2-set-group-head"><b>' + esc(id==='none'?'無套裝':V.SETS[id].name) + '</b><span>' + groups[id].length + ' 件</span></div><div class="eqv2-inventory eqv2-icons">' + groups[id].map(renderIcon).join('') + '</div></section>').join('');
+    } else inventory='<div class="eqv2-inventory eqv2-icons">' + inv.map(renderIcon).join('') + '</div>';
+    if (inv.length) inventory = '<p class="eqv2-icon-hint">點一下：穿給目前角色 ・ 常按：看屬性、鎖定、分解</p>' + inventory;
     const inventorySection = '<section class="eqv2-panel"><div class="eqv2-section-head"><b>裝備收藏</b><span>' + inv.length + ' / ' + inventoryStatus.count + ' 件</span></div>' +
-      sortControls + rarityControls + setControls + toggleControls + trimNotice + warning + salvageControls + inventory + '</section>';
+      '<details class="eqv2-filters"' + (gearPrefs.rarity||gearPrefs.setId||gearPrefs.locked||gearPrefs.unworn ? ' open' : '') + '><summary>篩選／排序' + (gearPrefs.rarity||gearPrefs.setId||gearPrefs.locked||gearPrefs.unworn ? '（使用中）' : '') + '</summary>' + sortControls + rarityControls + setControls + toggleControls + '</details>' + trimNotice + warning + salvageControls + inventory + '</section>';
     const migrationBanner = v2On ? '' :
       '<section class="eqv2-migration-callout"><div><b>✧ 首次啟用裝備穿戴</b><p>目前舊版裝備資料仍在安全預覽模式，因此穿戴按鈕尚未開放。先檢查轉換內容，確認後系統會備份舊背包、穿戴紀錄與強化等級，再啟用正式穿戴。</p></div><button class="btn gold" data-act="eqv2preview">檢查並啟用</button></section>';
     screen.innerHTML = UI.top('裝備工坊') + '<div class="scroll eqv2-scroll">' +
@@ -249,6 +260,31 @@
     const pickerSheet = pickerOverlay && pickerOverlay.querySelector('.sheet');
     if (pickerSheet) pickerSheet.classList.add('eqv2-picker-sheet');
   }
+  let holdDetail = Object.create(null);
+  let holdOv = null;
+  function closeHold() { if (holdOv) { const o = holdOv; holdOv = null; UI.close(o); } }
+  function showHold(uid) {
+    const html = holdDetail[uid];
+    if (!html) return;
+    closeHold();
+    holdOv = UI.sheet('<div class="eqv2-hold">' + html + '<button class="btn eqv2-hold-close" data-act="eqv2holdclose">關閉</button></div>', () => { holdOv = null; });
+  }
+  (function installLongPress() {
+    if (window.__eqv2Hold) return; window.__eqv2Hold = true;
+    let timer = 0, fired = false, sx = 0, sy = 0;
+    const clear = () => { clearTimeout(timer); timer = 0; };
+    document.addEventListener('pointerdown', e => {
+      const b = e.target.closest && e.target.closest('.eqv2-icon');
+      fired = false; clear();
+      if (!b) return;
+      sx = e.clientX; sy = e.clientY;
+      timer = setTimeout(() => { timer = 0; fired = true; b.classList.add('held'); setTimeout(() => b.classList.remove('held'), 250); try { navigator.vibrate && navigator.vibrate(12); } catch (_) {} showHold(b.dataset.uid); }, 430);
+    }, true);
+    document.addEventListener('pointermove', e => { if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clear(); }, true);
+    ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, clear, true));
+    document.addEventListener('click', e => { if (fired && e.target.closest && e.target.closest('.eqv2-icon')) { e.preventDefault(); e.stopPropagation(); } fired = false; }, true);
+    document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.eqv2-icon')) e.preventDefault(); }, true);
+  })();
   function inspectGearItem(uid) {
     let ps;
     try { ps = previewSave(); } catch (e) { return; }
@@ -309,6 +345,7 @@
       '.eqv2-mini-acq{margin-top:4px}.eqv2-mini-acq>summary{cursor:pointer;font-size:12px;color:#e8d2a6;padding:4px 0}' +
       '.eqv2-sets-mini .eqv2-set-note{margin:2px 0 4px;font-size:10px}' +
       '.eqv2-mode-tag{font-style:normal;font-size:9px;margin-left:4px;padding:0 4px;border-radius:5px;background:rgba(132,169,255,.25);color:#c7d8ff;vertical-align:1px}';
+    style.textContent += '.eqv2-icons{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(56px,1fr))!important;gap:7px!important}.eqv2-icon{position:relative;aspect-ratio:1;padding:3px;border-radius:10px;border:1.5px solid rgba(160,175,205,.45);background:radial-gradient(circle at 50% 40%,rgba(60,80,130,.55),rgba(8,14,30,.9));display:grid;place-items:center;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:transform .12s}.eqv2-icon img:not(.eqv2-icon-lock),.eqv2-icon .gear-art{width:86%!important;height:86%!important;object-fit:contain;pointer-events:none}.eqv2-icon.r-R{border-color:#7aa7d8}.eqv2-icon.r-SR{border-color:#b691f0}.eqv2-icon.r-SSR{border-color:#f0c869}.eqv2-icon.r-UR{border-color:#ff9a6b;box-shadow:0 0 8px rgba(255,150,100,.45)}.eqv2-icon.worn{opacity:.78}.eqv2-icon.on-me{opacity:1;outline:2px solid #ffe7a6;outline-offset:1px}.eqv2-icon.held{transform:scale(.92)}.eqv2-icon:active{transform:scale(.95)}.eqv2-icon-rar{position:absolute;left:2px;bottom:1px;font:700 8px/1 sans-serif;color:#fff;padding:2px 3px;border-radius:4px;background:rgba(0,0,0,.55)}.eqv2-icon-face{position:absolute;right:-3px;top:-3px;width:20px;height:20px;border-radius:50%;border:1.5px solid #ffe7a6;background-color:#223}.eqv2-icon-face.is-dot{width:10px;height:10px;background:#ffe7a6}.eqv2-icon-lock{position:absolute;left:1px;top:1px;width:14px;height:14px}.eqv2-icon-hint{font-size:10px;color:#a4b0ca;margin:6px 2px}.eqv2-filters{margin:6px 0;border:1px solid rgba(210,185,139,.22);border-radius:10px;padding:4px 8px}.eqv2-filters>summary{font-size:11px;color:#e9d7a8;padding:5px 0;cursor:pointer}.eqv2-hold{padding:6px 4px 2px}.eqv2-hold .eqv2-item{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:4px;width:100%;max-width:none;border:0!important;background:none!important;box-shadow:none!important;padding:0!important}.eqv2-hold .eqv2-item .gear-art{width:84px!important;height:84px!important}.eqv2-hold .eqv2-item>b{font-size:17px;color:#fff3cf}.eqv2-hold .eqv2-item>small{display:block;font-size:12px;line-height:1.55;color:#d8e2f6}.eqv2-hold .eqv2-item>small:nth-of-type(2){color:#ffe7a6;font-weight:700;font-size:13px}.eqv2-hold .eqv2-item-actions{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}.eqv2-hold .worn-tag{position:static!important;margin:0 auto}.eqv2-hold-close{display:block;margin:10px auto 0}.eqv2-set-group .eqv2-set-group-head{margin:8px 0 5px}';
     style.textContent += '.eqv2-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:7px 0}.eqv2-filter-row>span{font-size:9px;color:#a4b0ca;min-width:40px}.eqv2-filter-chip{padding:6px 8px;border:1px solid rgba(210,185,139,.24);border-radius:8px;background:rgba(7,12,24,.55);color:#b7bfd2;font-size:9px}.eqv2-filter-chip.on{border-color:rgba(229,201,143,.8);background:rgba(63,84,133,.45);color:#f5dca8}.eqv2-set-group{margin-top:10px}.eqv2-set-group-head{display:flex;justify-content:space-between;padding:7px 3px;color:#e7d4a8;font-size:11px}.eqv2-set-group-head span{color:#98a1b5}.eqv2-cap-warning{margin:8px 0;padding:9px;border:1px solid rgba(230,154,103,.45);border-radius:9px;background:rgba(125,66,47,.18);color:#f2c29a;font-size:10px;line-height:1.5}.eqv2-salvage-row{padding-top:5px;border-top:1px solid rgba(158,174,210,.12)}.eqv2-optimizer .eqv2-item-actions{margin-top:8px}.eqv2-optimizer .eqv2-item-actions .btn{flex:1;min-width:0}.eqv2-inventory-progress .eqv2-set-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:380px){.eqv2-inventory-progress .eqv2-set-grid{grid-template-columns:1fr}.eqv2-filter-row>span{min-width:34px}}';
     document.head.appendChild(style);
   
@@ -423,12 +460,23 @@
       UI.toast('已為目前角色穿戴裝備');
     };
 
+    UI.ACT.eqv2holdclose = () => closeHold();
+    UI.ACT.eqv2tap = d => {
+      if (!v2Live()) return showHold(d.uid);
+      let ps; try { ps = previewSave(); } catch (e) { return; }
+      const it = ps && ps.gear && ps.gear.items && ps.gear.items[d.uid];
+      if (!it) return;
+      if (it.locked) return UI.toast('這件已鎖定，常按可以看屬性或解鎖');
+      const where = V.equippedIndex(ps.gear)[d.uid];
+      if (where && where.charId === selected) return UI.toast('目前角色已經穿著這件');
+      UI.ACT.eqv2equip(d);
+    };
     UI.ACT.eqv2equip = d => {
       if (!v2Live()) return UI.toast('目前僅供安全預覽，尚未啟用正式遷移');
       const r = V.equip(G.s, selected, d.uid);
       if (!r.ok) return UI.toast('裝備失敗：' + r.err);
       G.s.gear = r.save.gear;
-      G.save(); rerenderGear(); UI.toast('已更新裝備');
+      closeHold(); G.save(); rerenderGear(); UI.toast('已更新裝備');
     };
     UI.ACT.eqv2unequip = d => {
       if (!v2Live()) return UI.toast('目前僅供安全預覽');
@@ -442,7 +490,7 @@
       const r = V.setLocked(G.s, d.uid, d.locked === '1');
       if (!r.ok) return UI.toast('操作失敗：' + r.err);
       G.s.gear = r.save.gear;
-      G.save(); rerenderGear(); UI.toast(r.locked ? '已鎖定裝備' : '已解除鎖定');
+      closeHold(); G.save(); rerenderGear(); UI.toast(r.locked ? '已鎖定裝備' : '已解除鎖定');
     };
 
     UI.ACT.eqv2dismissTrimNotice = () => { delete G.s.eqTrimNotice; G.save(); rerenderGear(); };
@@ -504,6 +552,7 @@
       const item=G.s.gear.items[d.uid]; if(!item) return UI.toast('找不到裝備');
       UI.dialog('確認分解裝備？',item.name+' 將永久消失。已鎖定或穿戴中的裝備不可分解。',[
         {t:'取消'},{t:'確認分解',cls:'danger',fn:()=>{
+          closeHold();
           const result=V.salvageItem(G.s,d.uid);
           if(!result.ok) return UI.toast('分解失敗：'+result.err);
           G.s.gear=result.save.gear; G.s.gold=result.save.gold; G.s.leaf=result.save.leaf; G.save();
