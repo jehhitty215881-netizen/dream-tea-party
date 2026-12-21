@@ -32,9 +32,9 @@
     melt: { name: '糖融', en: 'Glaze', mult: 1.5 },
     blast: { name: '煙花', en: 'Fireworks', mult: 1, aoe: 0.35 },
     freeze: { name: '糖封', en: 'Sugarlock', mult: 1, freeze: true, vuln: 0.2 },
-    shock: { name: '月漣', en: 'Ripple', mult: 1, dot: 0.25, turns: 2 },
+    shock: { name: '月漣', en: 'Ripple', mult: 1, dot: 0.15, turns: 2 },
     swirl: { name: '夢旋', en: 'Whirl', mult: 1, aoe: 0.25, spread: true },
-    blaze: { name: '玫焰', en: 'Rosefire', mult: 1, dot: 0.20, turns: 3 },
+    blaze: { name: '玫焰', en: 'Rosefire', mult: 1, dot: 0.12, turns: 3 },
     bloom: { name: '花香', en: 'Blossom', mult: 1.0, heal: 0.03, atkUp: 0.10 }
   };
   const PAIR = { 'fire+water': 'steam', 'fire+ice': 'melt', 'fire+thunder': 'blast', 'ice+water': 'freeze', 'thunder+water': 'shock', 'fire+grass': 'blaze', 'grass+water': 'bloom' };
@@ -98,26 +98,29 @@
   const SET_OF_EL = { fire: 'elFire', water: 'elWater', thunder: 'elThunder', wind: 'elWind', ice: 'elIce', grass: 'elGrass' };
   const sbOf = u => (u && (u.setBonuses || (u.spec && u.spec.setBonuses))) || {};
   const rdOf = u => (u && (u.reactDmg != null ? u.reactDmg : u.spec && u.spec.reactDmg)) || 0;
-  function ownElBoost(u, el) { const k = SET_OF_EL[el]; return k && k !== 'elGrass' && sbOf(u)[k + '2'] ? 1.15 : 1; }
+  function ownElBoost(u, el) { const k = SET_OF_EL[el]; return k && k !== 'elGrass' && sbOf(u)[k + '2'] ? 1.2 : 1; }
   /** 反應效果加成:u = 觸發的角色(花 = null),team = 我方全部,a / b = 參與的兩個元素 */
+  function hasEl4(u, a, b, team) {
+    return [a, b].some(el => { const k = SET_OF_EL[el]; return k && (k === 'elGrass' ? (team || []).some(x => sbOf(x).elGrass4) : sbOf(u)[k + '4']); });
+  }
   function reactPower(u, team, a, b) {
     let p = 1 + rdOf(u);
     const sb = sbOf(u);
-    for (const el of [a, b]) { const k = SET_OF_EL[el]; if (!k) continue; if (k === 'elGrass' ? (team || []).some(x => sbOf(x).elGrass4) : sb[k + '4']) { p += 0.4; break; } }
+    for (const el of [a, b]) { const k = SET_OF_EL[el]; if (!k) continue; if (k === 'elGrass' ? (team || []).some(x => sbOf(x).elGrass4) : sb[k + '4']) { p += 0.8; break; } }
     if (sb.starmetal4) p += 0.2;
     return p;
   }
   function scaled(rx, p, u, team) {
     const o = Object.assign({}, rx);
     if (o.mult > 1) o.mult = 1 + (o.mult - 1) * p;
-    if (o.aoe) o.aoe *= p; if (o.dot) o.dot *= p * (sbOf(u).ember4 ? 1.3 : 1); if (o.heal) o.heal *= p * ((team || []).some(x => sbOf(x).whiteTea4) ? 2 : 1);
+    if (o.aoe) o.aoe *= p; if (o.dot) o.dot *= p * (sbOf(u).ember4 ? 1.15 : 1); if (o.heal) o.heal *= p * ((team || []).some(x => sbOf(x).whiteTea4) ? 2 : 1);
     if (o.vuln) o.vuln *= p; if (o.atkUp) o.atkUp *= p;
     o.delay = 1 + (sbOf(u).butterfly4 ? 1 : 0);
     return o;
   }
   /* 元素平衡修正(2026-12-21):加入元素反應後重新模擬,偏離太多的角色調整攻擊 / 生命(技能傷害、回復跟著攻擊走)。
    * 潮元素能配炎(沸茶)、霜(糖封)、雷(月漣)、愛心的花(花香)四種反應,最吃香;純靠特定隊友的角色(引爆、治療)變弱。 */
-  const TUNE0 = { violetring: { atk: 0.9 }, bouquet: { atk: 0.85 }, hanatati: { atk: 2.2, hp: 1.4, auto: { atk: 3.5 }, puzzle: { atk: 1.88 }, chain: { atk: 2.5 }, tap: { atk: 4.22, hp: 1.5 } }, butterfly: { atk: 1.3, hp: 1.2 }, mushroom: { atk: 1.2 }, crimson: { atk: 1.2 }, moon: { atk: 1.2, hp: 1.3, puzzle: { atk: 1.5 }, chain: { atk: 3.45, hp: 2.1 }, tap: { atk: 2.2, hp: 1.5 } }, dreameater: { atk: 1.15 }, glassbox: { atk: 1.2 }, rosegoth: { atk: 1.1 }, witch: { atk: 1.1 }, xingyu: { atk: 1.1 }, bookstore: { atk: 1.1 }, petalboy: { atk: 1.1 }, lovesick: { atk: 1.1 }, qiqi: { auto: { atk: 2.25 }, tap: { atk: 2.09, hp: 1.5 } }, qqxmas: { atk: 1.25, auto: { atk: 1.63 }, tap: { atk: 1.4, hp: 1.5 }, chain: { atk: 1.2 } }, yanran: { puzzle: { atk: 3.29 }, chain: { atk: 2.52 }, tap: { atk: 2.64, hp: 1.95 } }, stardeer: { auto: { atk: 2.08 }, puzzle: { atk: 1.6 }, tap: { atk: 2.3, hp: 1.5 }, chain: { atk: 1.1 } }, bluerose: { puzzle: { atk: 3.43 }, chain: { atk: 4.37, hp: 1.5 }, tap: { atk: 2.81, hp: 1.5 }, auto: { atk: 1.1 } }, tita: { atk: 1.2, puzzle: { atk: 2.34 }, chain: { atk: 1.8 }, tap: { atk: 2.99, hp: 1.8 } }, alice: { puzzle: { atk: 1.92 }, chain: { atk: 1.56 }, tap: { atk: 1.2, hp: 1.5 } } };   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)
+  const TUNE0 = { violetring: { atk: 0.9 }, bouquet: { atk: 0.85 }, hanatati: { atk: 2.2, hp: 1.4, auto: { atk: 3.5 }, puzzle: { atk: 1.88 }, chain: { atk: 2.5 }, tap: { atk: 4.22, hp: 1.5 } }, butterfly: { atk: 1.3, hp: 1.2 }, mushroom: { atk: 1.2 }, crimson: { atk: 1.2 }, moon: { atk: 1.2, hp: 1.3, puzzle: { atk: 1.5 }, chain: { atk: 2.76, hp: 2.1 }, tap: { atk: 1.76, hp: 1.5 } }, dreameater: { atk: 1.3 }, glassbox: { atk: 1.2 }, rosegoth: { atk: 1.1 }, witch: { atk: 1.1 }, xingyu: { atk: 1.1 }, bookstore: { atk: 1.1 }, petalboy: { atk: 1.1 }, lovesick: { atk: 1.1 }, qiqi: { auto: { atk: 2.25 }, tap: { atk: 2.19, hp: 1.5 } }, qqxmas: { atk: 1.25, auto: { atk: 1.63 }, tap: { atk: 1.4, hp: 1.5 }, chain: { atk: 1.2 } }, yanran: { puzzle: { atk: 3.62 }, chain: { atk: 2.77 }, tap: { atk: 2.9, hp: 1.95 } }, stardeer: { auto: { atk: 2.08 }, puzzle: { atk: 1.6 }, tap: { atk: 2.3, hp: 1.5 }, chain: { atk: 1.1 } }, bluerose: { puzzle: { atk: 3.43 }, chain: { atk: 5.03, hp: 1.5 }, tap: { atk: 3.09, hp: 1.5 }, auto: { atk: 1.1 } }, tita: { atk: 1.2, puzzle: { atk: 2.34 }, chain: { atk: 2.16 }, tap: { atk: 3.44, hp: 1.8 } }, alice: { puzzle: { atk: 2.02 }, chain: { atk: 2.11 }, tap: { atk: 1.44, hp: 1.5 } }, clockgoth: { atk: 1.15 } };   // 2026-12-21 UR 上修到 T0/T1(各模式分開調);延遲改成 2 回合一次後再調一次   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)
   const tuneOf = id => (D.ELEM_TUNE || TUNE0)[id];
   /** 各模式的係數 = 共通 × 該模式(例如 { atk: 1.2, chain: { atk: 1.5 } } 在連線是 ×1.8) */
   function tuneMode(id, mode) {
@@ -180,6 +183,7 @@
       const auraEl = e.aura.el, rx = scaled(R[r], reactPower(su, this.units, auraEl, el), su, this.units); e.aura = null;
       ev.push({ t: 'react', e: e.idx, r, a: auraEl, b: el });
       if (su && sbOf(su).moonflower4 && !this.buffs.some(b => b.tag === 'mf4' && b.who === su.idx)) this.buffs.push({ k: 'atk', who: su.idx, val: 0.10, turns: 2, tag: 'mf4' });
+      if (su && hasEl4(su, auraEl, el, this.units) && !this.buffs.some(b => b.tag === 'el4team')) this.buffs.push({ k: 'atk', who: 'team', val: 0.10, turns: 2, tag: 'el4team' });   // 元素套裝 4 件:觸發反應時全隊下一回合攻擊 +10%
       const dealt = hit.call(this, ev, e, amount * rx.mult, realSrc, tick);
       this._elemInner = true;
       try {
@@ -188,8 +192,8 @@
           const sp = el === 'wind' ? auraEl : el;
           for (const o of this.alive) if (o !== e && !(o.esh && o.esh.left > 0)) { o.aura = { el: sp, turns: 2 }; ev.push({ t: 'aura', e: o.idx, el: sp }); }
         }
-        if (rx.dot && e.alive) e.dots.push({ dmg: Math.max(1, Math.round(amount * rx.dot)), turns: rx.turns, src: realSrc });
-        if (rx.freeze && e.alive && this.turn - (e.frozeT | 0) >= 2) { e.frozeT = this.turn; if (e.cd <= 2) e.cd += rx.delay;   /* 已經被延後很久的敵人不再疊加(避免控場角色 + 糖封把敵人鎖死) */ e.vuln = rx.vuln; ev.push({ t: 'efreeze', e: e.idx, cd: e.cd }); }
+        if (rx.dot && e.alive) { e.dots = e.dots.filter(d => !d.el); e.dots.push({ dmg: Math.max(1, Math.round(amount * rx.dot)), turns: rx.turns, src: realSrc, el: r }); }   // 反應的持續傷害只留一層(新的蓋掉舊的)
+        if (rx.freeze && e.alive && this.turn - (e.frozeT | 0) >= 2) { e.frozeT = this.turn; if (e.cd <= 2 && this.turn - (e.dlyT == null ? -9 : e.dlyT) >= 2) { e.cd += rx.delay; e.dlyT = this.turn; }   /* 已經被延後很久的敵人不再疊加(避免控場角色 + 糖封把敵人鎖死) */ e.vuln = rx.vuln; ev.push({ t: 'efreeze', e: e.idx, cd: e.cd }); }
         if (rx.heal && this.hp > 0) this._heal(ev, this.maxHp * rx.heal, null, true);
         if (rx.atkUp && !this.buffs.some(b => b.tag === 'el_bloom')) this.buffs.push({ k: 'atk', who: 'team', val: rx.atkUp, turns: 2, tag: 'el_bloom' });
       } finally { this._elemInner = false; }
@@ -285,6 +289,7 @@
       const au = auraOf(this, t), r = react(au && au.el, el);
       if (!r) { setAura(this, t, el); return dd.call(this, src, t, e, ctx); }
       const auraEl = au.el, team = src.side === 'A' ? this.friends(src) : [], rx = src.side === 'A' ? scaled(R[r], reactPower(src, team, auraEl, el), src, team) : Object.assign({ delay: 1 }, R[r]); setAura(this, t, null);
+      if (src.side === 'A' && hasEl4(src, auraEl, el, team)) for (const a of team) if (a.alive) this.applyStatus(src, a, { t: 'atkup', key: 'el4team', val: 0.10, dur: 2, name: L('元素共鳴', 'Resonance') });
       if (src.side === 'A' && sbOf(src).moonflower4) this.applyStatus(src, src, { t: 'atkup', key: 'mf4_react', val: 0.10, dur: 4, name: '月影花冠' });
       this.emit({ type: 'text', tgt: t.uid, text: '✦ ' + rName(r) }); if (src.side === 'A') markSeen(r);
       const dealt = dd.call(this, src, t, Object.assign({}, e, { mult: (e.mult || 1) * rx.mult }), ctx);

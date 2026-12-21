@@ -38,7 +38,7 @@
     ember: {
       name: '赤焰茶晶',
       two: { stat: 'dotDamage', value: 10, unit: '%' },
-      four: { trigger: 'dotTick', chance: 20, effect: 'bonusDotHit', value: 1, react: '玫焰、月漣的持續傷害 +30%' },
+      four: { trigger: 'dotTick', chance: 20, effect: 'bonusDotHit', value: 1, react: '玫焰、月漣的持續傷害 +15%' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     starmetal: {
@@ -114,8 +114,8 @@
   const ELEM_SETS = {};
   ELEM_SET_DEFS.forEach(([id, el, name, zh]) => {
     ELEM_SETS[id] = Object.freeze({ name, el,
-      two: { text: el === 'grass' ? '自身回復力 +20%（消愛心掛上的就是花）' : `穿的人是${zh}元素時，自身傷害 +15%` },
-      four: { text: el === 'grass' ? '隊伍裡有人穿 4 件：有花參與的反應（玫焰、花香）效果 +40%' : `自身觸發、有${zh}參與的元素反應效果 +40%` },
+      two: { text: el === 'grass' ? '自身回復力 +20%（消愛心掛上的就是花）' : `穿的人是${zh}元素時，自身傷害 +20%` },
+      four: { text: el === 'grass' ? '隊伍裡有人穿 4 件：有花參與的反應（玫焰、花香）效果 +80%，觸發時全隊下回合攻擊 +10%' : `自身觸發、有${zh}參與的元素反應效果 +80%，觸發時全隊下回合攻擊 +10%` },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] } });
   });
   Object.assign(SETS, ELEM_SETS);
