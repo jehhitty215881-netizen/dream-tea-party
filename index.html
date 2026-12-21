@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem17">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem17">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem17">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-elem18">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-elem18">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-elem18">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem17">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem17">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem17">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-elem18">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-elem18">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-elem18">
 </head>
 <body>
 <div id="app">
@@ -1760,27 +1760,16 @@
   const F_ENH = 8, F_BURN = 16, F_LOCK = 32;
   const tyOf = v => (v < 0 ? -1 : v & 7);
   /* 角色 → 屬性珠。想改角色的顏色,改這裡(或在 data.js 角色上加 orb: 0~4)。 */
+  /* 2026-12-21:屬性珠 = 元素(♦炎 ✦潮 ☾雷 ♣風 ♠霜 ♥花)。花系角色是愛心珠:消愛心時回血,同時花系角色出手。 */
   const ORB_OF = {
-    magician: 0, mushroom: 0,
-    candy: 1, alice: 1, bluerose: 1, mermaid: 1,
-    moon: 2, steam: 2, yanran: 2,
-    dreameater: 3, witch: 3, tita: 3,
-    clockgoth: 4, blackcat: 4, bookstore: 4,
-    butterfly: 3, petalboy: 2, nightwing: 4, heartgoth: 0,   // R 角色
-    xingyu: 0,                                               // SR(使用者指定)
-    bluebox: 1,                                              // 塔塔醬(SR,藍白箱子;藍珠)
-    tatiduo: 4,                                              // 提塔＆塔提子(SR,紅黑藍雙人;暗珠)
-    tang: 4,                                                 // 棠(SR,墨之書;暗珠)
-    hanatati: 4,                                             // 棉＆提塔子(UR,黑白花叢;暗珠)
-    glassbox: 3,                                             // SR(軟軟,使用者指定;紫珠)
-    rosegoth: 0, bouquet: 1,                                 // R(塔提子玫瑰/提塔花束)
-    imp: 4, crimson: 2, lovesick: 3,                         // QQ惡魔(R)/軟軟(R,銀髮紅裙;和 glassbox 同名)/塔巴思科(SR)
-    violetring: 1,                                           // 緋緋(SR,使用者指定;藍珠)
-    idolduo: 0,                                              // 珜＆甯(UR,紅珠)
-    qiqi: 2,                                                 // 柒七(UR,銀白月亮;月光金珠)
-    stardeer: 2,                                             // 花＆琳醬(期間限定 UR,星鹿;月光金珠)
-    qqxmas: 2                                                // QQ軟糖(聖誕)(期間限定 UR,金色星光;月光金珠)
+    crimson: 0, heartgoth: 0, imp: 0, lovesick: 0, hanatati: 0, tatiduo: 0, xingyu: 0,   // 玫瑰紅
+    mermaid: 1, bluerose: 1, mushroom: 1, witch: 1, tita: 1,   // 星海藍
+    moon: 2, qiqi: 2, qqxmas: 2, stardeer: 2, idolduo: 2, steam: 2,   // 月光金
+    dreameater: 3, magician: 3, yanran: 3, bookstore: 3, butterfly: 3, nightwing: 3,   // 夢境紫
+    clockgoth: 4, blackcat: 4, candy: 4, alice: 4, bluebox: 4, tang: 4,   // 夜幕暗
+    petalboy: 5, rosegoth: 5, bouquet: 5, violetring: 5, glassbox: 5   // 愛心
   };
+
   const orbOf = id => { const c = D.charById && D.charById[id]; return c && c.orb != null ? c.orb : (ORB_OF[id] != null ? ORB_OF[id] : 0); };
 
   const PCFG = {
@@ -2086,40 +2075,40 @@
                combo{val} size{val} heart{val} startCd{n} waveHeal{val} chase{val:每一手消到珠就對全體敵人追加「全隊攻擊總和 × val」的傷害} */
   const LS = {
     dreameater: { name: '華麗夢境', fx: [{ k: 'atkOrb', orbs: [3], mult: 1.5 }, { k: 'combo', val: 0.10 }] },
-    magician: { name: '幸運牌局', fx: [{ k: 'atkOrb', orbs: [0], mult: 1.5 }, { k: 'size', val: 0.15 }] },
+    magician: { name: '幸運牌局', fx: [{ k: 'atkOrb', orbs: [3], mult: 1.5 }, { k: 'size', val: 0.15 }] },
     clockgoth: { name: '靜止的秒針', fx: [{ k: 'atkOrb', orbs: [4], mult: 1.4 }, { k: 'time', sec: 1 }] },
     bookstore: { name: '書頁翻動', fx: [{ k: 'atkAll', mult: 1.15 }, { k: 'startCd', n: 2 }] },
     blackcat: { name: '暗夜優雅', fx: [{ k: 'atkRole', roles: ['主C', '副C'], mult: 1.3 }, { k: 'heart', val: 0.3 }] },
     candy: { name: '糖衣護盾', fx: [{ k: 'hp', mult: 1.25 }, { k: 'reduce', val: 0.10 }] },
     moon: { name: '月下祝福', fx: [{ k: 'heart', val: 1.0 }, { k: 'waveHeal', val: 0.08 }] },
-    mushroom: { name: '蘑菇森林', fx: [{ k: 'atkOrb', orbs: [0], mult: 1.3 }, { k: 'hp', mult: 1.15 }] },
-    witch: { name: '魔法導師', fx: [{ k: 'atkOrb', orbs: [3], mult: 1.5 }, { k: 'time', sec: 2 }] },
-    alice: { name: '奇妙茶會', fx: [{ k: 'atkOrb', orbs: [1], mult: 1.5 }, { k: 'time', sec: 2 }] },
+    mushroom: { name: '蘑菇森林', fx: [{ k: 'atkOrb', orbs: [1], mult: 1.3 }, { k: 'hp', mult: 1.15 }] },
+    witch: { name: '魔法導師', fx: [{ k: 'atkOrb', orbs: [1], mult: 1.5 }, { k: 'time', sec: 2 }] },
+    alice: { name: '奇妙茶會', fx: [{ k: 'atkOrb', orbs: [4], mult: 1.5 }, { k: 'time', sec: 2 }] },
     steam: { name: '齒輪運轉', fx: [{ k: 'atkOrb', orbs: [2], mult: 1.4 }, { k: 'startCd', n: 2 }] },
     bluerose: { name: '藍玫瑰聖域', fx: [{ k: 'atkOrb', orbs: [1], mult: 1.4 }, { k: 'hp', mult: 1.1 }] },
     hanatati: { name: '連鎖引信', fx: [{ k: 'dotBonus', val: 0.15 }] },
-    tita: { name: '茶會禮儀', fx: [{ k: 'atkOrb', orbs: [3], mult: 1.3 }, { k: 'reduce', val: 0.08 }] },
+    tita: { name: '茶會禮儀', fx: [{ k: 'atkOrb', orbs: [1], mult: 1.3 }, { k: 'reduce', val: 0.08 }] },
     mermaid: { name: '潮汐之流', fx: [{ k: 'heart', val: 0.7 }, { k: 'time', sec: 1.5 }, { k: 'waveHeal', val: 0.03 }] },
-    yanran: { name: '星夢領域', fx: [{ k: 'atkOrb', orbs: [2], mult: 1.4 }, { k: 'time', sec: 2 }] },
+    yanran: { name: '星夢領域', fx: [{ k: 'atkOrb', orbs: [3], mult: 1.4 }, { k: 'time', sec: 2 }] },
     xingyu: { name: '彼岸花祝福', fx: [{ k: 'atkOrb', orbs: [0], mult: 1.4 }, { k: 'waveHeal', val: 0.04 }] },
     glassbox: { name: '花箱庇護', fx: [{ k: 'hp', mult: 1.25 }, { k: 'waveHeal', val: 0.05 }] },
     butterfly: { name: '蝶光祝福', fx: [{ k: 'heart', val: 0.6 }, { k: 'waveHeal', val: 0.05 }] },
-    petalboy: { name: '花瓣祝福', fx: [{ k: 'atkOrb', orbs: [2], mult: 1.35 }, { k: 'startCd', n: 2 }] },
-    nightwing: { name: '黑羽威壓', fx: [{ k: 'atkOrb', orbs: [4], mult: 1.3 }, { k: 'size', val: 0.1 }] },
+    petalboy: { name: '花瓣祝福', fx: [{ k: 'atkOrb', orbs: [5], mult: 1.35 }, { k: 'startCd', n: 2 }] },
+    nightwing: { name: '黑羽威壓', fx: [{ k: 'atkOrb', orbs: [3], mult: 1.3 }, { k: 'size', val: 0.1 }] },
     heartgoth: { name: '紅眼詛咒', fx: [{ k: 'atkOrb', orbs: [0], mult: 1.25 }, { k: 'combo', val: 0.05 }] },
-    rosegoth: { name: '荊棘之冠', fx: [{ k: 'atkOrb', orbs: [0], mult: 1.3 }, { k: 'size', val: 0.1 }] },
-    bouquet: { name: '花束祝福', fx: [{ k: 'atkOrb', orbs: [1], mult: 1.3 }, { k: 'time', sec: 1 }] },
-    imp: { name: '惡作劇派對', fx: [{ k: 'atkOrb', orbs: [4], mult: 1.3 }, { k: 'combo', val: 0.05 }] },
-    crimson: { name: '深紅玫瑰', fx: [{ k: 'atkOrb', orbs: [2], mult: 1.35 }, { k: 'size', val: 0.1 }] },
-    lovesick: { name: '病態的愛', fx: [{ k: 'atkOrb', orbs: [3], mult: 1.4 }, { k: 'combo', val: 0.08 }] },
-    violetring: { name: '花環祝福', fx: [{ k: 'atkOrb', orbs: [1], mult: 1.4 }, { k: 'startCd', n: 2 }] },
-    idolduo: { name: '偶像開場', fx: [{ k: 'atkOrb', orbs: [0], mult: 1.4 }, { k: 'startCd', n: 2 }] },
-    tatiduo: { name: '紅黑藍牌局', fx: [{ k: 'atkOrb', orbs: [4], mult: 1.5 }, { k: 'combo', val: 0.08 }] },
+    rosegoth: { name: '荊棘之冠', fx: [{ k: 'atkOrb', orbs: [5], mult: 1.3 }, { k: 'size', val: 0.1 }] },
+    bouquet: { name: '花束祝福', fx: [{ k: 'atkOrb', orbs: [5], mult: 1.3 }, { k: 'time', sec: 1 }] },
+    imp: { name: '惡作劇派對', fx: [{ k: 'atkOrb', orbs: [0], mult: 1.3 }, { k: 'combo', val: 0.05 }] },
+    crimson: { name: '深紅玫瑰', fx: [{ k: 'atkOrb', orbs: [0], mult: 1.35 }, { k: 'size', val: 0.1 }] },
+    lovesick: { name: '病態的愛', fx: [{ k: 'atkOrb', orbs: [0], mult: 1.4 }, { k: 'combo', val: 0.08 }] },
+    violetring: { name: '花環祝福', fx: [{ k: 'atkOrb', orbs: [5], mult: 1.4 }, { k: 'startCd', n: 2 }] },
+    idolduo: { name: '偶像開場', fx: [{ k: 'atkOrb', orbs: [2], mult: 1.4 }, { k: 'startCd', n: 2 }] },
+    tatiduo: { name: '紅黑藍牌局', fx: [{ k: 'atkOrb', orbs: [0], mult: 1.5 }, { k: 'combo', val: 0.08 }] },
     tang: { name: '墨之書', fx: [{ k: 'atkOrb', orbs: [4], mult: 1.45 }, { k: 'combo', val: 0.06 }] },
     qiqi: { name: '星月權柄', fx: [{ k: 'allAtk', val: 0.4 }, { k: 'atkAll', mult: 1.1 }, { k: 'chase', val: 0.15 }] },   // 2026-12-16:加上「全隊攻擊」(使用者:只要消,全隊隊員都能攻擊)
     stardeer: { name: '星鹿之約', fx: [{ k: 'atkAll', mult: 1.35 }, { k: 'hp', mult: 1.15 }, { k: 'combo', val: 0.06 }] },
     qqxmas: { name: '聖誕星光', fx: [{ k: 'atkOrb', orbs: [2], mult: 1.4 }, { k: 'combo', val: 0.06 }] },
-    bluebox: { name: '收藏家的箱庭', fx: [{ k: 'atkOrb', orbs: [1], mult: 1.3 }, { k: 'hp', mult: 1.2 }] }
+    bluebox: { name: '收藏家的箱庭', fx: [{ k: 'atkOrb', orbs: [4], mult: 1.3 }, { k: 'hp', mult: 1.2 }] }
   };
   function describeLeaderFx(f) {
     if (EN()) {
@@ -2530,7 +2519,10 @@
         const sm = 1 + this.cfg.sizeBonus * (g.n - 3), en = 1 + this.cfg.enhBonus * (g.enh || 0);
         burn += g.burn || 0;
         if (g.t === POISON) selfDmg += g.n * this.cfg.poisonPct * this.maxHp;
-        else if (g.t === HEART) heal += this.units.reduce((a, u) => a + u.rec, 0) * sm * en * cm * this.cfg.healMult * hc;
+        else if (g.t === HEART) {
+          heal += this.units.reduce((a, u) => a + u.rec, 0) * sm * en * cm * this.cfg.healMult * hc;
+          this.units.forEach(u => { if (u.orb === HEART) dmg[u.idx] += this.atkOf(u) * sm * en * cm * wk; });   // 花系角色(愛心珠)消愛心時也出手
+        }
         else this.units.forEach(u => { if (u.orb === g.t) dmg[u.idx] += this.atkOf(u) * sm * en * cm * wk; });
       }
       // 全隊攻擊(柒七隊長):只要消到珠(毒珠不算),這一手沒消到自己顏色的隊員也會攻擊一次 = 這一手最大一組的威力 × allAtk
@@ -3777,7 +3769,7 @@
   function make(PZ, castPhase) {
   const score = (P, t, n) => {
     const need = 1 - P.hp / P.maxHp, own = P.units.filter(u => u.orb === t).length;
-    if (t === PZ.HEART) return n * (0.3 + need * 4);
+    if (t === PZ.HEART) return n * (0.3 + need * 4 + own);
     return n * (0.6 + own);
   };
   function bestChain(P, maxLen) {
@@ -4919,7 +4911,7 @@
       <div class="card-art${hasArt(c) ? '' : ' ph'}" style="${artStyle(c)}">${hasArt(c) ? '' : '<span>♠♥<br>♣♦</span>'}</div>
       <div class="card-face${hasArt(c) ? '' : ' ph'}" style="${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:linear-gradient(145deg,#f2c4dc,#72517f)'}">${hasArt(c) ? '' : esc(String(c.name || '角').slice(0,1))}</div>
       ${o.dex ? `<div class="dex-meta">${orbDot(c)}${rarTag(c, 'card-rar')}<span class="dex-stars">${starStr(o.star || 0)}</span></div>` : `<span class="card-role">${c.kind || c.role}</span>${orbDot(c)}${rarTag(c, 'card-rar')}`}
-      ${elChip(c)}${o.lv != null ? `<span class="card-lv">Lv.${o.lv}</span>` : ''}
+      ${o.lv != null ? `<span class="card-lv">Lv.${o.lv}</span>` : ''}
       ${o.team ? '<span class="badge-team">出戰中</span>' : ''}
       <div class="card-name">${esc(c.name)}</div>
       ${o.dex ? '' : `<div class="card-stars">${starStr(o.star || 0)}</div>`}
@@ -5054,7 +5046,7 @@
       const badge = r.isNew ? '<b class="rt-b new">NEW</b>' : r.maxed ? '<b class="rt-b">滿星</b>' : '<b class="rt-b up">★+1</b>';
       return `<div class="rt${r.isNew ? ' new' : ''}${D.rarOf(c) === 'UR' ? ' ur' : ''}" data-act="scone" data-id="${c.id}" style="--rc:${rc(c)};--i:${i}">
         <div class="rt-art${hasArt(c) ? '' : ' ph'}" style="--cc:${c.color}">${hasArt(c) ? `<img src="${D.art[c.id].cut || D.art[c.id].src}" alt="" draggable="false">` : '♠'}
-          ${badge}${rarTag(c, 'rt-r')}${elChip(c)}${orb ? `<span class="rt-orb o-${orb.id}" style="--oc:${orb.color}">${orb.sym}</span>` : ''}</div>
+          ${badge}${rarTag(c, 'rt-r')}${orb ? `<span class="rt-orb o-${orb.id}" style="--oc:${orb.color}">${orb.sym}</span>` : ''}</div>
         ${upNow && upNow.id === c.id ? '<u class="rt-up">UP</u>' : ''}<div class="rt-name" style="${c.name.length > 5 ? 'font-size:9px' : ''}">${esc(c.name)}</div>
         <div class="rt-st">${o.star >= D.CFG.maxStar ? '滿星' : starStr(o.star)}</div>
       </div>`;
@@ -5132,7 +5124,7 @@
         <div class="sc-new">${tagTxt || 'NEW!'}</div>
       </div>
       <div class="sc-band"><span>${esc(c.sub)}</span><b>${esc(c.name)}</b></div>
-      <div class="sc-tags">${rarTag(c, 'tag rar')}<span class="tag role" style="background:${rc(c)}">${roleLong(c)}</span>${D.Elem && D.Elem.charEl(c.id) ? `<span class="tag el-tag">${elChip(c)}${D.Elem.elName(D.Elem.charEl(c.id))}元素</span>` : ''}${orb ? `<span class="tag" style="border-color:${orb.color}">${orb.sym} ${orb.name}珠</span>` : ''}<span class="tag">${esc(c.tag)}</span><span class="tag">${esc(c.elem)}</span></div>
+      <div class="sc-tags">${rarTag(c, 'tag rar')}<span class="tag role" style="background:${rc(c)}">${roleLong(c)}</span>${D.Elem && D.Elem.tagHTML ? D.Elem.tagHTML(c.id) : orb ? `<span class="tag" style="border-color:${orb.color}">${orb.sym} ${orb.name}珠</span>` : ''}<span class="tag">${esc(c.tag)}</span><span class="tag">${esc(c.elem)}</span></div>
       <div class="sc-sk"><h4><em>轉珠技能</em>${esc(c.ult.name)}${sk ? `<small>冷卻 ${sk.cd} 回合</small>` : ''}</h4><p>${esc(D.PZ ? D.PZ.describeSkill(c.id) : c.ult.desc)}</p></div>
       <div class="row sc-btns"><button class="btn" data-act="detail" data-id="${c.id}">詳細資料</button><button class="btn primary grow" data-act="scnext">${i < n - 1 ? '下一位 ▶' : '確定'}</button></div>
     </div>`;
@@ -5340,7 +5332,7 @@
       <div class="d-art${hasArt(c) ? '' : ' ph'}"><div class="d-img" style="${artStyle(c)}">${hasArt(c) ? '' : '♠♥♣♦'}</div>
         <div class="nm"><b>${esc(c.name)}</b><span class="sub">${esc(c.sub)}</span></div></div>
       ${UI.eqEffectHTML ? UI.eqEffectHTML(c) : ''}
-      <div class="tags">${rarTag(c, 'tag rar')}${c.limited ? '<span class="tag lim">期間限定</span>' : ''}<span class="tag role" style="background:${rc(c)}">${roleLong(c)}</span>${D.Elem && D.Elem.charEl(c.id) ? `<span class="tag el-tag">${elChip(c)}${D.Elem.elName(D.Elem.charEl(c.id))}</span>` : ''}<span class="tag">${c.tag}</span><span class="tag">${c.elem}</span>
+      <div class="tags">${rarTag(c, 'tag rar')}${c.limited ? '<span class="tag lim">期間限定</span>' : ''}<span class="tag role" style="background:${rc(c)}">${roleLong(c)}</span>${D.Elem && D.Elem.tagHTML ? D.Elem.tagHTML(c.id) : ''}<span class="tag">${c.tag}</span><span class="tag">${c.elem}</span>
         ${o ? `<span class="tag lvtag">Lv.${lv}${o.bt ? ' ' + '◆'.repeat(o.bt) : ''}</span><span class="stars-big">${'★'.repeat(st)}${'☆'.repeat(D.CFG.maxStar - st)}</span>` : '<span class="tag">未獲得</span>'}</div>
       <div class="stats"><div><b>${s.hp}</b><span>生命</span></div><div><b>${s.atk}</b><span>攻擊</span></div><div><b>${s.def}</b><span>防禦</span></div><div><b>${s.spd}</b><span>速度</span></div></div>
       ${!hasArt(c) ? '<div class="warn">這個角色的立繪還沒提供,目前使用預留圖。</div>' : ''}`;
@@ -6399,21 +6391,21 @@
   'use strict';
   const D = globalThis.DC, UI = D && D.UI; if (!UI || !D.PZ) return;
   const esc = UI.esc, ACT = UI.ACT, Gm = () => D.Game;
-  const TIER_DATE = '2026-12-21';   // 角色改用自己的元素 + 元素天賦後重新統計;之前:加入元素反應 + 元素平衡修正後重新統計(每模式 5000 隊隨機組隊 × 3 關)
+  const TIER_DATE = '2026-12-21';   // 屬性珠照元素重配(花系 = 愛心珠)+ 元素天賦後重新統計;之前:加入元素反應 + 元素平衡修正後重新統計(每模式 5000 隊隨機組隊 × 3 關)
   const RATE = {
     auto: { yanran: 2.31, alice: 2.09, tita: 2.06, idolduo: 1.90, moon: 1.65, bluerose: 1.55, bluebox: 1.46, mermaid: 1.38, qiqi: 1.28, rosegoth: 1.27, qqxmas: 1.24, tang: 1.23, crimson: 1.17, hanatati: 1.15, stardeer: 1.14, tatiduo: 1.13, witch: 1.07, mushroom: 0.73, steam: 0.73, blackcat: 0.72, glassbox: 0.72, petalboy: 0.69, butterfly: 0.65, clockgoth: 0.61, violetring: 0.61, xingyu: 0.58, bouquet: 0.58, candy: 0.56, magician: 0.54, imp: 0.51, bookstore: 0.49, lovesick: 0.47, nightwing: 0.46, heartgoth: 0.45, dreameater: 0.37 },
-    puzzle: { qiqi: 1.63, hanatati: 1.55, qqxmas: 1.45, bluerose: 1.42, moon: 1.39, heartgoth: 1.39, yanran: 1.33, stardeer: 1.32, mushroom: 1.30, candy: 1.29, idolduo: 1.29, magician: 1.23, tita: 1.22, xingyu: 1.12, witch: 1.04, blackcat: 1.03, alice: 1.01, glassbox: 1.01, crimson: 0.94, steam: 0.89, lovesick: 0.88, tang: 0.81, tatiduo: 0.80, butterfly: 0.78, imp: 0.75, petalboy: 0.74, bookstore: 0.71, dreameater: 0.68, rosegoth: 0.67, bluebox: 0.66, nightwing: 0.65, mermaid: 0.60, violetring: 0.59, clockgoth: 0.56, bouquet: 0.50 }
+    puzzle: { qiqi: 1.69, hanatati: 1.63, heartgoth: 1.49, tita: 1.46, qqxmas: 1.41, moon: 1.39, alice: 1.33, bluerose: 1.28, mushroom: 1.25, candy: 1.23, yanran: 1.23, stardeer: 1.20, magician: 1.18, idolduo: 1.18, witch: 1.10, blackcat: 1.08, xingyu: 1.07, lovesick: 0.89, crimson: 0.86, tang: 0.84, steam: 0.82, glassbox: 0.81, tatiduo: 0.81, butterfly: 0.78, dreameater: 0.74, nightwing: 0.74, imp: 0.73, bookstore: 0.72, petalboy: 0.72, mermaid: 0.68, bluebox: 0.66, rosegoth: 0.65, violetring: 0.57, clockgoth: 0.56, bouquet: 0.40 }
   };
-  RATE.chain = { magician: 1.73, stardeer: 1.68, hanatati: 1.63, qiqi: 1.53, qqxmas: 1.51, moon: 1.47, steam: 1.46, tita: 1.38, nightwing: 1.29, yanran: 1.27, dreameater: 1.25, bluerose: 1.22, idolduo: 1.18, imp: 1.16, xingyu: 1.12, lovesick: 1.12, bouquet: 0.99, blackcat: 0.97, clockgoth: 0.96, crimson: 0.94, petalboy: 0.91, heartgoth: 0.88, witch: 0.84, violetring: 0.83, alice: 0.78, glassbox: 0.76, tatiduo: 0.70, bookstore: 0.69, tang: 0.62, rosegoth: 0.54, mushroom: 0.43, candy: 0.36, bluebox: 0.35, mermaid: 0.23, butterfly: 0.20 };
-  RATE.tap = { moon: 2.15, butterfly: 2.11, qqxmas: 1.91, hanatati: 1.52, glassbox: 1.33, stardeer: 1.33, idolduo: 1.27, steam: 1.25, qiqi: 1.21, bluebox: 1.19, candy: 1.18, yanran: 1.18, tita: 1.17, witch: 1.13, bluerose: 1.06, petalboy: 0.98, violetring: 0.97, mushroom: 0.96, alice: 0.95, xingyu: 0.84, blackcat: 0.83, bookstore: 0.82, rosegoth: 0.77, mermaid: 0.74, imp: 0.74, lovesick: 0.74, tatiduo: 0.73, magician: 0.69, tang: 0.69, heartgoth: 0.58, bouquet: 0.58, crimson: 0.55, dreameater: 0.50, nightwing: 0.50, clockgoth: 0.47 };
+  RATE.chain = { magician: 1.81, hanatati: 1.56, moon: 1.50, dreameater: 1.46, stardeer: 1.46, qqxmas: 1.45, steam: 1.41, xingyu: 1.39, idolduo: 1.35, qiqi: 1.35, yanran: 1.24, lovesick: 1.24, nightwing: 1.19, tita: 1.18, bluerose: 1.16, bouquet: 1.12, alice: 1.04, clockgoth: 1.03, blackcat: 1.03, imp: 1.02, crimson: 0.96, heartgoth: 0.90, violetring: 0.90, witch: 0.84, glassbox: 0.77, petalboy: 0.75, bookstore: 0.65, tatiduo: 0.58, tang: 0.57, rosegoth: 0.46, bluebox: 0.45, candy: 0.37, mushroom: 0.35, butterfly: 0.24, mermaid: 0.17 };
+  RATE.tap = { butterfly: 2.08, moon: 2.03, qqxmas: 1.95, hanatati: 1.39, idolduo: 1.37, tita: 1.33, stardeer: 1.30, glassbox: 1.29, yanran: 1.25, steam: 1.22, witch: 1.21, bluebox: 1.18, candy: 1.12, qiqi: 1.12, bluerose: 1.11, petalboy: 1.07, mushroom: 1.04, violetring: 0.91, tang: 0.91, alice: 0.88, bookstore: 0.86, xingyu: 0.83, imp: 0.77, tatiduo: 0.77, mermaid: 0.76, blackcat: 0.75, lovesick: 0.72, nightwing: 0.62, rosegoth: 0.62, heartgoth: 0.60, crimson: 0.58, bouquet: 0.54, dreameater: 0.50, magician: 0.49, clockgoth: 0.48 };
   const MODES = [['auto', '⚔', '自動'], ['puzzle', '🔮', '轉珠'], ['chain', '🔗', '連線'], ['tap', '👆', '點消']];
   /* 推薦隊伍:tools/rec_teams.js 窮舉各模式分級前 12 名的 4 人組合(轉珠類連隊長一起窮舉),打較難的關卡比分數。
      第一位 = 隊長(轉珠 / 連線 / 點消才有隊長技能)。k:'best' 全角色前兩名、'noUR' 不含 UR 第一名 */
   const TEAMS = {
     auto: { st: '50・65・80', list: [['best', ['yanran', 'alice', 'idolduo', 'tang']], ['best', ['yanran', 'alice', 'bluerose', 'qqxmas']], ['noUR', ['bluebox', 'tang', 'witch', 'mushroom']]] },
-    puzzle: { st: '55・70・85', list: [['best', ['qiqi', 'hanatati', 'heartgoth', 'magician']], ['best', ['qiqi', 'hanatati', 'qqxmas', 'stardeer']], ['noUR', ['mushroom', 'heartgoth', 'witch', 'steam']]] },
-    chain: { st: '100・120・140', list: [['best', ['steam', 'magician', 'stardeer', 'yanran']], ['best', ['stardeer', 'hanatati', 'steam', 'nightwing']], ['noUR', ['nightwing', 'steam', 'imp', 'xingyu']]] },
-    tap: { st: '65・80・95', list: [['best', ['moon', 'butterfly', 'qqxmas', 'glassbox']], ['best', ['steam', 'moon', 'qqxmas', 'bluebox']], ['noUR', ['bookstore', 'butterfly', 'bluebox', 'violetring']]] }
+    puzzle: { st: '55・70・85', list: [['best', ['qiqi', 'qqxmas', 'bluerose', 'stardeer']], ['best', ['qiqi', 'heartgoth', 'yanran', 'stardeer']], ['noUR', ['candy', 'heartgoth', 'mushroom', 'xingyu']]] },
+    chain: { st: '100・120・140', list: [['best', ['idolduo', 'moon', 'qqxmas', 'xingyu']], ['best', ['idolduo', 'moon', 'dreameater', 'steam']], ['noUR', ['lovesick', 'magician', 'clockgoth', 'imp']]] },
+    tap: { st: '65・80・95', list: [['best', ['butterfly', 'moon', 'qqxmas', 'glassbox']], ['best', ['qqxmas', 'butterfly', 'idolduo', 'witch']], ['noUR', ['steam', 'butterfly', 'glassbox', 'tang']]] }
   };
   /* 專長(balance.js SPEC):每位角色的主場模式;有加成的會寫出加成 */
   const specOf = c => D.SPEC && D.SPEC[c.id];
@@ -7463,7 +7455,7 @@
     const u = P.units[i], c = D.charById[u.id], o = PZ().ORBS[u.orb], can = P.canCast(i) && !busy;
     const o2 = UI().overlay(`<div class="sheet"><div style="--rc:${o.color}">
       <div class="d-art"><div class="d-img" style="${UI().artStyle(c)}"></div><div class="nm"><b>${esc(c.name)}</b><span class="sub">${esc(c.sub)}</span></div></div>
-      <div class="tags"><span class="tag" style="background:${o.color};color:#241a3a">${o.sym} ${o.name}珠</span>${D.Elem && D.Elem.charEl(c.id) ? `<span class="tag el-tag">${D.Elem.chip(c.id)}${D.Elem.elName(D.Elem.charEl(c.id))}</span>` : ''}<span class="tag">${c.kind ? '輔助・' + c.kind : c.role}</span><span class="tag">Lv.${u.lv}</span></div>
+      <div class="tags">${D.Elem && D.Elem.tagHTML ? D.Elem.tagHTML(c.id) : `<span class="tag" style="background:${o.color};color:#241a3a">${o.sym} ${o.name}珠</span>`}<span class="tag">${c.kind ? '輔助・' + c.kind : c.role}</span><span class="tag">Lv.${u.lv}</span></div>
       <div class="stats"><div><b>${u.maxHp}</b><span>生命</span></div><div><b>${u.atk}</b><span>攻擊</span></div><div><b>${u.rec}</b><span>回復</span></div><div><b>${u.skill.cd}</b><span>冷卻(回合)</span></div></div>
       <div class="skill"><h4><em>大招</em>${esc(u.skill.name)}<small>${u.cd > 0 ? '還要 ' + u.cd + ' 回合' : '可以施放'}</small></h4><p>${esc(PZ().describeSkill(u.id))}</p>${c.song ? '<p class="sub">♪ 施放時會放她們的歌(從副歌唱到最後)</p>' : ''}</div>
       ${P.leaderId === u.id ? `<div class="skill lead-sk"><h4><em class="ld">隊長</em>${esc(PZ().LS[u.id].name)}<small>👑 目前隊長</small></h4><p>${esc(PZ().describeLeader(u.id))}</p></div>` : ''}
@@ -8038,8 +8030,8 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261221-elem17"></script>
-<script src="./equipment-art.js?v=20261221-elem17"></script>
+<script src="equipment-v2-draft.js?v=20261221-elem18"></script>
+<script src="./equipment-art.js?v=20261221-elem18"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8065,10 +8057,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261221-elem17"></script>
-<script src="./equipment-dungeon.js?v=20261221-elem17"></script>
-<script src="./monsters.js?v=20261221-elem17"></script>
-<script src="./elements.js?v=20261221-elem17"></script>
+<script src="./equipment-v2-ui.js?v=20261221-elem18"></script>
+<script src="./equipment-dungeon.js?v=20261221-elem18"></script>
+<script src="./monsters.js?v=20261221-elem18"></script>
+<script src="./elements.js?v=20261221-elem18"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>

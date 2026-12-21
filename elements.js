@@ -1,7 +1,7 @@
 /* 夢境茶會 — 元素反應(DC.Elem)
  *
- * 六種元素:炎潮雷風霜花。2026-12-21 起每個角色有自己的元素(CHAR_EL)和一句元素天賦(TRAIT),不再照珠子顏色;
- * 珠子顏色只決定轉珠時誰出手。愛心不再掛花(D.Elem.heartGrass 可打開舊規則)。
+ * 六種元素 = 六種屬性珠:♦紅炎 ✦藍潮 ☾金雷 ♣紫風 ♠暗霜 ♥愛心花。2026-12-21 起角色的屬性珠照元素重配(index.html ORB_OF),
+ * 花系角色的屬性珠是愛心:消愛心時回血,花系角色也出手。每人另有一句元素天賦(TRAIT)。愛心本身不再掛花(D.Elem.heartGrass 可打開舊規則)。
  * 打中敵人會掛上「附著」(風不會附著);下一種會起反應的元素打上去,就消耗附著、觸發反應:
  *   沸茶(炎+潮)、糖融(炎+霜):這一下 ×1.5
  *   煙花(炎+雷):全體敵人追加 35% 傷害
@@ -114,7 +114,7 @@
     glassbox: { heal: 0.02, t: ['肉桂花茶替隊伍回血', 'Cinnamon tea heals the team'] }
   };
   const idOf = u => u && (u.cid || u.id || (u.spec && (u.spec.cid || u.spec.id)));
-  const charEl = id => CHAR_EL[id] || null;
+  const charEl = id => (D.PZ && D.PZ.orbOf && D.charById && D.charById[id] ? ORB_EL[D.PZ.orbOf(id)] : CHAR_EL[id]) || null;   // 屬性珠就是元素(index.html ORB_OF);沒有遊戲本體時(測試)看 CHAR_EL
   const traitOf = u => TRAIT[idOf(u)] || null;
   const L = (zh, en) => (D.L ? D.L(zh, en) : zh);
   const elName = el => (EL[el] ? L(EL[el].name, EL[el].en) : '');
@@ -189,7 +189,7 @@
   }
   /* 元素平衡修正(2026-12-21):加入元素反應後重新模擬,偏離太多的角色調整攻擊 / 生命(技能傷害、回復跟著攻擊走)。
    * 潮元素能配炎(沸茶)、霜(糖封)、雷(月漣)、愛心的花(花香)四種反應,最吃香;純靠特定隊友的角色(引爆、治療)變弱。 */
-  const TUNE0 = { violetring: { atk: 0.9 }, bouquet: { atk: 0.85 }, hanatati: { atk: 2.2, hp: 1.4, auto: { atk: 3.5 }, puzzle: { atk: 1.88 }, chain: { atk: 2.5 }, tap: { atk: 4.22, hp: 1.5 } }, butterfly: { atk: 1.3, hp: 1.2 }, mushroom: { atk: 1.2 }, crimson: { atk: 1.2 }, moon: { atk: 1.2, hp: 1.3, puzzle: { atk: 1.5 }, chain: { atk: 2.76, hp: 2.1 }, tap: { atk: 1.76, hp: 1.5 } }, dreameater: { atk: 1.3 }, glassbox: { atk: 1.2 }, rosegoth: { atk: 1.1 }, witch: { atk: 1.1 }, xingyu: { atk: 1.1 }, bookstore: { atk: 1.1 }, petalboy: { atk: 1.1 }, lovesick: { atk: 1.1 }, qiqi: { auto: { atk: 2.25 }, tap: { atk: 2.19, hp: 1.5 } }, qqxmas: { atk: 1.25, auto: { atk: 1.63 }, tap: { atk: 1.4, hp: 1.5 }, chain: { atk: 1.2 } }, yanran: { puzzle: { atk: 3.62 }, chain: { atk: 2.77 }, tap: { atk: 2.9, hp: 1.95 } }, stardeer: { auto: { atk: 2.08 }, puzzle: { atk: 1.6 }, tap: { atk: 2.3, hp: 1.5 }, chain: { atk: 1.1 } }, bluerose: { puzzle: { atk: 3.43 }, chain: { atk: 5.03, hp: 1.5 }, tap: { atk: 3.09, hp: 1.5 }, auto: { atk: 1.1 } }, tita: { atk: 1.2, puzzle: { atk: 2.34 }, chain: { atk: 2.16 }, tap: { atk: 3.44, hp: 1.8 } }, alice: { puzzle: { atk: 2.02 }, chain: { atk: 2.11 }, tap: { atk: 1.44, hp: 1.5 } }, clockgoth: { atk: 1.15 } };   // 2026-12-21 UR 上修到 T0/T1(各模式分開調);延遲改成 2 回合一次後再調一次   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)
+  const TUNE0 = { violetring: { atk: 0.9, puzzle: { atk: 1.4 } }, bouquet: { atk: 0.85, puzzle: { atk: 1.6 } }, rosegoth: { atk: 1.1, puzzle: { atk: 1.35 } }, petalboy: { atk: 1.1, puzzle: { atk: 1.25 } }, hanatati: { atk: 2.2, hp: 1.4, auto: { atk: 3.5 }, puzzle: { atk: 1.88 }, chain: { atk: 2.5 }, tap: { atk: 4.22, hp: 1.5 } }, butterfly: { atk: 1.3, hp: 1.2 }, mushroom: { atk: 1.2 }, crimson: { atk: 1.2 }, moon: { atk: 1.2, hp: 1.3, puzzle: { atk: 1.5 }, chain: { atk: 2.76, hp: 2.1 }, tap: { atk: 1.76, hp: 1.5 } }, dreameater: { atk: 1.3 }, glassbox: { atk: 1.2 }, witch: { atk: 1.1 }, xingyu: { atk: 1.1 }, bookstore: { atk: 1.1 }, lovesick: { atk: 1.1 }, qiqi: { auto: { atk: 2.25 }, tap: { atk: 2.19, hp: 1.5 } }, qqxmas: { atk: 1.25, auto: { atk: 1.63 }, tap: { atk: 1.4, hp: 1.5 }, chain: { atk: 1.2 } }, yanran: { puzzle: { atk: 3.62 }, chain: { atk: 2.77 }, tap: { atk: 2.9, hp: 1.95 } }, stardeer: { auto: { atk: 2.08 }, puzzle: { atk: 1.6 }, tap: { atk: 2.3, hp: 1.5 }, chain: { atk: 1.1 } }, bluerose: { puzzle: { atk: 3.43 }, chain: { atk: 5.03, hp: 1.5 }, tap: { atk: 3.09, hp: 1.5 }, auto: { atk: 1.1 } }, tita: { atk: 1.2, puzzle: { atk: 2.34 }, chain: { atk: 2.16 }, tap: { atk: 3.44, hp: 1.8 } }, alice: { puzzle: { atk: 2.02 }, chain: { atk: 2.11 }, tap: { atk: 1.44, hp: 1.5 } }, clockgoth: { atk: 1.15 } };   // 2026-12-21 UR 上修到 T0/T1(各模式分開調);延遲改成 2 回合一次後再調一次   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)   // 2026-12-21 UR 上修到 T0/T1(各模式分開調)
   const tuneOf = id => (D.ELEM_TUNE || TUNE0)[id];
   /** 各模式的係數 = 共通 × 該模式(例如 { atk: 1.2, chain: { atk: 1.5 } } 在連線是 ×1.8) */
   function tuneMode(id, mode) {
@@ -407,7 +407,7 @@
         ['shock', 'water', 'thunder', L('2 回合持續傷害', 'damage over 2 turns')], ['swirl', 'wind', 'fire', L('風 + 炎/潮/雷/霜:元素擴散到其他敵人、全體追加 25%', 'Wind + Flame/Tide/Thunder/Frost: spreads to the others, +25% to all')],
         ['blaze', 'grass', 'fire', L('3 回合持續傷害', 'damage over 3 turns')], ['bloom', 'grass', 'water', L('這一下 ×1.3、隊伍回復 3%、下回合攻擊 +10%', 'this hit ×1.3, team heals 3%, +10% attack next turn')]];
       return `<div class="skill"><h4>✦ ${L('元素反應', 'Element reactions')}</h4>
-        <p>${L('每個角色有自己的元素(角色卡左上角)。打中敵人會留下元素(頭上的小圖示),換另一種元素的角色打上去就起反應。', 'Each character has an element (badge on their card). A hit leaves it on the enemy (the small icon); a character of another element sets off a reaction.')}</p>
+        <p>${L('屬性珠就是元素:♦炎 ✦潮 ☾雷 ♣風 ♠霜 ♥花(花系角色消愛心時出手)。打中敵人會留下元素(頭上的小圖示),換另一種元素的角色打上去就起反應。', 'Orb colour is the element: ♦Flame ✦Tide ☾Thunder ♣Wind ♠Frost ♥Bloom (Bloom characters attack on hearts). A hit leaves it on the enemy (the small icon); another element sets off a reaction.')}</p>
         ${rows.map(([r, a, b, t]) => `<p><b>${rName(r)}</b> ${e(a)} + ${e(b)}:${t}</p>`).join('')}
         <p>${L('首領 / 精英帶元素護盾:盾破前打不到生命。能跟盾起反應的元素打盾 ×2,同元素只有 ×0.25。怪物的攻擊也帶元素,消愛心回血可以洗掉。', 'Bosses and elites carry an element shield: no HP damage until it breaks. Reacting elements hit it ×2, the same element only ×0.25. Monster attacks carry elements too; healing with hearts washes them off.')}</p></div>`;
     },
@@ -431,10 +431,10 @@
   .el-ic{display:inline-grid;place-items:center;vertical-align:middle;border-radius:50%;font-style:normal;line-height:1;color:#fff;
     background:radial-gradient(circle at 38% 32%,#fff9,transparent 58%),var(--elc);box-shadow:0 0 0 1.5px #ffe6b0,0 1px 3px #000a;text-shadow:0 1px 1px #0006}
   .eg-b.el-ic{width:34px;height:34px;font-size:18px}.eg-b.el-ic.sm{width:22px;height:22px;font-size:12px}.eg-el .eg-b.el-ic{width:40px;height:40px;font-size:21px}
-  .el-chip{width:19px;height:19px;font-size:10.5px;pointer-events:none}
+  .el-chip{width:18px;height:18px;object-fit:contain;vertical-align:middle;pointer-events:none;filter:drop-shadow(0 1px 1px #0008)}
   .card>.el-chip{position:absolute;z-index:4;left:5px;top:27px}
   .rt-art>.el-chip{position:absolute;z-index:4;left:4px;top:27px;width:19px;height:19px;font-size:10.5px}
-  .tag.el-tag{display:inline-flex;align-items:center;gap:4px}.tag.el-tag .el-chip{width:16px;height:16px;font-size:9px}
+  .tag.el-tag{display:inline-flex;align-items:center;gap:4px}.tag.el-tag .el-chip{width:18px;height:18px}
   .el-trait h4 .el-em{display:inline-flex;align-items:center;gap:3px}
   .el-trait .el-fl{color:#a9c4ef;font-size:12px}
   .el-can{margin-top:5px!important;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
@@ -457,7 +457,7 @@
     thunder: ['月光下的雷電,配炎炸煙花、配潮泛漣漪。', 'Moonlit thunder; fireworks with Flame, ripples with Tide.'],
     wind: ['夢之風不會留下元素,但能把別的元素捲起來吹向全體。', 'Dream wind leaves nothing behind but whirls other elements onto everyone.'],
     ice: ['冰糖般的霜,配炎融化、配潮封住敵人。', 'Sugar frost; glazes with Flame, seals with Tide.'],
-    grass: ['花系角色帶來的花香,配炎燒成玫焰、配潮泡成花茶。', 'Bloom from flower characters; Rosefire with Flame, Blossom with Tide.']
+    grass: ['花系角色的花香(他們的屬性珠是愛心,消愛心時出手),配炎燒成玫焰、配潮泡成花茶。', 'Bloom from flower characters (their orb is the heart; they attack when hearts clear). Rosefire with Flame, Blossom with Tide.']
   };
   const RX_TXT = {
     steam: ['這一下 ×1.5', '熱茶遇上茶水,咕嘟一聲沸騰。', 'this hit ×1.5', 'Hot tea meets tea: it boils over.'],
@@ -470,13 +470,13 @@
     bloom: ['這一下 ×1.3、隊伍回復 3%、下回合攻擊 +10%', '花茶泡開,香氣讓隊伍打起精神。', 'this hit ×1.3, team heals 3%, +10% attack next turn', 'Flower tea steeps; the scent lifts the team.']
   };
   const RX_PAIR = { steam: ['fire', 'water'], melt: ['fire', 'ice'], blast: ['fire', 'thunder'], freeze: ['water', 'ice'], shock: ['water', 'thunder'], swirl: ['wind', 'fire'], blaze: ['grass', 'fire'], bloom: ['grass', 'water'] };
-  // 2026-12-21:元素徽章改成圓形圖示,不再借用珠子寶石圖(元素跟珠子顏色已經分開了)
-  const badgeImg = (el, cls) => EL[el] ? `<i class="eg-b el-ic el-${el} ${cls || ''}" title="${elName(el)}">${EL[el].icon}</i>` : '';
+  // 屬性珠 = 元素,徽章就用珠子的寶石圖
+  const badgeImg = (el, cls) => EL[el] ? `<img class="eg-b ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=4" alt="${elName(el)}" draggable="false">` : '';
   function seen() { try { return (D.Game && D.Game.s && D.Game.s.elemSeen) || {}; } catch (e) { return {}; } }
   function markSeen(r) { try { const s = D.Game && D.Game.s; if (!s) return; s.elemSeen = s.elemSeen || {}; s.elemSeen[r] = (s.elemSeen[r] || 0) + 1; } catch (e) { /* ignore */ } }
   function guideHTML() {
     const sn = seen(), found = Object.keys(R).filter(r => sn[r] > 0).length;
-    const els = ORB_EL.map(el => `<div class="eg-el">${badgeImg(el)}<b>${elName(el)}</b><small>${Object.keys(CHAR_EL).filter(id => CHAR_EL[id] === el).map(id => D.charById && D.charById[id] ? D.charById[id].name : id).join('、')}</small><p>${L(EL_TXT[el][0], EL_TXT[el][1])}</p></div>`).join('');
+    const els = ORB_EL.map(el => `<div class="eg-el">${badgeImg(el)}<b>${elName(el)}</b><small>${ORB_TXT[el]}・${Object.keys(CHAR_EL).filter(id => charEl(id) === el).map(id => D.charById && D.charById[id] ? D.charById[id].name : id).join('、')}</small><p>${L(EL_TXT[el][0], EL_TXT[el][1])}</p></div>`).join('');
     const rxs = Object.keys(R).map(r => {
       const [a, b] = RX_PAIR[r], t = RX_TXT[r], n = sn[r] || 0;
       const pair = r === 'swirl' ? `${badgeImg('wind')}<i>+</i><span class="eg-any">${['fire', 'water', 'thunder', 'ice'].map(x => badgeImg(x, 'sm')).join('')}</span>` : `${badgeImg(a)}<i>+</i>${badgeImg(b)}`;
@@ -486,7 +486,7 @@
     const grid = `<table class="eg-grid"><tr><th></th>${order.map(x => `<th>${badgeImg(x, 'sm')}</th>`).join('')}</tr>${order.map(a => `<tr><th>${badgeImg(a, 'sm')}</th>${order.map(b => { const r = react(a, b); return `<td class="${r ? 'y' : ''}">${r ? rName(r) : a === b ? '·' : ''}</td>`; }).join('')}</tr>`).join('')}</table>`;
     return `<div class="eg">
       <h3 class="pick-title">✦ ${L('元素反應指南', 'Element reactions')}</h3>
-      <p class="eg-lead">${L(`每個角色都有自己的元素(角色卡左上角的徽章)。打中敵人會在牠頭上留下元素,<b>換另一種元素的角色再打</b>就會起反應。轉珠時消哪種珠子決定誰出手,打下去帶的是那個角色的元素。已發現 ${found} / 8 種反應。`, `Every character has an element (the badge on their card). A hit leaves that element on the enemy; <b>hit it with a character of another element</b> to set off a reaction. In puzzle modes the orb colour decides who attacks; the hit carries that character's element. Found ${found} / 8.`)}</p>
+      <p class="eg-lead">${L(`屬性珠就是元素:♦紅 炎、✦藍 潮、☾金 雷、♣紫 風、♠暗 霜、♥愛心 花(花系角色在消愛心時出手)。打中敵人會在牠頭上留下元素,<b>換另一種元素的角色再打</b>就會起反應。已發現 ${found} / 8 種反應。`, `Orb colour is the element: ♦Flame ✦Tide ☾Thunder ♣Wind ♠Frost ♥Bloom (Bloom characters attack when hearts are cleared). A hit leaves its element on the enemy; <b>hit it with a character of another element</b> to set off a reaction. Found ${found} / 8.`)}</p>
       <h4>${L('六種元素', 'Six elements')}</h4><div class="eg-els">${els}</div>
       <h4>${L('八種反應', 'Eight reactions')}</h4><div class="eg-rxs">${rxs}</div>
       <h4>${L('反應表', 'Reaction chart')}</h4>${grid}<p class="eg-note">${L('左邊 = 已經在敵人身上的元素,上面 = 打過去的元素。', 'Left: the element already on the enemy · top: the element you hit with.')}</p>
@@ -552,7 +552,13 @@
   }
 
   /** 角色元素小徽章(卡片 / 圖鑑 / 抽卡結果用) */
-  function chip(id, cls) { const el = charEl(id); return el ? `<i class="el-chip el-ic el-${el} ${cls || ''}" title="${elName(el)}">${EL[el].icon}</i>` : ''; }
+  function chip(id, cls) { const el = charEl(id); return el ? `<img class="el-chip ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=4" alt="${elName(el)}" draggable="false">` : ''; }
+  /** 一個標籤講完:寶石 + 元素 + 屬性珠(例如「炎・玫瑰紅珠」) */
+  function tagHTML(id) {
+    const el = charEl(id); if (!el) return '';
+    const o = D.PZ && D.PZ.ORBS[D.PZ.orbOf(id)];
+    return `<span class="tag el-tag">${chip(id)}${elName(el)}${o ? '・' + o.name + L('珠', ' orb') : ''}</span>`;
+  }
   /** 角色詳情:元素 + 元素天賦 */
   function charHTML(id) {
     const el = charEl(id), t = traitText(id); if (!el) return '';
@@ -568,7 +574,7 @@
     return `<div class="el-team"><div class="el-team-els">${t.els.map(el => badgeImg(el, 'sm')).join('')}<b>${L('這隊的反應', 'Team reactions')}</b></div>
       <div class="el-team-rx">${t.rx.length ? t.rx.map(r => `<span class="el-rx on">${rName(r)}</span>`).join('') : `<small>${L('目前沒有能互相反應的元素,換一個不同元素的角色試試。', 'No reacting elements yet; try a character of another element.')}</small>`}${miss.map(r => `<span class="el-rx">${rName(r)}</span>`).join('')}</div></div>`;
   }
-  D.Elem = { EL, R, ORB_EL, CHAR_EL, chip, charHTML, teamHTML, TRAIT, charEl, traitText, teamReactions, react, shieldMul, skinEl, dressStage, ui, elName, rName, guideHTML, markSeen, reactPower, SET_OF_EL };
+  D.Elem = { EL, R, ORB_EL, CHAR_EL, chip, tagHTML, charHTML, teamHTML, TRAIT, charEl, traitText, teamReactions, react, shieldMul, skinEl, dressStage, ui, elName, rName, guideHTML, markSeen, reactPower, SET_OF_EL };
   function init() {
     wrapMaker(D, 'makeStage'); if (D.PZ) wrapMaker(D.PZ, 'makePuzzleStage');
     if (D.Tower && D.Tower.make && !D.Tower.make._elem) { const mk = D.Tower.make; const g = function () { return dressStage(mk.apply(this, arguments)); }; g._elem = true; D.Tower.make = g; }
