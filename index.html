@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-lav4">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-lav4">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-lav4">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261221-lav5">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261221-lav5">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261221-lav5">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-lav4">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-lav4">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-lav4">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261221-lav5">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261221-lav5">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261221-lav5">
 </head>
 <body>
 <div id="app">
@@ -1561,7 +1561,7 @@
     up: { days: 10, epoch: '2026-12-16', rate: 0.5, order: [], spark: true },   // spark = 大保底:抽到的 UR 不是 UP,下一隻 UR 必定是 UP
     /* 期間限定 UR(2026-12-17):不在常駐卡池;只有 start ~ end(含)期間會出現,而且這段期間取代一般輪替當 UP(rate = 抽到 UR 時是他的機率)。
        期間外抽不到、也不會出現在 UP 輪替表;已經抽到的人照常使用。 */
-    limited: [{ id: 'stardeer', start: '2026-12-17', end: '2026-12-21', rate: 0.5 }, { id: 'qqxmas', start: '2026-12-22', end: '2026-12-31', rate: 0.5 }],   /* 2026-12-21:聖誕 QQ軟糖提前到 12/22 00:00(手機本地時間換日)開池,花＆琳醬到 12/21 為止 */   // 一次只會有一位限定 UP(取第一筆在期間內的):兩段日期不能重疊
+    limited: [{ id: 'stardeer', start: '2026-12-17', end: '2026-12-26', rate: 0.5 }, { id: 'qqxmas', start: '2026-12-22', end: '2026-12-31', rate: 0.5 }],   /* 2026-12-21:聖誕 QQ軟糖 12/22 00:00(手機本地時間換日)開池;花＆琳醬延到 12/26。重疊的日子兩位同時 UP,平分 rate(各 25%) */   // 一次只會有一位限定 UP(取第一筆在期間內的):兩段日期不能重疊
     freePull: 1,                                 // 每日免費單抽次數(召喚頁;算進每日任務「召喚 1 次」)   // UR UP 輪替:依日期(不用存檔)每 days 天換一位;UR 出現時有 rate 的機率是 UP 那位,其餘 UR 平分剩下的;epoch = 第 1 期的第一天;order 空 = 照角色表順序輪(新 UR 會自動加進輪替)
     urPity: 30,                                  // UR 保底:累計 30 抽沒出 UR,第 30 抽必定是 UR(出 UR 後重新計算);0 = 不保底
     startGems: 900,   // 2026-12-16:700 → 900,新帳號(含「重新開始」刷首抽)剛好一次十連
@@ -4050,10 +4050,13 @@
     /* 召喚 */
     /* 先抽稀有度(CFG.rar 的 rate;某個稀有度還沒有角色就略過),再從該稀有度裡隨機抽一位 */
     /* 期間限定 UR:CFG.limited 裡「今天在期間內」的那一筆(沒有就 null) */
-    limitedNow(t) {
+    limitedAll(t) {   // 2026-12-21:期間可以重疊 → 今天在期間內的全部
       const L = D.CFG.limited || [], n = G.dayNum(t), dn = ymd => { const [y, m, d] = ymd.split('-').map(Number); return Math.floor(Date.UTC(y, m - 1, d) / 86400000); };
-      for (const x of L) { if (!D.charById[x.id]) continue; const a = dn(x.start), b = dn(x.end); if (n >= a && n <= b) return Object.assign({ a, b }, x); }
-      return null;
+      return L.filter(x => D.charById[x.id]).map(x => Object.assign({ a: dn(x.start), b: dn(x.end) }, x)).filter(x => n >= x.a && n <= x.b);
+    },
+    limitedNow(t) {   // 第一位(相容舊用法)+ ids / list:同時在期間內的所有限定角色;rate = 限定合計(取第一位的設定),每位平分
+      const all = G.limitedNow ? G.limitedAll(t) : []; if (!all.length) return null;
+      return Object.assign({}, all[0], { ids: all.map(x => x.id), list: all });
     },
     isLimited: id => !!(D.charById[id] && D.charById[id].limited),
     /* 兩個卡池(2026-12-18):'lim' 限定池 = 限定期間才開放,限定角色當 UP;'std' 普通池 = 常駐,UR 照日期輪替 UP,不含限定角色。
@@ -4061,7 +4064,7 @@
     bnOf(bn) { return bn === 'std' || !G.limitedNow() ? 'std' : 'lim'; },
     bnUp(t, bn) { return G.upInfo(t, G.bnOf(bn) === 'std'); },
     pityOf(bn) { return (G.bnOf(bn) === 'lim' ? G.s.pityL : G.s.pity) | 0; },
-    pool(r, t, bn) { const L = G.limitedNow(t), b = G.bnOf(bn); return D.CHARS.filter(c => D.rarOf(c) === r && (!c.limited || (b === 'lim' && L && L.id === c.id))); },   // 限定角色只在限定池、而且只在自己的期間內出現
+    pool(r, t, bn) { const L = G.limitedNow(t), b = G.bnOf(bn); return D.CHARS.filter(c => D.rarOf(c) === r && (!c.limited || (b === 'lim' && L && L.ids.includes(c.id)))); },   // 限定角色只在限定池、而且只在自己的期間內出現
     /* ── UR UP 輪替:每 CFG.up.days 天換一位 UP 的 UR,完全由「日期」決定(不存檔,同一天所有人看到同一位) ── */
     dayNum(t) { const d = new Date(t == null ? Date.now() : t); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); },
     upOrder() {   // 輪替順序:CFG.up.order 裡真的存在的 UR,再接上其餘沒列到的 UR
@@ -4076,7 +4079,7 @@
       const ymd = x => new Date(x * 86400000).toISOString().slice(0, 10);
       const base = { id: ord[idx], next: ord[(idx + 1) % ord.length], k, left: s0 + U.days - n, days: U.days, rate: ord.length > 1 ? U.rate : 1, start: ymd(s0), end: ymd(s0 + U.days - 1) };
       const L = regular ? null : G.limitedNow(t);   // 期間限定:這段期間 UP 換成限定角色(next = 一般輪替現在那位)
-      if (L) return { id: L.id, next: base.id, k, left: L.b - n + 1, days: L.b - L.a + 1, rate: L.rate, start: L.start, end: L.end, limited: true };
+      if (L) return { id: L.id, ids: L.ids, list: L.list.map(x => ({ id: x.id, start: x.start, end: x.end, left: x.b - n + 1, days: x.b - x.a + 1 })), each: L.rate / L.ids.length, next: base.id, k, left: L.b - n + 1, days: L.b - L.a + 1, rate: L.rate, start: L.start, end: L.end, limited: true };
       return base;
     },
     /* 接下來 n 期的輪替表(含目前這一期) */
@@ -4084,13 +4087,13 @@
       const U = D.CFG.up, ord = G.upOrder(), cur = G.upInfo(t, regular); if (!cur) return [];
       const [y, m, d] = U.epoch.split('-').map(Number), e = Math.floor(Date.UTC(y, m - 1, d) / 86400000), ymd = x => new Date(x * 86400000).toISOString().slice(0, 10), mod = (a, b) => ((a % b) + b) % b;
       const rows = Array.from({ length: n }, (_, i) => { const k = cur.k + i, s0 = e + k * U.days; return { id: ord[mod(k, ord.length)], k, start: ymd(s0), end: ymd(s0 + U.days - 1), now: i === 0 && !cur.limited }; });
-      if (cur.limited) rows.unshift({ id: cur.id, k: -1, start: cur.start, end: cur.end, now: true, limited: true });
+      if (cur.limited) rows.unshift(...cur.list.map(x => ({ id: x.id, k: -1, start: x.start, end: x.end, now: true, limited: true })));
       return rows;
     },
     /* UR 出現時,各角色的比例:UP 那位 = rate,其餘平分 */
     urShare(id, t, bn) {
       const ord = G.upOrder(), up = G.bnUp(t, bn);
-      if (up && up.limited) return id === up.id ? up.rate : ord.includes(id) ? (1 - up.rate) / ord.length : 0;   // 限定期間:限定 = rate,其餘常駐 UR 平分
+      if (up && up.limited) return up.ids.includes(id) ? up.each : ord.includes(id) ? (1 - up.rate) / ord.length : 0;   // 限定期間:限定 = rate,其餘常駐 UR 平分
       if (!ord.includes(id)) return 0; if (!up || ord.length < 2) return 1 / ord.length;
       return id === up.id ? up.rate : (1 - up.rate) / (ord.length - 1);
     },
@@ -4099,10 +4102,11 @@
       const b = G.bnOf(bn), K = b === 'lim' ? 'upGL' : 'upG', ord = G.upOrder(), up = G.bnUp(t, b); if (!ord.length) return null;
       if (!up || (ord.length < 2 && !up.limited)) return ord[Math.floor(Math.random() * ord.length)];
       let id;
-      if (D.CFG.up.spark && G.s[K]) id = up.id;
-      else if (Math.random() < up.rate) id = up.id;
-      else { const others = ord.filter(x => x !== up.id); id = others[Math.floor(Math.random() * others.length)]; }
-      if (D.CFG.up.spark) G.s[K] = id === up.id ? 0 : 1;
+      const ups = up.limited ? up.ids : [up.id], one = () => ups[Math.floor(Math.random() * ups.length)];   // 兩位限定同時 UP:平分
+      if (D.CFG.up.spark && G.s[K]) id = one();
+      else if (Math.random() < up.rate) id = one();
+      else { const others = ord.filter(x => !ups.includes(x)); id = others[Math.floor(Math.random() * others.length)]; }
+      if (D.CFG.up.spark) G.s[K] = ups.includes(id) ? 0 : 1;
       return id;
     },
     /* 每日免費單抽(CFG.freePull 次 / 天,依本地日期;手機時間往回調不會重給) */
@@ -5062,7 +5066,7 @@
       return `<div class="rt${r.isNew ? ' new' : ''}${D.rarOf(c) === 'UR' ? ' ur' : ''}" data-act="scone" data-id="${c.id}" style="--rc:${rc(c)};--i:${i}">
         <div class="rt-art${hasArt(c) ? '' : ' ph'}" style="--cc:${c.color}">${hasArt(c) ? `<img src="${D.art[c.id].cut || D.art[c.id].src}" alt="" draggable="false">` : '♠'}
           ${badge}${rarTag(c, 'rt-r')}${orb ? `<span class="rt-orb o-${orb.id}" style="--oc:${orb.color}">${orb.sym}</span>` : ''}</div>
-        ${upNow && upNow.id === c.id ? '<u class="rt-up">UP</u>' : ''}<div class="rt-name" style="${c.name.length > 5 ? 'font-size:9px' : ''}">${esc(c.name)}</div>
+        ${upNow && (upNow.ids || [upNow.id]).includes(c.id) ? '<u class="rt-up">UP</u>' : ''}<div class="rt-name" style="${c.name.length > 5 ? 'font-size:9px' : ''}">${esc(c.name)}</div>
         <div class="rt-st">${o.star >= D.CFG.maxStar ? '滿星' : starStr(o.star)}</div>
       </div>`;
     }).join('');
@@ -5080,11 +5084,11 @@
   const upInfoNow = () => Gm().bnUp(undefined, BN());
   const mdOf = ymd => { const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(ymd || ''); return m ? `${+m[1]}/${+m[2]}` : ''; };
   const upRule = () => { const g = Gm(), u = g.bnUp(undefined, BN()); if (!u) return '';
-    const lim = u.limited ? `<li>${D.L(`<b>期間限定</b>:${esc(D.charById[u.id].name)} 只在 ${mdOf(u.start)} ~ ${mdOf(u.end)} 進入卡池,這段期間由她們擔任 UP(一般輪替暫停);期間外抽不到,已擁有的照常使用。`, `<b>Limited</b>: ${esc(D.tr(D.charById[u.id].name))} are only in the pool ${mdOf(u.start)}–${mdOf(u.end)} and are the featured UR during that time (the regular rotation pauses). Outside this window they can't be pulled; owned copies keep working.`)}</li>` : '';
+    const lim = u.limited ? u.list.map(x => `<li>${D.L(`<b>期間限定</b>:${esc(D.charById[x.id].name)} 只在 ${mdOf(x.start)} ~ ${mdOf(x.end)} 進入卡池,這段期間由她們擔任 UP(一般輪替暫停);期間外抽不到,已擁有的照常使用。`, `<b>Limited</b>: ${esc(D.tr(D.charById[x.id].name))} are only in the pool ${mdOf(x.start)}–${mdOf(x.end)} and are the featured UR during that time (the regular rotation pauses). Outside this window they can't be pulled; owned copies keep working.`)}</li>`).join('') + (u.ids.length > 1 ? `<li>${D.L(`現在有 ${u.ids.length} 位期間限定同時 UP,抽到 UR 時合計 <b>${pctTxt(u.rate)}</b>,每位 <b>${pctTxt(u.each)}</b>。`, `${u.ids.length} limited URs are featured together: <b>${pctTxt(u.rate)}</b> of URs in total, <b>${pctTxt(u.each)}</b> each.`)}</li>` : '') : '';
     return lim + `<li>${D.L(`<b>UR UP 輪替</b>:每 ${D.CFG.up.days} 天換一位 UP 的 UR;抽到 UR 時有 <b>${pctTxt(u.rate)}</b> 是 UP 那位,其餘 UR 平分剩下的(保底那一抽也一樣)。UR 整體機率不變。${D.CFG.up.spark ? '<b>大保底</b>:抽到的 UR 不是 UP 的話,下一隻 UR 必定是當期 UP(會一直保留到抽到為止)。' : ''}${D.CFG.freePull ? `每天有 ${D.CFG.freePull} 次<b>免費單抽</b>。` : ''}`,
       `<b>UR rate-up rotation</b>: a different UR is featured every ${D.CFG.up.days} days. When you pull a UR, there is a <b>${pctTxt(u.rate)}</b> chance it is the featured one, and the other URs split the rest (the pity pull works the same). The overall UR rate does not change.${D.CFG.up.spark ? ' <b>Rate-up guarantee</b>: if your UR is not the featured one, your next UR is guaranteed to be the current featured UR (kept until you get it).' : ''}${D.CFG.freePull ? ` You get ${D.CFG.freePull} <b>free single pull</b> every day.` : ''}`)}</li>`; };
   const upHeader = x => { const g = Gm(), u = g.bnUp(undefined, BN()), n0 = g.upOrder().length, other = u.limited ? (1 - u.rate) / n0 * x.p : n0 > 1 ? (1 - u.rate) / (n0 - 1) * x.p : x.p;
-    return D.L(`UR・${x.n} 名・UP 每位 ${pctTxt(x.p * u.rate)}・其他每位 ${pctTxt(other)}`, `UR · ${x.n} total · UP ${pctTxt(x.p * u.rate)} · others ${pctTxt(other)} each`); };
+    const each = u.limited ? u.each : u.rate; return D.L(`UR・${x.n} 名・UP 每位 ${pctTxt(x.p * each)}・其他每位 ${pctTxt(other)}`, `UR · ${x.n} total · UP ${pctTxt(x.p * each)} each · others ${pctTxt(other)} each`); };
   function upScheduleHTML() {
     const g = Gm(), sch = g.upSchedule(g.upOrder().length, undefined, BN() === 'std'); if (!sch.length) return '';
     return `<div class="sec-title sm" style="color:${D.RAR.UR.color}">${D.L('UR UP 輪替表', 'UR rate-up schedule')}</div><div class="up-sch">${sch.map(x => { const c = D.charById[x.id];
@@ -5092,14 +5096,19 @@
   }
   /* 召喚頁的 UP 橫幅 */
   UI.upBox = () => {
-    const g = Gm(), bn = BN(), u = g.bnUp(undefined, bn); if (!u) return '';
-    const c = D.charById[u.id], nx = D.charById[u.next], share = g.urShare(u.id, undefined, bn), base = 1 / g.upOrder().length;
+    const g = Gm(), bn = BN(), U = g.bnUp(undefined, bn); if (!U) return '';
+    if (U.limited && U.list.length > 1) return U.list.map(x => upBoxOne(Object.assign({}, U, x), bn)).join('');   // 兩位限定同時 UP:各一個橫幅
+    return upBoxOne(U, bn);
+  };
+  function upBoxOne(u, bn) {
+    const g = Gm();
+    const c = D.charById[u.id], nx = D.charById[u.next], share = u.limited ? u.each : g.urShare(u.id, undefined, bn), base = 1 / g.upOrder().length;
     const l1 = u.limited ? D.L(`抽到 UR 時,<b>${pctTxt(share)}</b> 是她們・只有 ${mdOf(u.start)} ~ ${mdOf(u.end)} 抽得到`, `When you pull a UR, <b>${pctTxt(share)}</b> chance it's this one · only available ${mdOf(u.start)}–${mdOf(u.end)}`) : D.L(`抽到 UR 時,<b>${pctTxt(share)}</b> 是他(平常每位 ${pctTxt(base)})`, `When you pull a UR, <b>${pctTxt(share)}</b> chance it's this one (normally ${pctTxt(base)} each)`);
     const l2 = u.left <= 1 ? D.L('最後一天', 'Last day') : D.L(`還剩 ${u.left} 天`, `${u.left} days left`);
-    const l3 = (D.CFG.up.spark && (bn === 'lim' ? g.s.upGL : g.s.upG) ? D.L('<b class="upg">大保底中:下一隻 UR 必定是他</b><br>', '<b class="upg">Guarantee active: your next UR will be this one</b><br>') : '') + (u.limited ? D.L(`限定期間結束後回到一般輪替(現在輪到:${esc(nx.name)})`, `After this, the regular rotation resumes (now: ${esc(D.tr(nx.name))})`) : D.L(`下一期:${esc(nx.name)}`, `Next: ${esc(D.tr(nx.name))}`));
+    const l3 = (D.CFG.up.spark && (bn === 'lim' ? g.s.upGL : g.s.upG) ? (u.ids && u.ids.length > 1 ? D.L('<b class="upg">大保底中:下一隻 UR 必定是這兩位限定之一</b><br>', '<b class="upg">Guarantee active: your next UR will be one of the limited pair</b><br>') : D.L('<b class="upg">大保底中:下一隻 UR 必定是他</b><br>', '<b class="upg">Guarantee active: your next UR will be this one</b><br>')) : '') + (u.limited ? D.L(`限定期間結束後回到一般輪替(現在輪到:${esc(nx.name)})`, `After this, the regular rotation resumes (now: ${esc(D.tr(nx.name))})`) : D.L(`下一期:${esc(nx.name)}`, `Next: ${esc(D.tr(nx.name))}`));
     return `<div class="upbox" data-act="detail" data-id="${c.id}" style="--rc:${rc(c)};--cc:${c.color}"><i class="up-face" style="${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:#b4515c'}"></i>
       <div class="up-m"><div class="up-h"><span class="up-tag${u.limited ? ' lim' : ''}">${u.limited ? '期間限定' : 'UP'}</span><b>${esc(c.name)}</b><em>${l2}</em></div><small>${l1}</small><small class="dim">${l3}</small></div></div>`;
-  };
+  }
 
   function poolHTML() {
     const g = Gm(), bn = BN(), info = g.poolInfo(bn), C = D.CFG, upI0 = g.bnUp(undefined, bn);
@@ -5120,7 +5129,7 @@
       h += `<div class="sec-title sm" style="color:${D.RAR[x.r].color}">${x.r === 'UR' && upInfoNow() ? upHeader(x) : `${x.r}・${x.n} 名・每位 ${pctTxt(x.each)}`}</div><div class="pl-grid">` +
         x.list.slice().sort((a, b) => groupOf(a) - groupOf(b)).map(c => { const o = owned(c.id);
           return `<div class="pl${o ? '' : ' no'}" data-act="detail" data-id="${c.id}" style="--rc:${rc(c)}"><i style="${hasArt(c) ? faceBg(c, 2.4, 1, 0.4) : 'background:#b4515c'}"></i>
-            ${upI0 && upI0.id === c.id ? '<u class="pl-up">UP</u>' : ''}<em>${esc(c.kind || c.role)}</em><b>${esc(c.name)}</b><span>${o ? (o.star ? '★'.repeat(o.star) : '已擁有') : '未獲得'}</span></div>`; }).join('') + '</div>';
+            ${upI0 && (upI0.ids || [upI0.id]).includes(c.id) ? '<u class="pl-up">UP</u>' : ''}<em>${esc(c.kind || c.role)}</em><b>${esc(c.name)}</b><span>${o ? (o.star ? '★'.repeat(o.star) : '已擁有') : '未獲得'}</span></div>`; }).join('') + '</div>';
     }
     return h + `<div class="row" style="justify-content:center;margin-top:14px"><button class="btn primary" style="min-width:150px" data-act="closeov">確定</button></div>`;
   }
@@ -5270,7 +5279,7 @@
       const pl = g.pityLeft(bn), pv = g.pityOf(bn), pityLine = () => (pl == null ? '' : `<div class="pitybar"><div class="pb-h"><span>UR 保底</span><b>${pv} / ${D.CFG.urPity}</b></div><div class="pb"><i style="width:${Math.min(100, pv / D.CFG.urPity * 100)}%"></i></div><small>再 <b>${pl}</b> 抽必得 UR</small></div>`);
       const unowned = D.CHARS.filter(c => !g.owned(c.id)).length;
       const upI = g.bnUp(undefined, bn);
-      let carouselChars = D.CHARS.filter(c => hasArt(c) && D.rarOf(c) === 'UR' && (!c.limited || (bn === 'lim' && upI && upI.id === c.id))).sort((a, b) => (upI && b.id === upI.id) - (upI && a.id === upI.id));
+      let carouselChars = D.CHARS.filter(c => hasArt(c) && D.rarOf(c) === 'UR' && (!c.limited || (bn === 'lim' && upI && (upI.ids || [upI.id]).includes(c.id)))).sort((a, b) => (upI && (upI.ids || [upI.id]).includes(b.id)) - (upI && (upI.ids || [upI.id]).includes(a.id)));
       // 若目前卡池沒有可展示的 UR 立繪，改用 UP 角色及其他有立繪角色，避免留下整塊空白。
       if (!carouselChars.length) {
         const upChar = upI && D.CHARS.find(c => c.id === upI.id && hasArt(c));
@@ -5280,7 +5289,7 @@
       $('#s-summon').innerHTML = UI.top('召喚') + `<div class="scroll">
         ${tabs}<div class="cf">${carouselChars.map((c, i) => `<div class="cfc" data-act="cfgo" data-i="${i}" data-id="${c.id}" style="--cc:${c.color};--rc:${rc(c)}">
           <div class="cfc-rays"></div><img src="${D.art[c.id].src}" data-fallback="${D.art[c.id].src}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="${esc(c.name)}" draggable="false">
-          <div class="cfc-star"><span class="rar r${D.rarOf(c)}">${D.rarOf(c)}</span></div>${upI && upI.id === c.id ? `<b class="cfc-up${upI.limited ? ' lim' : ''}">${upI.limited ? '期間限定' : 'UP'}</b>` : ''}<div class="cfc-name"><span>${esc(c.sub)}</span><b>${esc(c.name)}</b></div></div>`).join('')}</div>
+          <div class="cfc-star"><span class="rar r${D.rarOf(c)}">${D.rarOf(c)}</span></div>${upI && (upI.ids || [upI.id]).includes(c.id) ? `<b class="cfc-up${upI.limited ? ' lim' : ''}">${upI.limited ? '期間限定' : 'UP'}</b>` : ''}<div class="cfc-name"><span>${esc(c.sub)}</span><b>${esc(c.name)}</b></div></div>`).join('')}</div>
         ${UI.upBox ? UI.upBox() : ''}
         <div class="sub" style="text-align:center">重複角色會提升星級(最高 ${D.CFG.maxStar} ★),每顆星 +${D.CFG.starStat * 100}% 生命與攻擊<br>${rarLine()}${pityLine()}十連必定包含新角色(若尚有未獲得)・尚未獲得 ${unowned} 名</div>
         <div class="row mt2" style="justify-content:center"><button class="btn grow" data-act="poolinfo">📋 卡池一覽・機率</button></div>
@@ -8047,8 +8056,8 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261221-lav4"></script>
-<script src="./equipment-art.js?v=20261221-lav4"></script>
+<script src="equipment-v2-draft.js?v=20261221-lav5"></script>
+<script src="./equipment-art.js?v=20261221-lav5"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8074,10 +8083,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261221-lav4"></script>
-<script src="./equipment-dungeon.js?v=20261221-lav4"></script>
-<script src="./monsters.js?v=20261221-lav4"></script>
-<script src="./elements.js?v=20261221-lav4"></script>
+<script src="./equipment-v2-ui.js?v=20261221-lav5"></script>
+<script src="./equipment-dungeon.js?v=20261221-lav5"></script>
+<script src="./monsters.js?v=20261221-lav5"></script>
+<script src="./elements.js?v=20261221-lav5"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>
