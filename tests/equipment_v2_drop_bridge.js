@@ -16,7 +16,7 @@ assert.strictEqual(s.gear.items.drop_00000001, undefined, 'must not mutate origi
 // and never duplicate the item's corresponding main stat.
 const generated = one.save.gear.items.drop_00000001.subStats;
 assert.strictEqual(generated.length, V.SUBSTAT_COUNT.R);
-assert.ok(generated.every(x => Number.isFinite(x.value) && x.value >= 1.0 && x.value <= 1.5));
+assert.ok(generated.every(x => { const k = (V.SUBSTAT_SCALE || {})[x.stat] || (x.stat === 'reactDmg' ? 4 : 1); return Number.isFinite(x.value) && x.value >= 1.0 * k && x.value <= 1.5 * k; }));
 assert.ok(generated.every(x => x.stat !== 'atkPct'));
 assert.deepStrictEqual(V.rollSubstats('UR', 'stable-seed'), V.rollSubstats('UR', 'stable-seed'));
 for (const [rarity, low, high] of [['R',1,1.5],['SR',1.5,2],['SSR',2,2.5],['UR',2.5,3]]) {

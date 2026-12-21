@@ -22,45 +22,47 @@
   const SUBSTAT_COUNT = Object.freeze({ R: 1, SR: 2, SSR: 3, UR: 4 });
   const SUBSTAT_POOL = Object.freeze([
     'atkPct', 'hpPct', 'defPct', 'critRate', 'critDamage',
-    'speed', 'effectHit', 'effectResist', 'energyRegen', 'healingBonus'
+    'speed', 'effectHit', 'effectResist', 'energyRegen', 'healingBonus', 'reactDmg'
   ]);
+  // 2026-12-21 反應傷害:元素反應的效果 +X%(elements.js 讀 statBonus().reactDmg)。數值是其他副屬性的 4 倍(4~12%)。
+  const SUBSTAT_SCALE = Object.freeze({ reactDmg: 4 });
   // Equipment-only rarity table. Never merge this into character gacha CFG.rar / D.RAR.
   const DROP_RATES = Object.freeze({ UR: 0.02, SR: 0.12, R: 0.36 });
   const SETS = ({
     moonflower: {
       name: '月影花冠',
       two: { stat: 'critRate', value: 5, unit: '%' },
-      four: { trigger: 'crit', effect: 'attackUp', value: 10, turns: 2 },
+      four: { trigger: 'crit', effect: 'attackUp', value: 10, turns: 2, react: '觸發元素反應時也會觸發(自身攻擊 +10%,2 回合)' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     ember: {
       name: '赤焰茶晶',
       two: { stat: 'dotDamage', value: 10, unit: '%' },
-      four: { trigger: 'dotTick', chance: 20, effect: 'bonusDotHit', value: 1 },
+      four: { trigger: 'dotTick', chance: 20, effect: 'bonusDotHit', value: 1, react: '玫焰、月漣的持續傷害 +30%' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     starmetal: {
       name: '星月秘銀',
       two: { stat: 'energyRegen', value: 10, unit: '%' },
-      four: { trigger: 'ultimate', effect: 'speedUp', value: 10, turns: 2 },
+      four: { trigger: 'ultimate', effect: 'speedUp', value: 10, turns: 2, react: '自身觸發的元素反應效果 +20%' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     rose: {
       name: '皇家薔薇',
       two: { stat: 'hpPct', value: 12, unit: '%' },
-      four: { trigger: 'hitTaken', effect: 'shield', value: 8, basis: 'maxHpPct' },
+      four: { trigger: 'hitTaken', effect: 'shield', value: 8, basis: 'maxHpPct', react: '受到怪物的元素反應傷害 -30%' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     butterfly: {
       name: '幻蝶夢境',
       two: { stat: 'effectHit', value: 10, unit: '%' },
-      four: { trigger: 'controlSuccess', effect: 'teamSpeedUp', value: 5, turns: 1 },
+      four: { trigger: 'controlSuccess', effect: 'teamSpeedUp', value: 5, turns: 1, react: '糖封多延後 1 回合' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     whiteTea: {
       name: '聖潔白茶',
       two: { stat: 'healingBonus', value: 10, unit: '%' },
-      four: { trigger: 'healAlly', effect: 'targetDamageReduction', value: 10, turns: 1 },
+      four: { trigger: 'healAlly', effect: 'targetDamageReduction', value: 10, turns: 1, react: '花香的回復 ×2' },
       // 2026-12-20: puzzle / chain / tap hooks live in the Puzzle engine (index.html, _crit/_teamHit/_whiteTea/_endTurn/cast).
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     }
@@ -103,6 +105,21 @@
   }));
   Object.assign(SETS, MODE_SETS);
   const MODE_SET_IDS = Object.freeze(Object.fromEntries(Object.keys(MODE_SET_DEFS).map(m => [m, MODE_SET_DEFS[m].map(x => x[0])])));
+  /* 2026-12-21 元素套裝:每個元素一套,四種模式都有效。效果在 elements.js 實作。
+   * 2 件:穿的人如果是這個元素,自身傷害 +15%。4 件:穿的人觸發、而且有這個元素參與的反應,效果 +40%。 */
+  const ELEM_SET_DEFS = [
+    ['elFire', 'fire', '熾焰紅茶', '炎'], ['elWater', 'water', '潮汐花瓷', '潮'], ['elThunder', 'thunder', '月雷銀鈴', '雷'],
+    ['elWind', 'wind', '夢風羽扇', '風'], ['elIce', 'ice', '冰糖霜晶', '霜'], ['elGrass', 'grass', '花語香囊', '花']
+  ];
+  const ELEM_SETS = {};
+  ELEM_SET_DEFS.forEach(([id, el, name, zh]) => {
+    ELEM_SETS[id] = Object.freeze({ name, el,
+      two: { text: el === 'grass' ? '自身回復力 +20%（消愛心掛上的就是花）' : `穿的人是${zh}元素時，自身傷害 +15%` },
+      four: { text: el === 'grass' ? '隊伍裡有人穿 4 件：有花參與的反應（玫焰、花香）效果 +40%' : `自身觸發、有${zh}參與的元素反應效果 +40%` },
+      support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] } });
+  });
+  Object.assign(SETS, ELEM_SETS);
+  const ELEM_SET_IDS = Object.freeze(ELEM_SET_DEFS.map(x => x[0]));
   const LEGACY_SLOT_MAP = Object.freeze({ w: 'ring', a: 'clothing', x: 'necklace', r1: 'earrings', r2: 'relic' });
   const LEGACY_TYPE_MAP = Object.freeze({ w: 'ring', a: 'clothing', x: 'necklace' });
   const OLD_SLOT_ORDER = Object.freeze(['w', 'a', 'x', 'r1', 'r2']);
@@ -143,7 +160,7 @@
       const stat = pool.splice(i, 1)[0];
       // 0.1-point increments keep display and combat deterministic across reloads.
       const steps = Math.round((range[1] - range[0]) * 10);
-      const value = Math.round((range[0] + Math.floor(rng() * (steps + 1)) / 10) * 10) / 10;
+      const value = Math.round((range[0] + Math.floor(rng() * (steps + 1)) / 10) * 10 * (SUBSTAT_SCALE[stat] || 1)) / 10;
       out.push({ stat, value });
     }
     return out;
@@ -704,19 +721,19 @@
   }
 
   const PREF_WEIGHTS = Object.freeze({
-    output: { hp:0.1, atk:1, def:0.1, critRate:0.9, critDamage:0.8, speed:0.55, effectHit:0.25, effectResist:0.05, energyRegen:0.35, healingBonus:0.05 },
-    survival: { hp:0.9, atk:0.1, def:0.85, critRate:0.05, critDamage:0.05, speed:0.45, effectHit:0.05, effectResist:0.75, energyRegen:0.2, healingBonus:0.2 },
-    support: { hp:0.45, atk:0.2, def:0.35, critRate:0.05, critDamage:0.05, speed:0.9, effectHit:0.75, effectResist:0.45, energyRegen:0.85, healingBonus:0.85 }
+    output: { reactDmg:0.7, hp:0.1, atk:1, def:0.1, critRate:0.9, critDamage:0.8, speed:0.55, effectHit:0.25, effectResist:0.05, energyRegen:0.35, healingBonus:0.05 },
+    survival: { reactDmg:0.05, hp:0.9, atk:0.1, def:0.85, critRate:0.05, critDamage:0.05, speed:0.45, effectHit:0.05, effectResist:0.75, energyRegen:0.2, healingBonus:0.2 },
+    support: { reactDmg:0.3, hp:0.45, atk:0.2, def:0.35, critRate:0.05, critDamage:0.05, speed:0.9, effectHit:0.75, effectResist:0.45, energyRegen:0.85, healingBonus:0.85 }
   });
   const ROLE_WEIGHTS = Object.freeze({
-    '主C': { hp:0.25, atk:1, def:0.2, critRate:0.95, critDamage:0.85, speed:0.5, effectHit:0.15, effectResist:0.05, energyRegen:0.45, healingBonus:0.0 },
-    '副C': { hp:0.35, atk:0.9, def:0.3, critRate:0.8, critDamage:0.7, speed:0.55, effectHit:0.3, effectResist:0.15, energyRegen:0.55, healingBonus:0.1 },
-    '輔助': { hp:0.65, atk:0.25, def:0.55, critRate:0.05, critDamage:0.05, speed:0.85, effectHit:0.55, effectResist:0.55, energyRegen:0.8, healingBonus:0.9 },
-    '特殊': { hp:0.5, atk:0.55, def:0.4, critRate:0.35, critDamage:0.3, speed:0.7, effectHit:0.75, effectResist:0.5, energyRegen:0.65, healingBonus:0.35 }
+    '主C': { reactDmg:0.75, hp:0.25, atk:1, def:0.2, critRate:0.95, critDamage:0.85, speed:0.5, effectHit:0.15, effectResist:0.05, energyRegen:0.45, healingBonus:0.0 },
+    '副C': { reactDmg:0.7, hp:0.35, atk:0.9, def:0.3, critRate:0.8, critDamage:0.7, speed:0.55, effectHit:0.3, effectResist:0.15, energyRegen:0.55, healingBonus:0.1 },
+    '輔助': { reactDmg:0.2, hp:0.65, atk:0.25, def:0.55, critRate:0.05, critDamage:0.05, speed:0.85, effectHit:0.55, effectResist:0.55, energyRegen:0.8, healingBonus:0.9 },
+    '特殊': { reactDmg:0.5, hp:0.5, atk:0.55, def:0.4, critRate:0.35, critDamage:0.3, speed:0.7, effectHit:0.75, effectResist:0.5, energyRegen:0.65, healingBonus:0.35 }
   });
   const STAT_SCORE_MAP = Object.freeze({ hp:'hp', hpPct:'hp', atk:'atk', atkPct:'atk', def:'def', defPct:'def',
     critRate:'critRate', critDamage:'critDamage', speed:'speed', effectHit:'effectHit',
-    effectResist:'effectResist', energyRegen:'energyRegen', healingBonus:'healingBonus' });
+    effectResist:'effectResist', energyRegen:'energyRegen', healingBonus:'healingBonus', reactDmg:'reactDmg' });
   function scoreItem(item, role, preference) {
     if (!item) return 0;
     const pref = PREF_WEIGHTS[preference] || PREF_WEIGHTS.output;
@@ -1049,7 +1066,7 @@
     // here once, then consumed by charStats / the battle unit constructors.
     const out = {
       hp: 0, atk: 0, def: 0, speed: 0, critRate: 0, critDamage: 0,
-      effectHit: 0, effectResist: 0, energyRegen: 0, healingBonus: 0
+      effectHit: 0, effectResist: 0, energyRegen: 0, healingBonus: 0, reactDmg: 0
     };
     if (!gear || Number(gear.version) !== VERSION || !gear.items || !gear.equipped) return out;
     const slots = gear.equipped[charId] || {};
@@ -1067,7 +1084,7 @@
         hpPct: 'hp', atkPct: 'atk', defPct: 'def',
         critRate: 'critRate', critDamage: 'critDamage', speed: 'speed',
         effectHit: 'effectHit', effectResist: 'effectResist',
-        energyRegen: 'energyRegen', healingBonus: 'healingBonus'
+        energyRegen: 'energyRegen', healingBonus: 'healingBonus', reactDmg: 'reactDmg'
       };
       (Array.isArray(item.subStats) ? item.subStats : []).forEach(sub => {
         const key = sub && subMap[sub.stat];
@@ -1108,7 +1125,7 @@
     version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL, SUBSTAT_ROLL_RANGE,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     MAX_ITEMS, SALVAGE_WARNING_AT, PREF_WEIGHTS, substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
-    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, grantGear, GEAR_TABLE, gearName, renameAll, CORE_SET_IDS, MODE_SET_IDS, listItems, inventoryStatus, trimInventory,
+    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, grantGear, GEAR_TABLE, gearName, renameAll, CORE_SET_IDS, MODE_SET_IDS, ELEM_SET_IDS, listItems, inventoryStatus, trimInventory,
     scoreItem, optimizeCharacter, optimizeTeam, restoreOptimization, salvageMany,
     rollEquipmentRarity, rollSetId, resolveEffectChance, scaleEnergyGain, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit, rollback,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release

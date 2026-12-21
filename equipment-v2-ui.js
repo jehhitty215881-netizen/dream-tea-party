@@ -32,14 +32,14 @@
   const rarityLabel = r => (GEM[r] ? '<img class="kit-gem" src="assets/ui/kit/gem-' + GEM[r] + '.webp" alt="" draggable="false">' : '') + ({UR:'UR',SSR:'SSR',SR:'SR',R:'R'}[r] || esc(r || '—'));
   const statText = st => {
     if (!st) return '尚未設定數值';
-    const names = {hp:'生命',atk:'攻擊',def:'防禦',atkPct:'攻擊%',hpPct:'生命%',defPct:'防禦%',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'};
+    const names = {hp:'生命',atk:'攻擊',def:'防禦',atkPct:'攻擊%',hpPct:'生命%',defPct:'防禦%',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成',reactDmg:'反應傷害'};
     const rows = Object.entries(st).filter(x => x[1] != null).map(([k,v]) => (names[k] || k) + ' +' + v + '%');
     return rows.length ? rows.join(' ・ ') : '數值待校準';
   };
   function subStatText(list) {
     if (!Array.isArray(list) || !list.length) return '尚未設定副屬性';
     return list.map(x => {
-      const name = ({atkPct:'攻擊',hpPct:'生命',defPct:'防禦',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'}[x.stat] || SET_STAT_NAMES[x.stat] || '未知屬性');
+      const name = ({atkPct:'攻擊',hpPct:'生命',defPct:'防禦',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成',reactDmg:'反應傷害'}[x.stat] || SET_STAT_NAMES[x.stat] || '未知屬性');
       return name + (x.value == null ? '（待校準）' : ' +' + x.value + '%');
     }).join(' ・ ');
   }
@@ -48,7 +48,8 @@
   const SET_EFFECT_NAMES = { attackUp: '攻擊提升', bonusDotHit: '追加持續傷害', speedUp: '速度提升', shield: '獲得護盾', teamSpeedUp: '全隊速度提升', targetDamageReduction: '目標受到傷害降低' };
   function setEffectText(effect) {
     if (!effect) return '效果資料待確認';
-    if (effect.text) return effect.text;   // 模式專屬套裝直接寫好的說明
+    if (effect.text) return effect.text;   // 模式專屬 / 元素套裝直接寫好的說明
+    if (effect.react) return setEffectText(Object.assign({}, effect, { react: null })) + '；' + effect.react;   // 2026-12-21 通用套裝 4 件多一條元素反應效果
     if (effect.stat) return (SET_STAT_NAMES[effect.stat] || effect.stat) + ' +' + effect.value + (effect.unit || '%');
     if (effect.effect === 'bonusDotHit') return '持續傷害結算時：' + (effect.chance != null ? effect.chance : 20) + '% 機率再追加一次';
     const trigger = SET_TRIGGER_NAMES[effect.trigger] || effect.trigger || '條件觸發';
@@ -118,7 +119,7 @@
         '<p>目前這份存檔尚未完成 V2 裝備資料轉換。活動與挑戰塔的裝備獎勵仍會進入舊裝備庫，不會累積到這六套。</p>' +
         '<small>為保護既有裝備與存檔，V2 轉換目前保持關閉；完成備份、舊存檔驗證與安全轉換後，才會啟用套裝收集掉落。</small></div>';
     const bonus = gear ? V.statBonus(gear, selected) : {};
-    const bonusLabels = {hp:'生命加成',atk:'攻擊加成',def:'防禦加成',speed:'速度',critRate:'暴擊率',critDamage:'暴擊傷害',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成'};
+    const bonusLabels = {hp:'生命加成',atk:'攻擊加成',def:'防禦加成',speed:'速度',critRate:'暴擊率',critDamage:'暴擊傷害',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成',reactDmg:'反應傷害'};
     const bonusRows = Object.keys(bonusLabels).filter(key => Number(bonus[key]) > 0).map(key =>
       '<div class="eqv2-effect-stat"><span>' + bonusLabels[key] + '</span><b>+' + (Math.round(Number(bonus[key]) * 1000) / 10).toFixed(1) + '%</b></div>'
     ).join('');
@@ -131,12 +132,12 @@
     const setInventoryCounts = Object.create(null);
     Object.values(items).forEach(it => { if (it && it.setId && V.SETS[it.setId]) setInventoryCounts[it.setId] = (setInventoryCounts[it.setId] || 0) + 1; });
     const setIcon = id => (D.GearArt && D.GearArt.setSrc(id, 'head')) ? '<img class="eqv2-mini-art" src="' + esc(D.GearArt.setSrc(id, 'head')) + '" alt="" draggable="false">' : '';
-    const MODE_TAG = { puzzle: '轉珠', chain: '連線', tap: '點消' };
+    const MODE_TAG = { puzzle: '轉珠', chain: '連線', tap: '點消', elem: '元素' };
     // 通用六套一定列出;模式專屬套裝有穿或背包裡有才列出
-    const setRows = Object.keys(V.SETS).filter(id => !V.SETS[id].mode || setCounts[id] || setInventoryCounts[id]).map(id => {
+    const setRows = Object.keys(V.SETS).filter(id => !(V.SETS[id].mode || V.SETS[id].el) || setCounts[id] || setInventoryCounts[id]).map(id => {
       const set = V.SETS[id], n = setCounts[id] || 0, bag = setInventoryCounts[id] || 0;
       const lv = n >= 4 ? ' four' : n >= 2 ? ' two' : '';
-      return '<details class="eqv2-mini-set' + lv + '"><summary>' + setIcon(id) + '<b>' + esc(set.name) + (set.mode ? '<i class="eqv2-mode-tag">' + MODE_TAG[set.mode] + '</i>' : '') + '</b>' +
+      return '<details class="eqv2-mini-set' + lv + '"><summary>' + setIcon(id) + '<b>' + esc(set.name) + ((set.mode || set.el) ? '<i class="eqv2-mode-tag">' + MODE_TAG[set.mode || 'elem'] + '</i>' : '') + '</b>' +
         '<span class="eqv2-mini-n" title="目前角色穿戴">' + n + '/6</span><span class="eqv2-mini-bag" title="背包裡這套的件數">背包 ' + bag + '</span></summary>' +
         '<small class="' + (n >= 2 ? 'met' : '') + '">2 件：' + esc(setEffectText(set.two)) + (n >= 2 ? ' ✓' : '') + '</small>' +
         '<small class="' + (n >= 4 ? 'met' : '') + '">4 件：' + esc(setEffectText(set.four)) + (n >= 4 ? ' ✓' : '') + '</small></details>';

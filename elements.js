@@ -70,6 +70,8 @@
   /* ---------------- 怪物:元素 + 首領 / 精英的元素護盾 ---------------- */
   function dressStage(stage) {
     if (!stage || !Array.isArray(stage.waves) || stage._elem) return stage;
+    const force = D.Elem && D.Elem._force;
+    if (force) stage.waves.forEach(w => (w || []).forEach(e => { if (e) e.el = force; }));
     const last = stage.waves.length - 1;
     stage.waves.forEach((w, wi) => (w || []).forEach(e => {
       if (!e) return;
@@ -85,6 +87,46 @@
     for (const k of Object.keys(f)) g[k] = f[k];
     obj[key] = g;
   };
+
+
+  /* ---------------- 裝備:元素套裝、反應傷害副屬性、通用套裝的反應效果(2026-12-21) ----------------
+   * 元素套裝 2 件:穿的人是這個元素 → 自身傷害 +15%(花套:回復力 +20%);4 件:自身觸發、有這個元素參與的反應效果 +40%
+   *   (花套 4 件:隊伍裡有人穿就算,因為花是消愛心掛上的)。
+   * 反應效果 +X%:倍率的「多出來的部分」、追加傷害、持續傷害、回復、糖封易傷、花香攻擊都 ×(1 + X)。
+   * 通用套裝 4 件順便加一條反應效果:月影=觸發反應也加攻、赤焰=玫焰/月漣持續傷害 +30%、星月=反應效果 +20%、
+   *   薔薇=受到怪物元素反應傷害 -30%、幻蝶=糖封多延後 1 回合、白茶=花香回復 ×2。 */
+  const SET_OF_EL = { fire: 'elFire', water: 'elWater', thunder: 'elThunder', wind: 'elWind', ice: 'elIce', grass: 'elGrass' };
+  const sbOf = u => (u && (u.setBonuses || (u.spec && u.spec.setBonuses))) || {};
+  const rdOf = u => (u && (u.reactDmg != null ? u.reactDmg : u.spec && u.spec.reactDmg)) || 0;
+  function ownElBoost(u, el) { const k = SET_OF_EL[el]; return k && k !== 'elGrass' && sbOf(u)[k + '2'] ? 1.15 : 1; }
+  /** 反應效果加成:u = 觸發的角色(花 = null),team = 我方全部,a / b = 參與的兩個元素 */
+  function reactPower(u, team, a, b) {
+    let p = 1 + rdOf(u);
+    const sb = sbOf(u);
+    for (const el of [a, b]) { const k = SET_OF_EL[el]; if (!k) continue; if (k === 'elGrass' ? (team || []).some(x => sbOf(x).elGrass4) : sb[k + '4']) { p += 0.4; break; } }
+    if (sb.starmetal4) p += 0.2;
+    return p;
+  }
+  function scaled(rx, p, u, team) {
+    const o = Object.assign({}, rx);
+    if (o.mult > 1) o.mult = 1 + (o.mult - 1) * p;
+    if (o.aoe) o.aoe *= p; if (o.dot) o.dot *= p * (sbOf(u).ember4 ? 1.3 : 1); if (o.heal) o.heal *= p * ((team || []).some(x => sbOf(x).whiteTea4) ? 2 : 1);
+    if (o.vuln) o.vuln *= p; if (o.atkUp) o.atkUp *= p;
+    o.delay = 1 + (sbOf(u).butterfly4 ? 1 : 0);
+    return o;
+  }
+  function patchUnits() {
+    if (D.PZ && D.PZ.pzUnit && !D.PZ.pzUnit._elem) {
+      const f = D.PZ.pzUnit;
+      const g = function (c, lv, star, sk, bt, eq) { const u = f.apply(this, arguments); u.reactDmg = (eq && eq.reactDmg) || 0; if (u.setBonuses && u.setBonuses.elGrass2) u.rec = Math.round(u.rec * 1.2); return u; };
+      g._elem = true; D.PZ.pzUnit = g;
+    }
+    if (D.unitSpec && !D.unitSpec._elem) {
+      const f = D.unitSpec;
+      const g = function (c, lv, star, sk, bt, eq) { const s = f.apply(this, arguments); s.reactDmg = (eq && eq.reactDmg) || 0; if (s.setBonuses && s.setBonuses.elGrass2) s.healingBonus = (s.healingBonus || 0) + 0.2; return s; };
+      g._elem = true; D.unitSpec = g;
+    }
+  }
 
   /* ---------------- Puzzle 引擎(轉珠 / 連線 / 點消) ---------------- */
   function patchPuzzle() {
@@ -117,14 +159,17 @@
         return 0;
       }
       if (e.vuln && !tick) { amount *= 1 + e.vuln; e.vuln = 0; }
+      const su = realSrc != null && realSrc >= 0 ? this.units[realSrc] : null;
+      if (su && el) amount *= ownElBoost(su, el);
       if (!el) return hit.call(this, ev, e, amount, realSrc, tick);
       const r = react(e.aura && e.aura.el, el);
       if (!r) {
         if (el !== 'wind') { e.aura = { el, turns: 2 }; ev.push({ t: 'aura', e: e.idx, el }); }
         return hit.call(this, ev, e, amount, realSrc, tick);
       }
-      const rx = R[r], auraEl = e.aura.el; e.aura = null;
+      const auraEl = e.aura.el, rx = scaled(R[r], reactPower(su, this.units, auraEl, el), su, this.units); e.aura = null;
       ev.push({ t: 'react', e: e.idx, r, a: auraEl, b: el });
+      if (su && sbOf(su).moonflower4 && !this.buffs.some(b => b.tag === 'mf4' && b.who === su.idx)) this.buffs.push({ k: 'atk', who: su.idx, val: 0.10, turns: 2, tag: 'mf4' });
       const dealt = hit.call(this, ev, e, amount * rx.mult, realSrc, tick);
       this._elemInner = true;
       try {
@@ -134,7 +179,7 @@
           for (const o of this.alive) if (o !== e && !(o.esh && o.esh.left > 0)) { o.aura = { el: sp, turns: 2 }; ev.push({ t: 'aura', e: o.idx, el: sp }); }
         }
         if (rx.dot && e.alive) e.dots.push({ dmg: Math.max(1, Math.round(amount * rx.dot)), turns: rx.turns, src: realSrc });
-        if (rx.freeze && e.alive && this.turn - (e.frozeT | 0) >= 2) { e.frozeT = this.turn; e.cd += 1; e.vuln = rx.vuln; ev.push({ t: 'efreeze', e: e.idx, cd: e.cd }); }
+        if (rx.freeze && e.alive && this.turn - (e.frozeT | 0) >= 2) { e.frozeT = this.turn; e.cd += rx.delay; e.vuln = rx.vuln; ev.push({ t: 'efreeze', e: e.idx, cd: e.cd }); }
         if (rx.heal && this.hp > 0) this._heal(ev, this.maxHp * rx.heal, null, true);
         if (rx.atkUp && !this.buffs.some(b => b.tag === 'el_bloom')) this.buffs.push({ k: 'atk', who: 'team', val: rx.atkUp, turns: 2, tag: 'el_bloom' });
       } finally { this._elemInner = false; }
@@ -182,7 +227,7 @@
       ev.push({ t: 'taura', el: null });
       if (rx.freeze) { this.buffs.push({ k: 'time', sec: -1.5, turns: 2, tag: 'el_freeze' }); return teamHit.call(this, ev, dmg); }
       if (rx.dot) { this.edot = { pct: 0.03, turns: rx.turns }; return teamHit.call(this, ev, dmg); }
-      return teamHit.call(this, ev, Math.round(dmg * 1.3));
+      return teamHit.call(this, ev, Math.round(dmg * 1.3 * (this.units.some(u => sbOf(u).rose4) ? 0.7 : 1)));
     };
 
     const endTurn = proto._endTurn;
@@ -225,18 +270,20 @@
         return 0;
       }
       if (t._vuln) { e = Object.assign({}, e, { mult: (e.mult || 1) * (1 + t._vuln) }); t._vuln = 0; }
+      if (el && src.side === 'A' && ownElBoost(src, el) > 1) e = Object.assign({}, e, { mult: (e.mult || 1) * ownElBoost(src, el) });
       if (!el) return dd.call(this, src, t, e, ctx);
       const au = auraOf(this, t), r = react(au && au.el, el);
       if (!r) { setAura(this, t, el); return dd.call(this, src, t, e, ctx); }
-      const rx = R[r], auraEl = au.el; setAura(this, t, null);
+      const auraEl = au.el, team = src.side === 'A' ? this.friends(src) : [], rx = src.side === 'A' ? scaled(R[r], reactPower(src, team, auraEl, el), src, team) : Object.assign({ delay: 1 }, R[r]); setAura(this, t, null);
+      if (src.side === 'A' && sbOf(src).moonflower4) this.applyStatus(src, src, { t: 'atkup', key: 'mf4_react', val: 0.10, dur: 4, name: '月影花冠' });
       this.emit({ type: 'text', tgt: t.uid, text: '✦ ' + rName(r) }); if (src.side === 'A') markSeen(r);
       const dealt = dd.call(this, src, t, Object.assign({}, e, { mult: (e.mult || 1) * rx.mult }), ctx);
       const sub = { mult: (e.mult || 1), noCrit: true, noElem: true };
       if (rx.aoe) for (const o of this.friends(t).slice()) if (o.alive && !(o.esh && o.esh.left > 0)) dd.call(this, src, o, Object.assign({}, sub, { mult: sub.mult * rx.aoe }), ctx);
       if (rx.spread) { const sp = el === 'wind' ? auraEl : el; for (const o of this.friends(t)) if (o !== t && o.alive && !(o.esh && o.esh.left > 0)) setAura(this, o, sp); }
       if (rx.dot && t.alive) this.applyStatus(src, t, { t: 'dot', key: 'el_' + r, mult: rx.dot * 0.6, dur: rx.turns * 2 });
-      if (rx.freeze && t.alive) { this.applyStatus(src, t, { t: 'stop', key: 'el_freeze', dur: 2 }); t._vuln = rx.vuln; }
-      if (rx.heal) { const fr = this.friends(src).filter(x => x.alive).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if (fr) this.heal(src, fr, fr.maxHp * 0.05, { kind: 'bloom' }); if (rx.atkUp) for (const a of this.friends(src)) if (a.alive) this.applyStatus(src, a, { t: 'atkup', key: 'el_bloom', val: rx.atkUp, dur: 2, name: rName('bloom') }); }
+      if (rx.freeze && t.alive) { this.applyStatus(src, t, { t: 'stop', key: 'el_freeze', dur: 2 * rx.delay }); t._vuln = rx.vuln; }
+      if (rx.heal) { const fr = this.friends(src).filter(x => x.alive).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if (fr) this.heal(src, fr, fr.maxHp * 0.05 * (rx.heal / R.bloom.heal), { kind: 'bloom' }); if (rx.atkUp) for (const a of this.friends(src)) if (a.alive) this.applyStatus(src, a, { t: 'atkup', key: 'el_bloom', val: rx.atkUp, dur: 2, name: rName('bloom') }); }
       return dealt;
     };
   }
@@ -399,11 +446,15 @@
     }
   }
 
-  D.Elem = { EL, R, ORB_EL, react, shieldMul, skinEl, dressStage, ui, elName, rName, guideHTML, markSeen };
+  D.Elem = { EL, R, ORB_EL, react, shieldMul, skinEl, dressStage, ui, elName, rName, guideHTML, markSeen, reactPower, SET_OF_EL };
   function init() {
     wrapMaker(D, 'makeStage'); if (D.PZ) wrapMaker(D.PZ, 'makePuzzleStage');
     if (D.Tower && D.Tower.make && !D.Tower.make._elem) { const mk = D.Tower.make; const g = function () { return dressStage(mk.apply(this, arguments)); }; g._elem = true; D.Tower.make = g; }
-    patchPuzzle(); patchBattle(); hookGuide();
+    patchUnits(); patchPuzzle(); patchBattle(); hookGuide();
+    const Gm = D.Game;
+    if (Gm) for (const k of ['makePuzzle', 'makeBattle']) if (typeof Gm[k] === 'function' && !Gm[k]._elem) {
+      const f = Gm[k]; const g = function (n, ev) { D.Elem._force = ev && ev.dgEl ? ev.dgEl : null; try { return f.apply(this, arguments); } finally { D.Elem._force = null; } }; g._elem = true; Gm[k] = g;
+    }
     if (typeof document !== 'undefined') addCss();
   }
   init();

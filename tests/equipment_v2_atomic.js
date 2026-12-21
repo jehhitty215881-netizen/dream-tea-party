@@ -36,7 +36,7 @@ s.gear.items[equippedUid].subStats = [
 assert.deepStrictEqual(V.statBonus(s.gear, 'a'), {
   hp: 0.04, atk: 0.08, def: 0.06, speed: 0.03, critRate: 0.02,
   critDamage: 0.07, effectHit: 0.08, effectResist: 0.09,
-  energyRegen: 0.10, healingBonus: 0.11
+  energyRegen: 0.10, healingBonus: 0.11, reactDmg: 0
 });
 // Invalid or unrolled substats never create a bonus.
 s.gear.items[equippedUid].subStats.push(
@@ -46,7 +46,7 @@ s.gear.items[equippedUid].subStats.push(
 assert.deepStrictEqual(V.statBonus(s.gear, 'a'), {
   hp: 0.04, atk: 0.08, def: 0.06, speed: 0.03, critRate: 0.02,
   critDamage: 0.07, effectHit: 0.08, effectResist: 0.09,
-  energyRegen: 0.10, healingBonus: 0.11
+  energyRegen: 0.10, healingBonus: 0.11, reactDmg: 0
 });
 // A partial marker is corruption/partial migration: fail closed and never issue another refund.
 for (const partial of [

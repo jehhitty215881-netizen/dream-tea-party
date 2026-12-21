@@ -72,8 +72,8 @@ statSave.gear.items.badValue = { id: 'badValue', slot: 'head', mainStat: { def: 
 statSave.gear.equipped.c1.head = 'badUid';
 statSave.gear.equipped.c1.necklace = 'badSlot';
 statSave.gear.equipped.c1.clothing = 'badValue';
-assert.deepStrictEqual(V.bonusForCharacter(statSave, 'c1'), { hp: 0, atk: 0.05, def: 0, speed: 0, critRate: 0, critDamage: 0, effectHit: 0, effectResist: 0, energyRegen: 0, healingBonus: 0 });
-assert.deepStrictEqual(V.bonusForCharacter(statSave, 'missing'), { hp: 0, atk: 0, def: 0, speed: 0, critRate: 0, critDamage: 0, effectHit: 0, effectResist: 0, energyRegen: 0, healingBonus: 0 });
+assert.deepStrictEqual(V.bonusForCharacter(statSave, 'c1'), { hp: 0, atk: 0.05, def: 0, speed: 0, critRate: 0, critDamage: 0, effectHit: 0, effectResist: 0, energyRegen: 0, healingBonus: 0, reactDmg: 0 });
+assert.deepStrictEqual(V.bonusForCharacter(statSave, 'missing'), { hp: 0, atk: 0, def: 0, speed: 0, critRate: 0, critDamage: 0, effectHit: 0, effectResist: 0, energyRegen: 0, healingBonus: 0, reactDmg: 0 });
 
 // Approved numeric combat substats are aggregated as percentage ratios; null values stay inert.
 const substatSave = fixture();
