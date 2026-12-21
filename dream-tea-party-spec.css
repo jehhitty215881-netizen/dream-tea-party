@@ -517,3 +517,12 @@ html body #app#app#app#app#app .ev-drop .rar.rR{background-image:url(assets/ui/s
 html body #app#app#app#app#app .ev-drop{border:1px solid rgba(232,194,122,.55)!important;background:rgba(120,165,255,.10)!important;border-radius:12px!important;box-shadow:none!important}
 /* framed buttons: no backdrop blur (it showed as a box around the frame) */
 html body #app#app#app#app#app :is(.btn,.eqv2-page-tabs button,button.bn-tab,.pill,.chip){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* 勝利 / 敗北:字放在緞帶正中、中間尖角的上方 */
+html body #app#app#app#app#app #layer .result{container-type:inline-size}
+html body #app#app#app#app#app .result h2.win,html body #app#app#app#app#app .result h2.lose{
+  box-sizing:border-box!important;width:min(86cqw,300px)!important;aspect-ratio:404/194!important;height:auto!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:calc(min(86cqw,300px) * .06) 0 0!important;
+  font-size:24px!important;line-height:1!important;letter-spacing:.08em!important;text-indent:.08em!important;
+}
+html body #app#app#app#app#app .result h2.lose{aspect-ratio:370/194!important;padding-top:calc(min(86cqw,300px) * .10)!important}
