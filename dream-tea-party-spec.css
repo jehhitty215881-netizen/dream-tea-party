@@ -556,3 +556,5 @@ html body #app#app#app#app#app .rt-b.up{background-image:url(assets/ui/moon/tag-
 html body #app#app#app#app#app .rs-grid:not(.n1) .rt-b{padding:0!important}
 html body #app#app#app#app#app .rs-grid:not(.n1) .rt-b.up{padding-left:9px!important}
 html body #app#app#app#app#app .rs-grid.n1 .rt-b{transform:scale(1.35);transform-origin:left bottom}
+/* 上方四格本來就是出戰隊伍:不顯示「出戰中」 */
+html body #app#app#app#app#app #s-team .slot.team-slot .team-in.team-in{display:none!important}
