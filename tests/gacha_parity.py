@@ -19,8 +19,7 @@ JS = r'''
                   urOrder: G.upOrder(), upId: up ? up.id : null, upIds: up ? (up.ids || [up.id]) : [], limited: !!(up && up.limited) };
     // keep pools in D.CHARS order, as G.pool does
     const order = new Map(D.CHARS.map((c, i) => [c.id, i])); ctx.pool.sort((a, b) => order.get(a.id) - order.get(b.id));
-    const K = G.bnOf(bn) === 'lim' ? ['pityL', 'upGL'] : ['pity', 'upG'];
-    G.s[K[0]] = 0; G.s[K[1]] = 0;
+    G.setPity(bn, 0); G.setSpark(bn, 0);
     const owned = JSON.parse(JSON.stringify(G.s.owned));
     const rnd = Math.random; Math.random = mul(args.seed);
     const singles = []; for (let i = 0; i < args.singles; i++) singles.push(G.nextPull(bn));
@@ -37,7 +36,7 @@ JS = r'''
     }
     Math.random = rnd;
     res.banners.push({ name: bn, seed: args.seed, singles: args.singles, tens: args.tens, owned, ctx,
-                       live: { singles, tens, state: { pity: G.s[K[0]] | 0, spark: G.s[K[1]] | 0 } } });
+                       live: { singles, tens, state: { pity: G.getPity(bn), spark: G.getSpark(bn) } } });
   }
   return res;
 }'''
@@ -49,7 +48,8 @@ def main():
         if when: ctx.add_init_script("(()=>{const T=new Date('%s').getTime(),off=T-Date.now();const N=Date.now;const O=Date;window.Date=class extends O{constructor(...a){super(...(a.length?a:[N()+off]))}static now(){return N()+off}};})()" % when)
         pg = ctx.new_page(); pg.goto(URL); pg.wait_for_timeout(1200)
         src = pg.evaluate('DC.Game.summon.toString()')
-        data = pg.evaluate(JS, {'banners': ['std', 'lim'], 'seed': 20261220, 'singles': 3000, 'tens': 40})
+        bans = ['std'] + pg.evaluate('DC.Game.limBans()')
+        data = pg.evaluate(JS, {'banners': bans, 'seed': 20261220, 'singles': 3000, 'tens': 40})
         b.close()
     # guard: the replay above copies G.summon's ten-pull steps; fail loudly if the live code changes
     for needle in ['srSlot = n - 2', "D.rarOf(c) !== 'UR'", 'isUR(rolls[k]) || k === srSlot']:
