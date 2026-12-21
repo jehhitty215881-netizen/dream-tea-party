@@ -133,8 +133,8 @@
     Object.values(items).forEach(it => { if (it && it.setId && V.SETS[it.setId]) setInventoryCounts[it.setId] = (setInventoryCounts[it.setId] || 0) + 1; });
     const setIcon = id => (D.GearArt && D.GearArt.setSrc(id, 'head')) ? '<img class="eqv2-mini-art" src="' + esc(D.GearArt.setSrc(id, 'head')) + '" alt="" draggable="false">' : '';
     const MODE_TAG = { puzzle: '轉珠', chain: '連線', tap: '點消', elem: '元素' };
-    // 通用六套一定列出;模式專屬套裝有穿或背包裡有才列出
-    const setRows = Object.keys(V.SETS).filter(id => !(V.SETS[id].mode || V.SETS[id].el) || setCounts[id] || setInventoryCounts[id]).map(id => {
+    // 2026-12-21:只列出這位角色身上「生效中」的套裝(同一套穿 2 件以上);其他套裝看秘境或「套裝取得方式」
+    const setRows = Object.keys(V.SETS).filter(id => (setCounts[id] || 0) >= 2).map(id => {
       const set = V.SETS[id], n = setCounts[id] || 0, bag = setInventoryCounts[id] || 0;
       const lv = n >= 4 ? ' four' : n >= 2 ? ' two' : '';
       return '<details class="eqv2-mini-set' + lv + '"><summary>' + setIcon(id) + '<b>' + esc(set.name) + ((set.mode || set.el) ? '<i class="eqv2-mode-tag">' + MODE_TAG[set.mode || 'elem'] + '</i>' : '') + '</b>' +
@@ -143,8 +143,8 @@
         '<small class="' + (n >= 4 ? 'met' : '') + '">4 件：' + esc(setEffectText(set.four)) + (n >= 4 ? ' ✓' : '') + '</small><small class="eqv2-mini-bagline">背包裡有 ' + bag + ' 件</small></details>';
     }).join('');
     const setProgress = '<section class="eqv2-panel eqv2-sets eqv2-sets-mini"><div class="eqv2-section-head"><b>套裝</b><span>' + Object.keys(setCounts).filter(k => setCounts[k] >= 2).length + ' 種生效中</span></div>' +
-      '<div class="eqv2-mini-grid">' + setRows + '</div>' +
-      '<p class="eqv2-set-note">點套裝看 2 件／4 件效果。通用套裝四種模式都有效；標著轉珠／連線／點消的是模式專屬，只在那個模式有效（從套裝秘境或該模式的主線首通取得）；標著元素的四種模式都有效，從套裝秘境的「元素」取得。</p>' +
+      (setRows ? '<div class="eqv2-mini-grid">' + setRows + '</div><p class="eqv2-set-note">點套裝看 2 件／4 件效果。標著轉珠／連線／點消的只在那個模式有效。</p>'
+        : '<p class="eqv2-set-note eqv2-set-none">目前沒有生效的套裝。同一套穿 2 件以上才會生效，穿上後會列在這裡。</p>') +
       '<details class="eqv2-mini-acq"><summary>✦ 套裝取得方式</summary>' + setAcqGuide + '</details></section>';
     const inventorySetProgress = '';
     const sortControls = '<div class="eqv2-filter-row"><span>排序</span>' +
