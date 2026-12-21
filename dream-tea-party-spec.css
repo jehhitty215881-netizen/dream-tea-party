@@ -720,3 +720,9 @@ html body #app#app#app#app#app #s-summon .bn-tabs.n3 .bn-tab{letter-spacing:0!im
 html body #app#app#app#app#app :is(.mon-entry,.el-guide-entry) span > b{display:block!important;line-height:1.25!important}
 html body #app#app#app#app#app :is(.mon-entry,.el-guide-entry) span > br{display:none!important}
 html body #app#app#app#app#app #s-dex .colbox .colh{padding:4px 10px 0!important}
+/* 2026-12-22 修:面板外多一圈淡方框;隊長說明字避開右下百合;定位標籤離框遠一點 */
+html body #app#app#app#app#app :is(.lead-panel,.comp,.upbox,.colbox,.eqv2-panel){outline:0!important}
+html body #app#app#app#app#app #s-team .lead-panel .lead-line{padding-right:34px!important}
+html body #app#app#app#app#app #s-team .comp{padding:14px 18px 16px!important}
+/* 2026-12-22 修:底部導覽的紅點被壓成一條細線 */
+html body #app#app#app#app#app #nav .dot{position:absolute!important;left:calc(50% + 13px)!important;right:auto!important;top:7px!important;bottom:auto!important;width:11px!important;height:11px!important;min-width:0!important;padding:0!important;box-sizing:border-box!important;border:1.5px solid #fff!important;border-radius:50%!important;background:#e2356b!important;box-shadow:0 0 6px #ff5c8dbb!important;z-index:5!important}

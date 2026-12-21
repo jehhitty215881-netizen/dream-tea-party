@@ -63,8 +63,9 @@ for (const ref of core) assertLocalAsset(ref, 'sw.js CORE');
 
 const htmlCss = styleRefs[0];
 assert.ok(core.includes(htmlCss), 'cached CSS URL/version must exactly match index.html');
-assert.match(sw, /c\.addAll\(CORE\)/, 'service worker must install all critical assets as one cache operation');
-assert.doesNotMatch(sw, /addAll\(CORE\)[\s\S]{0,80}catch\s*\(\s*\)\s*=>\s*\{\s*\}/, 'critical precache failures must not be silently ignored');
+assert.match(sw, /if \(!res\.ok\) throw new Error\('precache/, 'service worker install must fail when a required asset cannot be cached');
+assert.match(sw, /waitUntil\(precache\(\)\.then\(\(\) => self\.skipWaiting/, 'service worker must finish the precache before activating');
+assert.match(sw, /isPinned\(u\)\)/, 'versioned pictures must be served from the cache first');
 
 assert.ok(scriptRefs.some(ref => ref.startsWith('./feedback-effects.js?')), 'feedback-effects module is not loaded externally');
 assert.ok(scriptRefs.some(ref => ref.startsWith('./renderer-stage.js?')), 'renderer stage module is not loaded externally');

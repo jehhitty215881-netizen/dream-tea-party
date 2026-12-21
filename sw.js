@@ -1,13 +1,13 @@
-const CACHE = 'dtp-20261222-lav12';
+const CACHE = 'dtp-20261222-lav13';
 const CORE = [
   './',
   './index.html',
-  './dream-tea-party.css?v=20261222-lav12',
-  './dream-tea-party-royal-ui.css?v=20261222-lav12',
-  './dream-tea-party-pages-polish.css?v=20261222-lav12',
-  './dream-tea-party-global-refinement.css?v=20261222-lav12',
-  './dream-tea-party-royal-hub.css?v=20261222-lav12',
-  './dream-tea-party-spec.css?v=20261222-lav12',
+  './dream-tea-party.css?v=20261222-lav13',
+  './dream-tea-party-royal-ui.css?v=20261222-lav13',
+  './dream-tea-party-pages-polish.css?v=20261222-lav13',
+  './dream-tea-party-global-refinement.css?v=20261222-lav13',
+  './dream-tea-party-royal-hub.css?v=20261222-lav13',
+  './dream-tea-party-spec.css?v=20261222-lav13',
   './assets/ui/moon/orb-red.webp?v=11',
   './assets/ui/moon/orb-blue.webp?v=11',
   './assets/ui/moon/orb-gold.webp?v=11',
@@ -40,16 +40,16 @@ const CORE = [
   './assets/ui/moon/el-poison.webp?v=14',
   './assets/ui/moon/el-purple.webp?v=14',
   './assets/ui/moon/el-red.webp?v=14',
-  './assets/ui/moon/nav-battle-on.webp?v=20',
-  './assets/ui/moon/nav-battle.webp?v=20',
-  './assets/ui/moon/nav-dex-on.webp?v=20',
-  './assets/ui/moon/nav-dex.webp?v=20',
-  './assets/ui/moon/nav-quest-on.webp?v=20',
-  './assets/ui/moon/nav-quest.webp?v=20',
-  './assets/ui/moon/nav-summon-on.webp?v=20',
-  './assets/ui/moon/nav-summon.webp?v=20',
-  './assets/ui/moon/nav-team-on.webp?v=20',
-  './assets/ui/moon/nav-team.webp?v=20',
+  './assets/ui/moon/nav-battle-on.webp?v=21',
+  './assets/ui/moon/nav-battle.webp?v=21',
+  './assets/ui/moon/nav-dex-on.webp?v=21',
+  './assets/ui/moon/nav-dex.webp?v=21',
+  './assets/ui/moon/nav-quest-on.webp?v=21',
+  './assets/ui/moon/nav-quest.webp?v=21',
+  './assets/ui/moon/nav-summon-on.webp?v=21',
+  './assets/ui/moon/nav-summon.webp?v=21',
+  './assets/ui/moon/nav-team-on.webp?v=21',
+  './assets/ui/moon/nav-team.webp?v=21',
   './assets/ui/moon/result-frame.webp?v=14',
   './assets/ui/moon/title-bar.webp?v=14',
   './assets/ui/moon/arrow-l-down.webp?v=16',
@@ -151,7 +151,7 @@ const CORE = [
   './assets/ui/royal/rar-ur.webp?v=12',
   './assets/ui/royal/rar-sr.webp?v=12',
   './assets/ui/royal/rar-r.webp?v=12',
-  './equipment-v2-draft.js?v=20261222-lav12',
+  './equipment-v2-draft.js?v=20261222-lav13',
   './fight-stage-picker.js?v=20261217-petalboy-center1',
   './feedback-effects.js?v=20261219-architecture1',
   './renderer-stage.js?v=20261219-renderer-shell1',
@@ -163,11 +163,11 @@ const CORE = [
   './assets/dtp-nav-ornament.svg',
   './img/ui/gothic-castle-bg.svg',
   './img/ui/dream-garden-bg.svg',
-  './equipment-v2-ui.js?v=20261222-lav12',
-  './equipment-dungeon.js?v=20261222-lav12',
-  './equipment-art.js?v=20261222-lav12',
-  './monsters.js?v=20261222-lav12',
-  './elements.js?v=20261222-lav12',
+  './equipment-v2-ui.js?v=20261222-lav13',
+  './equipment-dungeon.js?v=20261222-lav13',
+  './equipment-art.js?v=20261222-lav13',
+  './monsters.js?v=20261222-lav13',
+  './elements.js?v=20261222-lav13',
   './assets/ui/moon/side-events.webp?v=17',
   './assets/ui/moon/side-gear.webp?v=17',
   './assets/ui/moon/side-tower.webp?v=17',
@@ -191,13 +191,43 @@ const CORE = [
   './img/icon/icon512.2122ce68.png',
   './img/icon/mask512.888c01a5.png'
 ];
+/* 2026-12-22:圖片會破圖(每張圖每次都重抓、失敗就沒有備份)→
+ *  - 帶 ?v= 的圖片:快取裡有就直接用,不再問網路;版本號變了才下載
+ *  - 其他檔案:照舊先問網路;失敗 / 429 / 5xx 會再試兩次,再不行用快取
+ *  - 更新時沒變的圖片從舊快取搬過來,不用全部重抓 */
+const isImg = u => /\.(webp|png|jpe?g|gif|svg)$/i.test(u.pathname);
+const isPinned = u => isImg(u) && u.searchParams.has('v');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function fetchRetry(req, opt) {
+  let last;
+  for (let n = 0; n < 3; n++) {
+    if (n) await wait(400 * n * n + Math.random() * 300);
+    try {
+      const res = await fetch(req, opt);
+      if (res.ok || (res.status !== 429 && res.status < 500)) return res;
+      last = res;
+    } catch (err) { last = err; }
+  }
+  if (last instanceof Response) return last;
+  throw last;
+}
+async function precache() {
+  const cache = await caches.open(CACHE), queue = CORE.slice();
+  const one = async () => {
+    for (let ref; (ref = queue.shift());) {
+      const url = new URL(ref, self.location.href);
+      const old = isPinned(url) && await caches.match(url.href);
+      if (old) { await cache.put(url.href, old); continue; }
+      const res = await fetchRetry(url.href, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('precache ' + res.status + ' ' + ref);
+      await cache.put(url.href, res);
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, one));
+}
 self.addEventListener('install', e => {
   // Install the new worker only when every required app-shell asset is cached.
-  e.waitUntil(
-    caches.open(CACHE)
-      .then(c => c.addAll(CORE))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil(precache().then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(
@@ -206,6 +236,20 @@ self.addEventListener('activate', e => {
       .then(() => self.clients.claim())
   );
 });
+async function respond(r, u) {
+  if (isPinned(u)) { const hit = await caches.match(u.href); if (hit) return hit; }
+  let res = null;
+  try { res = await fetchRetry(r, { cache: isImg(u) ? 'no-cache' : 'no-store' }); } catch (err) { /* offline: use the cache below */ }
+  if (res && res.ok) {
+    if (res.type === 'basic') { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)).catch(() => {}); }
+    return res;
+  }
+  if (!res || res.status === 429 || res.status >= 500) {
+    const hit = await caches.match(r, { ignoreSearch: true }) || (r.mode === 'navigate' && await caches.match('./index.html'));
+    if (hit) return hit;
+  }
+  return res || Response.error();
+}
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
@@ -215,16 +259,5 @@ self.addEventListener('fetch', e => {
   const path = u.pathname.toLowerCase();
   const largeMedia = ['.mp3','.m4a','.ogg','.wav','.mp4','.webm'].some(ext => path.endsWith(ext));
   if (r.destination === 'audio' || path.includes('/audio/') || largeMedia) return;
-  e.respondWith(
-    fetch(r, {cache:'no-store'}).then(res => {
-      if (res.ok && res.type === 'basic') {
-        const cp = res.clone();
-        caches.open(CACHE).then(c => c.put(r, cp)).catch(() => {});
-      }
-      return res;
-    }).catch(() => caches.match(r, {ignoreSearch:true}).then(hit => {
-      if (hit) return hit;
-      return r.mode === 'navigate' ? caches.match('./index.html') : Response.error();
-    }))
-  );
+  e.respondWith(respond(r, u));
 });

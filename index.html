@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261222-lav12">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261222-lav12">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261222-lav12">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261222-lav13">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261222-lav13">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261222-lav13">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261222-lav12">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261222-lav12">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261222-lav12">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261222-lav13">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261222-lav13">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261222-lav13">
 </head>
 <body>
 <div id="app">
@@ -45,6 +45,12 @@
   <nav id="nav"></nav>
   <div id="layer"></div>
 </div>
+<script>/* 2026-12-22:圖片載入失敗自動重試(最多 3 次),不留破圖 */
+addEventListener('error', e => { const t = e.target; if (!t || t.tagName !== 'IMG' || !t.src || t.src.startsWith('data:')) return;
+  const n = (+t.dataset.retry || 0) + 1; if (n > 3) { t.style.visibility = 'hidden'; return; } t.dataset.retry = n;
+  setTimeout(() => { if (!t.isConnected) return; const u = new URL(t.src); u.searchParams.set('r', n); t.src = u.href; }, 500 * n * n); }, true);
+addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.dataset.retry) t.style.visibility = ''; }, true);
+</script>
 <script>globalThis.DC=globalThis.DC||{};DC.BUILD='20261219-public-web-prelaunch1';</script>
 <script>/* 回報問題(給朋友用真手機試玩時用):⚙ 設定 →「🐞 回報問題」→ 寫一句發生什麼事 → 複製,貼到 LINE / WhatsApp 傳回來。
  * 內容:遊戲版本、手機與瀏覽器、螢幕大小、是否主畫面版、語言、最近的錯誤訊息(最多 15 筆)、簡單的進度摘要、粗估畫面流暢度(FPS)。
@@ -4972,7 +4978,7 @@
       $('#screens').innerHTML = ['home', 'team', 'dex', 'summon', 'quest', 'battle', 'puzzle'].map(n => `<section class="screen${n === 'battle' || n === 'puzzle' ? '' : ' has-nav'}" id="s-${n}"></section>`).join('');
       // 召喚放在正中間,做成凸起的圓形按鈕(外圈旋轉光環)
       // 2026-12-20:圖示換成美術圖(assets/ui/nav/*.webp,scripts/slice_nav_icons.py 從 assets/ui/source/nav-icons.png 切出)
-      const navImg = k => `<img class="nav-img off" src="assets/ui/moon/nav-${k}.webp?v=20" alt="" draggable="false"><img class="nav-img on" src="assets/ui/moon/nav-${k}-on.webp?v=20" alt="" draggable="false">`;
+      const navImg = k => `<img class="nav-img off" src="assets/ui/moon/nav-${k}.webp?v=21" alt="" draggable="false"><img class="nav-img on" src="assets/ui/moon/nav-${k}-on.webp?v=21" alt="" draggable="false">`;
       $('#nav').innerHTML = [['home', navImg('battle'), '戰鬥'], ['team', navImg('team'), '編隊'], ['summon', navImg('summon'), '召喚'], ['dex', navImg('dex'), '圖鑑'], ['quest', navImg('quest'), '任務']]
         .map(([n, i, t]) => n === 'summon'
           ? `<button class="nav-sum" data-act="nav" data-to="${n}"><b class="ns-ring"></b><b class="ns-core"><i>${i}</i></b><span class="ns-t">${t}</span><span class="dot" hidden></span></button>`
@@ -8075,8 +8081,8 @@
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261222-lav12"></script>
-<script src="./equipment-art.js?v=20261222-lav12"></script>
+<script src="equipment-v2-draft.js?v=20261222-lav13"></script>
+<script src="./equipment-art.js?v=20261222-lav13"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8102,10 +8108,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261222-lav12"></script>
-<script src="./equipment-dungeon.js?v=20261222-lav12"></script>
-<script src="./monsters.js?v=20261222-lav12"></script>
-<script src="./elements.js?v=20261222-lav12"></script>
+<script src="./equipment-v2-ui.js?v=20261222-lav13"></script>
+<script src="./equipment-dungeon.js?v=20261222-lav13"></script>
+<script src="./monsters.js?v=20261222-lav13"></script>
+<script src="./elements.js?v=20261222-lav13"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>
