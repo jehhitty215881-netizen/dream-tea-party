@@ -560,7 +560,8 @@ html body #app#app#app#app#app .rs-grid.n1 .rt-b{transform:scale(1.35);transform
 html body #app#app#app#app#app #s-team .slot.team-slot .team-in.team-in{display:none!important}
 
 /* 底部導覽:五格等寬、圖示同一高度同一大小、字都在底條正中,兩端避開百合 */
-html body #app#app#app#app#app #nav{display:flex!important;align-items:flex-end!important;padding:0 20px!important;height:78px!important;box-sizing:border-box!important}
+html body #app#app#app#app#app #nav:not(.on){display:none!important}
+html body #app#app#app#app#app #nav.on{display:flex!important;align-items:flex-end!important;padding:0 20px!important;height:78px!important;box-sizing:border-box!important}
 html body #app#app#app#app#app #nav > button{
   flex:1 1 0!important;min-width:0!important;position:relative!important;height:78px!important;margin:0!important;padding:0!important;
   display:block!important;transform:none!important;
@@ -599,3 +600,6 @@ html body #app#app#app#app#app #nav > button:not(.nav-sum) > i{width:56px!import
 html body #app#app#app#app#app #nav > button:not(.nav-sum) .nav-img.on,html body #app#app#app#app#app #nav > button:not(.nav-sum) .nav-img.off{transform:none!important;object-position:center!important}
 html body #app#app#app#app#app #nav .nav-sum .ns-core{width:80px!important;height:80px!important;bottom:17px!important}
 html body #app#app#app#app#app #nav .nav-sum .ns-core .nav-img{transform:none!important}
+
+/* 戰鬥頂部:三顆鈕小一點,標題有空間排成兩行 */
+html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="pquit"],[data-act="bquit"],[data-act="peinfo"],[data-act="beinfo"],[data-act="pspeed"],[data-act="bspeed"]){width:50px!important;height:27px!important;flex:0 0 auto!important}
