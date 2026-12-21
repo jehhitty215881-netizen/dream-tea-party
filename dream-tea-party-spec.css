@@ -662,3 +662,22 @@ html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer) > span{font-size:
 html body #app#app#app#app#app .u-hp{border:1px solid #d9b46a!important;border-radius:6px!important;background:#08112bdd!important;box-shadow:inset 0 1px 2px #000c,0 0 0 1px #0006!important;overflow:hidden!important}
 html body #app#app#app#app#app .u-hp > i{background:url(assets/ui/moon/bar-hp-red-mid.webp?v=1) center/100% 100% no-repeat!important;border-radius:5px!important;box-shadow:none!important}
 html body #app#app#app#app#app .u.ally .u-hp > i{background-image:url(assets/ui/moon/bar-hp-green-mid.webp?v=1)!important}
+/* ===== 2026-12-21 怪物卡框(assets/ui/moon/ecard*.webp;scripts/slice_ui_moon_cards.py):一般 / 選中 / 首領 / 精英 ===== */
+html body #app#app#app#app#app .u.enemy{border:0!important;box-shadow:none!important;background:transparent!important;overflow:visible!important}
+html body #app#app#app#app#app .u.enemy > .clip{position:absolute!important;inset:4% 5% 6% 5%!important;border-radius:12% / 9%!important;overflow:hidden!important;background:radial-gradient(circle at 50% 40%,#2b3a6e,#0b1230)!important}
+html body #app#app#app#app#app .u.enemy::after{content:"";position:absolute;inset:-3% -4% -3% -4%;background:url(assets/ui/moon/ecard.webp?v=1) center/100% 100% no-repeat;pointer-events:none;z-index:4;border:0;box-shadow:none;border-radius:0;animation:none}
+html body #app#app#app#app#app .u.enemy.tgt::after{background-image:url(assets/ui/moon/ecard-on.webp?v=1);inset:-5% -6% -5% -6%}
+html body #app#app#app#app#app .u.enemy.boss::after{background-image:url(assets/ui/moon/ecard-boss.webp?v=1);inset:-8% -6% -3% -6%}
+html body #app#app#app#app#app .u.enemy.elite::after{background-image:url(assets/ui/moon/ecard-elite.webp?v=1);inset:-6% -5% -3% -5%}
+html body #app#app#app#app#app .u.enemy > .u-name{position:absolute!important;left:12%!important;right:12%!important;bottom:13%!important;top:auto!important;z-index:5!important;text-align:center!important;font-size:12px!important;line-height:1.2!important;color:#fff7dc!important;text-shadow:0 1px 2px #000,0 0 3px #000!important;background:none!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:0!important;margin:0!important}
+html body #app#app#app#app#app .u.enemy > .u-hp{position:absolute!important;left:16%!important;right:16%!important;bottom:4.2%!important;top:auto!important;height:4.2%!important;min-height:5px!important;z-index:5!important;margin:0!important;border:0!important;border-radius:4px!important;background:#08112b!important;box-shadow:inset 0 1px 2px #000!important}
+html body #app#app#app#app#app .u.enemy > .pe-cd{z-index:6!important}
+html body #app#app#app#app#app .u.enemy > .u-name{bottom:11.5%!important}
+/* 隊伍血條:百合花框(hpframe / 低血 hpframe-low),裡面是寶石綠 / 黃 / 紅 */
+html body #app#app#app#app#app #s-puzzle .pz-hp{height:28px!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp::before{background:#08112b!important;filter:none!important;inset:30% 12.5% 30% 12.5%!important;border-radius:6px!important;box-shadow:inset 0 1px 3px #000!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp::after{background:url(assets/ui/moon/hpframe.webp?v=1) center/100% 100% no-repeat!important;-webkit-mask:none!important;mask:none!important;inset:0 -1%!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp.low::after{background-image:url(assets/ui/moon/hpframe-low.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp > i{left:12.5%!important;top:30%!important;bottom:30%!important;border-radius:6px!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp > i{width:calc(var(--hp,100) * .75%)!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp > span{font-size:12.5px!important}
