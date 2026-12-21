@@ -585,3 +585,12 @@ html body #app#app#app#app#app #nav .nav-sum .ns-core{
 html body #app#app#app#app#app #nav .nav-sum .ns-core i{display:block!important;width:100%!important;height:100%!important;position:relative!important}
 html body #app#app#app#app#app #nav .nav-sum .ns-core .nav-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;transform:scale(1.15)!important;transform-origin:center bottom!important}
 html body #app#app#app#app#app #nav .nav-sum .ns-t{color:#ffe7a8!important;font-weight:900!important}
+
+/* 角色資訊的六部位格:空格圖示轉成月光藍,外圈改成細金圈(不再是虛線),+ 改金色 */
+html body #app#app#app#app#app :is(.eq-slots.v2 .eq-slot .ic,.eq-slots.v2 .eq-slot .ic .gear-art){
+  border:0!important;outline:0!important;background:none!important;box-shadow:none!important;border-radius:50%!important;
+}
+html body #app#app#app#app#app .eq-slots.v2 .eq-slot .ic .gear-art{box-shadow:0 0 8px rgba(110,170,255,.35)!important}
+html body #app#app#app#app#app .eq-slots.v2 .eq-slot > i{color:#f3cf84!important;text-shadow:0 0 6px rgba(255,214,140,.6)!important;font-style:normal!important;opacity:1!important}
+html body #app#app#app#app#app .eq-slots.v2 .eq-slot{border:1px solid rgba(232,194,122,.55)!important;background:rgba(120,165,255,.08)!important;box-shadow:none!important}
+html body #app#app#app#app#app .eq-slots.v2 .eq-slot.has,html body #app#app#app#app#app .eq-slots.v2 .eq-slot.worn{border-color:#ffe2a0!important;background:rgba(120,165,255,.16)!important;box-shadow:0 0 10px rgba(255,214,140,.25)!important}
