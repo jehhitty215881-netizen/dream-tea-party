@@ -1,23 +1,23 @@
 /* Dream Tea Party — Royal Violet UI refinement
    Visual-only layer: keeps existing screen markup, actions, game state and save schema intact. */
 :root{
-  --royal-ink:#060f25;
-  --royal-plum:#0c1c3f;
-  --royal-violet:#354c84;
-  --royal-lilac:#92ace8;
-  --royal-gold:#efd39a;
-  --royal-gold-deep:#a97843;
+  --royal-ink:#1b102f;
+  --royal-plum:#2d1c4c;
+  --royal-violet:#6c5299;
+  --royal-lilac:#d0b5ff;
+  --royal-gold:#f1ecf9;
+  --royal-gold-deep:#a6a1b0;
   --royal-ivory:#fff2df;
 }
 #app{
   background:
-    radial-gradient(ellipse at 50% 38%,#4d6aad38,transparent 48%),
-    linear-gradient(180deg,#060f25 0%,#0b193b 48%,#060f25 100%);
+    radial-gradient(ellipse at 50% 38%,#9071c738,transparent 48%),
+    linear-gradient(180deg,#1b102f 0%,#2b1a47 48%,#1b102f 100%);
 }
 #pixi-stage{pointer-events:none}
 .screen:not(#s-battle):not(#s-puzzle){
   background:
-    linear-gradient(180deg,#060f25e8 0%,#0c1a3bd9 52%,#060f25f2 100%),
+    linear-gradient(180deg,#1b102fe8 0%,#2b1b47d9 52%,#1b102ff2 100%),
     url("./img/ui/gothic-castle-bg.svg") center/cover no-repeat;
   background-blend-mode:normal,screen;
 }
@@ -27,46 +27,46 @@
   min-height:56px;
   padding:9px 10px 8px;
   gap:7px;
-  background:linear-gradient(180deg,#060f25f5,#102148eF);
-  border-bottom:1px solid #efd39a72;
-  box-shadow:0 5px 18px #00040d88,inset 0 1px #fff2;
+  background:linear-gradient(180deg,#1b102ff5,#352256eF);
+  border-bottom:1px solid #f1ecf972;
+  box-shadow:0 5px 18px #0a041488,inset 0 1px #fff2;
 }
 .topbar:after{
   content:"";
   position:absolute;
   left:12px;right:12px;bottom:-2px;height:1px;
-  background:linear-gradient(90deg,transparent,#fff0cb,#c18a55,#fff0cb,transparent);
+  background:linear-gradient(90deg,transparent,#fff0cb,#d9d1e5,#fff0cb,transparent);
   pointer-events:none;
 }
 .topbar h1,.topbar .chip,.topbar .icon-btn{
   color:var(--royal-ivory);
-  text-shadow:0 1px 5px #030c22;
+  text-shadow:0 1px 5px #180c2b;
 }
 .topbar .chip,.topbar .icon-btn{
-  border:1px solid #e8c98d9c;
-  background:linear-gradient(180deg,#40568beF,#0d1b3cf5);
-  box-shadow:inset 0 1px #fff7,0 3px 8px #00040e99;
+  border:1px solid #e9e4f19c;
+  background:linear-gradient(180deg,#765da1eF,#2c1c48f5);
+  box-shadow:inset 0 1px #fff7,0 3px 8px #0b051599;
 }
 .topbar .icon-btn{border-radius:50%;}
 
 /* Home: illustrated showcase, gilded frame and stage plaque */
 #s-home{
   background:
-    radial-gradient(ellipse at 50% 45%,#4e6cb14a,transparent 56%),
-    linear-gradient(180deg,#060f25,#14264f 65%,#061028);
+    radial-gradient(ellipse at 50% 45%,#9373cb4a,transparent 56%),
+    linear-gradient(180deg,#1b102f,#3b275e 65%,#1d1132);
 }
 #s-home .home-scroll{
   padding:0 12px 30px;
   background:
-    radial-gradient(ellipse at 50% 20%,#84a2e82b,transparent 48%),
-    linear-gradient(180deg,#08122a40,#0e1b3b22 58%,#060f25c9);
+    radial-gradient(ellipse at 50% 20%,#c9a9ff2b,transparent 48%),
+    linear-gradient(180deg,#1f133440,#2c1d4722 58%,#1b102fc9);
 }
 #s-home .home-scroll:before{
   opacity:.95;
   background:
     url("./assets/dtp-lace-curtain.svg") top center/100% auto no-repeat,
-    radial-gradient(ellipse at 7% 67%,#8eacf04a,transparent 25%),
-    radial-gradient(ellipse at 94% 67%,#8eacf04a,transparent 25%);
+    radial-gradient(ellipse at 7% 67%,#ccaeff4a,transparent 25%),
+    radial-gradient(ellipse at 94% 67%,#ccaeff4a,transparent 25%);
 }
 #s-home .home-scroll:after{
   height:55%;
@@ -78,12 +78,12 @@
   min-height:92px;
   margin:0 -12px 2px;
   padding:17px 0 13px;
-  filter:drop-shadow(0 4px 9px #00040e88);
+  filter:drop-shadow(0 4px 9px #0b051588);
 }
 #s-home .home-title b{
   font-size:clamp(27px,7vw,34px);
   letter-spacing:.25em;
-  text-shadow:0 0 15px #b8cdff88;
+  text-shadow:0 0 15px #dcc8ff88;
 }
 #s-home .home-showcase{
   min-height:clamp(252px,37vh,310px);
@@ -98,17 +98,17 @@
 #s-home .home-hero:before{
   inset:7% 0 0;
   background:
-    radial-gradient(ellipse at 50% 45%,#b0c7ff77 0%,#5477c955 45%,transparent 74%),
-    radial-gradient(ellipse at 50% 100%,#b9ceff2b,transparent 55%);
+    radial-gradient(ellipse at 50% 45%,#d8c1ff77 0%,#a47ee655 45%,transparent 74%),
+    radial-gradient(ellipse at 50% 100%,#dcc8ff2b,transparent 55%);
 }
 #s-home .home-hero:after{
   inset:-5% -4% -8%;
-  filter:drop-shadow(0 5px 10px #00040fcc) drop-shadow(0 0 10px #c8d9ff55);
+  filter:drop-shadow(0 5px 10px #0b0516cc) drop-shadow(0 0 10px #e4d4ff55);
 }
 #s-home .home-hero .hero-art{
   inset:6% 8% 3%;
   background-position:center 18%;
-  box-shadow:0 10px 28px #00040eaa,0 0 30px #9ebbff77;
+  box-shadow:0 10px 28px #0b0515aa,0 0 30px #cfb3ff77;
 }
 #s-home .side-btns{
   right:0;
@@ -119,50 +119,50 @@
 #s-home .side-btns .sbtn{
   min-height:clamp(56px,8vh,70px);
   color:#fff1df;
-  text-shadow:0 1px 5px #040d22,0 0 10px #ccdcff55;
-  filter:drop-shadow(0 4px 7px #01050f99);
+  text-shadow:0 1px 5px #180d2b,0 0 10px #e6d7ff55;
+  filter:drop-shadow(0 4px 7px #0c061699);
   transition:transform .18s ease,filter .18s ease;
 }
 #s-home .side-btns .sbtn:active{
   transform:scale(.96);
-  filter:brightness(1.22) drop-shadow(0 0 10px #f4d39b99);
+  filter:brightness(1.22) drop-shadow(0 0 10px #f6f1fe99);
 }
 #s-home .side-btns .sbtn .si{
   font-size:23px;
-  filter:drop-shadow(0 0 7px #c8d9ffcc);
+  filter:drop-shadow(0 0 7px #e4d4ffcc);
 }
 #s-home .side-btns .sbtn small{
   font-size:14px;
-  text-shadow:0 1px 5px #00040e;
+  text-shadow:0 1px 5px #0b0515;
 }
 #s-home .home-stage-panel{
   max-width:430px;
   min-height:174px;
   margin:4px auto 12px;
   padding:21px 20px 17px;
-  filter:drop-shadow(0 8px 12px #00040ecc) drop-shadow(0 0 10px #8faae933);
+  filter:drop-shadow(0 8px 12px #0b0515cc) drop-shadow(0 0 10px #ceb2ff33);
 }
 #s-home .home-stage-heading b{
   font-size:clamp(21px,5.8vw,25px);
   color:#fff0d4;
-  text-shadow:0 2px 7px #040d22,0 0 12px #f5d79a44;
+  text-shadow:0 2px 7px #180d2b,0 0 12px #f6f2ff44;
 }
 #s-home .home-stage-heading small{
-  color:#d0daf1;
+  color:#eee4ff;
   font-size:11px;
 }
 #s-home .home-stage-arrow{
-  border:1px solid #ffe4ae;
-  background:radial-gradient(circle at 35% 25%,#5e78b5,#0b1b3f 72%);
-  box-shadow:inset 0 1px #fff9,0 0 0 2px #17274c,0 0 0 3px #d8b67d,0 3px 9px #00040d99;
+  border:1px solid #f8f4ff;
+  background:radial-gradient(circle at 35% 25%,#9e82d0,#2d1b4c 72%);
+  box-shadow:inset 0 1px #fff9,0 0 0 2px #3b295a,0 0 0 3px #d8d3e1,0 3px 9px #0a041499;
 }
 #s-home .home-stage-actions .btn{
-  border:1px solid #ffe7b8;
-  box-shadow:inset 0 1px #fff9,0 3px 10px #00040d99,0 0 12px #afc1ed44;
+  border:1px solid #f9f5ff;
+  box-shadow:inset 0 1px #fff9,0 3px 10px #0a041499,0 0 12px #decbff44;
 }
 #s-home .home-stage-actions .btn.primary{
-  color:#19274a;
-  background:linear-gradient(180deg,#fff0d4,#d7b1e9 48%,#677eb4);
+  color:#3b2b58;
+  background:linear-gradient(180deg,#fff0d4,#d7b1e9 48%,#a38acf);
 }
 #s-home .home-stage-actions .btn.gold{
   color:#4b3213;
@@ -170,19 +170,19 @@
 }
 #s-home .home-team-preview{
   padding:9px 12px 11px;
-  border:1px solid #e3c58c66;
+  border:1px solid #e4dfec66;
   border-radius:13px;
-  background:linear-gradient(145deg,#0a1838b8,#050d20cc);
-  box-shadow:inset 0 1px #fff3,0 5px 15px #00040d66;
+  background:linear-gradient(145deg,#281844b8,#180e29cc);
+  box-shadow:inset 0 1px #fff3,0 5px 15px #0a041466;
 }
 #s-home .home-team-preview>span{
-  color:#f3dba8;
+  color:#f6f2fd;
   font-family:"Noto Serif TC",serif;
   letter-spacing:.15em;
 }
 #s-home .team-strip .mini{
-  border-color:#e9cf9c;
-  box-shadow:0 0 0 2px #17284e,0 0 0 3px #d9b77d,0 4px 10px #00040d99;
+  border-color:#ebe7f2;
+  box-shadow:0 0 0 2px #3c2a5c,0 0 0 3px #d9d4e2,0 4px 10px #0a041499;
 }
 
 /* Bottom navigation: dark enamel with rose-gold filigree */
@@ -190,41 +190,41 @@
   z-index:20;
   height:calc(var(--nav) + var(--sab) + 8px);
   padding:7px 7px var(--sab);
-  border-top:1px solid #e8c98b99;
+  border-top:1px solid #e9e4f199;
   background:
-    radial-gradient(ellipse at 50% 0%,#5c76b255,transparent 55%),
-    linear-gradient(180deg,#1e3362f2 0%,#091633f8 45%,#050d20 100%);
-  box-shadow:0 -7px 24px #00040dbb,inset 0 1px #fff5;
+    radial-gradient(ellipse at 50% 0%,#9c7fcc55,transparent 55%),
+    linear-gradient(180deg,#4b3573f2 0%,#25163ef8 45%,#180e29 100%);
+  box-shadow:0 -7px 24px #0a0414bb,inset 0 1px #fff5;
 }
 #nav:before{
   content:"";
   position:absolute;left:0;right:0;top:-5px;height:9px;
-  background:linear-gradient(90deg,transparent,#f5d9a7 10%,#b27d52 50%,#f5d9a7 90%,transparent);
+  background:linear-gradient(90deg,transparent,#f8f3ff 10%,#88b6af 50%,#f8f3ff 90%,transparent);
   opacity:.9;
   pointer-events:none;
 }
 #nav button{
-  color:#d0d9f0;
-  text-shadow:0 2px 5px #020919;
+  color:#eee4ff;
+  text-shadow:0 2px 5px #120921;
   font-family:"Noto Serif TC","Songti TC",serif;
   font-size:12px;
   letter-spacing:.08em;
 }
 #nav button i{
   font-size:24px;
-  filter:drop-shadow(0 0 5px #b0c7ff99);
+  filter:drop-shadow(0 0 5px #d8c1ff99);
 }
 #nav button.on{color:#fff1c9}
-#nav button.on i{filter:drop-shadow(0 0 8px #ffe6b8)}
+#nav button.on i{filter:drop-shadow(0 0 8px #f9f5ff)}
 #nav .nav-sum .ns-ring{
-  border-color:#ffe9b5;
-  background:radial-gradient(circle at 32% 25%,#fff8dc,#89a7ee 35%,#2f4c8e 68%,#08142f);
-  box-shadow:0 0 0 4px #14254d,0 0 0 6px #e8c98a,0 0 22px #90b2ffcc,inset 0 0 16px #fff9;
+  border-color:#f8f5ff;
+  background:radial-gradient(circle at 32% 25%,#fff8dc,#caabff 35%,#6e4ea4 68%,#22143a);
+  box-shadow:0 0 0 4px #3a275b,0 0 0 6px #e9e4f1,0 0 22px #c8a8ffcc,inset 0 0 16px #fff9;
 }
 #nav .nav-sum .ns-t{
-  border-color:#f4d69a;
-  background:linear-gradient(180deg,#445a8e,#091738);
-  box-shadow:inset 0 1px #fff8,0 2px 8px #00040e99;
+  border-color:#f5f1fe;
+  background:linear-gradient(180deg,#7a61a4,#281744);
+  box-shadow:inset 0 1px #fff8,0 2px 8px #0b051599;
 }
 
 /* Shared ornate panel language for all non-battle screens */
@@ -234,21 +234,21 @@
   letter-spacing:.16em;
 }
 .screen:not(#s-home):not(#s-battle):not(#s-puzzle) .sec-title{
-  color:#f0d5a0;
-  text-shadow:0 1px 5px #020919;
+  color:#f2eefa;
+  text-shadow:0 1px 5px #120921;
 }
 .screen:not(#s-battle):not(#s-puzzle) .btn{
-  border-color:#e7c98b88;
-  box-shadow:inset 0 1px #fff5,0 3px 9px #00040d66;
+  border-color:#e8e3f088;
+  box-shadow:inset 0 1px #fff5,0 3px 9px #0a041466;
 }
 .screen:not(#s-battle):not(#s-puzzle) .card{
-  border-color:#e3c48b99;
-  box-shadow:inset 0 0 0 1px #fff4,0 7px 16px #00040e99;
+  border-color:#e4dfec99;
+  box-shadow:inset 0 0 0 1px #fff4,0 7px 16px #0b051599;
 }
 #s-gear .eqv2-effect-stat,
 #s-gear .eqv2-panel,
 #s-gear .eqv2-hero{
-  box-shadow:inset 0 1px #fff4,0 8px 22px #01050e77,0 0 14px #92abe522;
+  box-shadow:inset 0 1px #fff4,0 8px 22px #0b061577,0 0 14px #d1b7ff22;
 }
 @keyframes royal-glimmer{
   0%,100%{opacity:.22;transform:scale(.92)}
@@ -261,7 +261,7 @@
   top:8px;
   color:#fff0c7;
   font-size:12px;
-  text-shadow:0 0 9px #fff,0 0 18px #9fbcff;
+  text-shadow:0 0 9px #fff,0 0 18px #d0b4ff;
   animation:royal-glimmer 3.4s ease-in-out infinite;
   pointer-events:none;
 }

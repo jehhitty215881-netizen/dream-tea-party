@@ -6,9 +6,9 @@
    6 資訊框(一般 / 發光)   7 進度條   8 分隔線   10 角色卡結構
    ===================================================================================================== */
 :root{
-  --sp-gold:#e8c27a; --sp-gold-hi:#fff0c4; --sp-gold-lo:#a8773d;
-  --sp-deep:#0b162f; --sp-violet:#254286; --sp-pink:#bd7fe9;
-  --sp-ink:#fff3dc; --sp-shadow:0 1px 3px #010a1f,0 0 6px #010a1fb0;
+  --sp-gold:#e7e1f1; --sp-gold-hi:#faf7ff; --sp-gold-lo:#a59faf;
+  --sp-deep:#24173a; --sp-violet:#64449b; --sp-pink:#bd7fe9;
+  --sp-ink:#fff3dc; --sp-shadow:0 1px 3px #150a28,0 0 6px #150a28b0;
 }
 
 /* ---------- 1. 按鈕:玫瑰金框(左右端點 + 拉伸中段),三種狀態 ---------- */
@@ -17,7 +17,7 @@ html body #app#app#app .eqv2-page-tabs button,
 html body #app#app#app button.bn-tab{
   background:none!important;border-radius:0!important;box-shadow:none!important;
   border:0 solid transparent!important;
-  border-image:url(assets/ui/spec/btn.webp?v=4) 0 164 0 164 fill / 0 calc(var(--bh,44px) * 1.12) 0 calc(var(--bh,44px) * 1.12) stretch!important;
+  border-image:url(assets/ui/spec/btn.webp?v=14) 0 164 0 164 fill / 0 calc(var(--bh,44px) * 1.12) 0 calc(var(--bh,44px) * 1.12) stretch!important;
   min-height:var(--bh,44px)!important;box-sizing:border-box!important;
   padding:2px calc(var(--bh,44px) * .78) 2px calc(var(--bh,44px) * .62)!important;
   color:var(--sp-ink)!important;text-shadow:var(--sp-shadow)!important;font-weight:800!important;
@@ -26,10 +26,10 @@ html body #app#app#app button.bn-tab{
 }
 html body #app#app#app .btn.primary,html body #app#app#app .btn.gold,
 html body #app#app#app .eqv2-page-tabs button.on,html body #app#app#app button.bn-tab.on{
-  border-image-source:url(assets/ui/spec/btn-on.webp?v=4)!important;color:#fffaf0!important;
+  border-image-source:url(assets/ui/spec/btn-on.webp?v=14)!important;color:#fffaf0!important;
 }
 html body #app#app#app .btn:active,html body #app#app#app .eqv2-page-tabs button:active,html body #app#app#app button.bn-tab:active{
-  border-image-source:url(assets/ui/spec/btn-down.webp?v=4)!important;transform:translateY(1px)!important;
+  border-image-source:url(assets/ui/spec/btn-down.webp?v=14)!important;transform:translateY(1px)!important;
 }
 html body #app#app#app .btn.big{--bh:54px;font-size:15px!important;border-image-width:0 46px 0 46px!important;padding-left:30px!important;padding-right:40px!important}
 html body #app#app#app .btn.big small{font-family:inherit;font-size:13px!important;opacity:.95}
@@ -40,8 +40,8 @@ html body #app#app#app .eqv2-page-tabs button,html body #app#app#app button.bn-t
 /* small buttons (領取・套用・重新計算…) = 分頁膠囊(spec 2), the ornate frame is too wide for them */
 html body #app#app#app .btn.sm{
   border-image:none!important;border:1.5px solid var(--sp-gold)!important;border-radius:999px!important;
-  background:linear-gradient(180deg,#2b4a92,#12244f 60%,#0b1b3e)!important;
-  box-shadow:inset 0 1px 0 #ffffff30,0 0 0 1px #07183f,0 2px 6px #0008!important;
+  background:linear-gradient(180deg,#6e4ca9,#3a255e 60%,#2c1b4b)!important;
+  box-shadow:inset 0 1px 0 #ffffff30,0 0 0 1px #2a174c,0 2px 6px #0008!important;
   min-height:32px!important;padding:3px 14px!important;
 }
 html body #app#app#app .btn.sm.primary,html body #app#app#app .btn.sm.gold{
@@ -52,16 +52,16 @@ html body #app#app#app .btn.sm:active{filter:brightness(.88)!important}
 
 /* ---------- 2. 分頁・篩選膠囊 ---------- */
 html body #app#app#app .catbar .cat{
-  background:linear-gradient(180deg,#254284,#0f214b 60%,#0b193b)!important;
+  background:linear-gradient(180deg,#634399,#362259 60%,#2b1a47)!important;
   border:1.5px solid var(--sp-gold)!important;border-radius:999px!important;
-  color:#e4ecff!important;font-weight:800!important;text-shadow:0 1px 2px #010a1f!important;
-  box-shadow:inset 0 1px 0 #ffffff2a,0 0 0 1px #08142f,0 2px 5px #0007!important;
+  color:#f2eaff!important;font-weight:800!important;text-shadow:0 1px 2px #150a28!important;
+  box-shadow:inset 0 1px 0 #ffffff2a,0 0 0 1px #22143a,0 2px 5px #0007!important;
 }
 html body #app#app#app .catbar .cat.on{
-  background:linear-gradient(180deg,#f4fbff,#cfe5ff 45%,#9cc3f2)!important;border-color:#fff1c8!important;
-  color:#10306a!important;text-shadow:0 1px 0 #ffffffa0!important;box-shadow:0 0 12px #8fd0ffb0,inset 0 1px 0 #fff!important;
+  background:linear-gradient(180deg,#f4fbff,#e7daff 45%,#d2b8ff)!important;border-color:#fff1c8!important;
+  color:#482a7c!important;text-shadow:0 1px 0 #ffffffa0!important;box-shadow:0 0 12px #c8a8ffb0,inset 0 1px 0 #fff!important;
 }
-html body #app#app#app .catbar .cat.on i{color:#1d4c94!important;--x:#284280!important;opacity:1}
+html body #app#app#app .catbar .cat.on i{color:#6740ab!important;--x:#624594!important;opacity:1}
 
 /* ---------- 4. 稀有度標籤(角色・裝備):UR / SR / R 換成規格圖的金框牌 ---------- */
 html body #app#app#app .card-rar.rUR,
@@ -97,21 +97,21 @@ html body #app#app#app .cfc-star .rar.rUR,
 html body #app#app#app .tag.rar.rUR,
 html body #app#app#app .gd-tags .rar.rUR,
 html body #app#app#app .pl-rates .rar.rUR,
-html body #app#app#app .eqm .rar.rUR{background-image:url(assets/ui/spec/rar-UR.webp?v=4)!important}
+html body #app#app#app .eqm .rar.rUR{background-image:url(assets/ui/spec/rar-UR.webp?v=14)!important}
 html body #app#app#app .card-rar.rSR,
 html body #app#app#app .rt-r.rSR,
 html body #app#app#app .cfc-star .rar.rSR,
 html body #app#app#app .tag.rar.rSR,
 html body #app#app#app .gd-tags .rar.rSR,
 html body #app#app#app .pl-rates .rar.rSR,
-html body #app#app#app .eqm .rar.rSR{background-image:url(assets/ui/spec/rar-SR.webp?v=4)!important}
+html body #app#app#app .eqm .rar.rSR{background-image:url(assets/ui/spec/rar-SR.webp?v=14)!important}
 html body #app#app#app .card-rar.rR,
 html body #app#app#app .rt-r.rR,
 html body #app#app#app .cfc-star .rar.rR,
 html body #app#app#app .tag.rar.rR,
 html body #app#app#app .gd-tags .rar.rR,
 html body #app#app#app .pl-rates .rar.rR,
-html body #app#app#app .eqm .rar.rR{background-image:url(assets/ui/spec/rar-R.webp?v=4)!important}
+html body #app#app#app .eqm .rar.rR{background-image:url(assets/ui/spec/rar-R.webp?v=14)!important}
 html body #app#app#app .tag.rar.rUR,html body #app#app#app .tag.rar.rSR,html body #app#app#app .tag.rar.rR,html body #app#app#app .gd-tags .rar.rUR,html body #app#app#app .gd-tags .rar.rSR,html body #app#app#app .gd-tags .rar.rR{width:48px!important;height:23px!important}
 
 /* ---------- 5. 狀態標籤 / Lv / i ---------- */
@@ -121,24 +121,24 @@ html body #app#app#app .badge-team,html body #app#app#app .team-in{
   font-weight:900!important;text-shadow:none!important;font-family:"Noto Serif TC","Songti TC",serif!important;
 }
 html body #app#app#app .up-tag.lim,html body #app#app#app .tag.lim,html body #app#app#app .cfc-up.lim{
-  background:linear-gradient(180deg,#e1eaff,#a1baf2 55%,#7696e2)!important;color:#06205c!important;
-  border:1px solid #fff0c8!important;border-radius:999px!important;text-shadow:none!important;box-shadow:0 0 8px #8baeff99!important;
+  background:linear-gradient(180deg,#f0e8ff,#d5bcff 55%,#c3a0ff)!important;color:#3a1d6c!important;
+  border:1px solid #fff0c8!important;border-radius:999px!important;text-shadow:none!important;box-shadow:0 0 8px #c6a5ff99!important;
 }
 html body #app#app#app .info{
   display:grid!important;place-items:center!important;box-sizing:border-box!important;
   width:20px!important;height:20px!important;border-radius:50%!important;padding:0!important;
-  background:radial-gradient(circle at 50% 35%,#1a3063,#08142f)!important;border:1.5px solid var(--sp-gold)!important;
-  color:#f6d58e!important;font:italic 900 12px/1 "Noto Serif TC","Songti TC",Georgia,serif!important;text-shadow:none!important;
+  background:radial-gradient(circle at 50% 35%,#4a3174,#22143a)!important;border:1.5px solid var(--sp-gold)!important;
+  color:#f5f0ff!important;font:italic 900 12px/1 "Noto Serif TC","Songti TC",Georgia,serif!important;text-shadow:none!important;
   box-shadow:0 1px 3px #000a!important;
 }
 
 /* ---------- 6. 資訊框:金框 + 右下玫瑰(一般 / 發光) ---------- */
 html body #app#app#app .lead-panel,html body #app#app#app .upbox,html body #app#app#app .sp-panel{
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=4) 70 190 120 132 fill / 26px 70px 44px 49px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 26px 70px 44px 49px stretch!important;
   background:none!important;
 }
-html body #app#app#app .upbox{border-image-source:url(assets/ui/spec/panel-glow.webp?v=4)!important;padding:12px 30px 18px 14px!important}
+html body #app#app#app .upbox{border-image-source:url(assets/ui/spec/panel-glow.webp?v=14)!important;padding:12px 30px 18px 14px!important}
 html body #app#app#app .lead-panel{padding:16px 18px 20px!important}
 html body #app#app#app .lead-panel::before,html body #app#app#app .lead-panel::after,
 html body #app#app#app .upbox::before,html body #app#app#app .upbox::after{display:none!important}
@@ -146,67 +146,67 @@ html body #app#app#app .upbox::before,html body #app#app#app .upbox::after{displ
 /* summon result box = glowing panel */
 html body #app#app#app .rs{
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=4) 70 190 120 132 fill / 34px 92px 58px 64px stretch!important;
-  padding:26px 14px 26px!important;filter:drop-shadow(0 0 10px #9fd4ffaa) drop-shadow(0 0 2px #ffe6b0)!important;
+  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 34px 92px 58px 64px stretch!important;
+  padding:26px 14px 26px!important;filter:drop-shadow(0 0 10px #d0b4ffaa) drop-shadow(0 0 2px #f8f4ff)!important;
 }
 html body #app#app#app .rs::before,html body #app#app#app .rs::after{display:none!important}
 html body #app#app#app .rs .rs-title{
-  font-family:"Noto Serif TC","Songti TC",serif!important;letter-spacing:.3em;color:#ffe6ad!important;
-  text-shadow:0 2px 4px #010d28,0 0 10px #ffd99055!important;padding-bottom:14px;margin-bottom:2px;
-  background:url(assets/ui/spec/div-scroll.webp?v=4) center bottom/auto 16px no-repeat;
+  font-family:"Noto Serif TC","Songti TC",serif!important;letter-spacing:.3em;color:#f8f4ff!important;
+  text-shadow:0 2px 4px #1a0c32,0 0 10px #f5efff55!important;padding-bottom:14px;margin-bottom:2px;
+  background:url(assets/ui/spec/div-scroll.webp?v=14) center bottom/auto 16px no-repeat;
 }
 
 /* ---------- 7. 進度條:深紫槽 + 兩端紫鑽 ---------- */
 html body #app#app#app .pb,html body #app#app#app .qbar{
   position:relative!important;overflow:visible!important;height:10px!important;border-radius:999px!important;
-  background:linear-gradient(180deg,#010a1f,#0c1c40)!important;border:1px solid #c79a5c!important;
-  box-shadow:inset 0 1px 2px #000c,0 0 0 1px #07183f!important;margin-left:11px!important;margin-right:11px!important;
+  background:linear-gradient(180deg,#150a28,#2e1c4d)!important;border:1px solid #c5bfcf!important;
+  box-shadow:inset 0 1px 2px #000c,0 0 0 1px #2a174c!important;margin-left:11px!important;margin-right:11px!important;
 }
 html body #app#app#app .pb i,html body #app#app#app .qbar i{
   border-radius:999px!important;height:100%!important;
-  background:linear-gradient(180deg,#8eb0ff,#205ce8 50%,#033cc2)!important;box-shadow:0 0 8px #5084ff99!important;
+  background:linear-gradient(180deg,#c7a7ff,#9254ff 50%,#7234de)!important;box-shadow:0 0 8px #a976ff99!important;
 }
 html body #app#app#app .qrow.on .qbar i,html body #app#app#app .qrow.fin .qbar i{
-  background:linear-gradient(180deg,#fff3c4,#ffc94e 50%,#e7962b)!important;box-shadow:0 0 8px #ffd06aaa!important;
+  background:linear-gradient(180deg,#faf7ff,#efe6ff 50%,#dfd5f0)!important;box-shadow:0 0 8px #f2eaffaa!important;
 }
 html body #app#app#app .pb::before,html body #app#app#app .pb::after,
 html body #app#app#app .qbar::before,html body #app#app#app .qbar::after{
   content:"";position:absolute;top:50%;width:18px;height:21px;transform:translateY(-50%);pointer-events:none;
-  background:url(assets/ui/spec/bar-gem.webp?v=4) center/contain no-repeat;
+  background:url(assets/ui/spec/bar-gem.webp?v=14) center/contain no-repeat;
 }
 html body #app#app#app .pb::before,html body #app#app#app .qbar::before{left:-13px}
 html body #app#app#app .pb::after,html body #app#app#app .qbar::after{right:-13px}
 
 /* ---------- 3. 任務勾選:桂冠(未完成 / 已完成) ---------- */
-html body #app#app#app #s-quest .qi .qa.pin{background-image:url(assets/ui/spec/laurel.webp?v=4)!important;width:42px!important;height:44px!important}
-html body #app#app#app #s-quest .qi .qa.ck{background-image:url(assets/ui/spec/laurel-done.webp?v=4)!important;width:44px!important;height:48px!important}
+html body #app#app#app #s-quest .qi .qa.pin{background-image:url(assets/ui/spec/laurel.webp?v=14)!important;width:42px!important;height:44px!important}
+html body #app#app#app #s-quest .qi .qa.ck{background-image:url(assets/ui/spec/laurel-done.webp?v=14)!important;width:44px!important;height:48px!important}
 
 /* switches (設定):關 = 深紫槽,開 = 粉紫發光 */
 html body #app#app#app .sw{
-  background:linear-gradient(180deg,#07122b,#152750)!important;border:1.5px solid var(--sp-gold)!important;
+  background:linear-gradient(180deg,#1f1235,#3c285f)!important;border:1.5px solid var(--sp-gold)!important;
   box-shadow:inset 0 2px 4px #000b!important;
 }
-html body #app#app#app .sw::after{background:radial-gradient(circle at 40% 35%,#fff,#bacaef 70%)!important;box-shadow:0 1px 3px #000a!important}
-html body #app#app#app .sw.on{background:linear-gradient(180deg,#8baeff,#2c63e3)!important;box-shadow:0 0 10px #5588ff99,inset 0 1px 2px #fff6!important}
+html body #app#app#app .sw::after{background:radial-gradient(circle at 40% 35%,#fff,#e3d3ff 70%)!important;box-shadow:0 1px 3px #000a!important}
+html body #app#app#app .sw.on{background:linear-gradient(180deg,#c6a5ff,#995fff)!important;box-shadow:0 0 10px #ab7aff99,inset 0 1px 2px #fff6!important}
 
 /* ---------- 8. 分隔線:彈窗標題下方 ---------- */
-html body #app#app#app .sheet h3.pick-title{padding-bottom:16px!important;background:url(assets/ui/spec/div-scroll.webp?v=4) center bottom/auto 15px no-repeat!important}
+html body #app#app#app .sheet h3.pick-title{padding-bottom:16px!important;background:url(assets/ui/spec/div-scroll.webp?v=14) center bottom/auto 15px no-repeat!important}
 
 /* ---------- 10. 角色卡:左上屬性、右上稀有度、出戰中、名字 + i、星星 ---------- */
 html body #app#app#app .card{
   position:relative!important;display:block!important;padding:0!important;overflow:hidden!important;
-  border:0!important;border-radius:12px!important;background:#061330!important;
-  box-shadow:0 0 0 1.5px var(--sp-gold),0 0 0 3px #07183f,0 0 0 4px #b98b4e,0 4px 10px #000a!important;
+  border:0!important;border-radius:12px!important;background:#21133b!important;
+  box-shadow:0 0 0 1.5px var(--sp-gold),0 0 0 3px #2a174c,0 0 0 4px #b7b1c0,0 4px 10px #000a!important;
 }
-html body #app#app#app .card.sel{box-shadow:0 0 0 1.5px #fff1c8,0 0 0 3px #07183f,0 0 0 4.5px #f7a4d6,0 0 14px #ff8fd6cc!important}
+html body #app#app#app .card.sel{box-shadow:0 0 0 1.5px #fff1c8,0 0 0 3px #2a174c,0 0 0 4.5px #f7a4d6,0 0 14px #ff8fd6cc!important}
 html body #app#app#app .card .card-art{position:absolute!important;inset:0!important;border:0!important;border-radius:inherit!important;
   width:auto!important;height:auto!important;margin:0!important;filter:none!important;z-index:0!important}
 html body #app#app#app .card .card-face:not(.ph),html body #app#app#app .card .card-role{display:none!important}
 html body #app#app#app .card::after{
   content:""!important;display:block!important;position:absolute!important;inset:0!important;pointer-events:none!important;z-index:1!important;
   border-radius:inherit;
-  background:linear-gradient(180deg,rgba(2,11,32,.35) 0,rgba(2,11,32,0) 18%,rgba(2,11,32,0) 55%,rgba(2,11,32,.9) 100%)!important;
-  box-shadow:inset 0 0 0 1px #fff1c866,inset 0 0 0 3px #07183f66!important;
+  background:linear-gradient(180deg,rgba(22,11,41,.35) 0,rgba(22,11,41,0) 18%,rgba(22,11,41,0) 55%,rgba(22,11,41,.9) 100%)!important;
+  box-shadow:inset 0 0 0 1px #fff1c866,inset 0 0 0 3px #2a174c66!important;
 }
 html body #app#app#app .card .dex-meta{display:contents!important}
 html body #app#app#app .card .orb-dot{
@@ -220,7 +220,7 @@ html body #app#app#app .card .card-rar{position:absolute!important;z-index:3!imp
 html body #app#app#app .card .card-lv{
   position:absolute!important;z-index:3!important;right:6px!important;top:27px!important;left:auto!important;bottom:auto!important;
   display:block!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;
-  padding:1px 6px!important;border-radius:999px!important;background:#08142fe0!important;border:1px solid var(--sp-gold)!important;
+  padding:1px 6px!important;border-radius:999px!important;background:#22143ae0!important;border:1px solid var(--sp-gold)!important;
   color:#ffeec8!important;font:800 9.5px/1.3 "Noto Serif TC","Songti TC",serif!important;text-shadow:none!important;box-shadow:0 1px 3px #0009!important;
 }
 html body #app#app#app .card .badge-team{
@@ -232,7 +232,7 @@ html body #app#app#app .card .card-name{
   width:auto!important;margin:0!important;padding:0 24px 0 8px!important;box-sizing:border-box!important;
   text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
   font:900 clamp(10.5px,3.2vw,13px)/1.25 "Noto Serif TC","Songti TC",serif!important;letter-spacing:.03em!important;
-  color:#fff4e2!important;text-shadow:0 1px 3px #020a1d,0 0 8px #020a1d!important;background:none!important;
+  color:#fff4e2!important;text-shadow:0 1px 3px #140a26,0 0 8px #140a26!important;background:none!important;
 }
 html body #app#app#app .card:not(:has(.info)) .card-name{padding:0 6px!important}
 html body #app#app#app .card .info{position:absolute!important;z-index:3!important;right:4px!important;bottom:16px!important;top:auto!important;left:auto!important;margin:0!important}
@@ -249,7 +249,7 @@ html body #app#app#app #s-team .slot.team-slot .card .card-lv{top:27px!important
 /* ---------- 召喚結果卡 ---------- */
 html body #app#app#app .rt-art{
   border:0!important;border-radius:10px!important;
-  box-shadow:0 0 0 1.5px var(--sp-gold),0 0 0 3px #07183f,0 0 0 4px #b98b4e,0 4px 10px #000a!important;
+  box-shadow:0 0 0 1.5px var(--sp-gold),0 0 0 3px #2a174c,0 0 0 4px #b7b1c0,0 4px 10px #000a!important;
 }
 html body #app#app#app .rt.new .rt-art,html body #app#app#app .rt.ur .rt-art{
   box-shadow:0 0 0 1.5px #fff1c8,0 0 0 3px #2a143f,0 0 0 4.5px #f0c46c,0 0 16px #ffd36ecc!important;
@@ -262,10 +262,10 @@ html body #app#app#app .rt-orb{
 html body #app#app#app .rt-r{position:absolute!important;right:3px!important;top:4px!important;left:auto!important;bottom:auto!important;width:38px!important;height:18px!important}
 html body #app#app#app .rt-b{
   left:4px!important;top:auto!important;bottom:4px!important;border-radius:999px!important;padding:2px 7px!important;
-  background:linear-gradient(180deg,#fff7e3,#f2d39a)!important;color:#5a3412!important;border:1px solid #fff4d8!important;box-shadow:0 1px 3px #0009!important;
+  background:linear-gradient(180deg,#fff7e3,#f4effc)!important;color:#5f576d!important;border:1px solid #fff4d8!important;box-shadow:0 1px 3px #0009!important;
 }
 html body #app#app#app .rt-b.new{background:linear-gradient(180deg,#ffe0ef,#f7a4cc 55%,#e985b8)!important;color:#7a1c4c!important}
-html body #app#app#app .rt-b.up{background:linear-gradient(180deg,#e1eaff,#a1baf2 55%,#7696e2)!important;color:#06205c!important}
+html body #app#app#app .rt-b.up{background:linear-gradient(180deg,#f0e8ff,#d5bcff 55%,#c3a0ff)!important;color:#3a1d6c!important}
 html body #app#app#app .rs-grid.n1 .rt-orb{width:28px!important;height:28px!important;font-size:15px!important}
 html body #app#app#app .rs-grid.n1 .rt-r{width:58px!important;height:27px!important}
 html body #app#app#app .rs-grid.n1 .rt-b{font-size:12px!important;padding:3px 10px!important}
@@ -277,7 +277,7 @@ html body #app#app#app #s-team .slot.team-slot .card .card-rar{width:36px!import
 html body #app#app#app #s-team .slot.team-slot .card .card-name{bottom:27px!important;padding:0 4px!important;font-size:clamp(10px,2.9vw,12px)!important}
 html body #app#app#app #s-team .slot.team-slot .card .card-lv{
   top:auto!important;bottom:14px!important;left:0!important;right:0!important;margin:0 auto!important;width:max-content!important;
-  padding:0 5px!important;background:#08142fcc!important;font-size:8.5px!important;line-height:1.35!important;border-width:1px!important;
+  padding:0 5px!important;background:#22143acc!important;font-size:8.5px!important;line-height:1.35!important;border-width:1px!important;
 }
 html body #app#app#app #s-team .slot.team-slot .card .card-stars{bottom:2px!important}
 html body #app#app#app #s-team .slot.team-slot .card .kit-star{width:10px!important;height:10px!important}
@@ -285,30 +285,30 @@ html body #app#app#app #s-team .slot.team-slot .card .info{display:none!importan
 html body #app#app#app #s-team .slot.team-slot.lead .card::before{
   content:""!important;display:block!important;position:absolute!important;z-index:3!important;left:3px!important;top:25px!important;
   width:21px!important;height:19px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
-  background:url(assets/ui/spec/crown.webp?v=4) center/contain no-repeat!important;filter:drop-shadow(0 1px 2px #000c)!important;
+  background:url(assets/ui/spec/crown.webp?v=14) center/contain no-repeat!important;filter:drop-shadow(0 1px 2px #000c)!important;
 }
 
 /* ---------- 6. 資訊框 everywhere (方案 B):金框 + 右下白百合。一般框 / 小框 / 彈窗框 / 場景框 ---------- */
 html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs){
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=4) 70 190 120 132 fill / 24px 64px 40px 45px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 24px 64px 40px 45px stretch!important;
 }
 html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs)::before,
 html body #app#app#app :is(.comp,.colbox,.lead-line,.home-stage-panel,.eqv2-panel,.eq-effect-summary,.evs,.row.mt:has(> .btn),.summon-actions,.bn-tabs)::after{display:none!important}
 /* compact boxes (skills in the character sheet, event rows, button rows): smaller corners so they never overlap */
 html body #app#app#app :is(.sheet .skill,.evs,.ev-card,.ev-lock,.ev-res,.ev-empty,.lead-line,.row.mt:has(> .btn),.summon-actions,.bn-tabs){
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=4) 70 190 120 132 fill / 16px 44px 27px 30px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 16px 44px 27px 30px stretch!important;
 }
 html body #app#app#app :is(.sheet .skill,.ev-card,.ev-lock,.ev-res,.ev-empty)::before,html body #app#app#app :is(.sheet .skill,.ev-card,.ev-lock,.ev-res,.ev-empty)::after{display:none!important}
 html body #app#app#app .ev-card.past{filter:saturate(.5) brightness(.8)}
-html body #app#app#app .evs.next.next.next.next,html body #app#app#app .eqv2-panel.eqv2-character-panel.eqv2-character-panel.eqv2-character-panel{border-image-source:url(assets/ui/spec/panel-glow.webp?v=4)!important}
+html body #app#app#app .evs.next.next.next.next,html body #app#app#app .eqv2-panel.eqv2-character-panel.eqv2-character-panel.eqv2-character-panel{border-image-source:url(assets/ui/spec/panel-glow.webp?v=14)!important}
 html body #app#app#app .evs.lock{filter:saturate(.5) brightness(.8)}
 /* the sheet (popup) = big glowing frame */
 html body #app#app#app #layer .sheet{
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=4) 70 190 120 132 fill / 30px 80px 50px 56px stretch!important;
-  filter:drop-shadow(0 0 12px #6fa8ff66)!important;
+  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 30px 80px 50px 56px stretch!important;
+  filter:drop-shadow(0 0 12px #b88fff66)!important;
 }
 html body #app#app#app #layer .sheet::before,html body #app#app#app #layer .sheet::after{display:none!important}
 
@@ -318,10 +318,10 @@ html body #app#app#app #layer .sheet :is(.skill,.eq-effect-summary,.evs,.ev-card
 html body #app#app#app #layer .sheet :is(.skill,.eq-effect-summary,.evs,.ev-card,.ev-empty,.ev-lock,.ev-res,.eqv2-panel,.lead-line,.comp,.colbox):not(.x):not(.y):not(.z),
 html body #app#app#app .eqv2-panel :is(.eq-effect-summary,.eqv2-panel):not(.x):not(.y):not(.z){
   border-image:none!important;border:0!important;border-radius:12px!important;
-  background:rgba(120,165,255,.07)!important;box-shadow:inset 0 0 0 1px rgba(160,195,255,.10)!important;filter:none!important;
+  background:rgba(188,150,255,.07)!important;box-shadow:inset 0 0 0 1px rgba(208,181,255,.10)!important;filter:none!important;
 }
 html body #app#app#app .lead-panel .lead-line.lead-line.lead-line{background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
-html body #app#app#app #layer .sheet .evs.next:not(.x):not(.y):not(.z){background:rgba(120,165,255,.16)!important;box-shadow:inset 0 0 0 1px rgba(170,210,255,.35),0 0 10px rgba(110,170,255,.25)!important}
+html body #app#app#app #layer .sheet .evs.next:not(.x):not(.y):not(.z){background:rgba(188,150,255,.16)!important;box-shadow:inset 0 0 0 1px rgba(213,189,255,.35),0 0 10px rgba(183,142,255,.25)!important}
 
 /* =====================================================================================================
    月光素材包(assets/ui/moon, scripts/slice_ui_moon_kit.py):底部導覽雙態、屬性圓章、召喚結果專用框
@@ -334,8 +334,8 @@ html body #app#app#app #nav .nav-img{width:46px!important;height:auto!important;
   filter:none!important;box-shadow:none!important;transform:none!important;margin:0 auto!important}
 html body #app#app#app #nav button:not(.on) .nav-img.on,html body #app#app#app #nav button.on .nav-img.off{display:none!important}
 html body #app#app#app #nav button.on .nav-img.on{transform:translateY(-2px)!important}
-html body #app#app#app #nav .nav-label{color:#e8f3ff!important;text-shadow:0 1px 3px #050b1c!important}
-html body #app#app#app #nav button.on .nav-label{color:#ffe7a8!important}
+html body #app#app#app #nav .nav-label{color:#f4edff!important;text-shadow:0 1px 3px #160d24!important}
+html body #app#app#app #nav button.on .nav-label{color:#f7f3ff!important}
 html body #app#app#app #nav .nav-sum .ns-ring{display:none!important}
 html body #app#app#app #nav .nav-sum .ns-core{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
 html body #app#app#app #nav .nav-sum .ns-core .nav-img{width:100%!important;height:auto!important;border-radius:0!important;transform:scale(1.25)!important}
@@ -349,23 +349,23 @@ html body #app#app#app .card .orb-dot[class*=" o-"]{width:27px!important;height:
 html body #app#app#app #s-team .slot.team-slot .card .orb-dot[class*=" o-"]{width:23px!important;height:22px!important}
 html body #app#app#app .rt-orb[class*=" o-"]{width:24px!important;height:23px!important;left:2px!important;top:2px!important}
 html body #app#app#app .rs-grid.n1 .rt-orb[class*=" o-"]{width:34px!important;height:33px!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-red{background-image:url(assets/ui/moon/el-red.webp?v=4)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-blue{background-image:url(assets/ui/moon/el-blue.webp?v=4)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-gold{background-image:url(assets/ui/moon/el-gold.webp?v=4)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-purple{background-image:url(assets/ui/moon/el-purple.webp?v=4)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-dark{background-image:url(assets/ui/moon/el-dark.webp?v=4)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-heart{background-image:url(assets/ui/moon/el-heart.webp?v=4)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-poison{background-image:url(assets/ui/moon/el-poison.webp?v=4)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-red{background-image:url(assets/ui/moon/el-red.webp?v=14)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-blue{background-image:url(assets/ui/moon/el-blue.webp?v=14)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-gold{background-image:url(assets/ui/moon/el-gold.webp?v=14)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-purple{background-image:url(assets/ui/moon/el-purple.webp?v=14)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-dark{background-image:url(assets/ui/moon/el-dark.webp?v=14)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-heart{background-image:url(assets/ui/moon/el-heart.webp?v=14)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-poison{background-image:url(assets/ui/moon/el-poison.webp?v=14)!important}
 
 /* 召喚結果專用框:提燈 + 百合,中間是夜空藍底;標題放在緞帶上 */
 html body #app#app#app .rs.rs.rs{
   border:0 solid transparent!important;border-radius:16px!important;
-  background:radial-gradient(ellipse at 50% 30%,#1d3f86,#0d1f48 60%,#08142f)!important;
-  border-image:url(assets/ui/moon/result-frame.webp?v=4) 340 270 280 270 / 124px 98px 102px 98px / 8px stretch!important;
-  filter:drop-shadow(0 0 14px #6fa8ff77)!important;padding:30px 16px 34px!important;
+  background:radial-gradient(ellipse at 50% 30%,#5f3c9b,#331f56 60%,#22143a)!important;
+  border-image:url(assets/ui/moon/result-frame.webp?v=14) 340 270 280 270 / 124px 98px 102px 98px / 8px stretch!important;
+  filter:drop-shadow(0 0 14px #b88fff77)!important;padding:30px 16px 34px!important;
 }
 html body #app#app#app .rs .rs-title{
-  background:url(assets/ui/moon/title-bar.webp?v=4) center/100% 100% no-repeat!important;
+  background:url(assets/ui/moon/title-bar.webp?v=14) center/100% 100% no-repeat!important;
   margin:-14px auto 6px!important;width:78%;padding:9px 0 11px!important;text-align:center;letter-spacing:.3em;
 }
 
@@ -375,65 +375,65 @@ html body #app#app#app .rs .rs-title{
    ===================================================================================================== */
 /* 頂欄 */
 html body #app#app#app#app#app .screen:not(#s-battle):not(#s-puzzle) .topbar{
-  background:url(assets/ui/moon/header.webp?v=5) center/100% 100% no-repeat,#091a42!important;
-  border-bottom:0!important;box-shadow:0 4px 12px rgba(0,5,17,.55)!important;
+  background:url(assets/ui/moon/header.webp?v=15) center/100% 100% no-repeat,#2d1a4f!important;
+  border-bottom:0!important;box-shadow:0 4px 12px rgba(12,5,24,.55)!important;
 }
 html body #app#app#app#app#app .topbar h1{padding-left:14px!important}
-html body #app#app#app#app#app .ri.gem{background-image:url(assets/ui/moon/ic-gem.webp?v=5)!important}
-html body #app#app#app#app#app .ri.coin{background-image:url(assets/ui/moon/ic-coin.webp?v=5)!important}
-html body #app#app#app#app#app .ri.globe{background-image:url(assets/ui/moon/ic-globe.webp?v=5)!important}
-html body #app#app#app#app#app .ri.music{background-image:url(assets/ui/moon/ic-music.webp?v=5)!important}
-html body #app#app#app#app#app .ri.gear{background-image:url(assets/ui/moon/ic-gear.webp?v=5)!important}
+html body #app#app#app#app#app .ri.gem{background-image:url(assets/ui/moon/ic-gem.webp?v=15)!important}
+html body #app#app#app#app#app .ri.coin{background-image:url(assets/ui/moon/ic-coin.webp?v=15)!important}
+html body #app#app#app#app#app .ri.globe{background-image:url(assets/ui/moon/ic-globe.webp?v=15)!important}
+html body #app#app#app#app#app .ri.music{background-image:url(assets/ui/moon/ic-music.webp?v=15)!important}
+html body #app#app#app#app#app .ri.gear{background-image:url(assets/ui/moon/ic-gear.webp?v=15)!important}
 /* 資源條:條上自帶鑽石 / 金幣,所以 chip 裡的小圖示藏起來,數字靠右 */
 html body #app#app#app#app#app .topbar .chip{
   border:0!important;border-radius:0!important;box-shadow:none!important;background:center/100% 100% no-repeat!important;
   min-width:86px!important;height:30px!important;padding:0 12px 0 30px!important;display:inline-flex!important;align-items:center!important;justify-content:flex-end!important;
-  color:#fff3d6!important;text-shadow:0 1px 2px #020a1f!important;
+  color:#fff3d6!important;text-shadow:0 1px 2px #150b28!important;
 }
-html body #app#app#app#app#app .topbar .chip:has(.ri.gem){background-image:url(assets/ui/moon/res-gem.webp?v=5)!important}
-html body #app#app#app#app#app .topbar .chip:has(.ri.coin){background-image:url(assets/ui/moon/res-coin.webp?v=5)!important}
+html body #app#app#app#app#app .topbar .chip:has(.ri.gem){background-image:url(assets/ui/moon/res-gem.webp?v=15)!important}
+html body #app#app#app#app#app .topbar .chip:has(.ri.coin){background-image:url(assets/ui/moon/res-coin.webp?v=15)!important}
 html body #app#app#app#app#app .topbar .chip .ri{visibility:hidden!important;width:0!important;margin:0!important}
 html body #app#app#app#app#app .topbar .icon-btn,html body #app#app#app#app#app .topbar .lang-pill{background:none!important;border:0!important;box-shadow:none!important}
 
 /* 底部導覽底條(中間凹口放召喚) */
 html body #app#app#app#app#app #nav{
-  background:url(assets/ui/moon/navbar.webp?v=4) center bottom/100% auto no-repeat!important;border:0!important;box-shadow:none!important;
+  background:url(assets/ui/moon/navbar.webp?v=14) center bottom/100% auto no-repeat!important;border:0!important;box-shadow:none!important;
 }
 html body #app#app#app#app#app #nav::before,html body #app#app#app#app#app #nav::after{display:none!important}
 
 /* 首頁 */
-html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="events"]{--sb:url(assets/ui/moon/side-events.webp?v=5)}
-html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="gear"]{--sb:url(assets/ui/moon/side-gear.webp?v=5)}
-html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="tower"]{--sb:url(assets/ui/moon/side-tower.webp?v=5)}
+html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="events"]{--sb:url(assets/ui/moon/side-events.webp?v=15)}
+html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="gear"]{--sb:url(assets/ui/moon/side-gear.webp?v=15)}
+html body #app#app#app#app#app #s-home .side-btns .sbtn.art[data-act="tower"]{--sb:url(assets/ui/moon/side-tower.webp?v=15)}
 html body #app#app#app#app#app #s-home .home-title{
-  background:url(assets/ui/moon/logo.webp?v=4) center/min(92%,360px) 100% no-repeat!important;padding:26px 0 22px!important;
+  background:url(assets/ui/moon/logo.webp?v=14) center/min(92%,360px) 100% no-repeat!important;padding:26px 0 22px!important;
 }
 html body #app#app#app#app#app #s-home .home-title::before,html body #app#app#app#app#app #s-home .home-title::after{display:none!important}
 html body #app#app#app#app#app #s-home .home-stage-arrow{
   width:38px!important;height:38px!important;border:0!important;border-radius:50%!important;box-shadow:none!important;
   background:center/contain no-repeat!important;color:transparent!important;font-size:0!important;
 }
-html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="-1"]{background-image:url(assets/ui/moon/arrow-l.webp?v=5)!important}
-html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="1"]{background-image:url(assets/ui/moon/arrow-r.webp?v=5)!important}
-html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="-1"]:active{background-image:url(assets/ui/moon/arrow-l-down.webp?v=5)!important}
-html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="1"]:active{background-image:url(assets/ui/moon/arrow-r-down.webp?v=5)!important}
+html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="-1"]{background-image:url(assets/ui/moon/arrow-l.webp?v=15)!important}
+html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="1"]{background-image:url(assets/ui/moon/arrow-r.webp?v=15)!important}
+html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="-1"]:active{background-image:url(assets/ui/moon/arrow-l-down.webp?v=15)!important}
+html body #app#app#app#app#app #s-home .home-stage-arrow[data-d="1"]:active{background-image:url(assets/ui/moon/arrow-r-down.webp?v=15)!important}
 
 /* 任務分頁:2 × 2 的膠囊鈕,圖示在左、字在右 */
 html body #app#app#app#app#app #s-quest .qtabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px 8px!important;padding:6px 4px 8px!important}
 html body #app#app#app#app#app #s-quest .qtabs button{
   aspect-ratio:250/66!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;
   padding:0 0 0 22%!important;background:var(--tn) center/100% 100% no-repeat!important;
-  color:#e8f3ff!important;font-weight:800!important;font-size:14px!important;letter-spacing:.2em;filter:none!important;
+  color:#f4edff!important;font-weight:800!important;font-size:14px!important;letter-spacing:.2em;filter:none!important;
 }
 html body #app#app#app#app#app #s-quest .qtabs button.on{background-image:var(--to)!important;color:#fff4cf!important}
-html body #app#app#app#app#app #s-quest .qtabs button[data-k="daily"]{--tn:url(assets/ui/moon/qt-daily.webp?v=4);--to:url(assets/ui/moon/qt-daily-on.webp?v=4)}
-html body #app#app#app#app#app #s-quest .qtabs button[data-k="login"]{--tn:url(assets/ui/moon/qt-login.webp?v=4);--to:url(assets/ui/moon/qt-login-on.webp?v=4)}
-html body #app#app#app#app#app #s-quest .qtabs button[data-k="ach"]{--tn:url(assets/ui/moon/qt-ach.webp?v=4);--to:url(assets/ui/moon/qt-ach-on.webp?v=4)}
-html body #app#app#app#app#app #s-quest .qtabs button[data-k="shop"]{--tn:url(assets/ui/moon/qt-shop.webp?v=4);--to:url(assets/ui/moon/qt-shop-on.webp?v=4)}
+html body #app#app#app#app#app #s-quest .qtabs button[data-k="daily"]{--tn:url(assets/ui/moon/qt-daily.webp?v=14);--to:url(assets/ui/moon/qt-daily-on.webp?v=14)}
+html body #app#app#app#app#app #s-quest .qtabs button[data-k="login"]{--tn:url(assets/ui/moon/qt-login.webp?v=14);--to:url(assets/ui/moon/qt-login-on.webp?v=14)}
+html body #app#app#app#app#app #s-quest .qtabs button[data-k="ach"]{--tn:url(assets/ui/moon/qt-ach.webp?v=14);--to:url(assets/ui/moon/qt-ach-on.webp?v=14)}
+html body #app#app#app#app#app #s-quest .qtabs button[data-k="shop"]{--tn:url(assets/ui/moon/qt-shop.webp?v=14);--to:url(assets/ui/moon/qt-shop-on.webp?v=14)}
 /* 已領取 = 綠色印章 */
 html body #app#app#app#app#app #s-quest .qdone{
   display:inline-grid!important;place-items:center!important;width:66px!important;height:66px!important;margin:-14px -4px -14px 0!important;
-  background:url(assets/ui/moon/stamp.webp?v=4) center/contain no-repeat!important;transform:rotate(-12deg);
+  background:url(assets/ui/moon/stamp.webp?v=14) center/contain no-repeat!important;transform:rotate(-12deg);
   color:#eaffe6!important;font-size:11px!important;font-weight:900!important;letter-spacing:.05em;text-shadow:0 1px 2px #0b3a12!important;
 }
 
@@ -442,33 +442,33 @@ html body #app#app#app#app#app .rt-b.new,html body #app#app#app#app#app .rt-b.ma
   border:0!important;border-radius:0!important;box-shadow:none!important;background:center/100% 100% no-repeat!important;
   padding:3px 10px 4px!important;color:#fff!important;text-shadow:0 1px 2px #0009!important;
 }
-html body #app#app#app#app#app .rt-b.new{background-image:url(assets/ui/moon/tag-new.webp?v=4)!important}
-html body #app#app#app#app#app .rt-b.max{background-image:url(assets/ui/moon/tag-max.webp?v=4)!important;color:#fff6d8!important}
-html body #app#app#app#app#app .rt-b.up{background-image:url(assets/ui/moon/tag-up.webp?v=4)!important;padding-left:18px!important}
+html body #app#app#app#app#app .rt-b.new{background-image:url(assets/ui/moon/tag-new.webp?v=14)!important}
+html body #app#app#app#app#app .rt-b.max{background-image:url(assets/ui/moon/tag-max.webp?v=14)!important;color:#fff6d8!important}
+html body #app#app#app#app#app .rt-b.up{background-image:url(assets/ui/moon/tag-up.webp?v=14)!important;padding-left:18px!important}
 
 /* 戰鬥頂部:撤退・敵情・倍速 */
 html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="pquit"],[data-act="bquit"],[data-act="peinfo"],[data-act="beinfo"],[data-act="pspeed"],[data-act="bspeed"]){
   background:center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;
   width:60px!important;height:32px!important;padding:0!important;color:transparent!important;font-size:0!important;
 }
-html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="pquit"],[data-act="bquit"]){background-image:url(assets/ui/moon/bt-quit.webp?v=4)!important}
-html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="peinfo"],[data-act="beinfo"]){background-image:url(assets/ui/moon/bt-info.webp?v=4)!important}
+html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="pquit"],[data-act="bquit"]){background-image:url(assets/ui/moon/bt-quit.webp?v=14)!important}
+html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="peinfo"],[data-act="beinfo"]){background-image:url(assets/ui/moon/bt-info.webp?v=14)!important}
 html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="pspeed"],[data-act="bspeed"]){
-  background-image:url(assets/ui/moon/bt-speed.webp?v=4)!important;
-  color:#ffe7a8!important;font-size:10px!important;font-weight:900!important;text-align:right!important;padding:14px 7px 0 0!important;text-shadow:0 1px 2px #000!important;
+  background-image:url(assets/ui/moon/bt-speed.webp?v=14)!important;
+  color:#f7f3ff!important;font-size:10px!important;font-weight:900!important;text-align:right!important;padding:14px 7px 0 0!important;text-shadow:0 1px 2px #000!important;
 }
 /* 勝利 / 敗北 緞帶 */
 html body #app#app#app#app#app .result h2.win,html body #app#app#app#app#app .result h2.lose{
   -webkit-background-clip:border-box!important;background-clip:border-box!important;
-  background:center/contain no-repeat!important;color:#fff3cf!important;text-shadow:0 2px 4px #020a1f,0 0 10px #ffd36e99!important;
+  background:center/contain no-repeat!important;color:#fff3cf!important;text-shadow:0 2px 4px #150b28,0 0 10px #f2ebff99!important;
   width:min(86%,300px);margin:0 auto!important;padding:84px 0 36px!important;font-size:26px!important;
 }
-html body #app#app#app#app#app .result h2.win{background-image:url(assets/ui/moon/win.webp?v=5)!important}
-html body #app#app#app#app#app .result h2.lose{background-image:url(assets/ui/moon/lose.webp?v=5)!important;color:#e4ecff!important;text-shadow:0 2px 4px #020a1f!important}
+html body #app#app#app#app#app .result h2.win{background-image:url(assets/ui/moon/win.webp?v=15)!important}
+html body #app#app#app#app#app .result h2.lose{background-image:url(assets/ui/moon/lose.webp?v=15)!important;color:#f2eaff!important;text-shadow:0 2px 4px #150b28!important}
 
 /* 小圓鈕:i、鎖 */
-html body #app#app#app#app#app .info{background:url(assets/ui/moon/rb-info.webp?v=5) center/contain no-repeat!important;border:0!important;color:transparent!important;font-size:0!important;box-shadow:none!important}
-html body #app#app#app#app#app .card-lock .kit-lock{content:url(assets/ui/moon/rb-lock.webp?v=5)}
+html body #app#app#app#app#app .info{background:url(assets/ui/moon/rb-info.webp?v=15) center/contain no-repeat!important;border:0!important;color:transparent!important;font-size:0!important;box-shadow:none!important}
+html body #app#app#app#app#app .card-lock .kit-lock{content:url(assets/ui/moon/rb-lock.webp?v=15)}
 
 /* 首頁立繪:圓形月光拱窗框 */
 html body #app#app#app#app#app #s-home .home-hero{
@@ -478,7 +478,7 @@ html body #app#app#app#app#app #s-home .home-hero{
 html body #app#app#app#app#app #s-home .home-hero .hero-art{inset:7.5% 7.5% 6.5%!important;border-radius:50%!important;border:0!important;box-shadow:none!important}
 html body #app#app#app#app#app #s-home .home-hero::after{
   content:""!important;display:block!important;position:absolute!important;inset:-4% -4% -6%!important;z-index:3!important;pointer-events:none!important;
-  background:url(assets/ui/moon/hero-ring.webp?v=6) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;
+  background:url(assets/ui/moon/hero-ring.webp?v=16) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;
 }
 html body #app#app#app#app#app #s-home .home-hero::before{display:none!important}
 html body #app#app#app#app#app #s-home .home-hero .hero-name{z-index:4!important}
@@ -494,27 +494,27 @@ html body #app#app#app#app#app .topbar .chip{flex:0 1 auto!important;min-width:0
 /* 戰鬥結算 / 對話框:外框用提燈百合專用框,裡面的區塊不再各自加框 */
 html body #app#app#app#app#app #layer .result{
   border:0 solid transparent!important;border-radius:16px!important;box-shadow:none!important;
-  background:radial-gradient(ellipse at 50% 25%,#1d3f86,#0d1f48 60%,#08142f)!important;
-  border-image:url(assets/ui/moon/result-frame.webp?v=4) 340 270 280 270 / 124px 98px 102px 98px / 8px stretch!important;
-  filter:drop-shadow(0 0 14px #6fa8ff77)!important;padding:26px 16px 40px!important;
+  background:radial-gradient(ellipse at 50% 25%,#5f3c9b,#331f56 60%,#22143a)!important;
+  border-image:url(assets/ui/moon/result-frame.webp?v=14) 340 270 280 270 / 124px 98px 102px 98px / 8px stretch!important;
+  filter:drop-shadow(0 0 14px #b88fff77)!important;padding:26px 16px 40px!important;
 }
 html body #app#app#app#app#app #layer .dialog{
   border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;background:none!important;
-  border-image:url(assets/ui/spec/panel.webp?v=4) 70 190 120 132 fill / 24px 64px 40px 45px stretch!important;
+  border-image:url(assets/ui/spec/panel.webp?v=14) 70 190 120 132 fill / 24px 64px 40px 45px stretch!important;
 }
 html body #app#app#app#app#app #layer :is(.result,.dialog) :is(.ev-res,.row,.comp,.lead-line,.skill,.evs,.ev-card,.ev-empty,.colbox,.eq-effect-summary){
   border-image:none!important;border:0!important;box-shadow:none!important;background:none!important;filter:none!important;
 }
-html body #app#app#app#app#app #layer :is(.result,.dialog) .ev-res{background:rgba(120,165,255,.07)!important;border-radius:12px!important;padding:8px 10px 10px!important}
+html body #app#app#app#app#app #layer :is(.result,.dialog) .ev-res{background:rgba(188,150,255,.07)!important;border-radius:12px!important;padding:8px 10px 10px!important}
 /* 掉落裝備卡:稀有度也用金框牌 */
 html body #app#app#app#app#app .ev-drop .rar:is(.rUR,.rSR,.rR){
   top:-6px!important;left:-6px!important;width:38px!important;height:18px!important;font-size:0!important;color:transparent!important;
   border:0!important;background:center/contain no-repeat!important;box-shadow:none!important;padding:0!important;
 }
-html body #app#app#app#app#app .ev-drop .rar.rUR{background-image:url(assets/ui/spec/rar-UR.webp?v=4)!important}
-html body #app#app#app#app#app .ev-drop .rar.rSR{background-image:url(assets/ui/spec/rar-SR.webp?v=4)!important}
-html body #app#app#app#app#app .ev-drop .rar.rR{background-image:url(assets/ui/spec/rar-R.webp?v=4)!important}
-html body #app#app#app#app#app .ev-drop{border:1px solid rgba(232,194,122,.55)!important;background:rgba(120,165,255,.10)!important;border-radius:12px!important;box-shadow:none!important}
+html body #app#app#app#app#app .ev-drop .rar.rUR{background-image:url(assets/ui/spec/rar-UR.webp?v=14)!important}
+html body #app#app#app#app#app .ev-drop .rar.rSR{background-image:url(assets/ui/spec/rar-SR.webp?v=14)!important}
+html body #app#app#app#app#app .ev-drop .rar.rR{background-image:url(assets/ui/spec/rar-R.webp?v=14)!important}
+html body #app#app#app#app#app .ev-drop{border:1px solid rgba(231,225,241,.55)!important;background:rgba(188,150,255,.10)!important;border-radius:12px!important;box-shadow:none!important}
 /* framed buttons: no backdrop blur (it showed as a box around the frame) */
 html body #app#app#app#app#app :is(.btn,.eqv2-page-tabs button,button.bn-tab,.pill,.chip){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* 勝利 / 敗北:字放在緞帶正中、中間尖角的上方 */
@@ -530,7 +530,7 @@ html body #app#app#app#app#app .result h2.lose{aspect-ratio:370/194!important;pa
 /* 召喚結果 / 戰鬥結算:深藍底縮進框內(框角外不再露出方角):用透明邊框把底色留在框裡 */
 html body #app#app#app#app#app #layer :is(.rs,.result){
   border-style:solid!important;border-color:transparent!important;border-width:16px 12px 18px!important;
-  background:radial-gradient(ellipse at 50% 25%,#1d3f86,#0d1f48 60%,#08142f) padding-box!important;border-radius:22px!important;
+  background:radial-gradient(ellipse at 50% 25%,#5f3c9b,#331f56 60%,#22143a) padding-box!important;border-radius:22px!important;
 }
 html body #app#app#app#app#app #layer .rs{padding:14px 4px 16px!important}
 html body #app#app#app#app#app #layer .result{padding:10px 4px 22px!important}
@@ -546,12 +546,12 @@ html body #app#app#app#app#app :is(.up-tag.lim,.tag.lim,.cfc-up.lim,em.lim,.badg
   background-color:transparent!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;
   color:transparent!important;text-shadow:none!important;font-size:0!important;padding:0!important;display:inline-block!important;
 }
-html body #app#app#app#app#app :is(.up-tag.lim,.tag.lim,.cfc-up.lim,em.lim){background-image:url(assets/ui/spec/tag-lim.webp?v=4)!important;width:76px!important;height:27px!important;vertical-align:middle}
+html body #app#app#app#app#app :is(.up-tag.lim,.tag.lim,.cfc-up.lim,em.lim){background-image:url(assets/ui/spec/tag-lim.webp?v=14)!important;width:76px!important;height:27px!important;vertical-align:middle}
 html body #app#app#app#app#app #s-summon .cfc-up.lim{width:68px!important;height:24px!important}
-html body #app#app#app#app#app :is(.badge-team,.team-in){background-image:url(assets/ui/spec/tag-team.webp?v=4)!important;width:52px!important;height:19px!important}
-html body #app#app#app#app#app .rt-b.new{background-image:url(assets/ui/spec/tag-new-word.webp?v=4)!important;width:46px!important;height:23px!important}
-html body #app#app#app#app#app .rt-b:not(.new):not(.up){background-image:url(assets/ui/moon/tag-max.webp?v=4)!important;width:52px!important;height:24px!important}
-html body #app#app#app#app#app .rt-b.up{background-image:url(assets/ui/moon/tag-up.webp?v=4)!important;width:46px!important;height:21px!important;
+html body #app#app#app#app#app :is(.badge-team,.team-in){background-image:url(assets/ui/spec/tag-team.webp?v=14)!important;width:52px!important;height:19px!important}
+html body #app#app#app#app#app .rt-b.new{background-image:url(assets/ui/spec/tag-new-word.webp?v=14)!important;width:46px!important;height:23px!important}
+html body #app#app#app#app#app .rt-b:not(.new):not(.up){background-image:url(assets/ui/moon/tag-max.webp?v=14)!important;width:52px!important;height:24px!important}
+html body #app#app#app#app#app .rt-b.up{background-image:url(assets/ui/moon/tag-up.webp?v=14)!important;width:46px!important;height:21px!important;
   color:#fff3d6!important;font-size:10px!important;font-weight:900!important;text-shadow:0 1px 2px #000!important;padding:0 0 0 10px!important;line-height:21px!important;text-align:center}
 html body #app#app#app#app#app .rs-grid:not(.n1) .rt-b{padding:0!important}
 html body #app#app#app#app#app .rs-grid:not(.n1) .rt-b.up{padding-left:9px!important}
@@ -585,16 +585,16 @@ html body #app#app#app#app#app #nav .nav-sum .ns-core{
 }
 html body #app#app#app#app#app #nav .nav-sum .ns-core i{display:block!important;width:100%!important;height:100%!important;position:relative!important}
 html body #app#app#app#app#app #nav .nav-sum .ns-core .nav-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;transform:scale(1.15)!important;transform-origin:center bottom!important}
-html body #app#app#app#app#app #nav .nav-sum .ns-t{color:#ffe7a8!important;font-weight:900!important}
+html body #app#app#app#app#app #nav .nav-sum .ns-t{color:#f7f3ff!important;font-weight:900!important}
 
 /* 角色資訊的六部位格:空格圖示轉成月光藍,外圈改成細金圈(不再是虛線),+ 改金色 */
 html body #app#app#app#app#app :is(.eq-slots.v2 .eq-slot .ic,.eq-slots.v2 .eq-slot .ic .gear-art){
   border:0!important;outline:0!important;background:none!important;box-shadow:none!important;border-radius:50%!important;
 }
-html body #app#app#app#app#app .eq-slots.v2 .eq-slot .ic .gear-art{box-shadow:0 0 8px rgba(110,170,255,.35)!important}
-html body #app#app#app#app#app .eq-slots.v2 .eq-slot > i{color:#f3cf84!important;text-shadow:0 0 6px rgba(255,214,140,.6)!important;font-style:normal!important;opacity:1!important}
-html body #app#app#app#app#app .eq-slots.v2 .eq-slot{border:1px solid rgba(232,194,122,.55)!important;background:rgba(120,165,255,.08)!important;box-shadow:none!important}
-html body #app#app#app#app#app .eq-slots.v2 .eq-slot.has,html body #app#app#app#app#app .eq-slots.v2 .eq-slot.worn{border-color:#ffe2a0!important;background:rgba(120,165,255,.16)!important;box-shadow:0 0 10px rgba(255,214,140,.25)!important}
+html body #app#app#app#app#app .eq-slots.v2 .eq-slot .ic .gear-art{box-shadow:0 0 8px rgba(183,142,255,.35)!important}
+html body #app#app#app#app#app .eq-slots.v2 .eq-slot > i{color:#f2edfd!important;text-shadow:0 0 6px rgba(245,239,255,.6)!important;font-style:normal!important;opacity:1!important}
+html body #app#app#app#app#app .eq-slots.v2 .eq-slot{border:1px solid rgba(231,225,241,.55)!important;background:rgba(188,150,255,.08)!important;box-shadow:none!important}
+html body #app#app#app#app#app .eq-slots.v2 .eq-slot.has,html body #app#app#app#app#app .eq-slots.v2 .eq-slot.worn{border-color:#f7f2ff!important;background:rgba(188,150,255,.16)!important;box-shadow:0 0 10px rgba(245,239,255,.25)!important}
 /* nav pictures are normalised (same frame size, same bottom line): show them all at one size, no per-state scaling */
 html body #app#app#app#app#app #nav > button:not(.nav-sum) > i{width:56px!important;height:56px!important;bottom:20px!important}
 html body #app#app#app#app#app #nav > button:not(.nav-sum) .nav-img.on,html body #app#app#app#app#app #nav > button:not(.nav-sum) .nav-img.off{transform:none!important;object-position:center!important}
@@ -607,77 +607,77 @@ html body #app#app#app#app#app :is(#s-puzzle,#s-battle) .pill:is([data-act="pqui
 /* ===== 2026-12-21 月光寶石珠 + 血條 / 時間條(assets/ui/moon/orb-*.webp, bar-*.webp;scripts/slice_ui_moon_orbs.py) ===== */
 html body #app#app#app#app#app .orb > i{background:center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;background-color:transparent!important}
 html body #app#app#app#app#app .orb > i > svg{opacity:0!important}
-html body #app#app#app#app#app .orb.o0 > i{background-image:url(assets/ui/moon/orb-red.webp?v=1)!important}
-html body #app#app#app#app#app .orb.o1 > i{background-image:url(assets/ui/moon/orb-blue.webp?v=1)!important}
-html body #app#app#app#app#app .orb.o2 > i{background-image:url(assets/ui/moon/orb-gold.webp?v=1)!important}
-html body #app#app#app#app#app .orb.o3 > i{background-image:url(assets/ui/moon/orb-purple.webp?v=1)!important}
-html body #app#app#app#app#app .orb.o4 > i{background-image:url(assets/ui/moon/orb-dark.webp?v=1)!important}
-html body #app#app#app#app#app .orb.o5 > i{background-image:url(assets/ui/moon/orb-heart.webp?v=1)!important}
-html body #app#app#app#app#app .orb.o6 > i{background-image:url(assets/ui/moon/orb-poison.webp?v=1)!important}
-html body #app#app#app#app#app .orb.enh.o0 > i{background-image:url(assets/ui/moon/orb-red-enh.webp?v=1)!important}
-html body #app#app#app#app#app .orb.enh.o1 > i{background-image:url(assets/ui/moon/orb-blue-enh.webp?v=1)!important}
-html body #app#app#app#app#app .orb.enh.o2 > i{background-image:url(assets/ui/moon/orb-gold-enh.webp?v=1)!important}
-html body #app#app#app#app#app .orb.enh.o3 > i{background-image:url(assets/ui/moon/orb-purple-enh.webp?v=1)!important}
-html body #app#app#app#app#app .orb.enh.o4 > i{background-image:url(assets/ui/moon/orb-dark-enh.webp?v=1)!important}
-html body #app#app#app#app#app .orb.enh.o5 > i{background-image:url(assets/ui/moon/orb-heart-enh.webp?v=1)!important}
+html body #app#app#app#app#app .orb.o0 > i{background-image:url(assets/ui/moon/orb-red.webp?v=11)!important}
+html body #app#app#app#app#app .orb.o1 > i{background-image:url(assets/ui/moon/orb-blue.webp?v=11)!important}
+html body #app#app#app#app#app .orb.o2 > i{background-image:url(assets/ui/moon/orb-gold.webp?v=11)!important}
+html body #app#app#app#app#app .orb.o3 > i{background-image:url(assets/ui/moon/orb-purple.webp?v=11)!important}
+html body #app#app#app#app#app .orb.o4 > i{background-image:url(assets/ui/moon/orb-dark.webp?v=11)!important}
+html body #app#app#app#app#app .orb.o5 > i{background-image:url(assets/ui/moon/orb-heart.webp?v=11)!important}
+html body #app#app#app#app#app .orb.o6 > i{background-image:url(assets/ui/moon/orb-poison.webp?v=11)!important}
+html body #app#app#app#app#app .orb.enh.o0 > i{background-image:url(assets/ui/moon/orb-red-enh.webp?v=11)!important}
+html body #app#app#app#app#app .orb.enh.o1 > i{background-image:url(assets/ui/moon/orb-blue-enh.webp?v=11)!important}
+html body #app#app#app#app#app .orb.enh.o2 > i{background-image:url(assets/ui/moon/orb-gold-enh.webp?v=11)!important}
+html body #app#app#app#app#app .orb.enh.o3 > i{background-image:url(assets/ui/moon/orb-purple-enh.webp?v=11)!important}
+html body #app#app#app#app#app .orb.enh.o4 > i{background-image:url(assets/ui/moon/orb-dark-enh.webp?v=11)!important}
+html body #app#app#app#app#app .orb.enh.o5 > i{background-image:url(assets/ui/moon/orb-heart-enh.webp?v=11)!important}
 html body #app#app#app#app#app .orb.enh > i{transform:scale(1.06)}
 html body #app#app#app#app#app .orb > em.bd.e{display:none!important}
-html body #app#app#app#app#app .orb.burn::before{content:"";position:absolute;inset:-6%;background:url(assets/ui/moon/orb-burn.webp?v=1) center/contain no-repeat;z-index:-1;pointer-events:none}
+html body #app#app#app#app#app .orb.burn::before{content:"";position:absolute;inset:-6%;background:url(assets/ui/moon/orb-burn.webp?v=11) center/contain no-repeat;z-index:-1;pointer-events:none}
 html body #app#app#app#app#app .orb.burn{isolation:isolate}
 html body #app#app#app#app#app .orb > em.bd.f{display:none!important}
-html body #app#app#app#app#app .orb > em.bd.l{font-size:0!important;width:46%!important;height:46%!important;right:-2%!important;top:-2%!important;left:auto!important;bottom:auto!important;background:url(assets/ui/moon/orb-lock.webp?v=1) center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html body #app#app#app#app#app .orb > em.bd.l{font-size:0!important;width:46%!important;height:46%!important;right:-2%!important;top:-2%!important;left:auto!important;bottom:auto!important;background:url(assets/ui/moon/orb-lock.webp?v=11) center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
 html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer){position:relative!important;height:30px!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;background:none!important}
-html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer)::before{content:"";position:absolute;inset:0;background:url(assets/ui/moon/bar-hp-green.webp?v=1) center/100% 100% no-repeat;filter:grayscale(.85) brightness(.32);pointer-events:none}
-html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer)::after{content:"";position:absolute;inset:0;background:url(assets/ui/moon/bar-hp-green.webp?v=1) center/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,#000 0 6%,transparent 6% 94%,#000 94%);mask:linear-gradient(90deg,#000 0 6%,transparent 6% 94%,#000 94%);pointer-events:none;z-index:2}
-html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer) > i{position:absolute!important;left:5.6%!important;top:24%!important;bottom:24%!important;height:auto!important;border-radius:8px!important;background:url(assets/ui/moon/bar-hp-green-mid.webp?v=1) center/100% 100% no-repeat!important;box-shadow:none!important;transform-origin:left center;z-index:1}
+html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer)::before{content:"";position:absolute;inset:0;background:url(assets/ui/moon/bar-hp-green.webp?v=11) center/100% 100% no-repeat;filter:grayscale(.85) brightness(.32);pointer-events:none}
+html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer)::after{content:"";position:absolute;inset:0;background:url(assets/ui/moon/bar-hp-green.webp?v=11) center/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,#000 0 6%,transparent 6% 94%,#000 94%);mask:linear-gradient(90deg,#000 0 6%,transparent 6% 94%,#000 94%);pointer-events:none;z-index:2}
+html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer) > i{position:absolute!important;left:5.6%!important;top:24%!important;bottom:24%!important;height:auto!important;border-radius:8px!important;background:url(assets/ui/moon/bar-hp-green-mid.webp?v=11) center/100% 100% no-repeat!important;box-shadow:none!important;transform-origin:left center;z-index:1}
 html body #app#app#app#app#app #s-puzzle .pz-hp > i{width:calc(var(--hp,100) * .888%)!important;transition:width .3s}
-html body #app#app#app#app#app #s-puzzle .pz-timer > i{width:88.8%!important;background-image:url(assets/ui/moon/bar-hp-yellow-mid.webp?v=1)!important}
-html body #app#app#app#app#app #s-puzzle .pz-hp.mid > i{background-image:url(assets/ui/moon/bar-hp-yellow-mid.webp?v=1)!important}
-html body #app#app#app#app#app #s-puzzle .pz-hp.low > i{background-image:url(assets/ui/moon/bar-hp-red-mid.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle .pz-timer > i{width:88.8%!important;background-image:url(assets/ui/moon/bar-hp-yellow-mid.webp?v=11)!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp.mid > i{background-image:url(assets/ui/moon/bar-hp-yellow-mid.webp?v=11)!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp.low > i{background-image:url(assets/ui/moon/bar-hp-red-mid.webp?v=11)!important}
 html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer) > span{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;z-index:3!important;color:#fff!important;font-weight:800!important;text-shadow:0 1px 2px #000,0 0 4px #000a!important}
 /* 元素徽章(卡片左上、抽卡結果)也換成新的寶石珠 */
-html body #app#app#app :is(.orb-dot,.rt-orb).o-red{background-image:url(assets/ui/moon/orb-red.webp?v=1)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-blue{background-image:url(assets/ui/moon/orb-blue.webp?v=1)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-gold{background-image:url(assets/ui/moon/orb-gold.webp?v=1)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-purple{background-image:url(assets/ui/moon/orb-purple.webp?v=1)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-dark{background-image:url(assets/ui/moon/orb-dark.webp?v=1)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-heart{background-image:url(assets/ui/moon/orb-heart.webp?v=1)!important}
-html body #app#app#app :is(.orb-dot,.rt-orb).o-poison{background-image:url(assets/ui/moon/orb-poison.webp?v=1)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-red{background-image:url(assets/ui/moon/orb-red.webp?v=11)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-blue{background-image:url(assets/ui/moon/orb-blue.webp?v=11)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-gold{background-image:url(assets/ui/moon/orb-gold.webp?v=11)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-purple{background-image:url(assets/ui/moon/orb-purple.webp?v=11)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-dark{background-image:url(assets/ui/moon/orb-dark.webp?v=11)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-heart{background-image:url(assets/ui/moon/orb-heart.webp?v=11)!important}
+html body #app#app#app :is(.orb-dot,.rt-orb).o-poison{background-image:url(assets/ui/moon/orb-poison.webp?v=11)!important}
 
 /* 2026-12-21 修:轉珠隊伍卡的屬性徽章換寶石珠;強化珠不放大;不限時的字回來;血條數字小一點 */
 html body #app#app#app#app#app #s-puzzle .pc .pc-orb{background:center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;background-color:transparent!important}
 html body #app#app#app#app#app #s-puzzle .pc .pc-orb > b{opacity:0!important}
-html body #app#app#app#app#app #s-puzzle .pc.o0 .pc-orb{background-image:url(assets/ui/moon/orb-red.webp?v=1)!important}
-html body #app#app#app#app#app #s-puzzle .pc.o1 .pc-orb{background-image:url(assets/ui/moon/orb-blue.webp?v=1)!important}
-html body #app#app#app#app#app #s-puzzle .pc.o2 .pc-orb{background-image:url(assets/ui/moon/orb-gold.webp?v=1)!important}
-html body #app#app#app#app#app #s-puzzle .pc.o3 .pc-orb{background-image:url(assets/ui/moon/orb-purple.webp?v=1)!important}
-html body #app#app#app#app#app #s-puzzle .pc.o4 .pc-orb{background-image:url(assets/ui/moon/orb-dark.webp?v=1)!important}
-html body #app#app#app#app#app #s-puzzle .pc.o5 .pc-orb{background-image:url(assets/ui/moon/orb-heart.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle .pc.o0 .pc-orb{background-image:url(assets/ui/moon/orb-red.webp?v=11)!important}
+html body #app#app#app#app#app #s-puzzle .pc.o1 .pc-orb{background-image:url(assets/ui/moon/orb-blue.webp?v=11)!important}
+html body #app#app#app#app#app #s-puzzle .pc.o2 .pc-orb{background-image:url(assets/ui/moon/orb-gold.webp?v=11)!important}
+html body #app#app#app#app#app #s-puzzle .pc.o3 .pc-orb{background-image:url(assets/ui/moon/orb-purple.webp?v=11)!important}
+html body #app#app#app#app#app #s-puzzle .pc.o4 .pc-orb{background-image:url(assets/ui/moon/orb-dark.webp?v=11)!important}
+html body #app#app#app#app#app #s-puzzle .pc.o5 .pc-orb{background-image:url(assets/ui/moon/orb-heart.webp?v=11)!important}
 html body #app#app#app#app#app .orb.enh > i{transform:none!important}
 html body #app#app#app#app#app #s-puzzle .pz-timer.free > i{opacity:.6!important}
 html body #app#app#app#app#app #s-puzzle .pz-timer.free > span::after{content:"不限時";font-size:12px}
 html[lang=en] body #app#app#app#app#app #s-puzzle .pz-timer.free > span::after{content:"No limit"}
 html body #app#app#app#app#app #s-puzzle :is(.pz-hp,.pz-timer) > span{font-size:13px!important;line-height:1!important}
 /* 2026-12-21 自動戰鬥 / 怪物卡的小血條:換成寶石血條的質感(我方綠、敵方紅),細金框 */
-html body #app#app#app#app#app .u-hp{border:1px solid #d9b46a!important;border-radius:6px!important;background:#08112bdd!important;box-shadow:inset 0 1px 2px #000c,0 0 0 1px #0006!important;overflow:hidden!important}
-html body #app#app#app#app#app .u-hp > i{background:url(assets/ui/moon/bar-hp-red-mid.webp?v=1) center/100% 100% no-repeat!important;border-radius:5px!important;box-shadow:none!important}
-html body #app#app#app#app#app .u.ally .u-hp > i{background-image:url(assets/ui/moon/bar-hp-green-mid.webp?v=1)!important}
+html body #app#app#app#app#app .u-hp{border:1px solid #d7d2e2!important;border-radius:6px!important;background:#201335dd!important;box-shadow:inset 0 1px 2px #000c,0 0 0 1px #0006!important;overflow:hidden!important}
+html body #app#app#app#app#app .u-hp > i{background:url(assets/ui/moon/bar-hp-red-mid.webp?v=11) center/100% 100% no-repeat!important;border-radius:5px!important;box-shadow:none!important}
+html body #app#app#app#app#app .u.ally .u-hp > i{background-image:url(assets/ui/moon/bar-hp-green-mid.webp?v=11)!important}
 /* ===== 2026-12-21 怪物卡框(assets/ui/moon/ecard*.webp;scripts/slice_ui_moon_cards.py):一般 / 選中 / 首領 / 精英 ===== */
 html body #app#app#app#app#app .u.enemy{border:0!important;box-shadow:none!important;background:transparent!important;overflow:visible!important}
-html body #app#app#app#app#app .u.enemy > .clip{position:absolute!important;inset:4% 5% 6% 5%!important;border-radius:12% / 9%!important;overflow:hidden!important;background:radial-gradient(circle at 50% 40%,#2b3a6e,#0b1230)!important}
-html body #app#app#app#app#app .u.enemy::after{content:"";position:absolute;inset:-3% -4% -3% -4%;background:url(assets/ui/moon/ecard.webp?v=1) center/100% 100% no-repeat;pointer-events:none;z-index:4;border:0;box-shadow:none;border-radius:0;animation:none}
-html body #app#app#app#app#app .u.enemy.tgt::after{background-image:url(assets/ui/moon/ecard-on.webp?v=1);inset:-5% -6% -5% -6%}
-html body #app#app#app#app#app .u.enemy.boss::after{background-image:url(assets/ui/moon/ecard-boss.webp?v=1);inset:-8% -6% -3% -6%}
-html body #app#app#app#app#app .u.enemy.elite::after{background-image:url(assets/ui/moon/ecard-elite.webp?v=1);inset:-6% -5% -3% -5%}
+html body #app#app#app#app#app .u.enemy > .clip{position:absolute!important;inset:4% 5% 6% 5%!important;border-radius:12% / 9%!important;overflow:hidden!important;background:radial-gradient(circle at 50% 40%,#5a4380,#24173b)!important}
+html body #app#app#app#app#app .u.enemy::after{content:"";position:absolute;inset:-3% -4% -3% -4%;background:url(assets/ui/moon/ecard.webp?v=11) center/100% 100% no-repeat;pointer-events:none;z-index:4;border:0;box-shadow:none;border-radius:0;animation:none}
+html body #app#app#app#app#app .u.enemy.tgt::after{background-image:url(assets/ui/moon/ecard-on.webp?v=11);inset:-5% -6% -5% -6%}
+html body #app#app#app#app#app .u.enemy.boss::after{background-image:url(assets/ui/moon/ecard-boss.webp?v=11);inset:-8% -6% -3% -6%}
+html body #app#app#app#app#app .u.enemy.elite::after{background-image:url(assets/ui/moon/ecard-elite.webp?v=11);inset:-6% -5% -3% -5%}
 html body #app#app#app#app#app .u.enemy > .u-name{position:absolute!important;left:12%!important;right:12%!important;bottom:13%!important;top:auto!important;z-index:5!important;text-align:center!important;font-size:12px!important;line-height:1.2!important;color:#fff7dc!important;text-shadow:0 1px 2px #000,0 0 3px #000!important;background:none!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:0!important;margin:0!important}
-html body #app#app#app#app#app .u.enemy > .u-hp{position:absolute!important;left:16%!important;right:16%!important;bottom:4.2%!important;top:auto!important;height:4.2%!important;min-height:5px!important;z-index:5!important;margin:0!important;border:0!important;border-radius:4px!important;background:#08112b!important;box-shadow:inset 0 1px 2px #000!important}
+html body #app#app#app#app#app .u.enemy > .u-hp{position:absolute!important;left:16%!important;right:16%!important;bottom:4.2%!important;top:auto!important;height:4.2%!important;min-height:5px!important;z-index:5!important;margin:0!important;border:0!important;border-radius:4px!important;background:#201335!important;box-shadow:inset 0 1px 2px #000!important}
 html body #app#app#app#app#app .u.enemy > .pe-cd{z-index:6!important}
 html body #app#app#app#app#app .u.enemy > .u-name{bottom:11.5%!important}
 /* 隊伍血條:百合花框(hpframe / 低血 hpframe-low),裡面是寶石綠 / 黃 / 紅 */
 html body #app#app#app#app#app #s-puzzle .pz-hp{height:28px!important}
-html body #app#app#app#app#app #s-puzzle .pz-hp::before{background:#08112b!important;filter:none!important;inset:30% 12.5% 30% 12.5%!important;border-radius:6px!important;box-shadow:inset 0 1px 3px #000!important}
-html body #app#app#app#app#app #s-puzzle .pz-hp::after{background:url(assets/ui/moon/hpframe.webp?v=1) center/100% 100% no-repeat!important;-webkit-mask:none!important;mask:none!important;inset:0 -1%!important}
-html body #app#app#app#app#app #s-puzzle .pz-hp.low::after{background-image:url(assets/ui/moon/hpframe-low.webp?v=1)!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp::before{background:#201335!important;filter:none!important;inset:30% 12.5% 30% 12.5%!important;border-radius:6px!important;box-shadow:inset 0 1px 3px #000!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp::after{background:url(assets/ui/moon/hpframe.webp?v=11) center/100% 100% no-repeat!important;-webkit-mask:none!important;mask:none!important;inset:0 -1%!important}
+html body #app#app#app#app#app #s-puzzle .pz-hp.low::after{background-image:url(assets/ui/moon/hpframe-low.webp?v=11)!important}
 html body #app#app#app#app#app #s-puzzle .pz-hp > i{left:12.5%!important;top:30%!important;bottom:30%!important;border-radius:6px!important}
 html body #app#app#app#app#app #s-puzzle .pz-hp > i{width:calc(var(--hp,100) * .75%)!important}
 html body #app#app#app#app#app #s-puzzle .pz-hp > span{font-size:12.5px!important}

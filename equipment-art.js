@@ -26,8 +26,8 @@
   };
   if (typeof document !== 'undefined' && !document.getElementById('gear-art-css')) {
     const st = document.createElement('style'); st.id = 'gear-art-css';
-    st.textContent = '.gear-art{display:inline-block;object-fit:contain;border-radius:10px;vertical-align:middle;flex:none;background:radial-gradient(circle at 50% 40%,rgba(255,240,214,.12),rgba(4,14,38,.0) 70%)}' +
-      '.gear-art.slot{opacity:.92}.gear-art.set{box-shadow:0 0 0 1px rgba(232,199,143,.45),0 3px 8px rgba(0,4,13,.5)}' +
+    st.textContent = '.gear-art{display:inline-block;object-fit:contain;border-radius:10px;vertical-align:middle;flex:none;background:radial-gradient(circle at 50% 40%,rgba(255,240,214,.12),rgba(27,14,48,.0) 70%)}' +
+      '.gear-art.slot{opacity:.92}.gear-art.set{box-shadow:0 0 0 1px rgba(233,228,241,.45),0 3px 8px rgba(10,4,20,.5)}' +
       '.gear-art.r-UR{box-shadow:0 0 0 1.5px #f0c46a,0 0 10px rgba(240,196,106,.45)}.gear-art.r-SR{box-shadow:0 0 0 1.5px #84a9ff}' +
       '.eqv2-item .gear-art{float:left;margin:2px 10px 4px 0}.eqv2-pick-card .gear-art{display:block;margin:0 auto 4px}' +
       '.eqv2-slot-icon .gear-art{width:100%;height:100%;border-radius:50%}.ev-drop .gear-art{margin-right:6px}' +

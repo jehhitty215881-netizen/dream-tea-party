@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" preserveAspectRatio="none">
 <defs>
- <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9df"/><stop offset=".18" stop-color="#f5d99b"/><stop offset=".42" stop-color="#b77b43"/><stop offset=".62" stop-color="#fff0c8"/><stop offset=".82" stop-color="#d49b62"/><stop offset="1" stop-color="#fff4d6"/></linearGradient>
- <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8dd"/><stop offset=".45" stop-color="#dca969"/><stop offset="1" stop-color="#fff0ce"/></linearGradient>
- <radialGradient id="velvet" cx=".5" cy=".15" r=".95"><stop stop-color="#566da4" stop-opacity=".97"/><stop offset=".55" stop-color="#253b6f" stop-opacity=".98"/><stop offset="1" stop-color="#0e1a35" stop-opacity=".99"/></radialGradient>
- <radialGradient id="amethyst"><stop stop-color="#f1f5ff"/><stop offset=".25" stop-color="#a3baf2"/><stop offset=".58" stop-color="#4168c4"/><stop offset="1" stop-color="#11285f"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9df"/><stop offset=".18" stop-color="#f7f2ff"/><stop offset=".42" stop-color="#c8bed9"/><stop offset=".62" stop-color="#fff0c8"/><stop offset=".82" stop-color="#d2ccdc"/><stop offset="1" stop-color="#fff4d6"/></linearGradient>
+ <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8dd"/><stop offset=".45" stop-color="#dad4e5"/><stop offset="1" stop-color="#fff0ce"/></linearGradient>
+ <radialGradient id="velvet" cx=".5" cy=".15" r=".95"><stop stop-color="#9077bd" stop-opacity=".97"/><stop offset=".55" stop-color="#573e81" stop-opacity=".98"/><stop offset="1" stop-color="#291b40" stop-opacity=".99"/></radialGradient>
+ <radialGradient id="amethyst"><stop stop-color="#f1f5ff"/><stop offset=".25" stop-color="#d6beff"/><stop offset=".58" stop-color="#966ce1"/><stop offset="1" stop-color="#422870"/></radialGradient>
  <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <g id="curl" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
   <path d="M0 0 C20 -18 42 -17 48 0 C54 15 39 25 29 16 C22 10 27 2 34 5 C40 8 37 14 33 13"/>
@@ -11,7 +11,7 @@
   <path d="M0 0 C-5 18 -20 22 -28 13" stroke-width="1.2"/>
  </g>
  <g id="rose">
-  <circle r="17" fill="#1f3568" stroke="url(#gold)" stroke-width="2"/>
+  <circle r="17" fill="#4f377a" stroke="url(#gold)" stroke-width="2"/>
   <path d="M0 -12 C11 -17 15 -4 5 0 C18 6 8 17 -1 9 C-10 18 -18 5 -7 0 C-17 -8 -7 -18 0 -12Z" fill="url(#amethyst)" stroke="#f5d8f5" stroke-width="1.3"/>
   <path d="M-3 -2 Q3 -11 8 -4 Q10 4 1 7 Q-7 5 -3 -2Z" fill="#dec2f7" stroke="url(#gold)" stroke-width="1"/>
   <path d="M-12 13 Q-23 8 -22 0 Q-15 4 -12 13 M12 13 Q23 8 22 0 Q15 4 12 13" fill="#6f9b68" stroke="url(#gold)" stroke-width="1"/>
@@ -20,7 +20,7 @@
 <!-- velvet inset and double engraved frame -->
 <rect x="2" y="12" width="956" height="216" rx="28" fill="url(#velvet)" stroke="url(#gold)" stroke-width="5"/>
 <rect x="10" y="20" width="940" height="200" rx="23" fill="none" stroke="#fff0d1" stroke-opacity=".62" stroke-width="1.4"/>
-<rect x="17" y="27" width="926" height="186" rx="19" fill="none" stroke="#819bd9" stroke-opacity=".48" stroke-width="1"/>
+<rect x="17" y="27" width="926" height="186" rx="19" fill="none" stroke="#c6aaf8" stroke-opacity=".48" stroke-width="1"/>
 <!-- sweeping upper and lower filigree -->
 <g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
  <path d="M20 55 C65 15 110 20 150 48 S230 70 278 38 C320 9 360 18 395 48 M565 48 C600 18 640 9 682 38 C730 70 770 48 810 20 S895 15 940 55" stroke-width="5"/>
@@ -44,7 +44,7 @@
 <use href="#rose" x="75" y="42" transform="translate(75 42) scale(.72) translate(-75 -42)"/>
 <use href="#rose" x="885" y="42" transform="translate(885 42) scale(.72) translate(-885 -42)"/>
 <!-- center medallion surround: actual interactive summon button sits above this artwork -->
-<path d="M480 0 C502 22 520 27 543 32 C520 48 514 65 514 87 C514 108 526 122 548 137 C523 144 505 157 480 184 C455 157 437 144 412 137 C434 122 446 108 446 87 C446 65 440 48 417 32 C440 27 458 22 480 0Z" fill="#112553" stroke="url(#gold)" stroke-width="5"/>
+<path d="M480 0 C502 22 520 27 543 32 C520 48 514 65 514 87 C514 108 526 122 548 137 C523 144 505 157 480 184 C455 157 437 144 412 137 C434 122 446 108 446 87 C446 65 440 48 417 32 C440 27 458 22 480 0Z" fill="#3c2562" stroke="url(#gold)" stroke-width="5"/>
 <path d="M480 8 C500 29 514 34 530 39 C511 57 507 72 507 88 C507 108 518 120 535 133 C511 142 497 154 480 171 C463 154 449 142 425 133 C442 120 453 108 453 88 C453 72 449 57 430 39 C446 34 460 29 480 8Z" fill="none" stroke="#f9e7c6" stroke-width="1.5"/>
 <path d="M480 0 L492 18 L480 34 L468 18Z M480 184 L492 202 L480 220 L468 202Z" fill="url(#amethyst)" stroke="url(#gold)" stroke-width="2"/>
 <g filter="url(#glow)"><use href="#rose" x="405" y="39"/><use href="#rose" x="555" y="39"/></g>

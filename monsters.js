@@ -144,19 +144,19 @@
   if (typeof document !== 'undefined' && !document.getElementById('mon-css')) {
     const st = document.createElement('style'); st.id = 'mon-css';
     st.textContent = '.mon-art{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}' +
-      'html body .u.enemy .u-art:has(.mon-art),html body #s-puzzle .pz-enemies .u.enemy .u-art:has(.mon-art),html body #s-battle .u.enemy .u-art:has(.mon-art){transform:none!important;inset:0!important;width:100%!important;height:100%!important;left:0!important;top:0!important;background:#09142d!important}' +
+      'html body .u.enemy .u-art:has(.mon-art),html body #s-puzzle .pz-enemies .u.enemy .u-art:has(.mon-art),html body #s-battle .u.enemy .u-art:has(.mon-art){transform:none!important;inset:0!important;width:100%!important;height:100%!important;left:0!important;top:0!important;background:#221538!important}' +
       'html body .u.enemy .u-art .mon-art.full,html body #s-puzzle .pz-enemies .u.enemy .u-art .mon-art.full{width:100%!important;height:100%!important;object-fit:contain!important;object-position:50% 45%!important;border-radius:0!important;transform:none!important;filter:none!important}' +
       'html body .u.enemy.boss .u-art .mon-art.full{transform:none!important}' +
       'html body .u.enemy .u-name,html body .u.enemy .u-hp{z-index:3}' +
       '.ei-art .mon-art,.oi .mon-art{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit!important}' +
       '.mon-art.tiny{width:42px;height:42px;flex:none}.mon-art.big{width:96px;height:96px;flex:none}' +
       '.mon-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}' +
-      '.mon-fam{grid-column:1/-1;margin:8px 0 0;font-weight:700;color:#f3dcae;letter-spacing:.1em}' +
-      '.mon-cell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px;border-radius:9px;min-width:0;border:1px solid rgba(232,199,143,.35);background:rgba(7,19,46,.7);color:inherit}' +
+      '.mon-fam{grid-column:1/-1;margin:8px 0 0;font-weight:700;color:#f6f3fd;letter-spacing:.1em}' +
+      '.mon-cell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px;border-radius:9px;min-width:0;border:1px solid rgba(233,228,241,.35);background:rgba(33,19,57,.7);color:inherit}' +
       '.mon-cell .mon-art{aspect-ratio:1;height:auto;border-radius:8px}.mon-cell b{font-size:9px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.mon-cell small{font-size:8px;opacity:.7}' +
-      '.mon-cell.boss{border-color:rgba(240,196,106,.8)}.mon-cell.none .mon-art{filter:brightness(.18) blur(1.5px)}.mon-cell.seen .mon-art{filter:grayscale(.85) brightness(.7)}' +
-      '.mon-detail{position:sticky;bottom:0;display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px;border-radius:14px;border:1px solid rgba(232,199,143,.5);background:linear-gradient(145deg,rgba(28,44,80,.98),rgba(6,14,31,.99))}' +
-      '.mon-detail b{display:block}.mon-detail small{display:block;opacity:.8;font-size:11px}.mon-q{width:96px;height:96px;display:grid;place-items:center;font-size:40px;border-radius:12px;background:#081126}';
+      '.mon-cell.boss{border-color:rgba(237,230,250,.8)}.mon-cell.none .mon-art{filter:brightness(.18) blur(1.5px)}.mon-cell.seen .mon-art{filter:grayscale(.85) brightness(.7)}' +
+      '.mon-detail{position:sticky;bottom:0;display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px;border-radius:14px;border:1px solid rgba(233,228,241,.5);background:linear-gradient(145deg,rgba(64,47,95,.98),rgba(24,15,40,.99))}' +
+      '.mon-detail b{display:block}.mon-detail small{display:block;opacity:.8;font-size:11px}.mon-q{width:96px;height:96px;display:grid;place-items:center;font-size:40px;border-radius:12px;background:#1d1230}';
     (document.head || document.documentElement).appendChild(st);
   }
 })();

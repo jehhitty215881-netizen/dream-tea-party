@@ -509,7 +509,7 @@
   };
   const RX_PAIR = { steam: ['fire', 'water'], melt: ['fire', 'ice'], blast: ['fire', 'thunder'], freeze: ['water', 'ice'], shock: ['water', 'thunder'], swirl: ['wind', 'fire'], blaze: ['grass', 'fire'], bloom: ['grass', 'water'] };
   // 屬性珠 = 元素,徽章就用珠子的寶石圖
-  const badgeImg = (el, cls) => EL[el] ? `<img class="eg-b ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=1" alt="${elName(el)}" draggable="false">` : '';
+  const badgeImg = (el, cls) => EL[el] ? `<img class="eg-b ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=11" alt="${elName(el)}" draggable="false">` : '';
   function seen() { try { return (D.Game && D.Game.s && D.Game.s.elemSeen) || {}; } catch (e) { return {}; } }
   function markSeen(r) { try { const s = D.Game && D.Game.s; if (!s) return; s.elemSeen = s.elemSeen || {}; s.elemSeen[r] = (s.elemSeen[r] || 0) + 1; } catch (e) { /* ignore */ } }
   function guideHTML() {
@@ -590,7 +590,7 @@
   }
 
   /** 角色元素小徽章(卡片 / 圖鑑 / 抽卡結果用) */
-  function chip(id, cls) { const el = charEl(id); return el ? `<img class="el-chip ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=1" alt="${elName(el)}" draggable="false">` : ''; }
+  function chip(id, cls) { const el = charEl(id); return el ? `<img class="el-chip ${cls || ''}" src="assets/ui/moon/${BADGE_IMG[el]}.webp?v=11" alt="${elName(el)}" draggable="false">` : ''; }
   /** 一個標籤講完:寶石 + 元素 + 屬性珠(例如「炎・玫瑰紅珠」) */
   function tagHTML(id) {
     const el = charEl(id); if (!el) return '';

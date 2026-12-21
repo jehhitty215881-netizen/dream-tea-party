@@ -1,41 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 900" preserveAspectRatio="xMidYMid slice">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#12295f"/><stop offset=".36" stop-color="#3f5a9a"/><stop offset=".68" stop-color="#738cc4"/><stop offset="1" stop-color="#253b6f"/></linearGradient>
- <radialGradient id="moon"><stop stop-color="#fff8f1"/><stop offset=".45" stop-color="#c8d9ff"/><stop offset="1" stop-color="#84a2e9" stop-opacity=".06"/></radialGradient>
- <linearGradient id="castle" x2="0" y2="1"><stop stop-color="#496096"/><stop offset="1" stop-color="#152344"/></linearGradient>
- <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#9aaedc"/><stop offset="1" stop-color="#364c7f"/></linearGradient>
- <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff3d0"/><stop offset=".45" stop-color="#d8a75f"/><stop offset="1" stop-color="#fff0c9"/></linearGradient>
- <radialGradient id="rose"><stop stop-color="#fff0fa"/><stop offset=".48" stop-color="#b59ae8"/><stop offset="1" stop-color="#3c60b4"/></radialGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#432970"/><stop offset=".36" stop-color="#7e60b2"/><stop offset=".68" stop-color="#b398e1"/><stop offset="1" stop-color="#573e81"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#fff8f1"/><stop offset=".45" stop-color="#e4d4ff"/><stop offset="1" stop-color="#c8a9ff" stop-opacity=".06"/></radialGradient>
+ <linearGradient id="castle" x2="0" y2="1"><stop stop-color="#8168ad"/><stop offset="1" stop-color="#362551"/></linearGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#d6c1fc"/><stop offset="1" stop-color="#6a5193"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff3d0"/><stop offset=".45" stop-color="#d5cfe1"/><stop offset="1" stop-color="#fff0c9"/></linearGradient>
+ <radialGradient id="rose"><stop stop-color="#fff0fa"/><stop offset=".48" stop-color="#b59ae8"/><stop offset="1" stop-color="#8b63cf"/></radialGradient>
  <filter id="glow"><feGaussianBlur stdDeviation="10"/></filter>
- <g id="flower"><path d="M0-14C-15-28-26-9-12 0C-27 13-8 27 0 12C12 28 27 9 12 0C27-13 9-27 0-14Z" fill="url(#rose)" stroke="#ffe0f4" stroke-width="1.2"/><circle r="5" fill="#fff0d0" stroke="#d6a45f" stroke-width="1"/></g>
+ <g id="flower"><path d="M0-14C-15-28-26-9-12 0C-27 13-8 27 0 12C12 28 27 9 12 0C27-13 9-27 0-14Z" fill="url(#rose)" stroke="#ffe0f4" stroke-width="1.2"/><circle r="5" fill="#fff0d0" stroke="#d4cddf" stroke-width="1"/></g>
  <g id="star" fill="#fff0d8"><path d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2Z"/></g>
 </defs>
 <rect width="480" height="900" fill="url(#sky)"/>
-<circle cx="336" cy="150" r="116" fill="#a4bfff" opacity=".24" filter="url(#glow)"/><circle cx="336" cy="150" r="67" fill="url(#moon)"/>
+<circle cx="336" cy="150" r="116" fill="#d2b8ff" opacity=".24" filter="url(#glow)"/><circle cx="336" cy="150" r="67" fill="url(#moon)"/>
 <path d="M0 0H480V900H0Z" fill="#fff" opacity=".025"/>
 <g fill="#fff0df" opacity=".78"><use href="#star" x="76" y="96"/><use href="#star" x="218" y="180"/><use href="#star" x="425" y="228"/><use href="#star" x="54" y="386"/><use href="#star" x="390" y="515"/><use href="#star" x="112" y="620"/><use href="#star" x="310" y="740"/></g>
 <!-- Distant castle skyline -->
-<path d="M0 390 48 340 80 372 122 302 162 354 205 314 246 364 288 292 329 345 372 274 420 336 480 300V620H0Z" fill="#22345f" opacity=".78"/>
-<g fill="url(#castle)" stroke="#b5c6ee" stroke-opacity=".42" stroke-width="2">
+<path d="M0 390 48 340 80 372 122 302 162 354 205 314 246 364 288 292 329 345 372 274 420 336 480 300V620H0Z" fill="#4c3870" opacity=".78"/>
+<g fill="url(#castle)" stroke="#e1cfff" stroke-opacity=".42" stroke-width="2">
  <path d="M275 425V260h30v-62h25v62h30v165Z"/><path d="M323 425V220h34v-88h24v88h34v205Z"/><path d="M385 425V278h25v-58h22v58h25v147Z"/>
  <path d="M0 430V310h28v-65h22v65h27v120Z"/><path d="M48 430V270h28v-76h22v76h28v160Z"/>
  <path d="M132 430V340h25v-50h20v50h25v90Z"/>
 </g>
-<g fill="#ccdcff" opacity=".78"><path d="M341 265h9v30h-9zM377 255h9v35h-9zM18 337h8v24h-8zM83 300h8v28h-8zM151 363h7v20h-7zM421 330h8v26h-8z"/></g>
+<g fill="#e6d7ff" opacity=".78"><path d="M341 265h9v30h-9zM377 255h9v35h-9zM18 337h8v24h-8zM83 300h8v28h-8zM151 363h7v20h-7zM421 330h8v26h-8z"/></g>
 <!-- Gothic arched glass on left -->
-<path d="M0 520V235Q62 138 124 235V520Z" fill="#16274f" stroke="url(#gold)" stroke-width="5"/>
-<path d="M12 505V246Q62 165 112 246V505Z" fill="#6c86c4" opacity=".28" stroke="#efd3f4" stroke-width="2"/>
-<g fill="none" stroke="#c9d6f5" stroke-width="3" opacity=".72"><path d="M62 188V505M14 360H110M30 245 62 216 94 245M34 505V280Q62 224 90 280V505"/></g>
+<path d="M0 520V235Q62 138 124 235V520Z" fill="#3c295e" stroke="url(#gold)" stroke-width="5"/>
+<path d="M12 505V246Q62 165 112 246V505Z" fill="#af92e1" opacity=".28" stroke="#efd3f4" stroke-width="2"/>
+<g fill="none" stroke="#e8dbff" stroke-width="3" opacity=".72"><path d="M62 188V505M14 360H110M30 245 62 216 94 245M34 505V280Q62 224 90 280V505"/></g>
 <!-- Garden terraces -->
-<path d="M0 548Q85 500 162 548T320 548T480 530V900H0Z" fill="#293e6f" opacity=".7"/>
+<path d="M0 548Q85 500 162 548T320 548T480 530V900H0Z" fill="#594281" opacity=".7"/>
 <path d="M0 650Q115 606 240 650T480 642V900H0Z" fill="url(#stone)" opacity=".65"/>
-<path d="M0 760Q115 720 240 760T480 752V900H0Z" fill="#8fa5d8" opacity=".16"/>
-<g stroke="#ccd8f4" stroke-opacity=".38" fill="none"><path d="M0 680Q120 642 240 680T480 672M0 730Q120 692 240 730T480 722M0 795H480M0 850H480"/><path d="M80 650 40 900M180 650 150 900M300 650 330 900M400 650 450 900"/></g>
+<path d="M0 760Q115 720 240 760T480 752V900H0Z" fill="#ceb6f7" opacity=".16"/>
+<g stroke="#eadeff" stroke-opacity=".38" fill="none"><path d="M0 680Q120 642 240 680T480 672M0 730Q120 692 240 730T480 722M0 795H480M0 850H480"/><path d="M80 650 40 900M180 650 150 900M300 650 330 900M400 650 450 900"/></g>
 <!-- Hanging wisteria and lanterns -->
-<g fill="none" stroke="#96acdf" stroke-width="4" opacity=".9"><path d="M0 0Q25 45 14 120T28 220M42 0Q65 50 54 115T70 190M480 0Q452 54 468 120T448 205M438 0Q420 52 430 130"/></g>
-<g fill="#afc0e9" opacity=".9"><circle cx="15" cy="112" r="5"/><circle cx="24" cy="130" r="4"/><circle cx="55" cy="112" r="5"/><circle cx="62" cy="132" r="4"/><circle cx="468" cy="120" r="5"/><circle cx="455" cy="144" r="4"/><circle cx="430" cy="126" r="5"/></g>
-<g stroke="url(#gold)" stroke-width="3" fill="#2b4070"><path d="M34 430V490M25 440Q34 414 43 440L49 467H19Z"/><path d="M438 410V478M429 420Q438 394 447 420L453 448H423Z"/></g>
-<g fill="#ffe8c1" opacity=".95"><circle cx="34" cy="450" r="12"/><circle cx="438" cy="430" r="12"/></g>
+<g fill="none" stroke="#d6beff" stroke-width="4" opacity=".9"><path d="M0 0Q25 45 14 120T28 220M42 0Q65 50 54 115T70 190M480 0Q452 54 468 120T448 205M438 0Q420 52 430 130"/></g>
+<g fill="#e0cdff" opacity=".9"><circle cx="15" cy="112" r="5"/><circle cx="24" cy="130" r="4"/><circle cx="55" cy="112" r="5"/><circle cx="62" cy="132" r="4"/><circle cx="468" cy="120" r="5"/><circle cx="455" cy="144" r="4"/><circle cx="430" cy="126" r="5"/></g>
+<g stroke="url(#gold)" stroke-width="3" fill="#5b4483"><path d="M34 430V490M25 440Q34 414 43 440L49 467H19Z"/><path d="M438 410V478M429 420Q438 394 447 420L453 448H423Z"/></g>
+<g fill="#faf6ff" opacity=".95"><circle cx="34" cy="450" r="12"/><circle cx="438" cy="430" r="12"/></g>
 <!-- Roses and leafy frame -->
 <g fill="none" stroke="#4b875f" stroke-width="4"><path d="M0 600Q35 560 18 520Q5 490 34 460M0 780Q42 730 25 680Q18 650 48 625M480 610Q440 568 460 530Q475 495 445 460M480 790Q438 742 456 690Q464 650 430 625"/></g>
 <g><use href="#flower" x="16" y="520" transform="scale(1.4) translate(-5 -150)"/><use href="#flower" x="42" y="648" transform="scale(1.5) translate(-14 -216)"/><use href="#flower" x="18" y="812" transform="scale(1.8) translate(-5 -226)"/><use href="#flower" x="464" y="520" transform="scale(1.4) translate(-331 -150)"/><use href="#flower" x="438" y="648" transform="scale(1.5) translate(-292 -216)"/><use href="#flower" x="462" y="812" transform="scale(1.8) translate(-251 -226)"/></g>
