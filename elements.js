@@ -478,7 +478,7 @@
   function markSeen(r) { try { const s = D.Game && D.Game.s; if (!s) return; s.elemSeen = s.elemSeen || {}; s.elemSeen[r] = (s.elemSeen[r] || 0) + 1; } catch (e) { /* ignore */ } }
   function guideHTML() {
     const sn = seen(), found = Object.keys(R).filter(r => sn[r] > 0).length;
-    const els = ORB_EL.map(el => `<div class="eg-el">${badgeImg(el)}<b>${elName(el)}</b><small>${ORB_TXT[el]}・${Object.keys(CHAR_EL).filter(id => charEl(id) === el).map(id => D.charById && D.charById[id] ? D.charById[id].name : id).join('、')}</small><p>${L(EL_TXT[el][0], EL_TXT[el][1])}</p></div>`).join('');
+    const els = ORB_EL.map(el => `<div class="eg-el">${badgeImg(el)}<b>${elName(el)}</b><small>${ORB_TXT[el]}</small><p>${L(EL_TXT[el][0], EL_TXT[el][1])}</p></div>`).join('');
     const rxs = Object.keys(R).map(r => {
       const [a, b] = RX_PAIR[r], t = RX_TXT[r], n = sn[r] || 0;
       const pair = r === 'swirl' ? `${badgeImg('wind')}<i>+</i><span class="eg-any">${['fire', 'water', 'thunder', 'ice'].map(x => badgeImg(x, 'sm')).join('')}</span>` : `${badgeImg(a)}<i>+</i>${badgeImg(b)}`;
