@@ -33,6 +33,8 @@ with sync_playwright() as p:
     s = pg.evaluate('DC.Game.exportCode()'); q = b.new_context(locale='zh-TW').new_page(); q.goto(URL); q.wait_for_timeout(1000); q.evaluate('s=>DC.Game.importCode(s)', s); ok(q.evaluate('DC.Mail.pid()') == pid, 'the backup code carries the player ID')
     pg.evaluate('DC.Game.restart()'); ok(pg.evaluate('DC.Mail.pid()') == pid, 'restart keeps the player ID')
     pg.evaluate("DC.UI.stack.slice().forEach(o=>DC.UI.close(o));DC.UI.ACT.redeem()"); pg.wait_for_timeout(400); pg.fill('#rd-in', code(f'{pid}|n8|0|g77')); pg.click('[data-act=redeemgo]'); pg.wait_for_timeout(500); ok('77' in pg.inner_text('#rd-msg'), 'redeem through the form')
+    pg.evaluate("DC.UI.stack.slice().forEach(o=>DC.UI.close(o));DC.I18N.set('en');DC.UI.ACT.news()"); pg.wait_for_timeout(400); ok('『ピュアニスタ』は、ENSAPIA Tokyo株式会社の商標です。' in pg.inner_text('.pn-note[lang=ja]'), 'official notice stays word for word in English mode')
+    pg.evaluate("DC.UI.ACT.newsclose();DC.I18N.set('zh');DC.UI.go('home')"); ok('非營利二創' in pg.inner_text('#s-home'), 'home says it is an unofficial non-profit fan work')
     drafts = pg.evaluate("DC.Mail.NEWS.filter(n=>n.draft).map(n=>n.id)"); L = lambda d: pg.evaluate("d=>DC.Mail.live(new Date(d+'T12:00:00').getTime()).map(n=>n.id)", d)
     ok(not set(drafts) & set(L('2026-12-25')) and 'qqxmas-2026' in L('2026-12-31') and 'qqxmas-2026' not in L('2027-01-01'), 'drafts hidden, dates respected'); ok(not errs, f'no page errors {errs}')
     b.close()

@@ -96,7 +96,7 @@
     unsupported: ['這個瀏覽器不支援,請用 Chrome 或 Safari 開啟', 'Please open the game in Chrome or Safari'], busy: ['處理中…', 'Working…'] };
 
   /* Purenista 官方指南指定的聲明(文字不可改),放在設定和公告最下面 */
-  const NOTICE = `<p class="pn-note" lang="ja">『ピュアニスタ』は、ENSAPIA Tokyo株式会社の商標です。『ピュアニスタ』に関わる著作権その他一切の知的財産権はENSAPIA Tokyo株式会社に属しており、このサイトはENSAPIA Tokyo株式会社とは、一切関係がありません。該当画像の転載、配布は禁止しています。</p>`;
+  const NOTICE = `<p class="pn-note pn-fan">${L('本遊戲是非官方的個人非營利二創。', 'This game is an unofficial, non-profit fan work by an individual.')}</p><p class="pn-note" lang="ja">『ピュアニスタ』は、ENSAPIA Tokyo株式会社の商標です。『ピュアニスタ』に関わる著作権その他一切の知的財産権はENSAPIA Tokyo株式会社に属しており、このサイトはENSAPIA Tokyo株式会社とは、一切関係がありません。該当画像の転載、配布は禁止しています。</p>`;
   const extra0 = UI.settingsExtra;
   UI.settingsExtra = () => (extra0 ? extra0() : '') +
     `<div class="set-row"><span>🎫 ${L('玩家 ID', 'Player ID')}<br><small class="sub pid-t">${pid()}</small></span><button class="pill on" data-act="pidcopy">${L('複製', 'Copy')}</button></div>
@@ -157,7 +157,9 @@
   .mb-msg{min-height:1.5em;margin:8px 0;text-align:center;font-size:14px;line-height:1.5}.mb-msg.ok{color:#a5efb4}.mb-msg.no{color:#ffb3c4}
   .nw{margin:8px 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.07)}.nw h4{margin:0 0 6px;font-size:16px;color:#fff3d6;line-height:1.4}
   .nw p{margin:6px 0;font-size:13.5px;line-height:1.65;color:#e9e1f8}.nw-r{display:grid;grid-template-columns:5.2em 1fr;gap:8px;padding:4px 0;font-size:13.5px;line-height:1.5;border-top:1px solid rgba(255,255,255,.08)}.nw-r span{color:#bfb0dd}.nw-r b{color:#fff;font-weight:600}
-  .pn-note{margin:14px 4px 4px;padding-right:46px;font-size:11px;line-height:1.6;opacity:.8;text-align:left}
+  .pn-fan{font-size:12.5px!important;opacity:1!important;margin-bottom:-6px!important}
+  #s-home .home-fan{position:relative;z-index:5;margin:0 0 10px;text-align:center;font-size:12px;line-height:1.5;letter-spacing:.08em;color:#e6dbff;text-shadow:0 1px 3px #1a0d33}
+  .pn-note{margin:14px 4px 26px;padding-right:46px;font-size:11px;line-height:1.6;opacity:.8;text-align:left}
   .nw-a{display:table!important;margin:10px auto 0!important;text-decoration:none}
   .news-btn{position:absolute;left:10px;top:6px;z-index:6;min-height:36px;padding:0 13px;border-radius:18px;border:1px solid rgba(230,220,255,.75);background:linear-gradient(180deg,#5b3f92e6,#35225fe6);color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;box-shadow:0 2px 8px #0008}
   .news-btn .dot{position:absolute!important;right:-2px!important;top:-2px!important;left:auto!important;width:11px!important;height:11px!important;border-radius:50%!important;border:1.5px solid #fff!important;background:#e2356b!important;padding:0!important;box-sizing:border-box!important}`;
