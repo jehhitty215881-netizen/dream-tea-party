@@ -1,0 +1,167 @@
+/* 2026-12-22 公告 + 兌換碼。
+ * 公告:改 NEWS 這個陣列就好(start / end 是玩家手機當地日期,含頭含尾;draft: true = 還沒公開)。
+ * 兌換碼:
+ *   ① 專屬碼 / 期限碼:作者的產碼頁用私鑰簽章,這裡只有公鑰 → 看原始碼也做不出碼。
+ *      內容 = 玩家ID(或 *)|流水號|到期日 YYYYMMDD(0 = 不限)|獎勵;碼 = 'DTP-' + base64url(內容 + 64 位元組簽章)
+ *   ② 通用短碼:SHORT 放短碼的 SHA-256(不放明碼),每個存檔領一次。
+ *   獎勵:g鑽石 o金幣 l葉子 c角色id*星數 e稀有度*件數,逗號分隔,例:g3000,calice*5,eUR*1
+ * 存檔:S.pid 玩家ID、S.redeemed 已兌換、S.newsSeen 看過的公告。說明見 docs/mailbox.md */
+(function () {
+  'use strict';
+  const D = globalThis.DC, UI = D && D.UI; if (!UI || !D.Game) return;
+  const Gm = () => D.Game, esc = UI.esc, ACT = UI.ACT, L = (zh, en) => (D.L ? D.L(zh, en) : zh);
+  const PUB = {"kty": "EC", "crv": "P-256", "x": "-xnMFaMfaVu_vL6_MkP_So615WFDfXNaAtuVm7f9nnA", "y": "Ic726GApthMmH17RD_RryrvW-lgUUk7wlWO2fsgWfh4"};
+  const SHORT = {
+    // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
+  };
+  const NEWS = [
+    { id: 'art-contest-2027', draft: true, start: '2026-12-23', end: '2027-01-18', icon: '🎨', title: '角色雙人立繪招募競賽', en: 'Duo character art contest',
+      body: ['在 Purenista 投稿雙人立繪,前三名保證收錄到夢境茶會,成為可以抽到的新角色!',
+        ['投稿', '在 Purenista 標註 #夢境茶會雙人'], ['畫面', '雙角色為主,背景純白或純灰,四周留白'], ['註記', '一定要寫角色名稱,稱號選填'],
+        ['第一名', '自己的角色滿星 + 💎3000'], ['二、三名', '自己的角色滿星 + 💎1500'], ['其他入選', '💎1000'], ['參加獎', '💎300'],
+        '作品須為本人創作。獎勵用兌換碼發送,請先到「設定」複製玩家 ID。'], link: null },
+    { id: 'qqxmas-2026', start: '2026-12-22', end: '2026-12-31', icon: '🎄', title: '期間限定:QQ軟糖(聖誕)', en: 'Limited: QQ Jelly (Christmas)',
+      body: ['聖誕限定池開放中!抽到 UR 時,50% 是 QQ軟糖(聖誕)。', ['期間', '12/22 ~ 12/31'], '花&琳醬的限定池到 12/26 為止,兩個池的保底分開計算。'],
+      enBody: ['The Christmas banner is open! 50% of URs are QQ Jelly (Christmas).', ['Period', '12/22 - 12/31'], 'The Star Deer banner runs until 12/26. Each banner keeps its own pity.'], act: { t: '前往召喚', en: 'Go to Summon', go: 'summon' } }
+  ];
+
+  /* ---------- 玩家 ID ---------- */
+  const AB = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', PID = /^[2-9A-HJKMNP-Z]{8}$/;
+  function pid() {
+    const s = Gm().s; if (typeof s.pid === 'string' && PID.test(s.pid)) return s.pid;
+    const u = new Uint8Array(8); (globalThis.crypto || {}).getRandomValues ? crypto.getRandomValues(u) : u.forEach((_, i) => { u[i] = Math.random() * 256; });
+    s.pid = Array.from(u, v => AB[v % AB.length]).join(''); Gm().save(); return s.pid;
+  }
+  const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+  const today = t => { const d = new Date(t == null ? Date.now() : t); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+
+  /* ---------- 獎勵 ---------- */
+  function parseRw(txt) {
+    const r = { gems: 0, gold: 0, leaf: 0, chars: [], gear: [] };
+    for (const p of String(txt).split(',')) {
+      let m;
+      if ((m = /^([gol])(\d{1,7})$/.exec(p))) r[{ g: 'gems', o: 'gold', l: 'leaf' }[m[1]]] += +m[2];
+      else if ((m = /^c([a-z]+)\*(\d)$/.exec(p)) && Object.prototype.hasOwnProperty.call(D.charById, m[1])) r.chars.push([m[1], Math.min(+m[2], D.CFG.maxStar)]);
+      else if ((m = /^e(R|SR|UR)\*(\d{1,2})$/.exec(p)) && +m[2] <= 20) r.gear.push([m[1], +m[2]]);
+      else return null;
+    }
+    return r;
+  }
+  const rwText = r => [r.gems ? '💎 ' + r.gems : '', r.gold ? '🪙 ' + r.gold : '', r.leaf ? '🍃 ' + r.leaf : '',
+    ...r.chars.map(([id, st]) => `${D.L ? (D.lang === 'en' && D.tr ? D.tr(D.charById[id].name) : D.charById[id].name) : id}${st ? ' ' + '★'.repeat(st) : ''}`), ...r.gear.map(([q, n]) => L(`${q} 裝備 × ${n}`, `${q} gear × ${n}`))].filter(Boolean);
+  function grant(r) {
+    const s = Gm().s, V = D.EquipV2Draft; let gear = s.gear;
+    for (const [q, n] of r.gear) for (let i = 0; i < n; i++) {   // 先試裝備,任何一件失敗就整組不發(不會只領到一半)
+      const g = V && V.grantGear(Object.assign({}, s, { gear }), { rarity: q, source: 'code' }, Math.random); if (!g || !g.ok) return false; gear = g.save.gear;
+    }
+    s.gear = gear; s.gems = Math.min(1e9, s.gems + r.gems); s.gold = Math.min(1e9, s.gold + r.gold); s.leaf = Math.min(1e7, (s.leaf | 0) + r.leaf);
+    for (const [id, st] of r.chars) { const o = s.owned[id]; if (o) o.star = Math.max(o.star | 0, st); else s.owned[id] = { lv: 1, star: st, sk: 1, bt: 0 }; }
+    return true;
+  }
+
+  /* ---------- 兌換 ---------- */
+  const b64 = t => { const b = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - t.length % 4) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+  async function decode(input) {
+    const raw = String(input || '').trim(); if (!raw) return { err: 'empty' };
+    if (!(globalThis.crypto && crypto.subtle)) return { err: 'unsupported' };
+    const m = /DTP-([A-Za-z0-9_-]{90,600})/.exec(raw.replace(/\s+/g, ''));
+    if (!m) {
+      const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw.toUpperCase().replace(/\s+/g, ''))));
+      const x = SHORT[Array.from(h, v => v.toString(16).padStart(2, '0')).join('')]; return x ? { to: '*', id: 's:' + x.id, exp: x.exp | 0, rw: x.rw } : { err: 'format' };
+    }
+    try {
+      const u = b64(m[1]), body = u.slice(0, -64), sig = u.slice(-64);
+      const k = await crypto.subtle.importKey('jwk', PUB, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k, sig, body)) return { err: 'format' };
+      const p = new TextDecoder().decode(body).split('|'); if (p.length !== 4) return { err: 'format' };
+      return { to: p[0], id: p[1], exp: +p[2] | 0, rw: p[3] };
+    } catch (e) { return { err: 'format' }; }
+  }
+  let busy = false;
+  async function redeem(input) {
+    if (busy) return { ok: false, err: 'busy' }; busy = true;
+    try {
+      const c = await decode(input); if (c.err) return { ok: false, err: c.err };
+      if (c.to !== '*' && c.to !== pid()) return { ok: false, err: 'owner' };
+      const s = Gm().s; s.redeemed = obj(s.redeemed);
+      if (Object.prototype.hasOwnProperty.call(s.redeemed, c.id)) return { ok: false, err: 'used' };
+      if (c.exp && today() > c.exp) return { ok: false, err: 'expired' };
+      const r = parseRw(c.rw); if (!r) return { ok: false, err: 'version' };
+      if (!grant(r)) return { ok: false, err: 'gear' };
+      s.redeemed[c.id] = today(); Gm().save(); return { ok: true, reward: r, text: rwText(r) };
+    } finally { busy = false; }
+  }
+  const ERR = { empty: ['請先貼上兌換碼', 'Paste a code first'], format: ['兌換碼不正確,請完整貼上', 'This code is not valid; paste the whole code'], owner: ['這組碼是給別的玩家的,請確認玩家 ID', 'This code belongs to another player ID'],
+    used: ['這組碼已經兌換過了', 'Already redeemed'], expired: ['這組碼已經過期', 'This code has expired'], version: ['遊戲版本太舊,請重新整理後再試', 'Please reload the game and try again'], gear: ['裝備發送失敗,請回報問題', 'Could not add the gear; please report this'],
+    unsupported: ['這個瀏覽器不支援,請用 Chrome 或 Safari 開啟', 'Please open the game in Chrome or Safari'], busy: ['處理中…', 'Working…'] };
+
+  /* Purenista 官方指南指定的聲明(文字不可改),放在設定和公告最下面 */
+  const NOTICE = `<p class="pn-note" lang="ja">『ピュアニスタ』は、ENSAPIA Tokyo株式会社の商標です。『ピュアニスタ』に関わる著作権その他一切の知的財産権はENSAPIA Tokyo株式会社に属しており、このサイトはENSAPIA Tokyo株式会社とは、一切関係がありません。該当画像の転載、配布は禁止しています。</p>`;
+  const extra0 = UI.settingsExtra;
+  UI.settingsExtra = () => (extra0 ? extra0() : '') +
+    `<div class="set-row"><span>🎫 ${L('玩家 ID', 'Player ID')}<br><small class="sub pid-t">${pid()}</small></span><button class="pill on" data-act="pidcopy">${L('複製', 'Copy')}</button></div>
+     <div class="set-row"><span>🎁 ${L('兌換碼', 'Redeem code')}</span><button class="pill on" data-act="redeem">${L('輸入', 'Enter')}</button></div>${NOTICE}`;
+  ACT.pidcopy = () => {
+    const ok = () => UI.toast(L('已複製玩家 ID', 'Player ID copied')), no = () => UI.toast(L('玩家 ID:', 'Player ID: ') + pid());
+    try { navigator.clipboard.writeText(pid()).then(ok, no); } catch (e) { no(); }
+  };
+  ACT.redeem = () => UI.sheet(`<div class="mb-box"><h3>${L('兌換碼', 'Redeem code')}</h3>
+      <p class="sub">${L('把收到的兌換碼完整貼上。專屬碼只有指定的玩家 ID 能用。', 'Paste the whole code. Personal codes only work for the player ID they were made for.')}</p>
+      <textarea class="codebox" id="rd-in" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L('貼上兌換碼', 'Paste your code')}"></textarea>
+      <p class="mb-msg" id="rd-msg" role="status"></p>
+      <div class="row" style="justify-content:center"><button class="btn primary" data-act="redeemgo">${L('兌換', 'Redeem')}</button></div>
+      <p class="sub" style="text-align:center">${L('你的玩家 ID:', 'Your player ID: ')}<b class="pid-t">${pid()}</b></p></div>`);
+  ACT.redeemgo = async (d, el) => {
+    const box = el.closest('.mb-box'), t = box.querySelector('#rd-in'), msg = box.querySelector('#rd-msg'); el.disabled = true;
+    const r = await redeem(t.value).catch(() => ({ ok: false, err: 'format' })); el.disabled = false;
+    msg.className = 'mb-msg ' + (r.ok ? 'ok' : 'no'); msg.textContent = r.ok ? L('兌換成功!獲得 ', 'Redeemed! You got ') + r.text.join('、') : L(...ERR[r.err]);
+    if (r.ok) { t.value = ''; UI.updateRes(); if (UI.cur !== 'puzzle' && UI.cur !== 'battle' && UI.RENDER[UI.cur]) UI.RENDER[UI.cur](); }
+  };
+
+  /* ---------- 公告 ---------- */
+  const ymd = s => +s.replace(/-/g, '');
+  const live = t => NEWS.filter(n => !n.draft && today(t) >= ymd(n.start) && today(t) <= ymd(n.end));
+  const unseen = () => { const k = obj(Gm().s.newsSeen); return live().filter(n => !k[n.id]); };
+  const card = n => {
+    const en = D.lang === 'en', body = (en && n.enBody) || n.body;
+    return `<article class="nw"><h4>${n.icon} ${esc(en ? n.en || n.title : n.title)}</h4>${body.map(b => Array.isArray(b) ? `<div class="nw-r"><span>${esc(b[0])}</span><b>${esc(b[1])}</b></div>` : `<p>${esc(b)}</p>`).join('')}
+      ${n.link ? `<a class="btn sm nw-a" href="${esc(n.link)}" target="_blank" rel="noopener">${L('前往 Discord', 'Open Discord')}</a>` : ''}${n.act ? `<button class="btn sm nw-a" data-act="newsgo" data-go="${esc(n.act.go)}">${esc(en ? n.act.en : n.act.t)}</button>` : ''}</article>`;
+  };
+  let ov = null;
+  function openNews(list) {
+    const s = Gm().s; s.newsSeen = obj(s.newsSeen); live().forEach(n => { s.newsSeen[n.id] = 1; });
+    for (const k of Object.keys(s.newsSeen)) if (!NEWS.some(n => n.id === k)) delete s.newsSeen[k];
+    Gm().save();
+    ov = UI.sheet(`<div class="mb-box"><h3>${L('公告', 'News')}</h3>${list.length ? list.map(card).join('') : `<p class="sub" style="text-align:center">${L('目前沒有公告', 'No news right now')}</p>`}
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" data-act="newsclose">${L('知道了', 'Got it')}</button></div>${NOTICE}</div>`, () => { ov = null; });
+    const d = document.querySelector('.news-btn .dot'); if (d) d.remove();
+  }
+  ACT.news = () => openNews(live());
+  ACT.newsclose = () => { if (ov) UI.close(ov); };
+  ACT.newsgo = d => { if (ov) UI.close(ov); UI.go(d.go); };
+  const chips0 = UI.homeChips;
+  UI.homeChips = () => (chips0 ? chips0() : '') + `<button class="news-btn" data-act="news">📢 ${L('公告', 'News')}${unseen().length ? '<i class="dot"></i>' : ''}</button>`;
+  /* 開遊戲自動跳一次:玩過的人才跳(新手先跑教學),而且等首頁沒有別的視窗 */
+  let tries = 0;
+  (function auto() {
+    if (++tries > 40 || (navigator.webdriver && !globalThis.__newsTest)) return;
+    const s = Gm().s, u = unseen(); if (!u.length) return;
+    if (s.stats && (s.stats.battles || s.stats.pulls) && UI.cur === 'home' && !UI.stack.length) return openNews(u);
+    setTimeout(auto, 900);
+  })();
+
+  const st = document.createElement('style');
+  st.textContent = `
+  .mb-box h3{margin:0 0 8px;text-align:center;letter-spacing:.15em}.mb-box .sub{font-size:12px;line-height:1.6}
+  .pid-t{letter-spacing:.12em;font-family:ui-monospace,monospace;color:#f2eaff!important;user-select:all;-webkit-user-select:all}
+  .mb-msg{min-height:1.5em;margin:8px 0;text-align:center;font-size:14px;line-height:1.5}.mb-msg.ok{color:#a5efb4}.mb-msg.no{color:#ffb3c4}
+  .nw{margin:8px 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.07)}.nw h4{margin:0 0 6px;font-size:16px;color:#fff3d6;line-height:1.4}
+  .nw p{margin:6px 0;font-size:13.5px;line-height:1.65;color:#e9e1f8}.nw-r{display:grid;grid-template-columns:5.2em 1fr;gap:8px;padding:4px 0;font-size:13.5px;line-height:1.5;border-top:1px solid rgba(255,255,255,.08)}.nw-r span{color:#bfb0dd}.nw-r b{color:#fff;font-weight:600}
+  .pn-note{margin:14px 4px 4px;padding-right:46px;font-size:11px;line-height:1.6;opacity:.8;text-align:left}
+  .nw-a{display:table!important;margin:10px auto 0!important;text-decoration:none}
+  .news-btn{position:absolute;left:10px;top:6px;z-index:6;min-height:36px;padding:0 13px;border-radius:18px;border:1px solid rgba(230,220,255,.75);background:linear-gradient(180deg,#5b3f92e6,#35225fe6);color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;box-shadow:0 2px 8px #0008}
+  .news-btn .dot{position:absolute!important;right:-2px!important;top:-2px!important;left:auto!important;width:11px!important;height:11px!important;border-radius:50%!important;border:1.5px solid #fff!important;background:#e2356b!important;padding:0!important;box-sizing:border-box!important}`;
+  document.head.appendChild(st);
+  D.Mail = { pid, redeem, decode, parseRw, NEWS, live, today };
+  if (UI.cur === 'home' && document.getElementById('s-home')) UI.RENDER.home();   // 首頁還沒建好就不用重畫
+})();
