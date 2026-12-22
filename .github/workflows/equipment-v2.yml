@@ -82,6 +82,8 @@ jobs:
         run: python tests/equipment_dungeon.py
       - name: Gacha parity (live game vs TS module)
         run: python tests/gacha_parity.py
+      - name: Ten-pull and Back key
+        run: python tests/summon_back.py
       - name: Gacha parity on a day with two limited UPs
         run: python tests/gacha_parity.py
         env:

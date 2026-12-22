@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261222-lav13">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261222-lav13">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261222-lav13">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261222-lav14">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261222-lav14">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261222-lav14">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261222-lav13">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261222-lav13">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261222-lav13">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261222-lav14">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261222-lav14">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261222-lav14">
 </head>
 <body>
 <div id="app">
@@ -4996,12 +4996,17 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
           if (Date.now() - last < 2000) AppPlug.exitApp(); else { last = Date.now(); UI.toast('再按一次返回鍵離開'); }
         });
       } else { // 網頁預覽:用瀏覽器歷史紀錄處理返回
-        window.addEventListener('popstate', () => { if (UI._skip > 0) { UI._skip--; return; } UI.handleBack(true); });
+        window.addEventListener('popstate', () => {
+          if (history.state && history.state.g) return;   // 往前 → 不處理
+          if (UI.handleBack(true)) { if (UI.stack.length || UI.cur !== 'home') UI.pushH(); }
+          else UI.toast('再按一次返回鍵離開');
+        });
         try { history.replaceState({ s: 'home' }, ''); } catch (e) { /* 部分預覽環境不允許 */ }
       }
     },
-    _skip: 0,
-    pushH(st) { if (UI.native) return; try { history.pushState({ s: st }, ''); } catch (e) { /* ignore */ } },
+    /* 2026-12-22:歷史紀錄只放「一格」擋返回鍵,關視窗時不再呼叫 history.back()。
+     * 舊寫法每開一個視窗就加一格、關掉就 back();back() 是非同步的,召喚演出關掉後馬上開結果,慢的手機順序會亂,被當成玩家按返回 → 跳回首頁 */
+    pushH() { if (UI.native) return; try { if (!(history.state && history.state.g)) history.pushState({ g: 1 }, ''); } catch (e) { /* ignore */ } },
     handleBack(fromPop) {
       if (UI.stack.length) { UI.closeTop(fromPop); return true; }
       if (UI.cur === 'battle') { D.BattleUI.askQuit(); if (fromPop) UI.pushH('battle'); return true; }
@@ -5051,7 +5056,6 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
     close(o, fromBack) {
       const i = UI.stack.indexOf(o); if (i < 0) return;
       UI.stack.splice(i, 1); o.remove(); if (o._onClose) o._onClose();
-      if (!fromBack && !UI.native) { try { if (history.state && history.state.s === 'ov') { UI._skip++; history.back(); } } catch (e) { /* ignore */ } }
     },
     closeTop(fromBack) { const o = UI.stack[UI.stack.length - 1]; if (o && !o.dataset.lock) UI.close(o, fromBack); },
     sheet(html, onClose) { const o = UI.overlay(`<div class="sheet">${html}</div>`, '', onClose); return o; },
@@ -5101,6 +5105,22 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
   }
 
   UI.resultHTML = resultHTML;
+
+  /* 2026-12-22:召喚途中頁面被手機重新載入(記憶體不足等)→ 回來時直接補顯示剛才的結果,並記一筆給問題回報 */
+  const PULL_KEY = 'dtp_pull';
+  function pullMark(res) { try { localStorage.setItem(PULL_KEY, JSON.stringify({ t: Date.now(), bn: UI.sumBn || '', res })); } catch (e) { /* ignore */ } }
+  function pullDone() { try { localStorage.removeItem(PULL_KEY); } catch (e) { /* ignore */ } }
+  UI.resumePull = () => {
+    let p = null; try { p = JSON.parse(localStorage.getItem(PULL_KEY) || 'null'); } catch (e) { /* ignore */ }
+    if (!p) return false;
+    const ok = Array.isArray(p.res) && p.res.length && p.res.every(r => r && D.charById[r.id] && Gm().owned(r.id)), age = Date.now() - p.t;
+    if (!ok || !(age >= 0 && age < 600000)) { pullDone(); return false; }
+    if (D.Report) D.Report.push(`page reloaded during summon (${p.res.length} pulls, ${Math.round(age / 1000)}s after)`);
+    if (p.bn) UI.sumBn = p.bn;
+    pullDone();   // 先清掉:萬一這次又出事,不會每次開遊戲都卡在這裡
+    UI.go('summon'); UI.overlay(resultHTML(p.res), 'center'); UI.toast('這是剛才的召喚結果');
+    return true;
+  };
 
   /* ---------- 卡池一覽與機率 ---------- */
   const pctTxt = v => { const s = (v * 100).toFixed(2); return (s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s) + '%'; };
@@ -5550,7 +5570,8 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
       if (!free && g.s.gems < cost) { UI.toast('💎 不足,去通關賺取吧'); return; }
       const res = free ? g.summonFree(BN()) : g.summon(n, BN()); if (!res) return;
       UI.updateRes(); RENDER.summon(); D.sfx('pull');
-      const showResult = () => { if (!res.some(r => r.isNew)) D.sfx(res.some(r => !r.maxed) ? 'starup' : 'star'); return UI.overlay(resultHTML(res), 'center'); };
+      const showResult = () => { if (!res.some(r => r.isNew)) D.sfx(res.some(r => !r.maxed) ? 'starup' : 'star'); return UI.overlay(resultHTML(res), 'center', pullDone); };
+      pullMark(res);
       const fresh = res.filter(r => r.isNew).map(r => r.id);
       const next = () => { if (fresh.length) UI.showcase(fresh, showResult); else showResult(); };
       const best = ['UR', 'SR', 'R'].find(r => res.some(x => D.rarOf(D.charById[x.id]) === r)) || 'R';
@@ -8081,8 +8102,8 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261222-lav13"></script>
-<script src="./equipment-art.js?v=20261222-lav13"></script>
+<script src="equipment-v2-draft.js?v=20261222-lav14"></script>
+<script src="./equipment-art.js?v=20261222-lav14"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8093,8 +8114,8 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
     team.forEach(id => { if (art[id]) { if (art[id].cut) list.push(art[id].cut); if (art[id].src) list.push(art[id].src); } });
     Object.keys(art).forEach(id => { if (art[id].src) list.push(art[id].src); });
     Object.keys(art).forEach(id => { if (art[id].cut) list.push(art[id].cut); });
-    const seen = new Set(), q = list.filter(u => !seen.has(u) && seen.add(u)), keep = []; let i = 0;
-    (function next() { if (i >= q.length) return; const im = new Image(); keep.push(im); im.onload = im.onerror = () => setTimeout(next, 40); im.src = q[i++]; })();
+    const seen = new Set(), q = list.filter(u => !seen.has(u) && seen.add(u)); let i = 0;   // 只放進快取,不留住圖片物件(省記憶體)
+    (function next() { if (i >= q.length) return; const im = new Image(); im.onload = im.onerror = () => setTimeout(next, 40); im.src = q[i++]; })();
   }
   function boot() {
     D.Game.load();
@@ -8102,16 +8123,17 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
     if (D.BGM) D.BGM.init();
     if (D.SFX) D.SFX.init();
     D.UI.go('home', true);
+    try { D.UI.resumePull(); } catch (e) { D.Report && D.Report.push('resumePull: ' + e.message); }
     document.addEventListener('contextmenu', e => e.preventDefault());
     setTimeout(preload, 900);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261222-lav13"></script>
-<script src="./equipment-dungeon.js?v=20261222-lav13"></script>
-<script src="./monsters.js?v=20261222-lav13"></script>
-<script src="./elements.js?v=20261222-lav13"></script>
+<script src="./equipment-v2-ui.js?v=20261222-lav14"></script>
+<script src="./equipment-dungeon.js?v=20261222-lav14"></script>
+<script src="./monsters.js?v=20261222-lav14"></script>
+<script src="./elements.js?v=20261222-lav14"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>
