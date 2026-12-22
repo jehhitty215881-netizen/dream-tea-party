@@ -10,7 +10,7 @@
   'use strict';
   const D = globalThis.DC, UI = D && D.UI; if (!UI || !D.Game) return;
   const Gm = () => D.Game, esc = UI.esc, ACT = UI.ACT, L = (zh, en) => (D.L ? D.L(zh, en) : zh);
-  const PUB = {"kty": "EC", "crv": "P-256", "x": "-xnMFaMfaVu_vL6_MkP_So615WFDfXNaAtuVm7f9nnA", "y": "Ic726GApthMmH17RD_RryrvW-lgUUk7wlWO2fsgWfh4"};
+  const PUB = {"kty": "EC", "crv": "P-256", "x": "NLJm6ioOpPb-Xm479l11-k6qUvy_dXXUk27FxHqvi6g", "y": "E9TkYe3iqgxPPMig4kWKkqTorGqqaoAo96RnBgPsbFw"};
   const SHORT = {
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
