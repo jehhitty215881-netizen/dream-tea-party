@@ -5,6 +5,11 @@
   'use strict';
   const D = (globalThis.DC = globalThis.DC || {});
   const TERMS = `
+塔巴思科＆塔塔醬|Ta Ba Si Ke & Ta Ta Jiang
+藍寶＆海藍|Sapphire & Aquamarine
+甜點雙子|Dessert Twins
+糖零＆糖壹|Tang Ling & Tang Yi
+無＆零|Wu & Ling
 露娜公主|Princess Luna
 魚仔公主|Princess Yu Zai
 科爾溫|Corwin
@@ -301,6 +306,76 @@ QQ軟糖(聖誕)|QQ Ruan Tang (Xmas)
 霜翼精靈|Frost-Wing Fairy
 暗翼精靈|Dark-Wing Fairy`;
   const TEXT = `
+永恆的沉星使者・妖精|Eternal Envoys of the Sinking Star · Fae
+夢境控場/增益|Dream Control / Buff
+星・翼|Star · Wing
+迷途的領路人|Guides of the Lost
+戰鬥開始時,全隊獲得 45% 攻擊的護盾(3 回合)。|At battle start, the team gains a shield worth 45% ATK (3 turns).
+星羽|Star Feather
+寧靜繁星|Silent Stars
+一人收起敵人的聲音、一人點亮隊友的星光:全體敵人攻擊 -12%、減速 15%(3 回合);全隊攻擊 +16%(3 回合),並獲得 40% 攻擊的護盾(3 回合)。|One hushes the enemies, one lights the team's stars: all enemies lose 12% ATK and are slowed 15% (3 turns); the team gains ATK +16% and a shield worth 40% ATK (3 turns).
+寂靜|Hush
+沉星|Sinking Star
+星光|Starlight
+沉星領域|Sinking Star Realm
+展開沉星領域 5 回合:每 1 回合全體敵人減速 25%,並有 30% 機率讓隨機一名敵人沉睡(1 回合);全隊立即獲得 120% 攻擊的護盾(3 回合)、攻擊 +28%(5 回合)。|Opens the Sinking Star Realm for 5 turns: every turn all enemies are slowed 25% and a random enemy has a 30% chance to fall asleep (1 turn). The team instantly gains a shield worth 120% ATK (3 turns) and ATK +28% (5 turns).
+沉星使者|Envoys of the Sinking Star
+草莓蛋糕塔・野餐時光|Strawberry Cake Tower · Picnic Time
+治療/增益|Heal / Buff
+花・甜|Flower · Sweet
+一人一半|Half Each
+戰鬥開始時,全隊防禦 +12%(4 回合),並持續回血 2 回合(每回合 50% 攻擊)。|At battle start, team DEF +12% (4 turns) and the team heals over 2 turns (50% ATK per turn).
+叉子輕敲|Fork Tap
+草莓分你吃|Share a Strawberry
+一人切蛋糕、一人擠奶油:全隊回復 135% 攻擊,防禦 +20%(3 回合)。|One cuts the cake, one pipes the cream: heals the team for 135% ATK; DEF +20% (3 turns).
+奶油護甲|Cream Armor
+甜點野餐領域|Dessert Picnic Realm
+鋪開野餐墊 5 回合:每 1 回合全隊回復 70% 攻擊;立即回復 100% 攻擊,全隊攻擊 +22%、防禦 +25%(5 回合),並獲得 60% 攻擊的護盾(3 回合)。|Spreads a picnic blanket for 5 turns: the team heals 70% ATK every turn. Instantly heals 100% ATK; team ATK +22% and DEF +25% (5 turns), plus a shield worth 60% ATK (3 turns).
+甜甜的力量|Sweet Power
+野餐邀請|Picnic Invitation
+水之精靈・花鏡姊妹|Water Spirits · Flower Mirror Sisters
+水屬護盾/增益|Water Shield / Buff
+水・寶石|Water · Gem
+水鏡|Water Mirror
+戰鬥開始時,全隊獲得 60% 攻擊的護盾(4 回合)。|At battle start, the team gains a shield worth 60% ATK (4 turns).
+水滴|Droplet
+精靈的水幕|Spirits' Water Veil
+兩道水幕疊在一起:全隊獲得 90% 攻擊的護盾(3 回合),生命最低的友方再多 70%;全隊攻擊 +10%(3 回合)。|Two veils of water overlap: the team gains a shield worth 90% ATK (3 turns), the lowest-HP ally gains 70% more; team ATK +10% (3 turns).
+水之祝福|Water Blessing
+水之花鏡領域|Water Flower Mirror
+展開水之花鏡 5 回合:友方技能威力 +15%,每 1 回合替全隊補上 30% 攻擊的護盾;立即獲得 130% 攻擊的護盾(3 回合),全隊攻擊 +24%、行動加速 12%(5 回合)。|Opens the Water Flower Mirror for 5 turns: ally skill power +15% and the team gains a shield worth 30% ATK every turn. Instantly grants a shield worth 130% ATK (3 turns); team ATK +24% and action speed +12% (5 turns).
+水流|Current
+花鏡之水|Mirror Waters
+沉月之地・黑白天秤|Land of the Sunken Moon · Black & White Scales
+暗系控場/增益|Dark Control / Buff
+暗・月|Dark · Moon
+天秤兩端|Two Sides of the Scale
+戰鬥開始時,全體敵人防禦 -10%、全隊攻擊 +8%(3 回合)。|At battle start, all enemies lose 10% DEF and the team gains ATK +8% (3 turns).
+天秤|Scales
+黑羽輕拂|Black Feather Brush
+黑白玫瑰|Black & White Roses
+黑玫瑰刺向敵人、白玫瑰落在隊友身上:對單體造成 180% 傷害,目標防禦 -15%(3 回合);全隊攻擊 +15%(3 回合)。|The black rose pierces an enemy, the white rose falls on allies: deals 180% damage to one enemy and lowers its DEF by 15% (3 turns); team ATK +15% (3 turns).
+黑玫瑰|Black Rose
+白玫瑰|White Rose
+沉月領域|Sunken Moon Realm
+月亮沉入黑水 5 回合:每 1 回合對全體敵人造成 35% 攻擊的傷害;全體敵人防禦 -20%、攻擊 -15%(4 回合),各有 35% 機率沉默(2 回合);全隊獲得 100% 攻擊的護盾(3 回合)、攻擊 +26%(5 回合)。|The moon sinks into black water for 5 turns: all enemies take 35% ATK damage every turn. All enemies lose 20% DEF and 15% ATK (4 turns), each with a 35% chance to be silenced (2 turns). The team gains a shield worth 100% ATK (3 turns) and ATK +26% (5 turns).
+黑水|Black Water
+沉月|Sunken Moon
+禱告之聲|Voice of Prayer
+沉月之地|Land of the Sunken Moon
+霓虹螢幕・來玩吧|Neon Screen · Come Play
+加速/功能|Haste / Utility
+電・霓虹|Electric · Neon
+連線成功|Connected
+戰鬥開始時,全隊行動加速 12%(4 回合),怒氣 +8。|At battle start, team action speed +12% (4 turns) and rage +8.
+點一下|Tap
+來玩吧|Come Play
+從螢幕裡伸手把大家拉進來:全隊行動加速 20%、攻擊 +10%(3 回合),技能冷卻縮短 1 回合。|Reaches out of the screen to pull everyone in: team action speed +20% and ATK +10% (3 turns); skill cooldowns shortened by 1 turn.
+霓虹電流|Neon Current
+霓虹領域|Neon Realm
+螢幕亮起,霓虹領域展開 5 回合:友方技能威力 +12%,每 1 回合全體敵人減速 15%;全隊行動加速 28%、攻擊 +26%(5 回合),怒氣 +12;對全體敵人造成 110% 傷害。|The screen lights up and the Neon Realm opens for 5 turns: ally skill power +12% and all enemies are slowed 15% every turn. Team action speed +28% and ATK +26% (5 turns), rage +12; deals 110% damage to all enemies.
+延遲|Lag
+全員上線|Everyone Online
 祈|Qi
 湘|Xiang
 捧月少年・月相之環|Moon Bearer · Ring of Phases

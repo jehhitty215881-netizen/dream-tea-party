@@ -739,3 +739,6 @@ html[lang=en] body #app#app#app#app#app .eqh .btn{font-size:12px!important;lette
 html[lang=en] body #app#app#app#app#app .eqv2-mini-grid summary b{white-space:normal!important;font-size:12px!important;line-height:1.2!important}
 html[lang=en] body #app#app#app#app#app .sheet .row > .btn[data-act=lvup]{font-size:11px!important}
 html[lang=en] body #app#app#app#app#app .sheet :has(> .btn[data-act=gdone]){flex-wrap:wrap!important}
+/* 2026-12-23 自動戰鬥:雙人角色名字較長,怒氣數字移到名字上方,不再疊在一起 */
+html body #app#app#app#app#app #s-battle .u.ally .u-name{font-size:9px;letter-spacing:0}
+html body #app#app#app#app#app #s-battle .u.ally .u-rg{transform:translateY(-14px)}

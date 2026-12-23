@@ -14,6 +14,12 @@
     nihuai: '夜弦 xian',
     mowei: '金魚',
     yuzaip: '魚仔王子殿下',
+    /* 2026-12-23 投稿雙人 SR 卡 */
+    wuling: 'Kirana',
+    dessert: '金魚',
+    waterduo: 'Rose E',
+    sinkmoon: '提塔Titta',
+    sugarduo: 'QQ軟糖',
     /* 2026-12-23 競賽 R 卡(名稱 = Purenista 顯示名稱) */
     oneira: '∀ꓘ∀',
     llwings: 'LL-海島探險家',
