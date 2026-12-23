@@ -1,0 +1,718 @@
+/* 英文版補充字典(2026-12-23)。index.html 裡的 D.EN 是舊的自動字典,之後新增的文字都寫在這裡。
+ * 一行一句:中文|English。{} 代表會變的數字或名稱,英文用 {1} {2} 對應第幾個;{#} 只接受數字。
+ * TERMS 另外會用在句子中間(裝備名、怪物名、屬性名這類詞)。檢查有沒有漏翻:python3 tests/i18n_en.py */
+(function () {
+  'use strict';
+  const D = (globalThis.DC = globalThis.DC || {});
+  const TERMS = `
+棉＆提塔子|Mian & Ti Ta Zi
+普通池|Standard
+QQ軟糖（聖誕）|QQ Ruan Tang (Xmas)
+QQ軟糖(聖誕)|QQ Ruan Tang (Xmas)
+花&琳醬|Hua & Lin
+聖誕星光|Christmas Starlight
+隊長技能|Leader Skill
+暴擊率|Crit Rate
+暴擊傷害|Crit DMG
+效果命中|Effect Hit
+效果抵抗|Effect RES
+能量回復|Energy Regen
+治療加成|Healing Bonus
+反應傷害|Reaction DMG
+持續傷害|DoT
+套裝秘境|Set Dungeons
+月影花冠|Moonshade Garland
+赤焰茶晶|Crimson Tea Crystal
+星月秘銀|Star-Moon Mithril
+皇家薔薇|Royal Rose
+幻蝶夢境|Butterfly Dream
+聖潔白茶|Sacred White Tea
+連擊花環|Combo Wreath
+時之沙漏|Hourglass of Time
+心之守護|Heart's Guard
+珠色共鳴|Orb Resonance
+破盾之刃|Shieldbreaker Blade
+首領獵手|Boss Hunter
+連鎖延時|Chain Extender
+長鏈之心|Long-Chain Heart
+連打節奏|Chain Rhythm
+心鏈|Heart Chain
+先發制人|First Strike
+夢獵者|Dream Hunter
+疾點手套|Swift-Tap Gloves
+狂熱節拍|Fever Beat
+連點迴旋|Tap Spiral
+甜心點點|Sweetheart Tap
+逆境之刃|Adversity Blade
+星墜獵手|Starfall Hunter
+熾焰紅茶|Blazing Black Tea
+潮汐花瓷|Tidal Porcelain
+月雷銀鈴|Moonthunder Bells
+夢風羽扇|Dreamwind Fan
+冰糖霜晶|Rock-Sugar Frost
+花語香囊|Floral Sachet
+頭飾|Head
+項鍊|Necklace
+服飾|Outfit
+戒指|Ring
+耳飾|Earrings
+聖物|Relic
+蝴蝶結髮夾|Ribbon Hairpin
+珍珠髮冠|Pearl Tiara
+星月王冠|Star-Moon Crown
+玫瑰耳墜|Rose Earrings
+星海耳墜|Star-Sea Earrings
+月蝕耳墜|Eclipse Earrings
+玫焰禮帽|Rosefire Hat
+紅玉墜鍊|Ruby Pendant
+熾焰禮服|Blazing Gown
+焰心戒指|Flameheart Ring
+赤晶耳墜|Red Crystal Earrings
+紅茶壺組|Black Tea Set
+青花禮帽|Blue Porcelain Hat
+藍淚項鍊|Blue Tear Necklace
+青花長袍|Blue Porcelain Robe
+瓷花戒指|Porcelain Flower Ring
+青瓷耳墜|Celadon Earrings
+珍珠貝殼|Pearl Shell
+新月銀冠|Silver Crescent Crown
+月星項鍊|Moon-Star Necklace
+雷紋披風|Thunder-Mark Cape
+雷光戒指|Lightning Ring
+銀鈴耳飾|Silver Bell Earrings
+雷鳴星儀|Thunder Orrery
+羽翼禮帽|Winged Hat
+旋風項鍊|Whirlwind Necklace
+風羽披風|Wind-Feather Cape
+羽飾戒指|Feather Ring
+白羽耳墜|White Feather Earrings
+冰晶頭冠|Ice Crystal Crown
+雪花項鍊|Snowflake Necklace
+霜絨斗篷|Frost-Down Cloak
+雪花戒指|Snowflake Ring
+雪晶耳墜|Snow Crystal Earrings
+冰糖水晶|Rock-Sugar Crystal
+玫瑰花冠|Rose Garland
+花露香瓶|Flower Dew Vial
+花瓣禮裙|Petal Dress
+玫瑰戒指|Rose Ring
+櫻花耳墜|Cherry Blossom Earrings
+新月冠冕|Crescent Diadem
+月痕項鍊|Moon-Trace Necklace
+月影禮服|Moonshade Gown
+月輝戒指|Moonglow Ring
+新月耳墜|Crescent Earrings
+月影天球儀|Moonshade Globe
+赤焰王冠|Crimson Flame Crown
+焰晶項鍊|Flame Crystal Necklace
+緋焰大衣|Scarlet Flame Coat
+赤晶戒指|Red Crystal Ring
+焰滴耳墜|Flame Drop Earrings
+熔焰沙漏|Molten Hourglass
+星輝冠冕|Starglow Diadem
+星芒項鍊|Starburst Necklace
+星月禮袍|Star-Moon Robe
+星環雙戒|Twin Star Rings
+星芒耳墜|Starburst Earrings
+星環天球|Star-Ring Sphere
+薔薇冠冕|Royal Rose Diadem
+薔薇項鍊|Royal Rose Necklace
+薔薇禮服|Royal Rose Gown
+薔薇戒指|Royal Rose Ring
+薔薇耳墜|Royal Rose Earrings
+永恆薔薇罩|Eternal Rose Dome
+幻蝶冠冕|Butterfly Diadem
+幻蝶項鍊|Butterfly Necklace
+幻蝶禮服|Butterfly Gown
+幻蝶戒指|Butterfly Ring
+幻蝶耳墜|Butterfly Earrings
+蝶夢香水瓶|Butterfly Dream Perfume
+白茶花冠|White Tea Garland
+白茶項鍊|White Tea Necklace
+白茶禮服|White Tea Gown
+白茶戒指|White Tea Ring
+珍珠耳墜|Pearl Earrings
+白茶茶壺|White Tea Pot
+花環髮冠|Wreath Tiara
+花語項鍊|Flower Whisper Necklace
+花舞禮服|Flower Dance Gown
+花冠戒指|Garland Ring
+花瓣耳墜|Petal Earrings
+花環天球|Wreath Sphere
+時針髮冠|Clock-Hand Tiara
+沙漏項鍊|Hourglass Necklace
+齒輪禮袍|Gearwork Robe
+沙漏戒指|Hourglass Ring
+沙漏耳墜|Hourglass Earrings
+守心冠冕|Heartguard Diadem
+天使心項鍊|Angel Heart Necklace
+守心禮服|Heartguard Gown
+守心戒指|Heartguard Ring
+心形耳墜|Heart Earrings
+天使心聖盃|Angel Heart Chalice
+三色珠冠|Tricolor Orb Crown
+共鳴珠項鍊|Resonant Orb Necklace
+彩珠禮袍|Rainbow Orb Robe
+虹彩戒指|Iridescent Ring
+雙晶耳墜|Twin Crystal Earrings
+共鳴天球|Resonance Sphere
+破盾冠冕|Shieldbreaker Diadem
+劍翼項鍊|Sword-Wing Necklace
+破盾戰袍|Shieldbreaker Garb
+赤刃戒指|Red Blade Ring
+赤刃耳墜|Red Blade Earrings
+破盾徽章|Shieldbreaker Badge
+獵手冠冕|Hunter's Diadem
+獵星項鍊|Star Hunter Necklace
+獵手大衣|Hunter's Coat
+紫晶獵戒|Amethyst Hunt Ring
+紫晶耳墜|Amethyst Earrings
+獵星羅盤|Star Hunter Compass
+時鐘髮冠|Clock Tiara
+沙漏墜鍊|Hourglass Pendant
+延時禮袍|Timeweave Robe
+時鐘戒指|Clock Ring
+延時耳墜|Timeweave Earrings
+延時天球|Timeweave Sphere
+鏈心冠冕|Chainheart Diadem
+鏈心項鍊|Chainheart Necklace
+長鏈禮服|Long-Chain Gown
+鏈心戒指|Chainheart Ring
+翼心耳墜|Winged Heart Earrings
+鏈心聖盃|Chainheart Chalice
+節奏耳機|Rhythm Headphones
+高音譜項鍊|Treble Clef Necklace
+節奏禮服|Rhythm Gown
+琴鍵戒指|Piano Key Ring
+譜號耳墜|Clef Earrings
+留聲機|Gramophone
+心鏈冠冕|Heart Chain Diadem
+心鏈項鍊|Heart Chain Necklace
+心鏈禮服|Heart Chain Gown
+翼心戒指|Winged Heart Ring
+心鏈耳墜|Heart Chain Earrings
+心鏈聖盃|Heart Chain Chalice
+先鋒冠冕|Vanguard Diadem
+先鋒星墜|Vanguard Star Pendant
+先鋒軍裝|Vanguard Uniform
+先鋒星戒|Vanguard Star Ring
+先鋒耳墜|Vanguard Earrings
+先鋒星盤|Vanguard Astrolabe
+狼月冠冕|Wolf Moon Diadem
+狼月項鍊|Wolf Moon Necklace
+狼月大衣|Wolf Moon Coat
+狼首戒指|Wolf Head Ring
+月牙耳墜|Moon Fang Earrings
+嘯月之月|Howling Moon
+疾點護目鏡|Swift-Tap Goggles
+齒輪懷錶|Gear Pocket Watch
+疾點外套|Swift-Tap Jacket
+疾點指環|Swift-Tap Ring
+齒輪耳墜|Gearwork Earrings
+疾點晶燈|Swift-Tap Crystal Lamp
+貓耳耳機|Cat-Ear Headphones
+唱片項鍊|Vinyl Necklace
+節拍外套|Beat Jacket
+雙碟戒指|Twin Disc Ring
+音頻耳墜|Soundwave Earrings
+狂熱唱盤|Fever Turntable
+迴旋環冠|Spiral Crown
+漩渦項鍊|Vortex Necklace
+迴旋禮服|Spiral Gown
+漩渦戒指|Vortex Ring
+螺旋耳墜|Helix Earrings
+迴旋天球|Spiral Sphere
+甜心蝴蝶結|Sweetheart Bow
+甜心項鍊|Sweetheart Necklace
+甜心洋裝|Sweetheart Dress
+甜心戒指|Sweetheart Ring
+蝴蝶結耳墜|Ribbon Earrings
+甜心糖瓶|Sweetheart Candy Jar
+逆境冠冕|Adversity Diadem
+血晶項鍊|Blood Crystal Necklace
+逆境戰袍|Adversity Garb
+碎心戒指|Broken Heart Ring
+血晶耳墜|Blood Crystal Earrings
+血之沙漏|Blood Hourglass
+星墜冠冕|Starfall Diadem
+星墜項鍊|Starfall Necklace
+星墜大衣|Starfall Coat
+星墜戒指|Starfall Ring
+星墜耳墜|Starfall Earrings
+星墜天球|Starfall Sphere
+魔獸系|Beasts
+植物系|Plants
+幽靈系|Ghosts
+魔像系|Golems
+龍族系|Dragons
+精靈系|Fairies
+火屬型|Fire
+冰屬型|Ice
+暗／異界型|Dark
+紫霧小狼|Violet Mist Pup
+月紋戰狼|Moonmark War Wolf
+夢魘狼王|Nightmare Wolf King
+焰鬃狼|Flamemane Wolf
+霜晶狼|Frost Crystal Wolf
+虛影狼|Phantom Wolf
+迷夢菇菇|Dreamy Shroom
+玫瑰菇長|Rose Shroom Elder
+貪食玫瑰后|Ravenous Rose Queen
+熾焰蓮|Blazing Lotus
+冰晶蓮|Ice Crystal Lotus
+幽暗噬花|Gloom Devourer
+茶會幽靈|Tea Party Ghost
+紳士幽靈|Gentleman Ghost
+月鐮死神|Moonscythe Reaper
+焰魂幽靈|Flame Soul Ghost
+霜語幽靈|Frost Whisper Ghost
+鎖鏈沙漏|Chained Hourglass
+紫晶魔像|Amethyst Golem
+金紋魔像|Gilded Golem
+晶冠巨像|Crystal Crown Colossus
+熔岩魔像|Lava Golem
+冰晶魔像|Ice Crystal Golem
+虛空魔像|Void Golem
+紫翼幼龍|Violet-Wing Whelp
+月紋飛龍|Moonmark Wyvern
+月冠龍王|Moon Crown Dragon King
+赤焰龍|Crimson Flame Dragon
+霜晶龍|Frost Crystal Dragon
+暗影龍|Shadow Dragon
+夢光蝶|Dreamlight Butterfly
+紫翼精靈|Violet-Wing Fairy
+夢境精靈女王|Dream Fairy Queen
+焰翼精靈|Flame-Wing Fairy
+霜翼精靈|Frost-Wing Fairy
+暗翼精靈|Dark-Wing Fairy`;
+  const TEXT = `
+黑白花叢・齒輪引信雙人組|Black & White Blossoms · Gear-Fuse Duo
+引爆/持續傷害|Detonate / DoT
+暗・齒輪|Dark · Gears
+連鎖引信|Chain Fuse
+對處於持續傷害(持續傷害、詛咒)的敵人,所有攻擊傷害 +{}%。|All attack damage +{1}% against enemies suffering damage over time (DoT or Curse).
+齒輪輕敲|Gear Tap
+單點引爆|Pinpoint Blast
+對目標造成 {}% 攻擊的傷害,再引爆牠身上剩餘的持續傷害(持續傷害、詛咒):結算剩餘傷害的 {}% 並移除,把造成傷害的 {}% 回復給生命最低的隊友。|Deals {1}% ATK damage to the target, then detonates its remaining DoT and Curse for {2}% of the damage left and removes them. Heals the lowest-HP ally for {3}% of the damage dealt.
+全場連爆|Chain Detonation
+對全體敵人造成 {}% 攻擊的傷害,再引爆全體敵人身上剩餘的持續傷害:結算剩餘傷害的 {}% 並移除;全隊回復 {}% 攻擊的生命。|Deals {1}% ATK damage to all enemies, then detonates their remaining DoT for {2}% of the damage left and removes it. Heals the team for {3}% ATK.
+聖誕星光・金框貝雷帽|Christmas Starlight · Gold-Trim Beret
+光屬爆發/全隊增傷/回怒|Light burst / Team damage / Rage
+光・星|Light · Star
+星糖敲擊|Star Candy Tap
+聖誕星糖|Christmas Star Candy
+對單體造成 {}% 傷害,{}% 機率額外回復自己 {} 點怒氣。|Deals {1}% damage to one enemy, with a {2}% chance to regain {3} extra rage.
+聖誕星光祭|Christmas Starlight Gala
+金色星光灑落:全體敵人受到 {}% 光屬傷害;全隊傷害 +{}%({} 回合);全隊回復 {} 點怒氣,讓大家更快再放大招。|Golden starlight pours down: all enemies take {1}% Light damage; team damage +{2}% ({3} turns); the team regains {4} rage, so ultimates come back sooner.
+{}(怒氣滿 100 後,輪到該角色時可施放)|{1} (cast it on their turn once rage reaches 100)
+★ {}|★ {1}
+聖誕增傷|Christmas Boost
+沒有可引爆的持續傷害|No DoT to detonate
+💥 引爆|💥 Detonate
+引爆|Detonate
+💥 引爆持續傷害|💥 DoT detonated
+未命中|Miss
+必殺技|Ultimate
+波|Wave
+角|Char
+戰鬥|Battle
+主視覺與快捷入口|Main view and shortcuts
+上一關|Previous stage
+目前關卡|Current stage
+掃蕩|Sweep
+{}・建議 Lv.{}|{1} · Rec. Lv.{2}
+建議先提升角色|Level up first
+普通池|Standard
+限定池・{}|Limited · {1}
+{}普通池|{1}Standard
+✨ 限定池|✨ Limited
+這是剛才的召喚結果|Here are the results of your last summon
+:累計 {} 抽沒出 UR,第 {} 抽必定是 UR,出 UR 後重新計算。限定池與普通池|: after {1} pulls without a UR, pull {2} is a guaranteed UR, then the count restarts. The Limited and Standard banners are
+各自計算|counted separately
+。這個池目前已 {} 抽沒出(再|. On this banner: {1} pulls without a UR (guaranteed in
+選擇|Select
+選擇第 {} 位角色|Choose character {1}
+選擇第 {} 位隊員|Choose team member {1}
+已在隊伍|In team
+目前沒有可選角色|No characters available
+這位角色已在隊伍中|This character is already in the team
+自動戰鬥模組尚未載入|Auto Battle hasn't loaded yet
+轉珠戰鬥模組尚未載入|Puzzle Battle hasn't loaded yet
+未知戰鬥模式：{}|Unknown battle mode: {1}
+戰鬥啟動失敗：{}|Couldn't start the battle: {1}
+隊伍已滿 {} 人,先移出一名角色|The team is full ({1}). Remove someone first
+下一關尚未解鎖，請確認目前模式的通關進度|The next stage is still locked in this mode
+每日|Daily
+登入|Login
+成就|Goals
+商店|Shop
+今日剩 {} / {}|{1} / {2} left today
+本週剩 {} / {}|{1} / {2} left this week
+({} 名)・十連至少 {} 張 SR 以上|({1} chars) · 10-Pull has at least {2} SR or above
+＋ 裝備|+ Gear
+產生中…(量一下流暢度)|Generating… (measuring smoothness)
+🗝 秘境|🗝 Dungeon
+依「強隊裡出現的比例」分級({} 加入元素反應後重新統計,星級 0、建議等級、隨機組隊)。養成、星級、裝備和搭配都會改變強弱,僅供參考。點角色看攻略。⭐ = 這個模式是他的專長。|Ranked by how often each character shows up in strong teams (recounted {1} with elemental reactions; 0★, recommended level, random teams). Levels, stars, gear and team-mates all change the picture, so treat this as a guide. Tap a character for tips. ⭐ = this mode is their specialty.
+♦ 紅珠|♦ Red orb
+✦ 藍珠|✦ Blue orb
+☾ 金珠|☾ Gold orb
+♣ 紫珠|♣ Purple orb
+♠ 暗珠|♠ Dark orb
+👾 怪物圖鑑|👾 Monster Book
+已遇到 {}／{}・已擊敗 {}／{}。打贏過才會點亮，遇到過會顯示名字。|Met {1}/{2} · Defeated {3}/{4}. Meeting a monster shows its name; beating it lights it up.
+已擊敗 {}／{}|Defeated {1}/{2}
+出現：{}|Appears: {1}
+第 {} 關等首領關（每 60 關輪一次）|boss stages such as {1} (every 60 stages)
+第 {}～{} 關的最後一波|last wave of stages {1}–{2}
+第 {}～{} 關起（每 240 關輪一次）|from stages {1}–{2} (every 240 stages)
+遇到 {} 場・擊敗 {} 場|Met {1} times · Defeated {2} times
+尚未遇到|Not met yet
+一般|Normal
+精英|Elite
+通用|General
+元素|Elemental
+裝備|Gear
+裝備庫|Gear Bag
+🎒 裝備庫 · V2|🎒 Gear Bag
+裝備資料暫時無法讀取|Gear data can't be read right now
+這個分類還沒有裝備|No gear in this category yet
+裝備可從活動與挑戰獎勵取得。|Get gear from events, dungeons and stage rewards.
+請先檢查 V2 存檔完整性。|Please check your save data first.
+{}（待校準）|{1} (not set)
+穿戴中|Worn
+屬性待確認|Stats not set
+六部位裝備欄位|Six gear slots
+六部位裝備|Six-slot gear
+裝備生效|Active gear
+依目前穿戴計算|From what's worn now
+等待裝備|Nothing worn
+尚未有裝備屬性加成，穿戴後會在這裡顯示。|No gear bonuses yet. Put gear on and they'll show here.
+舊版裝備已穿戴；套裝效果摘要會在裝備資料完成 V2 對應後顯示。|Older gear is worn; set effects will show once your gear data is converted.
+此模式不生效(僅自動戰鬥)|Not active in this mode (Auto only)
+暴擊時|On crit
+持續傷害觸發時|When DoT ticks
+持續傷害結算時|When DoT ticks
+施放大招時|On ultimate
+施放必殺時|On ultimate
+受到攻擊時|When hit
+控制成功時|On successful control
+治療隊友時|When healing an ally
+攻擊提升|ATK up
+追加持續傷害|Extra DoT hit
+速度提升|SPD up
+全隊速度提升|Team SPD up
+目標受到傷害降低|Target takes less damage
+獲得護盾|Gain a shield
+條件觸發|Triggered
+套裝效果|Set effect
+特殊效果|Special effect
+效果資料待確認|Effect not set
+{}件 {}・生效|{1}-pc {2} · Active
+{}件 {}・此模式不生效|{1}-pc {2} · Not active in this mode
+{} +{}%生命上限|{1} +{2}% max HP
+{#}回合|{1} turns
+機率 {}%|{1}% chance
+{#} / 6 件|{1} / 6 pcs
+已裝備 {} 件|{1} pieces worn
+裝備資料錯誤，暫時無法穿戴。|Gear data error; can't equip right now.
+目前穿戴|Worn now
+目前沒有這個部位的裝備|No gear for this slot
+目前穿在其他角色身上，穿戴時會移轉|Worn by someone else; it will move over
+背包持有|In your bag
+已鎖定|Locked
+主屬性待確認|Main stat not set
+{}：待校準|{1}: not set
+待校準|Not set
+無副屬性|No sub stats
+主屬性|Main stat
+副屬性|Sub stats
+主屬性：{}|Main stat: {1}
+副屬性：{}|Sub stats: {1}
+裝備不可強化、不可洗練;副屬性取得時就決定、之後固定。|Gear can't be enhanced or rerolled; sub stats are fixed when you get it.
+♻ 裝備分解|♻ Salvage
+回收：{} ・僅限未穿戴、未鎖定裝備|Returns {1} · unworn, unlocked gear only
+此稀有度暫不支援分解 ・僅限未穿戴、未鎖定裝備|This rarity can't be salvaged · unworn, unlocked gear only
+分解此裝備|Salvage this
+🔒 裝備保護|🔒 Protect
+鎖定可避免強化材料或分解時誤操作；不會改變戰鬥屬性。|Locking prevents salvaging by mistake; it doesn't change stats.
+未設定套裝|No set
+穿戴角色：{}|Worn by {1}
+目前在背包中|In your bag
+此稀有度暫不支援分解|This rarity can't be salvaged
+解除鎖定|Unlock
+解鎖|Unlock
+鎖定|Lock
+鎖定裝備|Lock gear
+裝備鎖定操作失敗|Couldn't change the lock
+找不到這件裝備|Gear not found
+找不到裝備|Gear not found
+穿戴中的裝備不能分解|Worn gear can't be salvaged
+請先解除裝備鎖定|Unlock it first
+分解失敗：{}|Salvage failed: {1}
+已分解裝備，回收 {}|Salvaged. Got {1}
+已分解裝備|Salvaged
+確認分解裝備？|Salvage this gear?
+{} 將永久消失，回收 {}。|{1} will be gone for good. You get {2}.
+{} 將永久消失。已鎖定或穿戴中的裝備不可分解。|{1} will be gone for good. Locked or worn gear can't be salvaged.
+確認分解|Salvage
+裝備資料異常，已阻止穿戴|Gear data problem; nothing was changed
+穿戴失敗，請確認角色與裝備|Couldn't equip. Check the character and gear
+卸下失敗，請檢查裝備欄位|Couldn't take it off. Check the slot
+裝備資料異常，暫時無法穿戴|Gear data problem; can't equip right now
+通關第 {} 關開放|Unlocks after stage {1}
+觸發元素反應時也會觸發(自身攻擊 +{}%,{} 回合)|also triggers on elemental reactions (own ATK +{1}%, {2} turns)
+玫焰、月漣的持續傷害 +{}%|Rosefire and Ripple DoT +{1}%
+自身觸發的元素反應效果 +{}%|reactions you trigger are {1}% stronger
+受到怪物的元素反應傷害 -{}%|reaction damage from monsters -{1}%
+糖封的易傷加倍(下一次受傷 +{}%)|Sugarlock's vulnerability doubles (next hit +{1}%)
+花香的回復 ×{}|Blossom healing ×{1}
+每多 1 連擊，自身傷害 +{}%|Own damage +{1}% per extra combo
+一手 {} 連擊以上，自身傷害再 +{}%|{1}+ combos in a move: own damage +{2}% more
+{} 連擊以上，自身傷害再 +{}%|{1}+ combos: own damage +{2}% more
+轉珠時間 +{} 秒|Orb time +{1}s
+轉珠時間再 +{} 秒|Orb time +{1}s more
+連線時間 +{} 秒|Chain time +{1}s
+連線時間再 +{} 秒|Chain time +{1}s more
+自身回復力 +{}%|Own recovery +{1}%
+一手消 {} 顆以上愛心：本回合受到傷害 -{}%|Clear {1}+ hearts in a move: take {2}% less damage this turn
+一回合消 {} 顆以上愛心：本回合受到傷害 -{}%|Clear {1}+ hearts in a turn: take {2}% less damage this turn
+一次點掉 {} 顆以上愛心：本回合受到傷害 -{}%|Tap away {1}+ hearts at once: take {2}% less damage this turn
+自身攻擊 +{}%|Own ATK +{1}%
+自身顏色一組消 {} 顆以上：自身傷害再 +{}%|Clear a group of {1}+ of your color: own damage +{2}% more
+對有盾的敵人傷害 +{}%|Damage to shielded enemies +{1}%
+盾沒滿足時被擋掉的傷害少一半|Unmet shields block only half as much of your damage
+對首領傷害 +{}%|Boss damage +{1}%
+對首領傷害再 +{}%|Boss damage +{1}% more
+這回合最長一條 ≥ {} 顆：自身傷害 +{}%|Longest chain this turn ≥ {1}: own damage +{2}%
+最長一條 ≥ {} 顆：自身傷害再 +{}%|Longest chain ≥ {1}: own damage +{2}% more
+這回合每連 1 次，自身傷害 +{}%（最多 +{}%）|Own damage +{1}% per chain this turn (max +{2}%)
+改成每次 +{}%（最多 +{}%）|Raised to +{1}% per chain (max +{2}%)
+每一波第一回合，自身傷害 +{}%|First turn of each wave: own damage +{1}%
+每一波第一回合，自身傷害再 +{}%|First turn of each wave: own damage +{1}% more
+點到 {} 顆以上的一組，自身傷害 +{}%|Tap a group of {1}+: own damage +{2}%
+每回合可以多點 1 次|1 extra tap per turn
+FEVER 時自身傷害 +{}%|Own damage +{1}% during FEVER
+FEVER 多 1 回合|FEVER lasts 1 more turn
+隊伍生命低於 {}%：自身傷害 +{}%|Team HP below {1}%: own damage +{2}%
+隊伍生命低於 {}%：自身傷害再 +{}%|Team HP below {1}%: own damage +{2}% more
+自身回復力 +{}%；穿的人是花元素時，自身傷害再 +{}%|Own recovery +{1}%; if the wearer is Bloom, own damage +{2}% too
+穿的人是炎元素時，自身傷害 +{}%|If the wearer is Flame: own damage +{1}%
+穿的人是潮元素時，自身傷害 +{}%|If the wearer is Tide: own damage +{1}%
+穿的人是雷元素時，自身傷害 +{}%|If the wearer is Thunder: own damage +{1}%
+穿的人是風元素時，自身傷害 +{}%|If the wearer is Wind: own damage +{1}%
+穿的人是霜元素時，自身傷害 +{}%|If the wearer is Frost: own damage +{1}%
+自身觸發、有炎參與的元素反應效果 +{}%，觸發時全隊下回合攻擊 +{}%|Flame reactions you trigger are {1}% stronger and give the team ATK +{2}% next turn
+自身觸發、有潮參與的元素反應效果 +{}%，觸發時全隊下回合攻擊 +{}%|Tide reactions you trigger are {1}% stronger and give the team ATK +{2}% next turn
+自身觸發、有雷參與的元素反應效果 +{}%，觸發時全隊下回合攻擊 +{}%|Thunder reactions you trigger are {1}% stronger and give the team ATK +{2}% next turn
+自身觸發、有風參與的元素反應效果 +{}%，觸發時全隊下回合攻擊 +{}%|Wind reactions you trigger are {1}% stronger and give the team ATK +{2}% next turn
+自身觸發、有霜參與的元素反應效果 +{}%，觸發時全隊下回合攻擊 +{}%|Frost reactions you trigger are {1}% stronger and give the team ATK +{2}% next turn
+自身觸發、有花參與的元素反應效果 +{}%，觸發時全隊下回合攻擊 +{}%|Bloom reactions you trigger are {1}% stronger and give the team ATK +{2}% next turn
+暴擊時自身攻擊 +{}%，{} 回合|On crit, own ATK +{1}% for {2} turns
+持續傷害結算時 {}% 機率再追加一次|When DoT ticks, {1}% chance to hit again
+持續傷害結算時：{}% 機率再追加一次|When DoT ticks: {1}% chance to hit again
+放大招後速度 +{}%（技能冷卻加快），{} 回合|After an ultimate, SPD +{1}% (faster cooldowns) for {2} turns
+受到攻擊時獲得 {}% 最大生命的護盾|When hit, gain a shield worth {1}% max HP
+控制成功時全隊速度 +{}%，{} 回合|On successful control, team SPD +{1}% for {2} turns
+治療隊友時受到傷害 -{}%，{} 回合|Healed allies take {1}% less damage for {2} turns
+治療隊友時：目標受到傷害降低 +{}%，持續 {} 回合|When healing an ally: they take {1}% less damage for {2} turns
+{}：{} +{}%，持續 {} 回合|{1}: {2} +{3}% for {4} turns
+{}：{} +{}% 最大生命|{1}: {2} worth {3}% max HP
+{}秘境|{1} Dungeon
+・2 件：{}|· 2-pc: {1}
+2 件：{} ✓|2-pc: {1} ✓
+4 件：{} ✓|4-pc: {1} ✓
+2 件：{}|2-pc: {1}
+4 件：{}|4-pc: {1}
+未命名裝備|Unnamed gear
+尚未設定數值|No value set
+數值待校準|Value not set
+尚未設定副屬性|No sub stats
+未知屬性|Unknown stat
+預覽暫時無法產生|Preview unavailable
+目前|Now
+🗝 套裝秘境：六套各一座，可無限重刷，每次勝利必掉 1 件「該套」裝備；層數越高越容易出 UR／SR。|🗝 Set Dungeons: one for each set, unlimited replays. Every win drops 1 piece of that set; higher tiers give better UR/SR odds.
+📖 主線關卡：每一關第一次通過掉 1 件，套裝依關卡固定（第 1、7、13… 關月影，第 2、8… 關赤焰，依序輪替）；首領關至少 SR。|📖 Main stages: 1 piece on each first clear. The set depends on the stage (1, 7, 13… Moonshade; 2, 8… Crimson, and so on). Boss stages give SR or better.
+🫖 茶會活動：第 5 關首通固定 SR；第 10 關首通為 UR 25%／SR 75%；全通獎勵固定 UR；重打約 50% 掉 1 件（套裝隨機）。|🫖 Tea Party events: stage 5 first clear gives an SR; stage 10 gives UR 25% / SR 75%; clearing all gives a UR; replays drop 1 piece about half the time (random set).
+🗼 無盡挑戰塔：每 10 層首通給 SR；每 50 層首通給 UR（套裝隨機）。|🗼 Endless Tower: an SR every 10 floors and a UR every 50 floors on first clear (random set).
+所有掉落都可能是六個部位中的任何一個，包含頭飾。|Any drop can be any of the six slots, head included.
+🗝 前往套裝秘境|🗝 Go to Set Dungeons
+⚠ 套裝掉落尚未對目前存檔生效|⚠ Set drops aren't active for this save yet
+目前這份存檔尚未完成 V2 裝備資料轉換。活動與挑戰塔的裝備獎勵仍會進入舊裝備庫，不會累積到這六套。|This save hasn't been converted to the new gear system yet. Event and tower gear still goes to the old bag.
+為保護既有裝備與存檔，V2 轉換目前保持關閉；完成備份、舊存檔驗證與安全轉換後，才會啟用套裝收集掉落。|To protect your gear, conversion stays off until your save has been backed up and checked.
+生命加成|HP bonus
+攻擊加成|ATK bonus
+防禦加成|DEF bonus
+✧ 裝備效果總覽|✧ Gear bonuses
+{} / 6 部位|{1} / 6 slots
+目前穿戴屬性合計|Total from worn gear
+安全轉換預覽・尚未寫入存檔|Preview only · nothing saved yet
+尚無可顯示的裝備加成。穿戴裝備後，計算結果會列在這裡。|No gear bonuses yet. Put gear on and the totals show up here.
+數值依目前六個部位的有效裝備資料加總，四種模式都有效：爆擊／爆傷、速度與能量回復（技能冷卻加快）、效果命中／抵抗、治療加成。|Totals of all six slots. They work in all four modes: crit, SPD and Energy Regen (faster cooldowns), Effect Hit/RES and Healing Bonus.
+這些數值僅供轉換前檢視，不會改動目前存檔或直接套用到戰鬥。|Shown for review before converting; they don't change your save or your battles.
+目前角色穿戴|Worn by this character
+背包 {}|Bag {1}
+背包|Bag
+背包裡這套的件數|Pieces of this set in your bag
+背包裡有 {} 件|{1} in your bag
+套裝|Sets
+{#} 種生效中|{1} active
+點套裝看 2 件／4 件效果。標著轉珠／連線／點消的只在那個模式有效。|Tap a set to see its 2-pc and 4-pc effects. Sets tagged Puzzle, Chain or Tap only work in that mode.
+目前沒有生效的套裝。同一套穿 2 件以上才會生效，穿上後會列在這裡。|No active sets. Wear 2 or more pieces of the same set and it shows up here.
+✦ 套裝取得方式|✦ Where to get sets
+排序|Sort
+稀有度|Rarity
+最新取得|Newest
+總屬性|Total stats
+無套裝|No set
+🔒 只看上鎖|🔒 Locked only
+只看閒置|Unworn only
+依套裝分組|Group by set
+清除篩選|Clear filters
+✦ 智慧配裝|✦ Auto-equip
+依角色定位與偏好估分|Scored by role and preference
+評分偏好|Focus
+輸出|Damage
+生存|Survival
+允許從其他角色取裝|May take gear from others
+最佳化目前角色|Best for this character
+最佳化整隊|Best for the team
+復原上次最佳化|Undo auto-equip
+評分是配裝推薦估值，不是實際戰鬥傷害或官方戰力；最佳化不會分解裝備。上鎖裝備不會被移動。|Scores are only a guide, not real damage or Power. Nothing is salvaged and locked gear stays put.
+批次分解|Bulk salvage
+分解閒置 {}|Salvage unworn {1}
+分解|Salvage
+⚠ 裝備庫已達 {} / {} 件，請整理閒置裝備；鎖定與穿戴中的裝備不會列入批次分解。|⚠ Your bag is at {1} / {2}. Please clear out spare gear; locked and worn pieces are never bulk-salvaged.
+⚠ 上鎖與穿戴中的裝備數量已超過容量上限（{} / {}），系統沒有刪除任何受保護裝備。請先手動整理。|⚠ Locked and worn gear is over the limit ({1} / {2}). Nothing protected was deleted. Please tidy up by hand.
+⚠ 讀取存檔時已依保護優先順序整理超量裝備，保留穿戴中、上鎖及高稀有度裝備；移除 {} 件。|⚠ Your bag was over the limit, so {1} spare pieces were removed. Worn, locked and rarer gear was kept.
+已裝備：{}|Worn by {1}
+裝備給目前角色|Equip
+套裝：{}|Set: {1}
+更換|Swap
+卸下|Take off
+穿上|Equip
+目前角色穿 {} 件|{1} worn by this character
+{} ・ {} 穿戴中 ・ 🔒|{1} · Worn by {2} · 🔒
+{} ・ {} 穿戴中|{1} · Worn by {2}
+{} 穿戴中|Worn by {1}
+沒有符合條件的裝備|No matching gear
+可清除篩選，或取得更多裝備。|Clear the filters or collect more gear.
+點一下：穿給目前角色 ・ 常按：看屬性、鎖定、分解|Tap: equip · Hold: stats, lock, salvage
+裝備收藏|Your gear
+{#} / {#} 件|{1} / {2} pcs
+{#} 件|{1} pcs
+篩選／排序|Filter / Sort
+篩選／排序（使用中）|Filter / Sort (on)
+✧ 首次啟用裝備穿戴|✧ Turn on gear
+目前舊版裝備資料仍在安全預覽模式，因此穿戴按鈕尚未開放。先檢查轉換內容，確認後系統會備份舊背包、穿戴紀錄與強化等級，再啟用正式穿戴。|Your older gear is still in preview, so equipping is off. Check the conversion first; the game backs up your old bag before switching it on.
+檢查並啟用|Check and turn on
+先檢查並啟用穿戴|Check and turn on first
+裝備工坊|Gear
+選擇角色|Choose a character
+{#} 位出戰角色|{1} in team
+尚無可選角色|No characters available
+角色|Character
+{}・裝備配置|{1} · Gear
+點一下：更換裝備 ・ 常按：看屬性|Tap: change gear · Hold: see stats
+裝備資料狀態|Gear data
+安全預覽|Safe preview
+此存檔已經有 V2 裝備資料。|This save already uses the new gear system.
+目前先以安全預覽呈現裝備資料；正式穿戴功能需待 V2 存檔遷移驗證完成後啟用。|Gear is shown as a preview until your save has been converted.
+查看轉換預覽|See conversion preview
+舊版裝備庫|Old gear bag
+目前無法讀取裝備清單|Can't read your gear right now
+穿戴中・{}|Worn by {1}
+背包可用|Available
+查看詳情 ›|Details ›
+目前沒有符合此部位的裝備|No gear for this slot
+取得裝備後會顯示在這裡。|Gear you get will show up here.
+選擇{}|Choose: {1}
+目前角色：{}。選擇裝備查看詳細能力。|For {1}. Pick a piece to see its stats.
+尚未選擇裝備|Nothing selected
+點擊上方裝備卡片查看主屬性與穿戴狀態。|Tap a piece above to see its stats.
+返回|Back
+確認穿戴|Equip
+部位：{} ・ 目前穿戴：{}|Slot: {1} · Worn by {2}
+部位：{} ・ 尚未穿戴|Slot: {1} · Not worn
+尚未穿戴|Not worn
+此裝備已鎖定，無法穿戴。|This gear is locked and can't be equipped.
+目前是安全預覽。請先按「檢查並啟用穿戴」，確認備份與轉換內容後即可穿戴。|This is a preview. Tap "Check and turn on first" to start equipping gear.
+目前無法產生裝備預覽|Can't build a preview right now
+目前不能安全轉換：|Can't convert safely yet:
+正式轉換會先在存檔內保存舊背包、舊穿戴與強化紀錄備份，再一次寫入 V2。若資料檢查有警告，系統會阻止轉換。|Converting first backs up your old bag, worn gear and upgrades inside the save, then writes the new data. Any warning stops it.
+裝備轉換預覽|Conversion preview
+這是目前存檔的試算結果；尚未寫入任何資料。|A trial run on your save; nothing has been written.
+預計建立裝備|Gear created
+預計保留穿戴|Still worn
+需解除異常欄位|Slots to clear
+預計補償金幣|Gold refund
+先不要|Not now
+確認轉換並備份|Back up and convert
+編隊分頁|Team tabs
+👥 角色編隊|👥 Team
+✦ 裝備管理|✦ Gear
+這份存檔已經是 V2，無需重複轉換|This save is already converted
+確認轉換裝備存檔？|Convert your gear data?
+系統會先檢查資料，並在同一份存檔內備份舊背包、穿戴紀錄與強化等級。轉換後裝備將改由 V2 管理；若檢查失敗，原存檔不會被修改。|Your data is checked and backed up first. If the check fails, your save isn't touched.
+確認轉換|Convert
+金幣資料異常，已阻止轉換。|Gold data looks wrong, so nothing was converted.
+補償金幣超過存檔上限，已阻止轉換。|The gold refund is over the limit, so nothing was converted.
+存檔轉換標記不一致，需要先檢查存檔。|The save's conversion marks don't match. Please check it first.
+存檔結構不完整，已阻止轉換。|The save is incomplete, so nothing was converted.
+裝備數量超過安全上限，請先整理舊裝備再轉換。|Too much gear. Clear out some old pieces before converting.
+轉換失敗：{}|Conversion failed: {1}
+裝備資料已安全轉換，舊資料備份已保留|Gear converted. A backup of the old data was kept
+目前僅供安全預覽，尚未啟用正式遷移|Preview only; conversion isn't on yet
+目前僅供安全預覽|Preview only
+裝備失敗：{}|Couldn't equip: {1}
+已為目前角色穿戴裝備|Equipped
+這件已鎖定，常按可以看屬性或解鎖|This piece is locked. Hold it to see stats or unlock
+目前角色已經穿著這件|Already worn by this character
+已更新裝備|Gear updated
+卸下失敗：{}|Couldn't take it off: {1}
+已卸下裝備|Taken off
+操作失敗：{}|Failed: {1}
+已鎖定裝備|Locked
+已解除鎖定|Unlocked
+最佳化失敗：{}|Auto-equip failed: {1}
+目前配置已是最佳化結果，沒有需要調整的部位|This is already the best setup
+{}完成，已調整 {} 個部位；可按「復原上次最佳化」|{1} done: {2} slots changed. Tap "Undo auto-equip" to go back
+目前角色配裝|Character gear
+整隊配裝|Team gear
+沒有可復原的最佳化紀錄|Nothing to undo
+無法復原：最佳化後裝備已再次變更|Can't undo: gear has changed since then
+已復原最佳化前的整套穿戴紀錄|Gear restored
+沒有可分解的閒置 {} 裝備|No spare {1} gear to salvage
+批次分解 {} 裝備？|Salvage {1} gear?
+將分解 {} 件未上鎖、未穿戴裝備；穿戴中或鎖定的裝備會保留。|{1} unlocked, unworn pieces will be salvaged. Worn and locked gear is kept.
+已分解 {} 件，回收 {}|Salvaged {1}. Got {2}
+限時 10 關・首通拿 💎 🍃 和裝備|10 limited stages · first clears give 💎 🍃 and gear
+{}的茶會|{1}'s Tea Party
+角色雙人立繪招募競賽|Duo character art contest
+在 Purenista 投稿雙人立繪,前三名保證收錄到夢境茶會,成為可以抽到的新角色!|Post a duo character picture on Purenista. The top three will join Dream Tea Party as new characters you can pull!
+投稿|Enter
+在 Purenista 標註 #夢境茶會雙人|Tag it #夢境茶會雙人 on Purenista
+畫面|Picture
+雙角色為主,背景純白或純灰,四周留白|Two characters, plain white or grey background, space around them
+註記|Notes
+一定要寫角色名稱,稱號選填|A character name is required; a title is optional
+第一名|1st
+自己的角色滿星 + 💎{}|Your own character at max ★ + 💎{1}
+二、三名|2nd, 3rd
+其他入選|Other picks
+參加獎|Everyone else
+作品須為本人創作。獎勵用兌換碼發送,請先到「設定」複製玩家 ID。|It must be your own work. Rewards are sent as redeem codes, so copy your player ID in Settings first.
+期間限定:QQ軟糖(聖誕)|Limited: QQ Ruan Tang (Xmas)
+聖誕限定池開放中!抽到 UR 時,50% 是 QQ軟糖(聖誕)。|The Christmas banner is open! When you pull a UR, there's a 50% chance it's QQ Ruan Tang (Xmas).
+期間|Dates
+花&琳醬的限定池到 12/26 為止,兩個池的保底分開計算。|The Hua & Lin banner runs until 12/26. Each banner has its own pity count.
+前往召喚|Go to Summon`;
+  const rows = s => s.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; });
+  const esc = s => s.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
+  const X = D.EN_EXTRA = { exact: Object.create(null), lit: rows(TERMS), pat: [] };
+  for (const [z, e] of X.lit) X.exact[z] = e;
+  for (const [z, e] of rows(TEXT)) {
+    if (/\{#?\}/.test(z)) X.pat.push([new RegExp('^' + z.split(/(\{#?\})/).map(p => p === '{}' ? '([\\s\\S]+?)' : p === '{#}' ? '([\\d.,]+)' : esc(p)).join('') + '$'), e, z.replace(/\{#?\}/g, '').length]);
+    else X.exact[z] = e;
+  }
+  X.pat.sort((a, b) => b[2] - a[2]);   // 字多的(比較明確的)先比
+})();

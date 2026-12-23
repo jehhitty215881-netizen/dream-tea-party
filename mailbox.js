@@ -20,9 +20,9 @@
         ['投稿', '在 Purenista 標註 #夢境茶會雙人'], ['畫面', '雙角色為主,背景純白或純灰,四周留白'], ['註記', '一定要寫角色名稱,稱號選填'],
         ['第一名', '自己的角色滿星 + 💎3000'], ['二、三名', '自己的角色滿星 + 💎1500'], ['其他入選', '💎1000'], ['參加獎', '💎300'],
         '作品須為本人創作。獎勵用兌換碼發送,請先到「設定」複製玩家 ID。'], link: null },
-    { id: 'qqxmas-2026', start: '2026-12-22', end: '2026-12-31', icon: '🎄', title: '期間限定:QQ軟糖(聖誕)', en: 'Limited: QQ Jelly (Christmas)',
+    { id: 'qqxmas-2026', start: '2026-12-22', end: '2026-12-31', icon: '🎄', title: '期間限定:QQ軟糖(聖誕)', en: 'Limited: QQ Ruan Tang (Xmas)',
       body: ['聖誕限定池開放中!抽到 UR 時,50% 是 QQ軟糖(聖誕)。', ['期間', '12/22 ~ 12/31'], '花&琳醬的限定池到 12/26 為止,兩個池的保底分開計算。'],
-      enBody: ['The Christmas banner is open! 50% of URs are QQ Jelly (Christmas).', ['Period', '12/22 - 12/31'], 'The Star Deer banner runs until 12/26. Each banner keeps its own pity.'], act: { t: '前往召喚', en: 'Go to Summon', go: 'summon' } }
+      enBody: ['The Christmas banner is open! When you pull a UR, there\'s a 50% chance it\'s QQ Ruan Tang (Xmas).', ['Period', '12/22 - 12/31'], 'The Hua & Lin banner runs until 12/26. Each banner keeps its own pity.'], act: { t: '前往召喚', en: 'Go to Summon', go: 'summon' } }
   ];
 
   /* ---------- 玩家 ID ---------- */
@@ -48,7 +48,7 @@
     return r;
   }
   const rwText = r => [r.gems ? '💎 ' + r.gems : '', r.gold ? '🪙 ' + r.gold : '', r.leaf ? '🍃 ' + r.leaf : '',
-    ...r.chars.map(([id, st]) => `${D.L ? (D.lang === 'en' && D.tr ? D.tr(D.charById[id].name) : D.charById[id].name) : id}${st ? ' ' + '★'.repeat(st) : ''}`), ...r.gear.map(([q, n]) => L(`${q} 裝備 × ${n}`, `${q} gear × ${n}`))].filter(Boolean);
+    ...r.chars.map(([id, st]) => `${D.L ? (D.lang === 'en' && D.I18N ? D.I18N.translate(D.charById[id].name) : D.charById[id].name) : id}${st ? ' ' + '★'.repeat(st) : ''}`), ...r.gear.map(([q, n]) => L(`${q} 裝備 × ${n}`, `${q} gear × ${n}`))].filter(Boolean);
   function grant(r) {
     const s = Gm().s, V = D.EquipV2Draft; let gear = s.gear;
     for (const [q, n] of r.gear) for (let i = 0; i < n; i++) {   // 先試裝備,任何一件失敗就整組不發(不會只領到一半)
