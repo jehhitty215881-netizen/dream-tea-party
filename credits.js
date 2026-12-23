@@ -5,6 +5,15 @@
   'use strict';
   const D = globalThis.DC, UI = D.UI, L = D.L;
   const C = D.CREDITS = {
+    /* 2026-12-23 投稿 SR 卡 */
+    corwin: 'AliceRedsand',
+    xiang: '瀾玖♪Lanjo',
+    qi: '阿奇',
+    lunap: '咿蓁Libi:)',
+    umi: 'Kirana',
+    nihuai: '夜弦 xian',
+    mowei: '金魚',
+    yuzaip: '魚仔王子殿下',
     /* 2026-12-23 競賽 R 卡(名稱 = Purenista 顯示名稱) */
     oneira: '∀ꓘ∀',
     llwings: 'LL-海島探險家',

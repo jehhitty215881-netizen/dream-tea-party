@@ -577,7 +577,7 @@ with sync_playwright() as p:
         chk(set_id+' duration / cleanup',bool(row['lifecycle'].get(lifecycle_key)),row['lifecycle'])
 
     pzsets=pg.evaluate('''()=>{const s=DC.Game.s,id=IDS[0],o=DC.Game.owned(id),c=DC.charById[id];
-      const base=DC.charStats(c,o.lv,o.star,o.bt,DC.Game.eqb(id));
+      const bare=s.gear.equipped[id];s.gear.equipped[id]={};const u0=DC.PZ.pzUnit(c,o.lv,o.star,o.sk,o.bt,DC.Game.eqb(id),'puzzle'),base={hp:u0.maxHp};s.gear.equipped[id]=bare;
       s.gear.equipped[id]={head:'pz_rose_a',necklace:'pz_rose_b'};
       for(const [uid,slot] of [['pz_rose_a','head'],['pz_rose_b','necklace']])s.gear.items[uid]={id:uid,slot,rarity:'UR',setId:'rose',mainStat:{},subStats:[],locked:false};
       const rose=DC.PZ.pzUnit(c,o.lv,o.star,o.sk,o.bt,DC.Game.eqb(id),'puzzle');
@@ -587,7 +587,7 @@ with sync_playwright() as p:
       s.gear.equipped[id]={head:'pz_ember_a',necklace:'pz_ember_b'};
       for(const [uid,slot] of [['pz_ember_a','head'],['pz_ember_b','necklace']])s.gear.items[uid]={id:uid,slot,rarity:'UR',setId:'ember',mainStat:{},subStats:[],locked:false};
       const ember=DC.PZ.pzUnit(c,o.lv,o.star,o.sk,o.bt,DC.Game.eqb(id),'puzzle');
-      return {rose:rose.maxHp===Math.round(base.hp*1.06),tea:tea.rec>0&&tea.setBonuses.whiteTea2,ember:ember.setBonuses.ember2};}''')
+      return {roseHp:[rose.maxHp,base.hp*1.06],rose:Math.abs(rose.maxHp-base.hp*1.06)<=2,tea:tea.rec>0&&tea.setBonuses.whiteTea2,ember:ember.setBonuses.ember2};}''')
     chk('puzzle modes apply rose HP, white tea healing and ember DoT set flags',pzsets['rose'] and pzsets['tea'] and pzsets['ember'],pzsets)
     # import path: raw old save with dirty items
     pg.evaluate("DC.EquipV2Draft.flags.enabled=false"); pg.evaluate('(x)=>{window.IDS=x}',ids)

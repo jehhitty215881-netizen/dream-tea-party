@@ -5,6 +5,12 @@
   'use strict';
   const D = (globalThis.DC = globalThis.DC || {});
   const TERMS = `
+露娜公主|Princess Luna
+魚仔公主|Princess Yu Zai
+科爾溫|Corwin
+烏米|Umi
+莫薇|Mo Wei
+霓槐|Ni Huai
 LL・雙翼|LL (Wings)
 奧涅菈|Oneira
 瑟琳娜|Selina
@@ -295,6 +301,117 @@ QQ軟糖(聖誕)|QQ Ruan Tang (Xmas)
 霜翼精靈|Frost-Wing Fairy
 暗翼精靈|Dark-Wing Fairy`;
   const TEXT = `
+祈|Qi
+湘|Xiang
+捧月少年・月相之環|Moon Bearer · Ring of Phases
+月之控場|Moon Control
+月・水|Moon · Water
+月相輪替|Turning Phases
+戰鬥開始時,全體敵人被月光籠罩:攻擊 -12%(3 回合)。|At battle start, moonlight covers all enemies: ATK -12% (3 turns).
+月光輕觸|Moonlight Touch
+月相|Moon Phase
+對單體造成 140% 傷害;全體敵人陷入「月相」:攻擊 -20%(3 回合),目標另外減速 25%(2 回合)。|Deals 140% damage to one enemy. All enemies fall under Moon Phase: ATK -20% (3 turns); the target is also slowed 25% (2 turns).
+潮汐牽引|Tidal Pull
+滿月領域|Full Moon Realm
+展開滿月領域 5 回合:每 1 回合對全體敵人造成 40% 攻擊的傷害;立即造成 140% 傷害與「月蝕」(持續傷害 3 回合,每回合 50% 攻擊),全體敵人行動延遲(減速 35%,3 回合)、攻擊 -20%(4 回合),各有 40% 機率定身 1 回合。|Opens the Full Moon Realm for 5 turns: all enemies take 40% ATK damage every turn. Instantly deals 140% damage plus Eclipse (50% ATK per turn for 3 turns); all enemies are slowed 35% (3 turns), lose 20% ATK (4 turns), and each has a 40% chance to be stunned for 1 turn.
+月蝕|Eclipse
+月光凝結|Frozen Moonlight
+捧月之人|Moon Bearer
+霓幻淵洋的夜行貓|Night Cat of the Neon Abyss
+速度輸出|Speed Damage
+海・霓虹|Sea · Neon
+夜行|Night Prowl
+戰鬥開始時,自身行動加速 20%、25% 機率迴避攻擊(3 回合)。|At battle start, own action speed +20% and a 25% chance to dodge attacks (3 turns).
+貓爪|Cat Claw
+急速衝刺|Rapid Dash
+瞬間衝到面前:對單體造成 2 段傷害(各 120%),自身行動加速 15%(3 回合)。|Dashes in at once: hits one enemy twice (120% each); own action speed +15% (3 turns).
+加速|Haste
+霓虹疾馳|Neon Rush
+騎上霓虹機車衝過全場:對全體造成 240% 傷害,全體敵人受到的傷害 +15%(4 回合);兩隻寵物小魚一起追擊 5 回合(每 1 回合攻擊 60%);自身行動加速 30%、攻擊 +20%(4 回合)。|Rides the neon bike across the field: deals 240% damage to all enemies, which take +15% damage (4 turns). Two pet fish follow up for 5 turns (60% attack every turn). Own action speed +30% and ATK +20% (4 turns).
+霓虹殘影|Neon Afterimage
+寵物小魚|Pet Fish
+引擎全開|Full Throttle
+夜行貓的速度|Night Cat's Speed
+銀河迷途公主・星月毛線球|Lost Galaxy Princess · Star-Moon Yarn
+星・月|Star · Moon
+古老的星月魔法|Ancient Star-Moon Magic
+戰鬥開始時,全隊防禦 +15%,並持續回血 3 回合(每回合 40% 攻擊)。|At battle start, team DEF +15% and the team heals over 3 turns (40% ATK per turn).
+星月魔法|Star-Moon Magic
+毛線球滾滾|Rolling Yarn
+編織星光|Weave Starlight
+用星光織成毯子:全隊回復 140% 攻擊,並持續回血 2 回合(每回合 50% 攻擊)。|Weaves a blanket of starlight: heals the team for 140% ATK, then 50% ATK per turn for 2 turns.
+星光毯|Starlight Blanket
+星月毛線領域|Star-Moon Yarn Realm
+展開星月毛線領域 5 回合:每 1 回合全隊回復 75% 攻擊,友方受到的治療 +25%;立即回復 110% 攻擊,全隊防禦 +30%、攻擊 +15%(5 回合)。|Opens the Star-Moon Yarn Realm for 5 turns: the team heals 75% ATK every turn and receives +25% healing. Instantly heals 110% ATK; team DEF +30% and ATK +15% (5 turns).
+毛線護甲|Yarn Armor
+星月祝福|Star-Moon Blessing
+銀河王國的祝福|Blessing of the Galaxy Kingdom
+疲憊的將軍・鎖鏈與劍|Weary General · Chains & Swords
+暗・鎖|Dark · Chain
+身經百戰|Battle-Worn
+對處於減速、定身或防禦下降的敵人,所有攻擊傷害 +25%。|All attack damage +25% against enemies that are slowed, stunned or have lowered DEF.
+軍刀斬|Saber Slash
+枷鎖處決|Shackled Execution
+鎖鏈纏住目標:防禦 -20%、減速 20%(3 回合),再造成 250% 傷害。|Chains bind the target: DEF -20% and slowed 20% (3 turns), then deals 250% damage.
+枷鎖|Shackles
+千鎖劍陣|Thousand-Chain Sword Array
+鎖鏈與劍光同時展開:全體敵人防禦 -20%(4 回合)並受到 290% 傷害,再對目標落下一劍,追加 180% 傷害;各有 35% 機率被鎖住(定身 1 回合)。|Chains and sword light spread at once: all enemies lose 20% DEF (4 turns) and take 290% damage, then one more sword falls on the target for 180% damage. Each enemy has a 35% chance to be locked down (stunned for 1 turn).
+鎖鏈束縛|Chain Bind
+將軍的號令|General's Command
+魚仔公主殿下・花海人魚|Her Highness Princess Fish · Mermaid of the Flower Sea
+水屬治療/護盾|Water Healing / Shield
+水・花|Water · Flower
+泡泡見面禮|Bubble Greeting
+戰鬥開始時,全隊獲得 50% 攻擊的護盾(3 回合)。|At battle start, the team gains a shield worth 50% ATK (3 turns).
+水花|Splash
+人魚的歌聲|Mermaid's Song
+全隊回復 130% 攻擊,生命最低的友方再獲得 120% 攻擊的護盾(3 回合)。|Heals the team for 130% ATK; the lowest-HP ally also gains a shield worth 120% ATK (3 turns).
+花海潮汐|Flower Sea Tide
+花海與潮水湧上舞台 5 回合:每 1 回合全隊回復 70% 攻擊,40% 機率淨化各友方的負面狀態;全隊立即獲得 130% 攻擊的護盾(3 回合),行動加速 12%(5 回合)。|Flowers and tide flood the stage for 5 turns: every turn the team heals 70% ATK, with a 40% chance to cleanse each ally. The team instantly gains a shield worth 130% ATK (3 turns) and action speed +12% (5 turns).
+順流|With the Current
+人魚公主的歌|Song of the Mermaid Princess
+粉貓耳・花裙與氣球|Pink Cat Ears · Flower Dress & Balloons
+魅惑/增益|Charm / Buff
+花・貓|Flower · Cat
+煙花邀請|Fireworks Invitation
+戰鬥開始時,全隊攻擊 +12%(4 回合)。|At battle start, team ATK +12% (4 turns).
+氣球輕拍|Balloon Tap
+回眸|Backward Glance
+輕輕回頭看一眼:對單體造成 140% 傷害,50% 機率魅惑目標(混亂 1 回合);全隊攻擊 +15%(3 回合)。|A light glance back: deals 140% damage to one enemy with a 50% chance to charm it (confused for 1 turn). Team ATK +15% (3 turns).
+粉色心情|Pink Mood
+粉色花宴|Pink Flower Party
+花朵與氣球布滿全場 5 回合:每 1 回合全體敵人防禦 -12%,並有 30% 機率魅惑隨機一名敵人(混亂 1 回合);全隊攻擊 +28%、暴擊率 +15%(5 回合),並獲得 80% 攻擊的護盾(3 回合);全體敵人攻擊 -15%(4 回合)。|Flowers and balloons fill the field for 5 turns: every turn all enemies lose 12% DEF and a random enemy has a 30% chance to be charmed (confused for 1 turn). Team ATK +28% and crit rate +15% (5 turns), plus a shield worth 80% ATK (3 turns). All enemies' ATK -15% (4 turns).
+花香|Floral Scent
+氣球驚喜|Balloon Surprise
+看呆了|Starstruck
+花宴主人|Party Host
+獨角花冠・蝶舞花環|Unicorn Flower Crown · Butterfly Wreath
+花系增益|Floral Buff
+花・蝶|Flower · Butterfly
+花環庇佑|Wreath's Protection
+在場時,我方全隊攻擊 +8%(與其他光環取最高)。|While on the field, team ATK +8% (only the highest aura counts).
+蝶翼輕點|Wing Tap
+蝴蝶之舞|Butterfly Dance
+蝴蝶停在每個人肩上:全隊攻擊 +25%、技能更快(行動加速 12%,3 回合),並回復 50% 攻擊。|A butterfly lands on every shoulder: team ATK +25% and action speed +12% (3 turns), and the team heals 50% ATK.
+蝶舞|Butterfly Dance
+蝶舞加速|Butterfly Haste
+蝴蝶花環領域|Butterfly Wreath Realm
+展開蝴蝶花環領域 5 回合:友方技能威力 +20%,每 1 回合全隊回復 45% 攻擊;全隊攻擊 +32%、暴擊率 +15%、行動加速 15%(5 回合)。|Opens the Butterfly Wreath Realm for 5 turns: ally skill power +20% and the team heals 45% ATK every turn. Team ATK +32%, crit rate +15% and action speed +15% (5 turns).
+花環祝福|Wreath Blessing
+獨角花冠|Unicorn Flower Crown
+星月權杖・藍色星海|Star-Moon Staff · Blue Sea of Stars
+星月爆發|Star-Moon Burst
+光・星月|Light · Star-Moon
+星辰共鳴|Star Resonance
+戰鬥開始時,自身攻擊 +20%、暴擊率 +15%(4 回合)。|At battle start, own ATK +20% and crit rate +15% (4 turns).
+星光點|Star Spark
+星墜|Falling Star
+召喚流星:對單體造成 240% 傷害,再對全體造成 60% 傷害。|Calls down a meteor: deals 240% damage to one enemy, then 60% damage to all enemies.
+星月權杖|Star-Moon Staff
+舉起星月權杖:自身攻擊 +30%(4 回合),對全體造成 320% 傷害,全體敵人受到的傷害 +15%(4 回合);再落下 4 顆流星(各 60%,隨機目標)。|Raises the Star-Moon Staff: own ATK +30% (4 turns), deals 320% damage to all enemies, which take +15% damage (4 turns), then 4 meteors fall on random enemies (60% each).
+權杖之力|Power of the Staff
+星痕|Star Mark
+星海權杖|Staff of the Star Sea
 沉睡主宰・永眠的博學者|Lord of Slumber · Ever-Sleeping Scholar
 夢境控場|Dream Control
 夢・月|Dream · Moon

@@ -84,3 +84,7 @@
 ## 2026-12-23 競賽 R 卡十位
 oneira 潮、xinai 潮、tynan 雷、lumi 雷、llwings 風、roka 霜、blackdog 霜、selina 炎、tilsina 花、nightalice 花。各模式倍率寫在 elements.js 的 TUNE0(攻擊上限 ×3)。
 新狀態 `evade`(迴避):自動戰鬥中機率躲開直接攻擊,持續傷害躲不掉;熙奈使用。
+
+## 2026-12-23 投稿 SR 卡八位 + 全角色平衡
+qi 潮、yuzaip 潮、xiang 雷、umi 風、lunap 風、corwin 霜、nihuai 花、mowei 炎。
+平衡目標(前 20% 強隊的出場倍率):UR 1.2～2.0、SR 0.82～1.3(主場 1.05～1.5)、R 0.65～1.05(主場 0.82～1.3)。係數在 TUNE0;SR 攻擊上限 ×3.6、R ×3。
