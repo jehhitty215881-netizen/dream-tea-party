@@ -5,6 +5,7 @@
   'use strict';
   const D = (globalThis.DC = globalThis.DC || {});
   const TERMS = `
+安緹＆莉莉斯|An Ti & Lilith
 艾萊利斯＆艾萊尼斯|Elerys & Elenis
 塔巴思科＆塔塔醬|Ta Ba Si Ke & Ta Ta Jiang
 藍寶＆海藍|Sapphire & Aquamarine
@@ -307,6 +308,18 @@ QQ軟糖(聖誕)|QQ Ruan Tang (Xmas)
 霜翼精靈|Frost-Wing Fairy
 暗翼精靈|Dark-Wing Fairy`;
   const TEXT = `
+白翼與緋翼・花間姊妹|White & Scarlet Wings · Sisters
+花・翼|Flower · Wing
+背靠背的翅膀|Wings Back to Back
+戰鬥開始時,全隊獲得 45% 攻擊的護盾、防禦 +10%(3 回合)。|At battle start, the team gains a shield worth 45% ATK and DEF +10% (3 turns).
+花翼|Flower Wings
+白翼守護・緋翼環繞|White Wings Guard, Scarlet Wings Embrace
+一對白翼、一對緋翼把隊友圍在中間:全隊獲得 85% 攻擊的護盾(3 回合),防禦 +20%(3 回合)。|A pair of white wings and a pair of scarlet wings surround the team: the team gains a shield worth 85% ATK (3 turns) and DEF +20% (3 turns).
+藍白紅花領域|Tricolor Flower Realm
+花影|Flower Shade
+盛開|Full Bloom
+花間姊妹|Sisters Among Flowers
+藍、白、紅的花一起盛開,領域展開 5 回合:每 1 回合全體敵人攻擊 -10%、防禦 -12%;全隊獲得 140% 攻擊的護盾(3 回合)、攻擊 +28%(5 回合)。|Blue, white and red flowers bloom together, opening a realm for 5 turns: all enemies lose 10% ATK and 12% DEF every turn. The team gains a shield worth 140% ATK (3 turns) and ATK +28% (5 turns).
 紅心燭火・黑白雙子|Red Heart Candlelight · Black & White Pair
 護盾/增益|Shield / Buff
 火・暗|Fire · Dark
