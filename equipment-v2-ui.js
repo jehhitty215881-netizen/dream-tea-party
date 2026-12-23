@@ -169,7 +169,7 @@
       filterButton('eqv2pref','preference','output','輸出',gearPrefs.preference==='output') +
       filterButton('eqv2pref','preference','survival','生存',gearPrefs.preference==='survival') +
       filterButton('eqv2pref','preference','support','輔助',gearPrefs.preference==='support') + '</div>' +
-      '<div class="eqv2-filter-row">' + filterButton('eqv2pref','allowTakeFromOthers',gearPrefs.allowTakeFromOthers?'0':'1','允許從其他角色取裝',gearPrefs.allowTakeFromOthers) + '</div>' +
+      '<div class="eqv2-filter-row">' + filterButton('eqv2pref','allowTakeFromOthers',gearPrefs.allowTakeFromOthers?'0':'1','允許從其他角色取裝',gearPrefs.allowTakeFromOthers) + filterButton('eqv2pref','autoMode',gearPrefs.autoMode?'0':'1','換模式自動配裝',gearPrefs.autoMode) + '</div>' +
       '<div class="eqv2-item-actions"><button class="btn gold" data-act="eqv2optimize">配這位</button><button class="btn" data-act="eqv2optimizeteam">配整隊</button>' +
       (lastOptimization ? '<button class="btn" data-act="eqv2undo">復原</button>' : '') + '</div>' +
       '<small class="eqv2-set-note">會看目前的模式、角色的定位和元素，自動湊 4＋2 或 2＋2＋2 套裝。上鎖的裝備不會被移動，也不會分解任何裝備。</small></section>' : '';
@@ -535,6 +535,7 @@
     };
     UI.ACT.eqv2pref = d => {
       if(d.k==='preference') gearPrefs.preference=['output','survival','support'].includes(d.v)?d.v:'output';
+      if(d.k==='autoMode') gearPrefs.autoMode=d.v==='1';
       if(d.k==='allowTakeFromOthers') gearPrefs.allowTakeFromOthers=d.v==='1';
       savePrefs(); rerenderGear();
     };
@@ -556,6 +557,14 @@
       const ids=(G.s.team||[]).filter(id=>G.owned(id));
       const r=V.optimizeTeam(G.s,ids,{mode:G.s.mode||'puzzle',preference:gearPrefs.preference,allowTakeFromOthers:gearPrefs.allowTakeFromOthers});
       applyOptimization(r,'整隊配裝');
+    };
+    /* 換模式自動配裝(智慧配裝的開關,預設關):換到別的模式時,整隊重新配一次 */
+    UI.onModeChange = () => {
+      if(!gearPrefs.autoMode||!v2Live()) return;
+      const r=V.optimizeTeam(G.s,(G.s.team||[]).filter(id=>G.owned(id)),{mode:G.s.mode||'puzzle',preference:gearPrefs.preference,allowTakeFromOthers:gearPrefs.allowTakeFromOthers});
+      if(!r.ok||!r.changes.length) return;
+      lastOptimization={beforeGear:r.beforeGear,afterGear:r.afterGear}; G.s.gear=r.save.gear; G.save();
+      UI.toast(D.L('已換成這個模式的裝備（'+r.changes.length+' 件）','Gear switched for this mode ('+r.changes.length+' pieces)'));
     };
     UI.ACT.eqv2undo = () => {
       if(!lastOptimization) return UI.toast('沒有可復原的最佳化紀錄');

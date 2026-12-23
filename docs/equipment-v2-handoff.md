@@ -175,3 +175,11 @@ Implementation order should follow the mode support matrix and add deterministic
 - 套裝數值用「穿 / 不穿同種子」模擬重調;疾點手套 4 件改每波 +1 次;先發制人改減傷。
 - `optimizeTeam/optimizeCharacter({ mode })` 走 `fitTeam`(套裝 + 模式 + 元素);估值表 `FIT_STATS` / `FIT_SETS` 改套裝後要重量。不給 mode = 舊演算法。
 - `fuse(save, { rarity, setId, slot })`:R×5→SR、SR×5→UR、UR×3→UR,只吃閒置且沒上鎖的。
+
+## 2026-12-24 第二輪:技能、關卡、秘境
+- 轉珠類:`CFG.cdScale`(連線 .75、點消 .55)、`waveCd` 每波冷卻 -1、`timeAtk`(轉珠時間在連線 / 點消改成攻擊)、`overShield` 技能溢補變護盾。
+- 自動:技能怒氣 30;同名領域弱的不蓋強的;持續傷害 / 持續治療每位角色各算各的。
+- 關卡:`D.STAGE_TUNE`(300 關 × 4 模式,%)。校準法:每關找「隨機隊伍勝率 50%」的敵人強度,除以目標曲線;角色平衡大改後要重跑。`stageTuneAtk` = 攻擊吃多少校準。
+- 元素茶會 `D.blessOf(n)`:第 6 關起非首領關,一種元素攻擊 / 回復 +20%(只在主線)。
+- 秘境:`S.dgp` 連續沒出 UR 的次數,第 30 次必出;`Dungeon.sweep` 用主線的掃蕩次數。
+- 連線的「連擊盾」改用畫面上的連擊數判定(以前第 100 關後有死關)。

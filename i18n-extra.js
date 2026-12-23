@@ -309,6 +309,7 @@ QQ軟糖(聖誕)|QQ Ruan Tang (Xmas)
 霜翼精靈|Frost-Wing Fairy
 暗翼精靈|Dark-Wing Fairy`;
   const TEXT = `
+換模式自動配裝|Auto-equip on mode change
 復原|Undo
 配這位|This one
 配整隊|Whole team
@@ -454,7 +455,7 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 天秤|Scales
 黑羽輕拂|Black Feather Brush
 黑白玫瑰|Black & White Roses
-黑玫瑰刺向敵人、白玫瑰落在隊友身上:對單體造成 180% 傷害,目標防禦 -15%(3 回合);全隊攻擊 +15%(3 回合)。|The black rose pierces an enemy, the white rose falls on allies: deals 180% damage to one enemy and lowers its DEF by 15% (3 turns); team ATK +15% (3 turns).
+黑玫瑰刺向敵人、白玫瑰落在隊友身上:對單體造成 230% 傷害,目標防禦 -15%(3 回合);全隊攻擊 +15%(3 回合)。|The black rose pierces an enemy, the white rose falls on allies: deals 230% damage to one enemy and lowers its DEF by 15% (3 turns); team ATK +15% (3 turns).
 黑玫瑰|Black Rose
 白玫瑰|White Rose
 沉月領域|Sunken Moon Realm
@@ -470,7 +471,7 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 戰鬥開始時,全隊行動加速 12%(4 回合),怒氣 +8。|At battle start, team action speed +12% (4 turns) and rage +8.
 點一下|Tap
 來玩吧|Come Play
-從螢幕裡伸手把大家拉進來:全隊行動加速 20%、攻擊 +10%(3 回合),技能冷卻縮短 1 回合。|Reaches out of the screen to pull everyone in: team action speed +20% and ATK +10% (3 turns); skill cooldowns shortened by 1 turn.
+從螢幕裡伸手把大家拉進來:全隊行動加速 25%、攻擊 +16%(3 回合),技能冷卻縮短 1 回合。|Reaches out of the screen to pull everyone in: team action speed +25% and ATK +16% (3 turns); skill cooldowns shortened by 1 turn.
 霓虹電流|Neon Current
 霓虹領域|Neon Realm
 螢幕亮起,霓虹領域展開 5 回合:友方技能威力 +12%,每 1 回合全體敵人減速 15%;全隊行動加速 28%、攻擊 +26%(5 回合),怒氣 +12;對全體敵人造成 110% 傷害。|The screen lights up and the Neon Realm opens for 5 turns: ally skill power +12% and all enemies are slowed 15% every turn. Team action speed +28% and ATK +26% (5 turns), rage +12; deals 110% damage to all enemies.
@@ -499,10 +500,10 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 戰鬥開始時,自身行動加速 20%、25% 機率迴避攻擊(3 回合)。|At battle start, own action speed +20% and a 25% chance to dodge attacks (3 turns).
 貓爪|Cat Claw
 急速衝刺|Rapid Dash
-瞬間衝到面前:對單體造成 2 段傷害(各 120%),自身行動加速 15%(3 回合)。|Dashes in at once: hits one enemy twice (120% each); own action speed +15% (3 turns).
+瞬間衝到面前:對單體造成 2 段傷害(各 150%),自身行動加速 15%(3 回合)。|Dashes in at once: hits one enemy twice (150% each); own action speed +15% (3 turns).
 加速|Haste
 霓虹疾馳|Neon Rush
-騎上霓虹機車衝過全場:對全體造成 240% 傷害,全體敵人受到的傷害 +15%(4 回合);兩隻寵物小魚一起追擊 5 回合(每 1 回合攻擊 60%);自身行動加速 30%、攻擊 +20%(4 回合)。|Rides the neon bike across the field: deals 240% damage to all enemies, which take +15% damage (4 turns). Two pet fish follow up for 5 turns (60% attack every turn). Own action speed +30% and ATK +20% (4 turns).
+騎上霓虹機車衝過全場:對全體造成 280% 傷害,全體敵人受到的傷害 +15%(4 回合);兩隻寵物小魚一起追擊 5 回合(每 1 回合攻擊 60%);自身行動加速 30%、攻擊 +20%(4 回合)。|Rides the neon bike across the field: deals 280% damage to all enemies, which take +15% damage (4 turns). Two pet fish follow up for 5 turns (60% attack every turn). Own action speed +30% and ATK +20% (4 turns).
 霓虹殘影|Neon Afterimage
 寵物小魚|Pet Fish
 引擎全開|Full Throttle
@@ -527,10 +528,10 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 對處於減速、定身或防禦下降的敵人,所有攻擊傷害 +25%。|All attack damage +25% against enemies that are slowed, stunned or have lowered DEF.
 軍刀斬|Saber Slash
 枷鎖處決|Shackled Execution
-鎖鏈纏住目標:防禦 -20%、減速 20%(3 回合),再造成 250% 傷害。|Chains bind the target: DEF -20% and slowed 20% (3 turns), then deals 250% damage.
+鎖鏈纏住目標:防禦 -20%、減速 20%(3 回合),再造成 290% 傷害。|Chains bind the target: DEF -20% and slowed 20% (3 turns), then deals 290% damage.
 枷鎖|Shackles
 千鎖劍陣|Thousand-Chain Sword Array
-鎖鏈與劍光同時展開:全體敵人防禦 -20%(4 回合)並受到 290% 傷害,再對目標落下一劍,追加 180% 傷害;各有 35% 機率被鎖住(定身 1 回合)。|Chains and sword light spread at once: all enemies lose 20% DEF (4 turns) and take 290% damage, then one more sword falls on the target for 180% damage. Each enemy has a 35% chance to be locked down (stunned for 1 turn).
+鎖鏈與劍光同時展開:全體敵人防禦 -20%(4 回合)並受到 340% 傷害,再對目標落下一劍,追加 180% 傷害;各有 35% 機率被鎖住(定身 1 回合)。|Chains and sword light spread at once: all enemies lose 20% DEF (4 turns) and take 340% damage, then one more sword falls on the target for 180% damage. Each enemy has a 35% chance to be locked down (stunned for 1 turn).
 鎖鏈束縛|Chain Bind
 將軍的號令|General's Command
 魚仔公主殿下・花海人魚|Her Highness Princess Fish · Mermaid of the Flower Sea
@@ -552,7 +553,7 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 戰鬥開始時,全隊攻擊 +12%(4 回合)。|At battle start, team ATK +12% (4 turns).
 氣球輕拍|Balloon Tap
 回眸|Backward Glance
-輕輕回頭看一眼:對單體造成 140% 傷害,50% 機率魅惑目標(混亂 1 回合);全隊攻擊 +15%(3 回合)。|A light glance back: deals 140% damage to one enemy with a 50% chance to charm it (confused for 1 turn). Team ATK +15% (3 turns).
+輕輕回頭看一眼:對單體造成 190% 傷害,50% 機率魅惑目標(混亂 1 回合);全隊攻擊 +15%(3 回合)。|A light glance back: deals 190% damage to one enemy with a 50% chance to charm it (confused for 1 turn). Team ATK +15% (3 turns).
 粉色心情|Pink Mood
 粉色花宴|Pink Flower Party
 花朵與氣球布滿全場 5 回合:每 1 回合全體敵人防禦 -12%,並有 30% 機率魅惑隨機一名敵人(混亂 1 回合);全隊攻擊 +28%、暴擊率 +15%(5 回合),並獲得 80% 攻擊的護盾(3 回合);全體敵人攻擊 -15%(4 回合)。|Flowers and balloons fill the field for 5 turns: every turn all enemies lose 12% DEF and a random enemy has a 30% chance to be charmed (confused for 1 turn). Team ATK +28% and crit rate +15% (5 turns), plus a shield worth 80% ATK (3 turns). All enemies' ATK -15% (4 turns).
@@ -604,10 +605,10 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 暗・翼|Dark · Wing
 落羽|Falling Feather
 中二詠唱|Dramatic Chant
-唸出超中二的咒語:對單體造成 280% 傷害,目標受到的傷害 +18%(3 回合)。|Chants an embarrassingly dramatic spell: deals 280% damage to one enemy, which takes +18% damage (3 turns).
+唸出超中二的咒語:對單體造成 330% 傷害,目標受到的傷害 +18%(3 回合)。|Chants an embarrassingly dramatic spell: deals 330% damage to one enemy, which takes +18% damage (3 turns).
 咒文刻印|Spell Mark
 黑白雙翼展開|Black & White Wings
-黑翼與白翼同時展開:自身攻擊 +30%(4 回合),全體敵人受到的傷害 +15%(4 回合);對全體造成 290% 傷害,再對目標追加 140% 傷害。|Both wings open at once: own ATK +30% (4 turns), all enemies take +15% damage (4 turns); deals 290% damage to all enemies and another 140% to the target.
+黑翼與白翼同時展開:自身攻擊 +30%(4 回合),全體敵人受到的傷害 +15%(4 回合);對全體造成 350% 傷害,再對目標追加 140% 傷害。|Both wings open at once: own ATK +30% (4 turns), all enemies take +15% damage (4 turns); deals 350% damage to all enemies and another 140% to the target.
 雙翼展開|Wings Open
 荊棘王冠|Crown of Thorns
 霜雪中的血色精靈・布蘭琪|Blood-Red Fairy in the Snow · Blanche
@@ -615,11 +616,11 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 暗・蘋果|Dark · Apple
 遞出蘋果|Offer an Apple
 甜美的蘋果|Sweet Apple
-「這顆蘋果很甜喔」:對單體造成 130% 傷害與「蘋果毒」(持續傷害 3 回合,每回合 60% 攻擊),並有 45% 機率魅惑目標(混亂 1 回合)。|"This apple is very sweet": deals 130% damage to one enemy plus Apple Poison (60% ATK per turn for 3 turns), with a 45% chance to charm it (confused for 1 turn).
+「這顆蘋果很甜喔」:對單體造成 200% 傷害與「蘋果毒」(持續傷害 3 回合,每回合 80% 攻擊),並有 45% 機率魅惑目標(混亂 1 回合)。|"This apple is very sweet": deals 200% damage to one enemy plus Apple Poison (80% ATK per turn for 3 turns), with a 45% chance to charm it (confused for 1 turn).
 蘋果毒|Apple Poison
 魅惑|Charm
 血色蘋果之雨|Rain of Red Apples
-紅色蘋果的光芒灑落:對全體造成 120% 傷害與「蘋果毒」(持續傷害 4 回合,每回合 70% 攻擊),全體敵人防禦 -25%、受到的傷害 +12%(4 回合),各有 35% 機率被魅惑(混亂 1 回合)。|Red apple light pours down: deals 120% damage to all enemies plus Apple Poison (70% ATK per turn for 4 turns), lowers their DEF by 25% and makes them take +12% damage (4 turns), each with a 35% chance to be charmed (confused for 1 turn).
+紅色蘋果的光芒灑落:對全體造成 180% 傷害與「蘋果毒」(持續傷害 4 回合,每回合 100% 攻擊),全體敵人防禦 -25%、受到的傷害 +12%(4 回合),各有 35% 機率被魅惑(混亂 1 回合)。|Red apple light pours down: deals 180% damage to all enemies plus Apple Poison (100% ATK per turn for 4 turns), lowers their DEF by 25% and makes them take +12% damage (4 turns), each with a 35% chance to be charmed (confused for 1 turn).
 蘋果香|Apple Scent
 蘋果侵蝕|Apple Rot
 甜美的誘惑|Sweet Temptation
@@ -628,10 +629,10 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 暗・刃|Dark · Blade
 剪刀輕揮|Light Snip
 沉默剪裁|Silent Cut
-一聲不吭地剪下去:對單體造成 2 段傷害(各 140%),目標防禦 -25%(3 回合)。|Cuts without a word: hits one enemy twice (140% each) and lowers its DEF by 25% (3 turns).
+一聲不吭地剪下去:對單體造成 2 段傷害(各 170%),目標防禦 -25%(3 回合)。|Cuts without a word: hits one enemy twice (170% each) and lowers its DEF by 25% (3 turns).
 剪開防線|Cut Open
 山羊的大剪刀|The Goat's Great Scissors
-舉起大剪刀:自身攻擊 +30%(3 回合),對單體造成 460% 傷害;餘波再對全體造成 150% 傷害,全體防禦 -20%(3 回合)。|Raises the great scissors: own ATK +30% (3 turns), deals 460% damage to one enemy, then a shockwave deals 150% damage to all enemies and lowers their DEF by 20% (3 turns).
+舉起大剪刀:自身攻擊 +30%(3 回合),對單體造成 560% 傷害;餘波再對全體造成 150% 傷害,全體防禦 -20%(3 回合)。|Raises the great scissors: own ATK +30% (3 turns), deals 560% damage to one enemy, then a shockwave deals 150% damage to all enemies and lowers their DEF by 20% (3 turns).
 山羊之力|Goat's Might
 黑山羊的刀刃|Black Goat's Blade
 布偶編織者・黑兔|Doll Weaver · Black Rabbit
@@ -639,7 +640,7 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 暗・布偶|Dark · Doll
 兔兔拍拍|Bunny Pat
 黑兔出來玩|Come Out, Black Rabbit
-召喚黑兔布偶(4 回合,每 1 回合攻擊 80%),並對單體造成 100% 傷害;全隊攻擊 +12%(3 回合)。|Summons a Black Rabbit Doll (4 turns, attacks for 80% every turn) and deals 100% damage to one enemy. Team ATK +12% (3 turns).
+召喚黑兔布偶(4 回合,每 1 回合攻擊 80%),並對單體造成 160% 傷害;全隊攻擊 +15%(3 回合)。|Summons a Black Rabbit Doll (4 turns, attacks for 80% every turn) and deals 160% damage to one enemy. Team ATK +15% (3 turns).
 黑兔布偶|Black Rabbit Doll
 縫線黑兔|Stitched Rabbit
 抱抱黑兔|Cuddle Rabbit
@@ -651,10 +652,10 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 暗系持續|Dark DoT
 脫帽禮|Tip of the Hat
 暗影薄紗|Shadow Veil
-薄紗纏住單體:造成 130% 傷害與「暗蝕」(持續傷害 3 回合,每回合 70% 攻擊)。|A veil wraps one enemy: deals 130% damage plus Dark Erosion (70% ATK per turn for 3 turns).
+薄紗纏住單體:造成 200% 傷害與「暗蝕」(持續傷害 3 回合,每回合 70% 攻擊)。|A veil wraps one enemy: deals 200% damage plus Dark Erosion (70% ATK per turn for 3 turns).
 暗蝕|Dark Erosion
 黑色領域|Black Realm
-展開黑色領域 5 回合:每 1 回合對全體敵人造成 45% 攻擊的傷害;立即對全體造成 160% 傷害與「暗蝕」(持續傷害 3 回合,每回合 50% 攻擊)。|Opens the Black Realm for 5 turns: all enemies take 45% ATK damage every turn. Instantly deals 160% damage to all enemies plus Dark Erosion (50% ATK per turn for 3 turns).
+展開黑色領域 5 回合:每 1 回合對全體敵人造成 45% 攻擊的傷害;立即對全體造成 210% 傷害與「暗蝕」(持續傷害 3 回合,每回合 50% 攻擊)。|Opens the Black Realm for 5 turns: all enemies take 45% ATK damage every turn. Instantly deals 210% damage to all enemies plus Dark Erosion (50% ATK per turn for 3 turns).
 暗夜紳士|Gentleman of the Night
 意料之外的幽靈・白和服|Unexpected Ghost · White Kimono
 隱身/增益|Stealth / Buff

@@ -761,3 +761,15 @@ html body #app#app#app#app#app .eqv2-fuse-open{width:100%;margin-top:6px}
 .eqv2-fuse-row>button{letter-spacing:0;padding-left:3px;padding-right:3px}
 html[lang=en] .eqv2-fuse-row>button{font-size:11px}
 html body #app#app#app#app#app .eqv2-optimizer .btn,html body #app#app#app#app#app .eqv2-fuse-open{white-space:nowrap}
+/* 2026-12-24 元素茶會、隊伍護盾、秘境掃蕩 */
+html body #app#app#app#app#app #s-home .home-stage-meta .home-bless{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:5px;font-size:11.5px;color:#d9cdf2;white-space:nowrap}
+html body #app#app#app#app#app #s-home .home-bless.on{color:#ffe9b0}
+html body #app#app#app#app#app #s-home .home-bless img{width:16px;height:16px;flex:none}
+html body #app#app#app#app#app #s-home .home-bless b{display:inline;font-size:10.5px;letter-spacing:0;font-family:inherit;opacity:.85;margin-left:2px}
+#pz-hp .pz-shd{position:absolute;left:0;top:0;height:35%;width:0;background:linear-gradient(90deg,#bfe9ff,#fff);opacity:.9;border-radius:inherit;pointer-events:none;transition:width .25s}
+.dg-info{font-size:12px;color:#ffe9b0;text-align:center;margin:4px 0 8px}
+.dg-got{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 8px;padding:8px;border-radius:12px;background:#ffffff14;font-size:13px}
+.dg-btns{display:flex;flex-direction:column;gap:5px;flex:none}
+.dg-got .dg-q{font-weight:700;color:#d9cdf2}.dg-got .dg-q.qSR{color:#ffd98a}.dg-got .dg-q.qUR{color:#ff9fd0}
+html body #app#app#app#app#app #s-home .home-stage-meta i.warn,html body #app#app#app#app#app #s-home .home-stage-meta i.ready{position:static!important;display:inline!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:inherit!important;color:#ffd98a!important}
+html body #app#app#app#app#app #s-home .home-stage-meta i.ready{color:#b9e6b3!important}
