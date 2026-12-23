@@ -5,6 +5,7 @@
   'use strict';
   const D = (globalThis.DC = globalThis.DC || {});
   const TERMS = `
+機制|Special Play
 安緹＆莉莉斯|An Ti & Lilith
 艾萊利斯＆艾萊尼斯|Elerys & Elenis
 塔巴思科＆塔塔醬|Ta Ba Si Ke & Ta Ta Jiang
@@ -308,6 +309,53 @@ QQ軟糖(聖誕)|QQ Ruan Tang (Xmas)
 霜翼精靈|Frost-Wing Fairy
 暗翼精靈|Dark-Wing Fairy`;
   const TEXT = `
+♛ 隊長・{}|♛ Leader · {}
+輔助・治療|Support · Healing
+輔助・護盾|Support · Shield
+輔助・增益|Support · Buff
+輔助・功能|Support · Utility
+輔助・控場|Support · Control
+輔助・機制|Support · Special Play
+特殊・治療|Special · Healing
+特殊・護盾|Special · Shield
+特殊・增益|Special · Buff
+特殊・功能|Special · Utility
+特殊・控場|Special · Control
+特殊・機制|Special · Special Play
+治療・回血、淨化|Healing · heal & cleanse
+護盾・護盾、減傷|Shield · shields & damage cut
+增益・加攻擊、加暴擊|Buff · ATK & CRIT up
+功能・加速、冷卻、怒氣|Utility · speed, cooldown, rage
+控場・控制、削弱敵人|Control · disable & weaken
+機制・召喚、引爆、追擊|Special Play · summon, detonate, follow-up
+⚔️ 攻擊|⚔️ Attack
+🌟 增益|🌟 Buff
+🛡 防守|🛡 Defense
+💫 控制|💫 Control
+🎯 削弱|🎯 Weaken
+🔮 轉珠|🔮 Orbs
+單體爆發|Single-target Burst
+全體攻擊|AoE
+持續傷害|DoT
+召喚・追擊|Summon / Follow-up
+加攻擊|ATK Up
+暴擊・技能威力|CRIT / Skill Power
+冷卻・怒氣|Cooldown / Rage
+護盾・減傷|Shield / Damage Cut
+淨化・抵抗|Cleanse / Resist
+睡眠・定身|Sleep / Stop
+混亂・魅惑|Confuse / Charm
+減速・延遲|Slow / Delay
+破防・易傷|DEF Down / Vulnerable
+降攻擊・命中|ATK / Accuracy Down
+解盾|Shield Break
+驅散增益|Dispel
+變珠・強化珠|Convert / Enhance
+加轉珠時間|More Orb Time
+隊伍沒有治療或護盾,長期戰會很吃力。|No healing or shields in the team: long fights will be hard.
+讓全隊更快行動、更快放技能。|Lets the team act and use skills faster.
+讓敵人睡著、沉默、減速或變弱:敵人攻擊高時很好用。|Puts enemies to sleep, silences, slows or weakens them: great against hard hitters.
+靠召喚、引爆、追擊這類特別的玩法。|Built around summons, detonation or follow-up attacks.
 白翼與緋翼・花間姊妹|White & Scarlet Wings · Sisters
 花・翼|Flower · Wing
 背靠背的翅膀|Wings Back to Back

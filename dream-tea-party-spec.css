@@ -742,3 +742,8 @@ html[lang=en] body #app#app#app#app#app .sheet :has(> .btn[data-act=gdone]){flex
 /* 2026-12-23 自動戰鬥:雙人角色名字較長,怒氣數字移到名字上方,不再疊在一起 */
 html body #app#app#app#app#app #s-battle .u.ally .u-name{font-size:9px;letter-spacing:0}
 html body #app#app#app#app#app #s-battle .u.ally .u-rg{transform:translateY(-14px)}
+/* 2026-12-23 技能分類:大類、細項都自動換行,不用左右滑 */
+html body #app#app#app#app#app .catbar.skbar{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;gap:6px!important;align-items:center}
+html body #app#app#app#app#app .catbar.skbar .cat{flex:1 1 30%!important;min-width:0!important;padding-left:6px!important;padding-right:6px!important;font-size:12.5px!important;white-space:nowrap;justify-content:center}
+html body #app#app#app#app#app .catbar.skbar .cat.sk2{flex:1 1 44%!important;font-size:12px!important}
+html body #app#app#app#app#app .catbar.skbar .skbr{flex:0 0 100%;height:1px;background:linear-gradient(90deg,transparent,#cdbcf080,transparent)}
