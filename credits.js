@@ -1,0 +1,22 @@
+/* 立繪作者名單。加一行 角色id: '作者名稱' 就會標出來;沒寫的角色不顯示。
+ * 出現在:角色詳情(名字下面)、抽到新角色的畫面、設定 → 立繪作者。
+ * 名稱照作者給的寫法,英文模式也不翻譯(translate="no")。 */
+(function () {
+  'use strict';
+  const D = globalThis.DC, UI = D.UI, L = D.L;
+  const C = D.CREDITS = {
+    // hanatati: '作者名稱',
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const of = id => Object.prototype.hasOwnProperty.call(C, id) && C[id] || '';
+  const list = () => D.CHARS.filter(c => of(c.id));
+  D.creditHTML = id => of(id) ? `<small class="art-by"><i>${L('立繪', 'Art')}</i><span translate="no">${esc(of(id))}</span></small>` : '';
+  UI.ACT.artcredits = () => UI.sheet(`<div class="mb-box art-list"><h3>${L('立繪作者', 'Artists')}</h3>
+    <p class="sub">${L('感謝大家讓自己的角色加入夢境茶會。', 'Thank you for letting your characters join the tea party.')}</p>
+    ${list().map(c => `<div class="set-row"><span>${esc(c.name)}</span><b translate="no">${esc(of(c.id))}</b></div>`).join('')}</div>`);
+  const extra0 = UI.settingsExtra;
+  UI.settingsExtra = () => (list().length ? `<div class="set-row"><span>🎨 ${L('立繪作者', 'Artists')}</span><button class="pill on" data-act="artcredits">${L('查看', 'View')}</button></div>` : '') + (extra0 ? extra0() : '');
+  const st = document.createElement('style');
+  st.textContent = '.art-list{padding-bottom:64px}.art-by{display:block;font-size:12px;line-height:1.5;letter-spacing:.04em;color:#e9defc;text-shadow:0 1px 4px #120921;overflow-wrap:anywhere}.art-by i{font-style:normal;opacity:.8;margin-right:.5em}.sc-band .art-by span{display:inline;font-size:inherit;letter-spacing:inherit}';
+  document.head.appendChild(st);
+})();

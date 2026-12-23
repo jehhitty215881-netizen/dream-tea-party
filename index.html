@@ -20,9 +20,9 @@
 <meta name="twitter:description" content="日系奇幻風格的網頁 RPG。">
 <meta name="claude:search" content="A mobile fantasy puzzle RPG: drag orbs on a 6x5 board to create combos, build a team of anime-style characters, heal with heart orbs, cast character skills, and play auto-battle stages. Dreamy purple fantasy atmosphere, character summoning and progression.">
 
-<link rel="stylesheet" href="./dream-tea-party.css?v=20261222-lav17">
-<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261222-lav17">
-<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261222-lav17">
+<link rel="stylesheet" href="./dream-tea-party.css?v=20261223-lav18">
+<link rel="stylesheet" href="./dream-tea-party-royal-ui.css?v=20261223-lav18">
+<link rel="stylesheet" href="./dream-tea-party-pages-polish.css?v=20261223-lav18">
 
 
 
@@ -34,9 +34,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="夢境茶會">
-<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261222-lav17">
-<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261222-lav17">
-<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261222-lav17">
+<link rel="stylesheet" href="./dream-tea-party-global-refinement.css?v=20261223-lav18">
+<link rel="stylesheet" href="./dream-tea-party-royal-hub.css?v=20261223-lav18">
+<link rel="stylesheet" href="./dream-tea-party-spec.css?v=20261223-lav18">
 </head>
 <body>
 <div id="app">
@@ -386,7 +386,7 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
 
   /* ---------- 畫面轉譯(只在英文模式啟用) ---------- */
   let obs = null;
-  const skipParent = p => p && (p.nodeName === 'STYLE' || p.nodeName === 'SCRIPT' || p.nodeName === 'TITLE' || p.lang === 'ja');   // 日文官方聲明不可改字
+  const skipParent = p => p && (p.nodeName === 'STYLE' || p.nodeName === 'SCRIPT' || p.nodeName === 'TITLE' || p.lang === 'ja' || p.translate === false);   // 日文官方聲明不可改字
   function doText(n) {
     if (skipParent(n.parentNode)) return;
     const v = n.nodeValue; if (n.__en === v || !CJK.test(v)) return;
@@ -5191,7 +5191,7 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
         ${cut ? `<img class="sc-img" src="${cut}" alt="${esc(c.name)}">` : '<div class="sc-ph">♠♥<br>♣♦</div>'}
         <div class="sc-new">${tagTxt || 'NEW!'}</div>
       </div>
-      <div class="sc-band"><span>${esc(c.sub)}</span><b>${esc(c.name)}</b></div>
+      <div class="sc-band"><span>${esc(c.sub)}</span><b>${esc(c.name)}</b>${D.creditHTML ? D.creditHTML(c.id) : ''}</div>
       <div class="sc-tags">${rarTag(c, 'tag rar')}<span class="tag role" style="background:${rc(c)}">${roleLong(c)}</span>${D.Elem && D.Elem.tagHTML ? D.Elem.tagHTML(c.id) : orb ? `<span class="tag" style="border-color:${orb.color}">${orb.sym} ${orb.name}珠</span>` : ''}<span class="tag">${esc(c.tag)}</span><span class="tag">${esc(c.elem)}</span></div>
       <div class="sc-sk"><h4><em>轉珠技能</em>${esc(c.ult.name)}${sk ? `<small>冷卻 ${sk.cd} 回合</small>` : ''}</h4><p>${esc(D.PZ ? D.PZ.describeSkill(c.id) : c.ult.desc)}</p></div>
       <div class="row sc-btns"><button class="btn" data-act="detail" data-id="${c.id}">詳細資料</button><button class="btn primary grow" data-act="scnext">${i < n - 1 ? '下一位 ▶' : '確定'}</button></div>
@@ -5400,7 +5400,7 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
     const sk = (tagTxt, name, cd, desc) => `<div class="skill"><h4><em>${tagTxt}</em>${esc(name)}${cd ? `<small>冷卻 ${Math.max(1, Math.round(cd / 2))} 回合</small>` : ''}</h4><p>${esc(desc)}</p></div>`;
     let h = `<div style="--rc:${rc(c)}">
       <div class="d-art${hasArt(c) ? '' : ' ph'}"><div class="d-img" style="${artStyle(c)}">${hasArt(c) ? '' : '♠♥♣♦'}</div>
-        <div class="nm"><b>${esc(c.name)}</b><span class="sub">${esc(c.sub)}</span></div></div>
+        <div class="nm"><b>${esc(c.name)}</b><span class="sub">${esc(c.sub)}</span>${D.creditHTML ? D.creditHTML(c.id) : ''}</div></div>
       ${UI.eqEffectHTML ? UI.eqEffectHTML(c) : ''}
       <div class="tags">${rarTag(c, 'tag rar')}${c.limited ? '<span class="tag lim">期間限定</span>' : ''}<span class="tag role" style="background:${rc(c)}">${roleLong(c)}</span>${D.Elem && D.Elem.tagHTML ? D.Elem.tagHTML(c.id) : ''}<span class="tag">${c.tag}</span><span class="tag">${c.elem}</span>
         ${o ? `<span class="tag lvtag">Lv.${lv}${o.bt ? ' ' + '◆'.repeat(o.bt) : ''}</span><span class="stars-big">${'★'.repeat(st)}${'☆'.repeat(D.CFG.maxStar - st)}</span>` : '<span class="tag">未獲得</span>'}</div>
@@ -8103,8 +8103,8 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
   D.BGM = B;
 })();
 </script>
-<script src="equipment-v2-draft.js?v=20261222-lav17"></script>
-<script src="./equipment-art.js?v=20261222-lav17"></script>
+<script src="equipment-v2-draft.js?v=20261223-lav18"></script>
+<script src="./equipment-art.js?v=20261223-lav18"></script>
 <script src="fight-stage-picker.js?v=20261217-petalboy-center1"></script>
 <script>(function () {
   'use strict';
@@ -8131,11 +8131,12 @@ addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG'
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="./equipment-v2-ui.js?v=20261222-lav17"></script>
-<script src="./equipment-dungeon.js?v=20261222-lav17"></script>
-<script src="./monsters.js?v=20261222-lav17"></script>
-<script src="./elements.js?v=20261222-lav17"></script>
-<script src="./mailbox.js?v=20261222-lav17"></script>
+<script src="./equipment-v2-ui.js?v=20261223-lav18"></script>
+<script src="./equipment-dungeon.js?v=20261223-lav18"></script>
+<script src="./monsters.js?v=20261223-lav18"></script>
+<script src="./elements.js?v=20261223-lav18"></script>
+<script src="./mailbox.js?v=20261223-lav18"></script>
+<script src="./credits.js?v=20261223-lav18"></script>
 <script src="./renderer-stage.js?v=20261219-renderer-shell1"></script>
 </body>
 </html>
