@@ -5,7 +5,17 @@
   'use strict';
   const D = globalThis.DC, UI = D.UI, L = D.L;
   const C = D.CREDITS = {
-    // hanatati: '作者名稱',
+    /* 2026-12-23 競賽 R 卡(名稱 = Purenista 顯示名稱) */
+    oneira: '∀ꓘ∀',
+    llwings: 'LL-海島探險家',
+    selina: '馬薇薇',
+    tynan: 'Kitzune',
+    tilsina: '迷鹿Milu',
+    roka: 'YAMIII',
+    xinai: '莉熙雅',
+    lumi: 'Rose E',
+    blackdog: '( ´;⌂;` )',
+    nightalice: '❥Miin✰',
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const of = id => Object.prototype.hasOwnProperty.call(C, id) && C[id] || '';

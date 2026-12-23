@@ -97,6 +97,16 @@
 
 | 檔案 | 來源／作者 | 授權／用途 | 狀態 |
 |---|---|---|---|
+| `oneira.3e85ba9c.webp` | Purenista 玩家「∀ꓘ∀」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `llwings.79857495.webp` | Purenista 玩家「LL-海島探險家」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `selina.dcfb60b7.webp` | Purenista 玩家「馬薇薇」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `tynan.acf792cf.webp` | Purenista 玩家「Kitzune」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `tilsina.78f761c6.webp` | Purenista 玩家「迷鹿Milu」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `roka.a48a4df1.webp` | Purenista 玩家「YAMIII」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `xinai.f1e6d26e.webp` | Purenista 玩家「莉熙雅」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `lumi.a80ac12e.webp` | Purenista 玩家「Rose E」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `blackdog.d22e1c85.webp` | Purenista 玩家「( ´;⌂;` )」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `nightalice.bb6e5499.webp` | Purenista 玩家「❥Miin✰」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
 | `alice.1c365205.webp` | 待確認 | 待確認 | 未核實 |
 | `blackcat.9c1900bd.webp` | 待確認 | 待確認 | 未核實 |
 | `bluebox.48ee82ba.webp` | 待確認 | 待確認 | 未核實 |
@@ -137,6 +147,16 @@
 
 | 檔案 | 來源／作者 | 授權／用途 | 狀態 |
 |---|---|---|---|
+| `oneira.c8e6eac4.webp` | Purenista 玩家「∀ꓘ∀」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `llwings.021ecc0b.webp` | Purenista 玩家「LL-海島探險家」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `selina.b3d4700b.webp` | Purenista 玩家「馬薇薇」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `tynan.6520f4cb.webp` | Purenista 玩家「Kitzune」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `tilsina.529130fc.webp` | Purenista 玩家「迷鹿Milu」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `roka.13e0dba3.webp` | Purenista 玩家「YAMIII」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `xinai.070add59.webp` | Purenista 玩家「莉熙雅」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `lumi.878e2889.webp` | Purenista 玩家「Rose E」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `blackdog.2cf4508c.webp` | Purenista 玩家「( ´;⌂;` )」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
+| `nightalice.542e5ac6.webp` | Purenista 玩家「❥Miin✰」投稿 #夢境卡牌R(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
 | `alice.551e2193.webp` | 待確認 | 待確認 | 未核實 |
 | `blackcat.60fa31be.webp` | 待確認 | 待確認 | 未核實 |
 | `bluebox.b524bbd7.webp` | 待確認 | 待確認 | 未核實 |

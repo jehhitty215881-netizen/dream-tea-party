@@ -5,6 +5,15 @@
   'use strict';
   const D = (globalThis.DC = globalThis.DC || {});
   const TERMS = `
+LL・雙翼|LL (Wings)
+奧涅菈|Oneira
+瑟琳娜|Selina
+提南|Tynan
+蒂爾席娜|Tilsina
+羅卡|Roka
+熙奈|Xi Nai
+黑狗|Hei Gou
+愛麗絲|Alice
 棉＆提塔子|Mian & Ti Ta Zi
 普通池|Standard
 QQ軟糖（聖誕）|QQ Ruan Tang (Xmas)
@@ -286,6 +295,121 @@ QQ軟糖(聖誕)|QQ Ruan Tang (Xmas)
 霜翼精靈|Frost-Wing Fairy
 暗翼精靈|Dark-Wing Fairy`;
   const TEXT = `
+沉睡主宰・永眠的博學者|Lord of Slumber · Ever-Sleeping Scholar
+夢境控場|Dream Control
+夢・月|Dream · Moon
+月牙抱枕|Moon Pillow
+沉入夢境|Sink into Dreams
+對單體造成 130% 傷害並拖入「夢境」:行動延遲(減速 40%,2 回合);有 35% 機率直接睡著(1 回合)。|Deals 130% damage to one enemy and pulls it into a dream: slowed 40% (2 turns), with a 35% chance to fall asleep (1 turn).
+月之領域|Moon Realm
+展開月之領域 5 回合:每 1 回合全體敵人受到 25% 攻擊的傷害,並有 30% 機率讓隨機一名敵人混亂(1 回合);立即對全體造成 120% 傷害,各有 45% 機率睡著(1 回合),並減速 25%(3 回合)。|Opens the Moon Realm for 5 turns: every turn all enemies take 25% ATK damage and a random enemy has a 30% chance to be confused (1 turn). Instantly deals 120% damage to all enemies, each with a 45% chance to fall asleep (1 turn), and slows them 25% (3 turns).
+夢境|Dream
+入睡|Asleep
+夢中迷路|Lost in a dream
+永眠|Eternal Sleep
+永眠的博學者|Ever-Sleeping Scholar
+荊棘王冠・黑白雙翼|Thorn Crown · Black & White Wings
+暗・翼|Dark · Wing
+落羽|Falling Feather
+中二詠唱|Dramatic Chant
+唸出超中二的咒語:對單體造成 280% 傷害,目標受到的傷害 +18%(3 回合)。|Chants an embarrassingly dramatic spell: deals 280% damage to one enemy, which takes +18% damage (3 turns).
+咒文刻印|Spell Mark
+黑白雙翼展開|Black & White Wings
+黑翼與白翼同時展開:自身攻擊 +30%(4 回合),全體敵人受到的傷害 +15%(4 回合);對全體造成 290% 傷害,再對目標追加 140% 傷害。|Both wings open at once: own ATK +30% (4 turns), all enemies take +15% damage (4 turns); deals 290% damage to all enemies and another 140% to the target.
+雙翼展開|Wings Open
+荊棘王冠|Crown of Thorns
+霜雪中的血色精靈・布蘭琪|Blood-Red Fairy in the Snow · Blanche
+魅惑/持續|Charm / DoT
+暗・蘋果|Dark · Apple
+遞出蘋果|Offer an Apple
+甜美的蘋果|Sweet Apple
+「這顆蘋果很甜喔」:對單體造成 130% 傷害與「蘋果毒」(持續傷害 3 回合,每回合 60% 攻擊),並有 45% 機率魅惑目標(混亂 1 回合)。|"This apple is very sweet": deals 130% damage to one enemy plus Apple Poison (60% ATK per turn for 3 turns), with a 45% chance to charm it (confused for 1 turn).
+蘋果毒|Apple Poison
+魅惑|Charm
+血色蘋果之雨|Rain of Red Apples
+紅色蘋果的光芒灑落:對全體造成 120% 傷害與「蘋果毒」(持續傷害 4 回合,每回合 70% 攻擊),全體敵人防禦 -25%、受到的傷害 +12%(4 回合),各有 35% 機率被魅惑(混亂 1 回合)。|Red apple light pours down: deals 120% damage to all enemies plus Apple Poison (70% ATK per turn for 4 turns), lowers their DEF by 25% and makes them take +12% damage (4 turns), each with a 35% chance to be charmed (confused for 1 turn).
+蘋果香|Apple Scent
+蘋果侵蝕|Apple Rot
+甜美的誘惑|Sweet Temptation
+黑山羊惡魔・大剪刀|Black Goat Demon · Great Scissors
+近戰爆發|Melee Burst
+暗・刃|Dark · Blade
+剪刀輕揮|Light Snip
+沉默剪裁|Silent Cut
+一聲不吭地剪下去:對單體造成 2 段傷害(各 140%),目標防禦 -25%(3 回合)。|Cuts without a word: hits one enemy twice (140% each) and lowers its DEF by 25% (3 turns).
+剪開防線|Cut Open
+山羊的大剪刀|The Goat's Great Scissors
+舉起大剪刀:自身攻擊 +30%(3 回合),對單體造成 460% 傷害;餘波再對全體造成 150% 傷害,全體防禦 -20%(3 回合)。|Raises the great scissors: own ATK +30% (3 turns), deals 460% damage to one enemy, then a shockwave deals 150% damage to all enemies and lowers their DEF by 20% (3 turns).
+山羊之力|Goat's Might
+黑山羊的刀刃|Black Goat's Blade
+布偶編織者・黑兔|Doll Weaver · Black Rabbit
+召喚/增益|Summon / Buff
+暗・布偶|Dark · Doll
+兔兔拍拍|Bunny Pat
+黑兔出來玩|Come Out, Black Rabbit
+召喚黑兔布偶(4 回合,每 1 回合攻擊 80%),並對單體造成 100% 傷害;全隊攻擊 +12%(3 回合)。|Summons a Black Rabbit Doll (4 turns, attacks for 80% every turn) and deals 100% damage to one enemy. Team ATK +12% (3 turns).
+黑兔布偶|Black Rabbit Doll
+縫線黑兔|Stitched Rabbit
+抱抱黑兔|Cuddle Rabbit
+黑兔大遊行|Black Rabbit Parade
+三隻黑兔一起進場(5 回合):黑兔布偶每 1 回合攻擊(100%)、縫線黑兔每 1 回合攻擊(75%)、抱抱黑兔每 1 回合治療最虛弱的友方(60% 攻擊);全隊攻擊 +20%(4 回合),並獲得 70% 攻擊的護盾(3 回合)。|Three black rabbits join in (5 turns): the Black Rabbit Doll attacks every turn (100%), the Stitched Rabbit attacks every turn (75%), and the Cuddle Rabbit heals the weakest ally every turn (60% ATK). The team gains ATK +20% (4 turns) and a shield worth 70% ATK (3 turns).
+布偶加油|Dolls' Cheer
+布偶編織|Doll Weaving
+黑禮帽・暗翼紳士|Black Top Hat · Dark-Winged Gentleman
+暗系持續|Dark DoT
+脫帽禮|Tip of the Hat
+暗影薄紗|Shadow Veil
+薄紗纏住單體:造成 130% 傷害與「暗蝕」(持續傷害 3 回合,每回合 70% 攻擊)。|A veil wraps one enemy: deals 130% damage plus Dark Erosion (70% ATK per turn for 3 turns).
+暗蝕|Dark Erosion
+黑色領域|Black Realm
+展開黑色領域 5 回合:每 1 回合對全體敵人造成 45% 攻擊的傷害;立即對全體造成 160% 傷害與「暗蝕」(持續傷害 3 回合,每回合 50% 攻擊)。|Opens the Black Realm for 5 turns: all enemies take 45% ATK damage every turn. Instantly deals 160% damage to all enemies plus Dark Erosion (50% ATK per turn for 3 turns).
+暗夜紳士|Gentleman of the Night
+意料之外的幽靈・白和服|Unexpected Ghost · White Kimono
+隱身/增益|Stealth / Buff
+幽・貓|Ghost · Cat
+輕輕碰一下|Gentle Touch
+沒有人發現我|Nobody Noticed Me
+悄悄隱身:自身 50% 機率迴避攻擊(3 回合),並放出體內的幽靈,對單體造成 170% 傷害。|Quietly vanishes: 50% chance to dodge attacks (3 turns), and lets out the ghost within to deal 170% damage to one enemy.
+隱身|Stealth
+幽靈的守護|Ghostly Protection
+一口氣放出幽靈的力量:對全體造成 110% 傷害,全隊獲得 110% 攻擊的護盾(3 回合)、攻擊 +15%(4 回合),並有 20% 機率迴避攻擊(3 回合)。|Releases all of the ghost's power: deals 110% damage to all enemies; the team gains a shield worth 110% ATK (3 turns), ATK +15% (4 turns) and a 20% chance to dodge attacks (3 turns).
+幽靈加護|Ghost's Blessing
+幽靈掩護|Ghost Cover
+不被察覺|Unnoticed
+豹之仙子・治療師|Leopard Fairy · Healer
+治療/防禦|Heal / DEF
+光・蝶|Light · Butterfly
+蝴蝶輕點|Butterfly Tap
+小小的安慰|Little Comfort
+全隊回復 130% 攻擊,生命最低的友方再回復 120% 攻擊。|Heals the team for 130% ATK, and the lowest-HP ally for another 120% ATK.
+花之領域|Flower Realm
+展開花之領域 5 回合:每 1 回合全隊回復 70% 攻擊,友方受到的治療 +20%;立即回復 100% 攻擊,全隊防禦 +25%(5 回合)。|Opens the Flower Realm for 5 turns: the team heals 70% ATK every turn and receives +20% healing. Instantly heals 100% ATK, and team DEF +25% (5 turns).
+花之守護|Flower Guard
+花園的安慰|Garden's Comfort
+小狗勾・紅黑制服|Good Boy · Red & Black Uniform
+混亂輸出|Chaos Damage
+暗・犬|Dark · Dog
+咬一口|Bite
+踩到底線|Crossing the Line
+撲上去亂咬:對單體造成 190% 傷害,並有 50% 機率使目標混亂(1 回合)。|Pounces and bites at random: deals 190% damage to one enemy, with a 50% chance to confuse it (1 turn).
+被煩到混亂|Annoyed into Confusion
+拆家時間|Time to Wreck the House
+把場地拆得亂七八糟:對全體造成 210% 傷害,每個敵人各自隨機中招:50% 機率防禦 -20%(3 回合)、50% 機率減速 30%(3 回合)、35% 機率沉默(2 回合)、30% 機率混亂(1 回合)。|Tears the place apart: deals 210% damage to all enemies. Each enemy rolls separately: 50% chance of DEF -20% (3 turns), 50% chance of a 30% slow (3 turns), 35% chance of silence (2 turns) and 30% chance of confusion (1 turn).
+被咬破|Bitten Through
+被絆住|Tripped
+傻眼|Speechless
+小狗勾出動|Good Boy, Go
+緋紅夜巡・暗影病房的守夜人|Crimson Night Patrol · Keeper of the Shadow Ward
+控場/淨化|Control / Cleanse
+暗・花|Dark · Flower
+打針時間|Time for Your Shot
+夜間巡房|Night Rounds
+溫柔地檢查傷患:清除全隊的負面狀態,全隊回復 70% 攻擊,並對單體造成 90% 傷害。|Gently checks the wounded: cleanses the team's debuffs, heals the team for 70% ATK and deals 90% damage to one enemy.
+暗影病房|Shadow Ward
+展開紫色陰影 5 回合:每 1 回合全體敵人減速 25%,並清除全隊的負面狀態;立即對全體造成 130% 傷害,各有 45% 機率被影手抓住(定身 1 回合)。|Spreads a violet shadow for 5 turns: every turn slows all enemies by 25% and cleanses the team. Instantly deals 130% damage to all enemies, each with a 45% chance to be seized by shadow hands (stunned for 1 turn).
+影手|Shadow Hand
+影手束縛|Shadow Grip
+守夜人|Night Keeper
 黑白花叢・齒輪引信雙人組|Black & White Blossoms · Gear-Fuse Duo
 引爆/持續傷害|Detonate / DoT
 暗・齒輪|Dark · Gears
