@@ -71,9 +71,9 @@ def main():
             const a0 = P.atkOf(P.units[0]); P._crit(ev, P.units[0], 100); P._crit(ev, P.units[0], 100);
             out.mf4 = { ratio: P.atkOf(P.units[0]) / a0, buffs: P.buffs.filter(b => b.tag === 'mf4').length, other: P.atkOf(P.units[1]) }; }
           // charge: speed+energy 0.5 → one extra cooldown step every 2 turns
-          { const P = __mk({ gear: { charge: 0.5 } }); P.units.forEach(u => u.cd = 10); const ev = [];
+          { const P = __mk({ gear: { charge: 0.5 } }); P.units.forEach(u => { u.cd = 10; u.charge0 = u.charge; u.charge = 0; }); out.head = P.units.every(u => Math.abs((u.charge0 || 0) - (u.gear.charge || 0) * u.maxCd * 0.35) < 1e-9); const ev = [];
             P._endTurn(ev, true); P._endTurn(ev, true); out.charge = P.units.map(u => u.cd); }
-          { const P = __mk({ gear: { charge: 0 } }); P.units.forEach(u => u.cd = 10); const ev = []; P._endTurn(ev, true); P._endTurn(ev, true); out.noCharge = P.units.map(u => u.cd); }
+          { const P = __mk({ gear: { charge: 0 } }); P.units.forEach(u => { u.cd = 10; u.charge0 = u.charge; u.charge = 0; }); out.head = P.units.every(u => Math.abs((u.charge0 || 0) - (u.gear.charge || 0) * u.maxCd * 0.35) < 1e-9); const ev = []; P._endTurn(ev, true); P._endTurn(ev, true); out.noCharge = P.units.map(u => u.cd); }
           // rose 4: a real hit grants shield = 8% of holder max HP; shield absorbs the next hit; a fully absorbed hit does not re-trigger
           { const P = __mk({ sets: i => i === 0 ? { rose4: true } : {} }); const ev = [];
             const hp0 = P.hp; P._teamHit(ev, 100); const sh1 = P.gshield; const hp1 = P.hp;
@@ -110,7 +110,7 @@ def main():
             out.ms.boss = P._modeSetMul(P.units[0], boss, 1, []); out.ms.mob = P._modeSetMul(P.units[0], mob, 1, []); }
           { const a = __mk({}), b = __mk({ sets: i => i === 0 ? { pzTime2: true, pzTime4: true } : {} }); out.ms.time = b.moveTime() - a.moveTime(); }
           { const a = __mk({ style: 'chain' }), b = __mk({ style: 'chain', sets: i => i === 1 ? { chTime2: true } : {} }); out.ms.chain = b.cfg.chainSec - a.cfg.chainSec; }
-          { const a = __mk({ style: 'tap' }), b = __mk({ style: 'tap', sets: i => i === 2 ? { tpBig4: true, tpFever4: true } : {} }); out.ms.taps = [b.cfg.tapPerTurn - a.cfg.tapPerTurn, b.cfg.feverTurns - a.cfg.feverTurns]; }
+          { const a = __mk({ style: 'tap' }), b = __mk({ style: 'tap', sets: i => i === 2 ? { tpBig4: true, tpFever4: true } : {} }); out.ms.taps = [b._tapBonus - (a._tapBonus | 0) + b.cfg.tapPerTurn - a.cfg.tapPerTurn, b.cfg.feverTurns - a.cfg.feverTurns]; }
           { const P = __mk({ style: 'chain', sets: i => i === 0 ? { chRhythm2: true } : {} }), Q = __mk({ style: 'chain', sets: i => i === 0 ? { chRhythm2: true, chRhythm4: true } : {} });
             out.ms.rhythm = [P._modeSetMul(P.units[0], null, 10, []), P._modeSetMul(P.units[0], null, 40, []), Q._modeSetMul(Q.units[0], null, 40, [])]; }
           { const P = __mk({ style: 'tap', sets: i => i === 0 ? { tpRage2: true, tpRage4: true } : {} }); const hi = P._modeSetMul(P.units[0], null, 1, []); P.hp = P.maxHp * 0.3; out.ms.rage = [hi, P._modeSetMul(P.units[0], null, 1, [])]; }
@@ -123,25 +123,25 @@ def main():
         })()''')
         chk('crit: rate 100% crits for 1.5 + critDamage', r['crit']['d'] == 200 and 'crit' in r['crit']['ev'], r['crit'])
         chk('crit: no crit rate = no change', r['noCrit'] == 100, r['noCrit'])
-        chk('moonflower 4pc: +10% atk on crit, refreshes instead of stacking, holder only',
-            abs(r['mf4']['ratio'] - 1.10) < 1e-9 and r['mf4']['buffs'] == 1, r['mf4'])
-        chk('speed/energy: 50% charge = one extra cooldown step per 2 turns', r['charge'] == [7, 7, 7, 7] and r['noCharge'] == [8, 8, 8, 8], r)
+        chk('moonflower 4pc: +15% atk on crit, refreshes instead of stacking, holder only',
+            abs(r['mf4']['ratio'] - 1.15) < 1e-9 and r['mf4']['buffs'] == 1, r['mf4'])
+        chk('speed/energy: 50% charge = one extra cooldown step per 2 turns', r['charge'] == [7, 7, 7, 7] and r['noCharge'] == [8, 8, 8, 8] and r['head'], r)
         chk('rose 4pc: shield 4% holder HP after a real hit; absorbed hit does not retrigger',
             r['rose']['lost1'] == 100 and abs(r['rose']['sh1'] - r['rose']['expect']) <= 1 and r['rose']['hp2'] and abs(r['rose']['sh2'] - (r['rose']['sh1'] - 10)) < 1e-6, r['rose'])
         chk('white tea 4pc: heal → 10% damage reduction this turn, no stacking, expires', abs(r['wt']['guard'] - 0.10) < 1e-9 and r['wt']['n'] == 1 and r['wtAfter'] == 0, r)
         chk('healing bonus +20% raises heart recovery', abs(r['hb'] - 1.2) < 0.01, r['hb'])
-        chk('ember 4pc: extra DoT tick about 35% of the time', 0.27 < r['ember'] < 0.43, r['ember'])
+        chk('ember 4pc: extra DoT tick about 50% of the time', 0.42 < r['ember'] < 0.58, r['ember'])
         chk('effect resist: capped at 60% vs enemy debuffs', 0.5 < r['resist'] < 0.7, r['resist'])
         chk('effect hit +30% raises skill DoT damage', abs(r['eh'] - 1.3) < 0.02, r['eh'])
         chk('starmetal 4pc (2 turns) and butterfly 4pc (2 turns) on cast/control', r['sm'] == {'smTurns': 2, 'bf': 2}, r['sm'])
         chk('all six sets active in all four modes', r['support'], r['support'])
         ms = r['ms']
-        chk('mode set: combo +3%/combo and +30% at 6 combos (holder only)', abs(ms['combo8'] - 1.21 * 1.3) < 1e-9 and abs(ms['combo3'] - 1.06) < 1e-9 and ms['other'] == 1, ms)
-        chk('mode set: boss hunter only against bosses', abs(ms['boss'] - 1.12 * 1.25) < 1e-9 and ms['mob'] == 1, ms)
+        chk('mode set: combo +5%/combo and +45% at 6 combos (holder only)', abs(ms['combo8'] - 1.35 * 1.45) < 1e-9 and abs(ms['combo3'] - 1.10) < 1e-9 and ms['other'] == 1, ms)
+        chk('mode set: boss hunter only against bosses', abs(ms['boss'] - 1.12 * 1.4) < 1e-9 and ms['mob'] == 1, ms)
         chk('mode set: +1.5 s move time (puzzle), +0.5 s chain time (2pc)', abs(ms['time'] - 1.5) < 1e-9 and abs(ms['chain'] - 0.5) < 1e-9, ms)
-        chk('mode set: tap +1 tap per turn, FEVER +1 turn', ms['taps'] == [1, 1], ms)
-        chk('mode set: rhythm +1.5%/chain capped 30%, 4pc 3% capped 60%', abs(ms['rhythm'][0] - 1.15) < 1e-9 and abs(ms['rhythm'][1] - 1.30) < 1e-9 and abs(ms['rhythm'][2] - 1.60) < 1e-9, ms)
-        chk('mode set: rage only below 50% HP', ms['rage'][0] == 1 and abs(ms['rage'][1] - 1.56) < 1e-9, ms)
+        chk('mode set: +1 tap per wave, FEVER +1 turn', ms['taps'] == [1, 1], ms)
+        chk('mode set: rhythm +2.5%/chain capped 40%, 4pc 5% capped 90%', abs(ms['rhythm'][0] - 1.25) < 1e-9 and abs(ms['rhythm'][1] - 1.40) < 1e-9 and abs(ms['rhythm'][2] - 1.90) < 1e-9, ms)
+        chk('mode set: rage only while not at full HP', ms['rage'][0] == 1 and abs(ms['rage'][1] - 1.495) < 1e-9, ms)
         chk('mode set: shield breaker halves the blocked loss', ms['shield'][1] == round(1000 * ms['shield'][2]) and ms['shield'][0] == round(1000 * (ms['shield'][2] + (1 - ms['shield'][2]) / 2)), ms)
         chk('mode sets only switch on in their own mode', ms['isolated'] and ms['supTap'] and sum(len(v) for v in ms['support'].values()) == 18, ms)
         chk('no page errors', not errs, errs)

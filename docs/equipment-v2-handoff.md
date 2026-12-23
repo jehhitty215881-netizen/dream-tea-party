@@ -168,3 +168,10 @@ Implementation order should follow the mode support matrix and add deterministic
 - Sources: set dungeons (tabs 通用 / 轉珠 / 連線 / 點消) and main-stage first clears in puzzle/chain/tap (half the time the mode's own set, fixed per stage). `rollSetId` without a pool only rolls the six core sets.
 - No art yet: items show slot icons until a 6×6 sheet per mode is sliced in.
 - Tests: `tests/equipment_pz_gear.py` (mode-set section); no-gear battles verified identical to the previous build.
+
+## 2026-12-24 戰鬥與裝備機制更新
+- 自動戰鬥:裝備速度 / 套裝加速真的影響冷卻與額外行動(`Battle.quick`);智慧目標改成集火(`smartFoe`);單體攻擊溢傷 `CFG.spill` 50%。
+- 轉珠類:有暴擊裝備就有 8% 基礎暴擊;命中一半算攻擊、抵抗一半算生命;速度 / 能量回復開場先累積冷卻進度。
+- 套裝數值用「穿 / 不穿同種子」模擬重調;疾點手套 4 件改每波 +1 次;先發制人改減傷。
+- `optimizeTeam/optimizeCharacter({ mode })` 走 `fitTeam`(套裝 + 模式 + 元素);估值表 `FIT_STATS` / `FIT_SETS` 改套裝後要重量。不給 mode = 舊演算法。
+- `fuse(save, { rarity, setId, slot })`:R×5→SR、SR×5→UR、UR×3→UR,只吃閒置且沒上鎖的。

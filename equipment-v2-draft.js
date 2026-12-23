@@ -31,20 +31,20 @@
   const SETS = ({
     moonflower: {
       name: '月影花冠',
-      two: { stat: 'critRate', value: 8, unit: '%' },
-      four: { trigger: 'crit', effect: 'attackUp', value: 10, turns: 2, react: '觸發元素反應時也會觸發(自身攻擊 +10%,2 回合)' },
+      two: { stat: 'critRate', value: 12, unit: '%' },
+      four: { trigger: 'crit', effect: 'attackUp', value: 15, turns: 2, react: '觸發元素反應時也會觸發(自身攻擊 +15%,2 回合)' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     ember: {
       name: '赤焰茶晶',
-      two: { stat: 'dotDamage', value: 20, unit: '%' },
-      four: { trigger: 'dotTick', chance: 35, effect: 'bonusDotHit', value: 1, react: '玫焰、月漣的持續傷害 +15%' },
+      two: { stat: 'dotDamage', value: 30, unit: '%' },
+      four: { trigger: 'dotTick', chance: 50, effect: 'bonusDotHit', value: 1, react: '玫焰、月漣的持續傷害 +15%' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     starmetal: {
       name: '星月秘銀',
-      two: { stat: 'energyRegen', value: 15, unit: '%' },
-      four: { trigger: 'ultimate', effect: 'speedUp', value: 20, turns: 2, react: '自身觸發的元素反應效果 +20%' },
+      two: { stat: 'energyRegen', value: 20, unit: '%' },
+      four: { trigger: 'ultimate', effect: 'speedUp', value: 30, turns: 2, react: '自身觸發的元素反應效果 +20%' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     rose: {
@@ -55,8 +55,8 @@
     },
     butterfly: {
       name: '幻蝶夢境',
-      two: { stat: 'effectHit', value: 15, unit: '%' },
-      four: { trigger: 'controlSuccess', effect: 'teamSpeedUp', value: 15, turns: 2, react: '糖封的易傷加倍(下一次受傷 +40%)' },
+      two: { stat: 'effectHit', value: 25, unit: '%' },
+      four: { trigger: 'controlSuccess', effect: 'teamSpeedUp', value: 25, turns: 2, react: '糖封的易傷加倍(下一次受傷 +40%)' },
       support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] }
     },
     whiteTea: {
@@ -72,27 +72,27 @@
    * kind:dmg 傷害倍率類、time 時間、heart 愛心、shield 破盾、taps 點擊次數、fever 狂熱。 */
   const MODE_SET_DEFS = {
     puzzle: [
-      ['pzCombo', '連擊花環', '每多 1 連擊，自身傷害 +3%', '一手 6 連擊以上，自身傷害再 +30%'],
+      ['pzCombo', '連擊花環', '每多 1 連擊，自身傷害 +5%', '一手 6 連擊以上，自身傷害再 +45%'],
       ['pzTime', '時之沙漏', '轉珠時間 +0.5 秒', '轉珠時間再 +1 秒'],
       ['pzHeart', '心之守護', '自身回復力 +20%', '一手消 5 顆以上愛心：本回合受到傷害 -15%'],
       ['pzColor', '珠色共鳴', '自身攻擊 +12%', '自身顏色一組消 5 顆以上：自身傷害再 +40%'],
       ['pzShield', '破盾之刃', '對有盾的敵人傷害 +25%', '盾沒滿足時被擋掉的傷害少一半'],
-      ['pzBoss', '首領獵手', '對首領傷害 +12%', '對首領傷害再 +25%']
+      ['pzBoss', '首領獵手', '對首領傷害 +12%', '對首領傷害再 +40%']
     ],
     chain: [
       ['chTime', '連鎖延時', '連線時間 +0.5 秒', '連線時間再 +1 秒'],
-      ['chLong', '長鏈之心', '這回合最長一條 ≥ 6 顆：自身傷害 +15%', '最長一條 ≥ 8 顆：自身傷害再 +30%'],
-      ['chRhythm', '連打節奏', '這回合每連 1 次，自身傷害 +1.5%（最多 +30%）', '改成每次 +3%（最多 +60%）'],
+      ['chLong', '長鏈之心', '這回合最長一條 ≥ 6 顆：自身傷害 +25%', '最長一條 ≥ 8 顆：自身傷害再 +45%'],
+      ['chRhythm', '連打節奏', '這回合每連 1 次，自身傷害 +2.5%（最多 +40%）', '改成每次 +5%（最多 +90%）'],
       ['chHeart', '心鏈', '自身回復力 +20%', '一回合消 5 顆以上愛心：本回合受到傷害 -15%'],
-      ['chFirst', '先發制人', '每一波第一回合，自身傷害 +20%', '每一波第一回合，自身傷害再 +30%'],
+      ['chFirst', '先發制人', '每一波前 2 回合，隊伍受到的攻擊傷害 -10%', '每一波前 2 回合，隊伍受到的攻擊傷害改成 -25%'],
       ['chBoss', '夢獵者', '對首領傷害 +12%', '對首領傷害再 +25%']
     ],
     tap: [
-      ['tpBig', '疾點手套', '點到 5 顆以上的一組，自身傷害 +10%', '每回合可以多點 1 次'],
-      ['tpFever', '狂熱節拍', 'FEVER 時自身傷害 +15%', 'FEVER 多 1 回合'],
-      ['tpCombo', '連點迴旋', '每多 1 連擊，自身傷害 +2%', '10 連擊以上，自身傷害再 +30%'],
+      ['tpBig', '疾點手套', '點到 5 顆以上的一組，自身傷害 +10%', '每一波可以多點 1 次'],
+      ['tpFever', '狂熱節拍', 'FEVER 時自身傷害 +30%', 'FEVER 多 1 回合，而且少 1 連擊就能進入'],
+      ['tpCombo', '連點迴旋', '每多 1 連擊，自身傷害 +3%', '10 連擊以上，自身傷害再 +45%'],
       ['tpHeart', '甜心點點', '自身回復力 +20%', '一次點掉 5 顆以上愛心：本回合受到傷害 -15%'],
-      ['tpRage', '逆境之刃', '隊伍生命低於 70%：自身傷害 +20%', '隊伍生命低於 70%：自身傷害再 +30%'],
+      ['tpRage', '逆境之刃', '隊伍沒有滿血時，自身傷害 +15%', '隊伍沒有滿血時，自身傷害再 +30%'],
       ['tpBoss', '星墜獵手', '對首領傷害 +12%', '對首領傷害再 +15%']
     ]
   };
@@ -779,6 +779,165 @@
     return assignment;
   }
 
+  /* ---------- 智慧配裝 2(2026-12-24):看模式、角色、元素,而且把套裝效果算進去 ----------
+   * 數字的單位是「一個人穿,整隊戰績大約提升幾 %」,用模擬量出來的(每格 700~2400 場,有穿 / 沒穿同一顆亂數種子比較)。
+   * 輸出(主C、副C)和其他定位分開量。改了套裝數值要重新量。 */
+  const FIT_KEYS = ['atk', 'hp', 'def', 'critRate', 'critDamage', 'speed', 'effectHit', 'effectResist', 'energyRegen', 'healingBonus', 'reactDmg'];
+  const FIT_STATS = {   // 每 16.5% 屬性(反應傷害每 66%)值多少
+    auto:   { dps: [1.6, 1.0, 1.0, 0.9, 0.4, 0.9, 0.5, 0.2, 0.5, 0, 0.5], sup: [1.6, 1.4, 0.9, 0.1, 0.05, 0.6, 0.5, 0.4, 0.6, 0.5, 0.2] },
+    puzzle: { dps: [1.6, 2.0, 1.0, 0.7, 0.4, 2.0, 0.9, 1.1, 1.8, 0.2, 0.3], sup: [1.3, 2.8, 1.7, 0.2, 0.1, 2.2, 0.6, 1.4, 2.2, 1.1, 0.3] },
+    chain:  { dps: [1.2, 1.2, 1.1, 0.8, 0.4, 2.6, 0.6, 1.0, 2.0, 0.2, 0.5], sup: [0.9, 1.6, 1.0, 0.3, 0.1, 2.6, 0.4, 0.9, 2.4, 0.4, 0.2] },
+    tap:    { dps: [2.2, 1.3, 0.6, 1.0, 0.6, 1.1, 1.0, 0.8, 0.8, 0.1, 0.7], sup: [0.8, 1.5, 1.2, 0.3, 0.1, 1.5, 0.5, 0.9, 1.4, 0.3, 0.6] }
+  };
+  const FIT_SETS = {   // [輸出 2 件, 輸出 4 件, 其他 2 件, 其他 4 件](4 件是總共,已含 2 件)
+    auto:   { moonflower: [0.6, 2.4, 0.4, 1.4], ember: [1, 2.2, 0.8, 1.8], starmetal: [1, 1.6, 1, 2], rose: [0.5, 1.1, 0.7, 1.5], butterfly: [0.5, 1.9, 0.6, 2], whiteTea: [0.2, 0.7, 1.1, 2.6], el: [1.7, 2.4, 0.9, 1.5] },
+    puzzle: { moonflower: [1, 1.4, 0.4, 0.9], ember: [0.8, 1.6, 0.6, 1.2], starmetal: [1.9, 2.4, 3, 3.6], rose: [0.6, 1.3, 0.7, 2], butterfly: [1.3, 1.5, 1, 1.6], whiteTea: [0.1, 1.3, 0.4, 2.3], el: [1.8, 2.9, 1.7, 2],
+      pzCombo: [0.6, 1, 0.3, 0.4], pzTime: [1, 2.2, 1, 2.2], pzHeart: [0.4, 0.6, 0.9, 1], pzColor: [1.3, 1.7, 0.8, 1], pzShield: [0.2, 1.2, 0.1, 0.4], pzBoss: [0.4, 1, 0.2, 0.7] },
+    chain:  { moonflower: [0.8, 1.2, 0.4, 0.9], ember: [0.5, 1, 0.4, 0.7], starmetal: [2.8, 3.4, 2.3, 2.6], rose: [0.4, 0.8, 0.7, 1.7], butterfly: [0.8, 0.9, 0.5, 0.6], whiteTea: [0.3, 1.9, 0.3, 2], el: [0.5, 1.5, 0.4, 1.2],
+      chTime: [1, 2.2, 1, 2.2], chLong: [0.4, 1.2, 0.2, 1], chRhythm: [0.4, 1, 0.2, 0.4], chHeart: [0.2, 0.9, 0.4, 1.5], chFirst: [0.3, 0.8, 0.3, 0.8], chBoss: [1, 2, 0.4, 1.2] },
+    tap:    { moonflower: [1.8, 2.8, 0.6, 0.9], ember: [0.4, 0.8, 0.3, 0.5], starmetal: [1.1, 1.3, 2.1, 2.7], rose: [0.7, 0.9, 0.6, 1.6], butterfly: [1.6, 1.7, 0.4, 0.6], whiteTea: [0.2, 1.7, 0.1, 2.4], el: [2.1, 3.6, 1, 2],
+      tpBig: [0.2, 4, 0.1, 2.4], tpFever: [0.3, 1.6, 0.2, 1.4], tpCombo: [1, 1.4, 0.2, 0.7], tpHeart: [0.1, 0.6, 0.2, 1.3], tpRage: [0.2, 0.6, 0.1, 0.2], tpBoss: [1.6, 3.3, 0.5, 1.3] }
+  };
+  /* 整隊共用、第二個人穿不會再疊的 4 件效果(數值 = 第二個人還剩幾成價值) */
+  const FIT_ONCE = { pzTime: 0, chTime: 0, tpBig: 0.1, tpFever: 0.3, pzHeart: 0.5, chHeart: 0.3, tpHeart: 0.3, chFirst: 0 };
+  const FIT_PREF = { output: ['atk', 'critRate', 'critDamage', 'reactDmg'], survival: ['hp', 'def', 'effectResist'], support: ['speed', 'energyRegen', 'healingBonus', 'effectHit'] };
+  const FIT_TANKY = new Set(['rose', 'whiteTea', 'pzHeart', 'chHeart', 'tpHeart', 'chFirst']);
+  function fitStatValue(item, table, preference) {
+    const add = { };
+    const lv = Math.max(0, Math.min(ENHANCEMENT.max, Number(item.enhancementLevel) || 0)), mul = 1 + ENHANCEMENT.per * lv;
+    Object.keys(item.mainStat || {}).forEach(k => { const st = STAT_SCORE_MAP[k], v = Number(item.mainStat[k]) * mul; if (st && v > 0) add[st] = (add[st] || 0) + v; });
+    (Array.isArray(item.subStats) ? item.subStats : []).forEach(x => { const st = x && STAT_SCORE_MAP[x.stat], v = x ? Number(x.value) : NaN; if (st && v > 0 && v <= 100) add[st] = (add[st] || 0) + v; });
+    let sum = 0;
+    FIT_KEYS.forEach((k, i) => { if (add[k]) sum += add[k] / (k === 'reactDmg' ? 66 : 16.5) * table[i] * (FIT_PREF[preference].includes(k) ? 1.5 : 1); });
+    return sum;
+  }
+  function fitSetValue(setId, pieces, ctx) {
+    if (pieces < 2) return 0;
+    const set = SETS[setId], t = FIT_SETS[ctx.mode]; if (!set || (set.mode && set.mode !== ctx.mode)) return 0;
+    const row = t[set.el ? 'el' : setId]; if (!row) return 0;
+    const o = ctx.dps ? 0 : 2, two = row[o], four = row[o + 1];
+    let v = pieces >= 4 ? four : two;
+    if (set.el) { if (set.el !== ctx.el) return pieces >= 4 ? 0.2 : 0; }
+    else if (setId === 'ember') { if (!ctx.cats.has('dot')) return 0; }
+    else if (setId === 'butterfly') { if (pieces >= 4 && !ctx.ctrl) v = two; }
+    else if (setId === 'whiteTea') { if (!ctx.cats.has('heal') && ctx.mode === 'auto') v *= 0.2; }
+    if (pieces >= 4 && ctx.once[setId] && Object.prototype.hasOwnProperty.call(FIT_ONCE, setId)) v = two * (FIT_ONCE[setId] ? 1 : 0) + (v - two) * FIT_ONCE[setId];
+    return v * (ctx.preference === 'survival' && FIT_TANKY.has(setId) ? 1.6 : 1);
+  }
+  function fitContext(charId, mode, preference, once) {
+    const c = (DC.charById && DC.charById[charId]) || { role: '特殊' }, cats = DC.skCats && c.skill ? DC.skCats(c) : new Set();
+    return { mode, preference, once, cats, dps: c.role === '主C' || c.role === '副C', el: DC.Elem && DC.Elem.charEl ? DC.Elem.charEl(charId) : null,
+      ctrl: ['stop', 'confuse', 'silence'].some(k => cats.has(k)) };
+  }
+  function fitEvaluate(items, ctx) {
+    const table = FIT_STATS[ctx.mode][ctx.dps ? 'dps' : 'sup'], n = {};
+    let v = 0; items.forEach(it => { if (!it) return; v += fitStatValue(it, table, ctx.preference); if (it.setId && SETS[it.setId]) n[it.setId] = (n[it.setId] || 0) + 1; });
+    Object.keys(n).forEach(id => { v += fitSetValue(id, n[id], ctx); });
+    return { v, n };
+  }
+  /* 一個角色的最佳組合:先試所有「4 件」「4+2」「2+2」「2+2+2」的套裝組合,每種用動態規劃決定哪一格放哪一套 */
+  function fitCharacter(pool, fixed, ctx) {
+    const table = FIT_STATS[ctx.mode][ctx.dps ? 'dps' : 'sup'], S = SLOTS.map(x => x.id);
+    const any = {}, bySet = {}, have = {};
+    S.forEach(sl => {
+      const list = fixed[sl] ? [fixed[sl]] : pool[sl];
+      list.forEach(it => {
+        const x = { it, v: fitStatValue(it, table, ctx.preference) + (it._cur ? 1e-6 : 0) };
+        if (!any[sl] || x.v > any[sl].v) any[sl] = x;
+        if (it.setId && SETS[it.setId]) { const b = bySet[it.setId] = bySet[it.setId] || {}; if (!b[sl]) have[it.setId] = (have[it.setId] || 0) + 1; if (!b[sl] || x.v > b[sl].v) b[sl] = x; }
+      });
+    });
+    const val = (id, k) => fitSetValue(id, k, ctx);
+    const ids = Object.keys(have), four = ids.filter(id => have[id] >= 4 && val(id, 4) > 0), two = ids.filter(id => have[id] >= 2 && val(id, 2) > 0).sort((a, b) => val(b, 2) - val(a, 2)).slice(0, 12);
+    const plans = [[]]; four.forEach(a => { plans.push([[a, 4]]); two.forEach(b => { if (b !== a) plans.push([[a, 4], [b, 2]]); }); });
+    two.forEach((a, i) => { plans.push([[a, 2]]); two.slice(i + 1).forEach((b, j) => { plans.push([[a, 2], [b, 2]]); two.slice(i + j + 2).forEach(c => plans.push([[a, 2], [b, 2], [c, 2]])); }); });
+    let best = null;
+    plans.forEach(plan => {
+      let states = { '': { need: plan.map(p => p[1]), v: 0, pick: [] } };
+      S.forEach((sl, si) => {
+        const next = {}, left = S.length - si - 1;
+        const put = (need, v, pick) => { if (need.reduce((a, b) => a + b, 0) > left) return; const k = need.join(','); if (!next[k] || v > next[k].v) next[k] = { need, v, pick }; };
+        Object.keys(states).forEach(key => {
+          const st = states[key];
+          put(st.need, st.v + (any[sl] ? any[sl].v : 0), st.pick.concat(any[sl] ? any[sl].it : null));
+          plan.forEach((p, i) => { const x = bySet[p[0]][sl]; if (st.need[i] > 0 && x) { const nd = st.need.slice(); nd[i]--; put(nd, st.v + x.v, st.pick.concat(x.it)); } });
+        });
+        states = next;
+      });
+      Object.keys(states).forEach(k => { const e = fitEvaluate(states[k].pick, ctx); if (!best || e.v > best.v + 1e-9) best = { v: e.v, n: e.n, pick: states[k].pick }; });
+    });
+    return best;
+  }
+  function fitTeam(save, ids, mode, preference, allowTake) {
+    const next = clone(save), before = clone(save.gear), idx = equippedIndex(save.gear), team = new Set(ids), used = new Set(), items = save.gear.items;
+    const isDps = id => { const c = DC.charById && DC.charById[id]; return !!c && (c.role === '主C' || c.role === '副C'); };
+    const order = ids.slice().sort((a, b) => isDps(b) - isDps(a));
+    const run = (list, prefer) => {
+      const once = {}, u = new Set(), out = {}; let total = 0;
+      list.forEach(id => {
+        const cur = save.gear.equipped[id] || {}, fixed = {}, pool = {};
+        SLOTS.forEach(sl => {
+          const c = items[cur[sl.id]]; if (c && c.locked === true) fixed[sl.id] = c;
+          pool[sl.id] = prefer ? (c ? [c] : []) : Object.keys(items).filter(uid => {
+            const it = items[uid]; if (!it || it.slot !== sl.id || u.has(uid)) return false;
+            const o = idx[uid] && idx[uid].charId; if (o === id) return true;
+            return it.locked !== true && (!o || team.has(o) || allowTake);
+          }).map(uid => Object.assign({}, items[uid], { _cur: cur[sl.id] === uid }));
+        });
+        const ctx = fitContext(id, mode, preference, once), r = prefer ? Object.assign(fitEvaluate(SLOTS.map(sl => items[cur[sl.id]] || null), ctx), { pick: SLOTS.map(sl => items[cur[sl.id]] || null) }) : fitCharacter(pool, fixed, ctx);
+        r.pick.forEach(it => { if (it) u.add(it.id); });
+        Object.keys(r.n).forEach(k => { if (r.n[k] >= 4) once[k] = true; });
+        out[id] = r; total += r.v;
+      });
+      return { out, total };
+    };
+    const now = run(order, true); let plan = run(order, false);
+    const alt = ids.length > 1 ? run(ids.slice().reverse(), false) : plan; if (alt.total > plan.total + 1e-9) plan = alt;   // 換個順序分配,取總分高的
+    const changes = [], better = plan.total > now.total + 1e-4;
+    if (better) {
+      const gear = next.gear, target = {};
+      ids.forEach(id => { gear.equipped[id] = gear.equipped[id] || {}; plan.out[id].pick.forEach((it, i) => { target[id + '|' + SLOTS[i].id] = it ? it.id : null; }); });
+      const chosen = new Set(Object.values(target).filter(Boolean));
+      Object.keys(gear.equipped).forEach(cid => Object.keys(gear.equipped[cid] || {}).forEach(sl => { if (chosen.has(gear.equipped[cid][sl]) || team.has(cid)) delete gear.equipped[cid][sl]; }));
+      ids.forEach(id => SLOTS.forEach(sl => {
+        const to = target[id + '|' + sl.id], from = (before.equipped[id] || {})[sl.id] || null;
+        if (to) gear.equipped[id][sl.id] = to; if ((to || null) !== from) changes.push({ characterId: id, slot: sl.id, from, to: to || null });
+      }));
+      const audit = validateOwnership(next); if (!audit.ok) return { ok: false, err: 'equipment-ownership-corrupt', details: audit.errors };
+    }
+    const src = better ? plan : now, sets = {};
+    ids.forEach(id => { sets[id] = Object.keys(src.out[id].n).filter(k => src.out[id].n[k] >= 2 && fitSetValue(k, src.out[id].n[k], fitContext(id, mode, preference, {})) > 0).map(k => ({ setId: k, pieces: src.out[id].n[k] >= 4 ? 4 : 2 })); });
+    return { ok: true, save: next, changes, preference, mode, allowTakeFromOthers: allowTake, beforeGear: before, afterGear: clone(next.gear), scoreBefore: now.total, scoreAfter: better ? plan.total : now.total, sets };
+  }
+
+  /* ---------- 裝備合成(2026-12-24):把用不到的裝備換成指定套裝、指定部位 ----------
+   * R ×5 → SR ×1、SR ×5 → UR ×1、UR ×3 → UR ×1。只吃「沒上鎖、沒人穿」的,先吃副屬性最差的;副屬性重新隨機。 */
+  const FUSION = Object.freeze({ R: Object.freeze({ need: 5, to: 'SR', gold: 1000 }), SR: Object.freeze({ need: 5, to: 'UR', gold: 5000 }), UR: Object.freeze({ need: 3, to: 'UR', gold: 10000 }) });
+  function fusionStock(save, rarity, keep) {
+    if (!v2Ready(save)) return [];
+    const worn = equippedUidSet(save.gear), k = keep || {};
+    const total = it => (it.subStats || []).reduce((a, x) => a + (Number(x && x.value) || 0) / (SUBSTAT_SCALE[x.stat] || 1), 0);
+    return Object.keys(save.gear.items).filter(uid => { const it = save.gear.items[uid]; return it && it.rarity === rarity && it.locked !== true && !worn.has(uid) && !(k.setId && it.setId === k.setId && it.slot === k.slot); })
+      .sort((a, b) => total(save.gear.items[a]) - total(save.gear.items[b]) || (a < b ? -1 : 1));
+  }
+  function fuse(save, opts, rng) {
+    if (!v2Ready(save)) return { ok: false, err: 'v2-save-not-ready' };
+    const o = opts || {}, f = Object.prototype.hasOwnProperty.call(FUSION, o.rarity) ? FUSION[o.rarity] : null;
+    if (!f) return { ok: false, err: 'invalid-gear-rarity' };
+    if (!SLOT_IDS.has(o.slot)) return { ok: false, err: 'invalid-item-slot' };
+    if (!Object.prototype.hasOwnProperty.call(SETS, o.setId)) return { ok: false, err: 'invalid-set-id' };
+    const gold = Number(save.gold); if (!Number.isFinite(gold) || gold < f.gold) return { ok: false, err: 'not-enough-gold', need: f.gold };
+    const audit = validateOwnership(save); if (!audit.ok) return { ok: false, err: 'equipment-ownership-corrupt', details: audit.errors };
+    const stock = fusionStock(save, o.rarity, o.rarity === f.to ? { setId: o.setId, slot: o.slot } : null);   // UR 重抽:不吃「同套同部位」的,免得吃掉想留的
+    if (stock.length < f.need) return { ok: false, err: 'not-enough-items', have: stock.length, need: f.need };
+    const removed = stock.slice(0, f.need), next = clone(save);
+    removed.forEach(uid => { delete next.gear.items[uid]; });
+    const g = grantGear(next, { rarity: f.to, setId: o.setId, slot: o.slot, source: 'fusion' }, rng);
+    if (!g.ok) return g;
+    g.save.gold = gold - f.gold;
+    return { ok: true, save: g.save, uid: g.uid, item: g.item, removed, gold: f.gold };
+  }
+
   function optimizeTeam(save, characterIds, options) {
     if (!v2Ready(save)) return { ok:false, err:'v2-save-not-ready' };
     const audit=validateOwnership(save);
@@ -787,6 +946,7 @@
     if(!ids.length || ids.length>6) return { ok:false, err:'invalid-team-size' };
     const opts=options&&typeof options==='object'?options:{};
     const preference=PREF_WEIGHTS[opts.preference]?opts.preference:'output';
+    if(opts.mode&&FIT_STATS[opts.mode]) return fitTeam(save,ids,opts.mode,preference,opts.allowTakeFromOthers!==false);
     const allowTake=opts.allowTakeFromOthers!==false;
     const teamSet=new Set(ids), currentIndex=equippedIndex(save.gear);
     const before=clone(save.gear), next=clone(save), changes=[];
@@ -1132,6 +1292,7 @@
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     MAX_ITEMS, SALVAGE_WARNING_AT, PREF_WEIGHTS, substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
     validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, grantGear, GEAR_TABLE, gearName, renameAll, CORE_SET_IDS, MODE_SET_IDS, ELEM_SET_IDS, listItems, inventoryStatus, trimInventory,
+    FUSION, fusionStock, fuse, fitSetValue, FIT_SETS,
     scoreItem, optimizeCharacter, optimizeTeam, restoreOptimization, salvageMany,
     rollEquipmentRarity, rollSetId, resolveEffectChance, scaleEnergyGain, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit, rollback,
     flags: { enabled: false }   // live-game switch: migration is wired into the save loader but stays OFF until release

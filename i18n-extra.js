@@ -309,6 +309,32 @@ QQ軟糖(聖誕)|QQ Ruan Tang (Xmas)
 霜翼精靈|Frost-Wing Fairy
 暗翼精靈|Dark-Wing Fairy`;
   const TEXT = `
+復原|Undo
+配這位|This one
+配整隊|Whole team
+依「{}」模式・套裝也算進去|For {1} mode · set effects included
+會看目前的模式、角色的定位和元素，自動湊 4＋2 或 2＋2＋2 套裝。上鎖的裝備不會被移動，也不會分解任何裝備。|Looks at your current mode and each character's role and element, then builds 4+2 or 2+2+2 sets. Locked gear is never moved and nothing is salvaged.
+每一波可以多點 1 次|1 extra tap per wave
+每一波前 2 回合，隊伍受到的攻擊傷害 -{}%|First 2 turns of each wave: team takes {1}% less attack damage
+每一波前 2 回合，隊伍受到的攻擊傷害改成 -{}%|First 2 turns of each wave: reduction raised to {1}%
+FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and needs 1 less combo
+隊伍沒有滿血時，自身傷害 +{}%|While the team is not at full HP: own damage +{1}%
+隊伍沒有滿血時，自身傷害再 +{}%|While the team is not at full HP: own damage +{1}% more
+一半算攻擊|Half counts as ATK
+一半算生命|Half counts as HP
+縮短技能冷卻|Shortens cooldowns
+⚗ 裝備合成|⚗ Gear Fusion
+⚗ 裝備合成：用不到的換成想要的套裝|⚗ Gear Fusion: turn spares into the set you want
+只會用掉沒上鎖、沒人穿的裝備，先用副屬性最差的。想留的請先上鎖。|Only uses unlocked gear nobody is wearing, worst substats first. Lock anything you want to keep.
+① 拿什麼換|① Trade in
+② 想要的套裝|② Set you want
+③ 部位|③ Slot
+有 {} 件|{1} spare
+閒置的 {} 不夠（{} / {}）|Not enough spare {1} ({2} / {3})
+合成 {}　🪙 {}|Fuse {1}　🪙 {2}
+金幣不夠，需要 🪙 {}|Not enough gold, need 🪙 {1}
+閒置的裝備不夠|Not enough spare gear
+集中打最快能打倒的敵人,控制技能挑攻擊最高的;避開盾、反擊、吸收,優先處理倒數炸彈|Focuses the enemy that falls fastest, uses control on the hardest hitter; avoids shields, counters and absorbs, and handles countdown bombs first
 ♛ 隊長・{}|♛ Leader · {}
 輔助・治療|Support · Healing
 輔助・護盾|Support · Shield
@@ -742,7 +768,7 @@ QQ軟糖(聖誕)|QQ Ruan Tang (Xmas)
 ＋ 裝備|+ Gear
 產生中…(量一下流暢度)|Generating… (measuring smoothness)
 🗝 秘境|🗝 Dungeon
-依「強隊裡出現的比例」分級({} 加入元素反應後重新統計,星級 0、建議等級、隨機組隊)。養成、星級、裝備和搭配都會改變強弱,僅供參考。點角色看攻略。⭐ = 這個模式是他的專長。|Ranked by how often each character shows up in strong teams (recounted {1} with elemental reactions; 0★, recommended level, random teams). Levels, stars, gear and team-mates all change the picture, so treat this as a guide. Tap a character for tips. ⭐ = this mode is their specialty.
+依「強隊裡出現的比例」分級({} 戰鬥更新後重新統計,星級 0、建議等級、隨機組隊)。養成、星級、裝備和搭配都會改變強弱,僅供參考。點角色看攻略。⭐ = 這個模式是他的專長。|Ranked by how often each character shows up in strong teams (recounted {1} with elemental reactions; 0★, recommended level, random teams). Levels, stars, gear and team-mates all change the picture, so treat this as a guide. Tap a character for tips. ⭐ = this mode is their specialty.
 ♦ 紅珠|♦ Red orb
 ✦ 藍珠|✦ Blue orb
 ☾ 金珠|☾ Gold orb

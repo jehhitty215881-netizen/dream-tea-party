@@ -747,3 +747,17 @@ html body #app#app#app#app#app .catbar.skbar{display:flex!important;flex-wrap:wr
 html body #app#app#app#app#app .catbar.skbar .cat{flex:1 1 30%!important;min-width:0!important;padding-left:6px!important;padding-right:6px!important;font-size:12.5px!important;white-space:nowrap;justify-content:center}
 html body #app#app#app#app#app .catbar.skbar .cat.sk2{flex:1 1 44%!important;font-size:12px!important}
 html body #app#app#app#app#app .catbar.skbar .skbr{flex:0 0 100%;height:1px;background:linear-gradient(90deg,transparent,#cdbcf080,transparent)}
+/* 2026-12-24 裝備合成 */
+html body #app#app#app#app#app .eqv2-fuse-open{width:100%;margin-top:6px}
+.eqv2-fuse-t{margin:12px 0 5px;font-size:13px;font-weight:700;color:#e9dcff}
+.eqv2-fuse-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.eqv2-fuse-row>button{flex:1 1 0;min-width:0;min-height:38px;font-size:12px}
+.eqv2-fuse-row.three>button{flex:1 1 30%}
+.eqv2-fuse-row>button small{display:block;opacity:.75;font-size:10.5px}
+.eqv2-fuse-note{font-size:12px;line-height:1.55;color:#cfc2ea}
+.eqv2-fuse-got{display:flex;align-items:center;gap:10px;margin:10px 0;padding:8px 10px;border-radius:12px;background:#ffffff14}
+.eqv2-fuse-got small{display:block;font-size:12px;line-height:1.5;opacity:.85}
+.eqv2-fuse{padding:0 8px 14px}
+.eqv2-fuse-row>button{letter-spacing:0;padding-left:3px;padding-right:3px}
+html[lang=en] .eqv2-fuse-row>button{font-size:11px}
+html body #app#app#app#app#app .eqv2-optimizer .btn,html body #app#app#app#app#app .eqv2-fuse-open{white-space:nowrap}

@@ -20,6 +20,11 @@
         ['投稿', '在 Purenista 標註 #夢境茶會雙人'], ['畫面', '雙角色為主,背景純白或純灰,四周留白'], ['註記', '一定要寫角色名稱,稱號選填'],
         ['第一名', '自己的角色滿星 + 💎3000'], ['二、三名', '自己的角色滿星 + 💎1500'], ['其他入選', '💎1000'], ['參加獎', '💎300'],
         '作品須為本人創作。獎勵用兌換碼發送,請先到「設定」複製玩家 ID。'], link: null },
+    { id: 'battle-gear-20261224', start: '2026-12-24', end: '2027-01-10', icon: '⚔️', title: '戰鬥與裝備更新', en: 'Battle & gear update',
+      body: ['這次把戰鬥和裝備一起整理過。', ['自動戰鬥', '會集中打快倒下的敵人,多出來的傷害一半轉給下一個'], ['裝備速度', '真的會加快技能、有機會多行動一次'], ['智慧配裝', '看模式和元素,自動湊套裝'], ['裝備合成', '用不到的裝備換成指定套裝、指定部位'],
+        '疾點手套 4 件太強,改成每一波多點 1 次;月影、星月、幻蝶、赤焰和多套模式套裝變強。'],
+      enBody: ['Battles and gear got a tune-up.', ['Auto battle', 'Focuses weakened enemies; half the overkill carries over'], ['Gear SPD', 'Now speeds up skills and can grant extra actions'], ['Auto-equip', 'Builds sets for your mode and elements'], ['Gear Fusion', 'Trade spares for the set and slot you want'],
+        'Quick-Tap 4-pc was too strong and now gives 1 extra tap per wave. Several other sets were buffed.'], link: null },
     { id: 'qqxmas-2026', start: '2026-12-22', end: '2026-12-31', icon: '🎄', title: '期間限定:QQ軟糖(聖誕)', en: 'Limited: QQ Ruan Tang (Xmas)',
       body: ['聖誕限定池開放中!抽到 UR 時,50% 是 QQ軟糖(聖誕)。', ['期間', '12/22 ~ 12/31'], '花&琳醬的限定池到 12/26 為止,兩個池的保底分開計算。'],
       enBody: ['The Christmas banner is open! When you pull a UR, there\'s a 50% chance it\'s QQ Ruan Tang (Xmas).', ['Period', '12/22 - 12/31'], 'The Hua & Lin banner runs until 12/26. Each banner keeps its own pity.'], act: { t: '前往召喚', en: 'Go to Summon', go: 'summon' } }

@@ -163,17 +163,18 @@
       filterButton('eqv2filter','unworn',gearPrefs.unworn?'0':'1','只看閒置',gearPrefs.unworn) +
       filterButton('eqv2filter','groupBySet',gearPrefs.groupBySet?'0':'1','依套裝分組',gearPrefs.groupBySet) +
       filterButton('eqv2filter','clear','1','清除篩選',false) + '</div>';
-    const optimizerControls = v2On ? '<section class="eqv2-panel eqv2-optimizer"><div class="eqv2-section-head"><b>✦ 智慧配裝</b><span>依角色定位與偏好估分</span></div>' +
+    const modeName = m => ({ puzzle: '轉珠', chain: '連線', tap: '點消', auto: '自動' }[m] || '轉珠');
+    const optimizerControls = v2On ? '<section class="eqv2-panel eqv2-optimizer"><div class="eqv2-section-head"><b>✦ 智慧配裝</b><span>依「' + esc(modeName(G.s.mode)) + '」模式・套裝也算進去</span></div>' +
       '<div class="eqv2-filter-row"><span>評分偏好</span>' +
       filterButton('eqv2pref','preference','output','輸出',gearPrefs.preference==='output') +
       filterButton('eqv2pref','preference','survival','生存',gearPrefs.preference==='survival') +
       filterButton('eqv2pref','preference','support','輔助',gearPrefs.preference==='support') + '</div>' +
       '<div class="eqv2-filter-row">' + filterButton('eqv2pref','allowTakeFromOthers',gearPrefs.allowTakeFromOthers?'0':'1','允許從其他角色取裝',gearPrefs.allowTakeFromOthers) + '</div>' +
-      '<div class="eqv2-item-actions"><button class="btn gold" data-act="eqv2optimize">最佳化目前角色</button><button class="btn" data-act="eqv2optimizeteam">最佳化整隊</button>' +
-      (lastOptimization ? '<button class="btn" data-act="eqv2undo">復原上次最佳化</button>' : '') + '</div>' +
-      '<small class="eqv2-set-note">評分是配裝推薦估值，不是實際戰鬥傷害或官方戰力；最佳化不會分解裝備。上鎖裝備不會被移動。</small></section>' : '';
+      '<div class="eqv2-item-actions"><button class="btn gold" data-act="eqv2optimize">配這位</button><button class="btn" data-act="eqv2optimizeteam">配整隊</button>' +
+      (lastOptimization ? '<button class="btn" data-act="eqv2undo">復原</button>' : '') + '</div>' +
+      '<small class="eqv2-set-note">會看目前的模式、角色的定位和元素，自動湊 4＋2 或 2＋2＋2 套裝。上鎖的裝備不會被移動，也不會分解任何裝備。</small></section>' : '';
     const salvageControls = v2On ? '<div class="eqv2-filter-row eqv2-salvage-row"><span>批次分解</span>' +
-      ['R','SR','UR'].map(r=>'<button type="button" class="eqv2-filter-chip" data-act="eqv2salvage" data-rarity="' + r + '">分解閒置 ' + r + '</button>').join('') + '</div>' : '';
+      ['R','SR','UR'].map(r=>'<button type="button" class="eqv2-filter-chip" data-act="eqv2salvage" data-rarity="' + r + '">分解閒置 ' + r + '</button>').join('') + '</div><button type="button" class="btn eqv2-fuse-open" data-act="eqv2fuse">⚗ 裝備合成</button>' : '';
     const warning = v2On && inventoryStatus.nearLimit ? '<div class="eqv2-cap-warning">⚠ 裝備庫已達 ' + inventoryStatus.count + ' / ' + inventoryStatus.limit + ' 件，請整理閒置裝備；鎖定與穿戴中的裝備不會列入批次分解。</div>' : '';
     const trimNotice = s.eqTrimNotice ? '<div class="eqv2-cap-warning">' +
       (s.eqTrimNotice.error ? '⚠ 上鎖與穿戴中的裝備數量已超過容量上限（' + esc(s.eqTrimNotice.protectedCount) + ' / ' + esc(s.eqTrimNotice.limit) + '），系統沒有刪除任何受保護裝備。請先手動整理。' :
@@ -542,17 +543,18 @@
       if(!result.changes.length) return UI.toast('目前配置已是最佳化結果，沒有需要調整的部位');
       lastOptimization={beforeGear:result.beforeGear,afterGear:result.afterGear};
       G.s.gear=result.save.gear; G.save(); rerenderGear();
-      UI.toast(label+'完成，已調整 '+result.changes.length+' 個部位；可按「復原上次最佳化」');
+      const tr=t=>D.lang==='en'&&D.I18N?D.I18N.translate(t):t, names=Array.from(new Set(Object.values(result.sets||{}).flat().map(x=>tr(V.SETS[x.setId].name)+D.L(' '+x.pieces+' 件',' '+x.pieces+'-pc'))));
+      const nm=names.slice(0,3).join(D.L('、',', '))+(names.length>3?'…':''); UI.toast(D.L(label+'完成，換了 '+result.changes.length+' 件'+(nm?'：'+nm:''),'Done: '+result.changes.length+' pieces changed'+(nm?' ('+nm+')':'')));
     }
     UI.ACT.eqv2optimize = () => {
       if(!v2Live()) return UI.toast('目前僅供安全預覽');
-      const r=V.optimizeCharacter(G.s,selected,{preference:gearPrefs.preference,allowTakeFromOthers:gearPrefs.allowTakeFromOthers});
+      const r=V.optimizeCharacter(G.s,selected,{mode:G.s.mode||'puzzle',preference:gearPrefs.preference,allowTakeFromOthers:gearPrefs.allowTakeFromOthers});
       applyOptimization(r,'目前角色配裝');
     };
     UI.ACT.eqv2optimizeteam = () => {
       if(!v2Live()) return UI.toast('目前僅供安全預覽');
       const ids=(G.s.team||[]).filter(id=>G.owned(id));
-      const r=V.optimizeTeam(G.s,ids,{preference:gearPrefs.preference,allowTakeFromOthers:gearPrefs.allowTakeFromOthers});
+      const r=V.optimizeTeam(G.s,ids,{mode:G.s.mode||'puzzle',preference:gearPrefs.preference,allowTakeFromOthers:gearPrefs.allowTakeFromOthers});
       applyOptimization(r,'整隊配裝');
     };
     UI.ACT.eqv2undo = () => {
@@ -589,6 +591,31 @@
           UI.updateRes&&UI.updateRes(); rerenderGear(); UI.toast('已分解裝備');
         }}
       ]);
+    };
+    /* 裝備合成 */
+    const fz={rarity:'SR',setId:'moonflower',slot:'head',grp:'core'};
+    const GRP=[['core','通用',V.CORE_SET_IDS],['elem','元素',V.ELEM_SET_IDS],['puzzle','轉珠',V.MODE_SET_IDS.puzzle],['chain','連線',V.MODE_SET_IDS.chain],['tap','點消',V.MODE_SET_IDS.tap]];
+    function fuseHTML(got) {
+      const f=V.FUSION[fz.rarity], keep=q=>V.FUSION[q].to===q?{setId:fz.setId,slot:fz.slot}:null, have=q=>V.fusionStock(G.s,q,keep(q)).length, ok=have(fz.rarity)>=f.need&&G.s.gold>=f.gold;
+      const chip=(k,v,label,on)=>'<button type="button" class="eqv2-filter-chip'+(on?' on':'')+'" data-act="eqv2fuseset" data-k="'+k+'" data-v="'+esc(v)+'">'+label+'</button>';
+      return '<div class="eqv2-fuse"><h3 style="margin:0 0 4px">⚗ 裝備合成</h3><div class="sub">只會用掉沒上鎖、沒人穿的裝備，先用副屬性最差的。想留的請先上鎖。</div>'+
+        (got?'<div class="eqv2-fuse-got r-'+esc(got.rarity)+'">'+(D.GearArt?D.GearArt.img(got,'',52):'')+'<div><b>'+esc(got.name)+'</b><small>'+esc(statRows(got))+'</small></div></div>':'')+
+        '<div class="eqv2-fuse-t">① 拿什麼換</div><div class="eqv2-fuse-row">'+['R','SR','UR'].map(q=>chip('rarity',q,q+' ×'+V.FUSION[q].need+' → '+V.FUSION[q].to+'<small>有 '+have(q)+' 件</small>',fz.rarity===q)).join('')+'</div>'+
+        '<div class="eqv2-fuse-t">② 想要的套裝</div><div class="eqv2-fuse-row">'+GRP.map(g=>chip('grp',g[0],g[1],fz.grp===g[0])).join('')+'</div>'+
+        '<div class="eqv2-fuse-row three">'+GRP.find(g=>g[0]===fz.grp)[2].map(id=>chip('setId',id,esc(V.SETS[id].name),fz.setId===id)).join('')+'</div>'+
+        '<div class="eqv2-fuse-note"><div>2 件：'+esc(UI.gearSetText?UI.gearSetText(fz.setId,2):'')+'</div><div>4 件：'+esc(UI.gearSetText?UI.gearSetText(fz.setId,4):'')+'</div></div>'+
+        '<div class="eqv2-fuse-t">③ 部位</div><div class="eqv2-fuse-row three">'+V.SLOTS.map(x=>chip('slot',x.id,x.name,fz.slot===x.id)).join('')+'</div>'+
+        '<button class="btn gold" style="width:100%;margin-top:12px" data-act="eqv2fusego" '+(ok?'':'disabled')+'>'+(have(fz.rarity)<f.need?'閒置的 '+fz.rarity+' 不夠（'+have(fz.rarity)+' / '+f.need+'）':'合成 '+f.to+'　🪙 '+f.gold)+'</button></div>';
+    }
+    const statRows=it=>{const n={hp:'生命',atk:'攻擊',def:'防禦',atkPct:'攻擊',hpPct:'生命',defPct:'防禦',critRate:'暴擊率',critDamage:'暴擊傷害',speed:'速度',effectHit:'效果命中',effectResist:'效果抵抗',energyRegen:'能量回復',healingBonus:'治療加成',reactDmg:'反應傷害'};
+      return Object.keys(it.mainStat).map(k=>n[k]+' +'+it.mainStat[k]+'%').concat((it.subStats||[]).map(x=>n[x.stat]+' +'+x.value+'%')).join('・');};
+    const fuseDraw=(el,got)=>{const sh=el&&el.closest&&el.closest('.sheet'); if(sh) sh.innerHTML=fuseHTML(got); else UI.sheet(fuseHTML(got));};
+    UI.ACT.eqv2fuse = () => { if(!v2Live()) return UI.toast('目前僅供安全預覽'); UI.sheet(fuseHTML()); };
+    UI.ACT.eqv2fuseset = (d,el) => { if(!['rarity','setId','slot','grp'].includes(d.k)) return; fz[d.k]=d.v; if(d.k==='grp') fz.setId=GRP.find(g=>g[0]===d.v)[2][0]; fuseDraw(el); D.sfx&&D.sfx('tap'); };
+    UI.ACT.eqv2fusego = (d,el) => {
+      const r=V.fuse(G.s,{rarity:fz.rarity,setId:fz.setId,slot:fz.slot});
+      if(!r.ok) return UI.toast(r.err==='not-enough-gold'?'金幣不夠，需要 🪙 '+r.need:r.err==='not-enough-items'?'閒置的裝備不夠':'合成失敗：'+r.err);
+      G.s.gear=r.save.gear; G.s.gold=r.save.gold; lastOptimization=null; G.save(); UI.updateRes&&UI.updateRes(); rerenderGear(); fuseDraw(el,r.item); D.sfx&&D.sfx('drop');
     };
     UI.ACT.eqv2legacy = () => UI.sheet(UI.bagHTML());
     if (UI.updateBadges) UI.updateBadges();

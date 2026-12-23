@@ -144,4 +144,33 @@ const item = (id, slot, rarity, extra={}) => Object.assign({
   assert.strictEqual(V.validateOwnership(one.save).ok,true);
 }
 
+// 2026-12-24 mode-aware optimizer: a complete 4-piece set beats slightly better loose pieces; other modes' sets are worth nothing.
+{
+  const slots=V.SLOTS.map(x=>x.id), items={};
+  slots.slice(0,4).forEach(sl=>{ items['set_'+sl]=item('set_'+sl,sl,'SR',{setId:'tpBoss',mainStat:{atk:3}}); });
+  slots.forEach(sl=>{ items['loose_'+sl]=item('loose_'+sl,sl,'SR',{setId:null,mainStat:{atk:4}}); });
+  const s=makeSave(items,{}), n=r=>Object.values(r.save.gear.equipped.c1).filter(u=>u.startsWith('set_')).length;
+  const tap=V.optimizeCharacter(s,'c1',{mode:'tap'}), pz=V.optimizeCharacter(s,'c1',{mode:'puzzle'});
+  assert.strictEqual(tap.ok,true); assert.strictEqual(n(tap),4,'keeps the tap set together in tap mode'); assert.strictEqual(n(pz),0,'ignores it in puzzle mode');
+  assert.strictEqual(V.validateOwnership(tap.save).ok,true); assert.ok(tap.scoreAfter>tap.scoreBefore);
+  assert.strictEqual(V.optimizeCharacter(tap.save,'c1',{mode:'tap'}).changes.length,0,'already optimal: no churn');
+  const team=V.optimizeTeam(s,['c1','c2'],{mode:'tap'}); assert.strictEqual(V.validateOwnership(team.save).ok,true);
+  const lk=makeSave({a:item('a','ring','R',{locked:true,mainStat:{atk:1}}),b:item('b','ring','UR',{mainStat:{atk:8}})},{c1:{ring:'a'}});
+  assert.strictEqual(V.optimizeCharacter(lk,'c1',{mode:'auto'}).save.gear.equipped.c1.ring||'a','a','locked gear stays');
+}
+
+// 2026-12-24 fusion: consumes only idle, unlocked pieces and charges gold once.
+{
+  const items={}; for(let i=0;i<7;i++) items['s'+i]=item('s'+i,'head','SR',{locked:i===0});
+  const s=makeSave(items,{c1:{head:'s1'}}); s.gold=5000;
+  const r=V.fuse(s,{rarity:'SR',setId:'ember',slot:'ring'},()=>0.5);
+  assert.strictEqual(r.ok,true); assert.strictEqual(r.item.rarity,'UR'); assert.strictEqual(r.item.setId,'ember'); assert.strictEqual(r.item.slot,'ring');
+  assert.strictEqual(r.save.gold,0); assert.ok(r.save.gear.items.s0&&r.save.gear.items.s1); assert.strictEqual(Object.keys(r.save.gear.items).length,3);
+  assert.strictEqual(Object.keys(s.gear.items).length,7,'input save remains unchanged'); assert.strictEqual(V.validateOwnership(r.save).ok,true);
+  assert.strictEqual(V.fuse(r.save,{rarity:'SR',setId:'ember',slot:'ring'}).err,'not-enough-gold');
+  assert.strictEqual(V.fuse(Object.assign({},r.save,{gold:1e6}),{rarity:'SR',setId:'ember',slot:'ring'}).err,'not-enough-items');
+  assert.strictEqual(V.fuse(s,{rarity:'SR',setId:'constructor',slot:'ring'}).err,'invalid-set-id');
+  assert.strictEqual(V.fuse(s,{rarity:'toString',setId:'ember',slot:'ring'}).err,'invalid-gear-rarity');
+}
+
 console.log('equipment v2 quality pass ok');

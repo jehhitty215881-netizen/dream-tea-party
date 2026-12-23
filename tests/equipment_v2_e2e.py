@@ -170,7 +170,7 @@ with sync_playwright() as p:
       const butterfly=mk('butterfly','butterfly'), bf=make([butterfly]); bf.applyStatus(bf.allies[0],bf.enemies[0],{t:'stop',dur:3,name:'測試控制'});
       return {
         moonCritBuff:bm.allies[0].statuses.some(x=>x.key==='set_moonflower_4'),
-        emberDot:Math.abs(dotVal-12)<1e-6,dotHits,dotHitsBefore,
+        emberDot:Math.abs(dotVal-13)<1e-6,dotHits,dotHitsBefore,
         roseShield:br.allies[0].statuses.some(x=>x.t==='shield'&&x.amt===50),
         teaHeal:bt.allies[1].hp===500+Math.round(100*1.15*((DC.CFG&&DC.CFG.autoHeal)||1)),teaGuard:bt.allies[1].statuses.some(x=>x.key==='set_whiteTea_4'),
         starSpeed:bs.allies[0].statuses.some(x=>x.key==='set_starmetal_4'),
@@ -178,7 +178,7 @@ with sync_playwright() as p:
       };
     }''')
     chk('moonflower 4pc crit trigger applies ATK buff',sets['moonCritBuff'],sets)
-    chk('ember 2pc DoT +20% and 4pc bonus tick',sets['emberDot'] and sets['dotHits']==2,sets)
+    chk('ember 2pc DoT +30% and 4pc bonus tick',sets['emberDot'] and sets['dotHits']==2,sets)
     chk('ember DoT application alone does not trigger before a tick',sets['dotHitsBefore']==0,sets)
     chk('rose 4pc hit trigger grants 5% max-HP shield',sets['roseShield'],sets)
     chk('white tea 2pc healing +15% and 4pc ally guard',sets['teaHeal'] and sets['teaGuard'],sets)
