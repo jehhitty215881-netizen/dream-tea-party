@@ -5,6 +5,7 @@
   'use strict';
   const D = (globalThis.DC = globalThis.DC || {});
   const TERMS = `
+艾萊利斯＆艾萊尼斯|Elerys & Elenis
 塔巴思科＆塔塔醬|Ta Ba Si Ke & Ta Ta Jiang
 藍寶＆海藍|Sapphire & Aquamarine
 雪芙＆莓洛|Xue Fu & Mei Luo
@@ -306,6 +307,18 @@ QQ軟糖(聖誕)|QQ Ruan Tang (Xmas)
 霜翼精靈|Frost-Wing Fairy
 暗翼精靈|Dark-Wing Fairy`;
   const TEXT = `
+紅心燭火・黑白雙子|Red Heart Candlelight · Black & White Pair
+護盾/增益|Shield / Buff
+火・暗|Fire · Dark
+互相點亮|Lighting Each Other
+戰鬥開始時,全隊獲得 40% 攻擊的護盾、攻擊 +8%(3 回合)。|At battle start, the team gains a shield worth 40% ATK and ATK +8% (3 turns).
+彈指火星|Finger-Snap Spark
+雙燭相映|Twin Candles
+黑白兩人各舉起一盞燭火:全隊攻擊 +15%(3 回合),並獲得 75% 攻擊的護盾(3 回合)。|The black and white pair each raise a candle: team ATK +15% (3 turns) and a shield worth 75% ATK (3 turns).
+燭光|Candlelight
+紅心燭火領域|Red Heart Candle Realm
+紅心燭火|Red Heart Candlelight
+紅心蘋果上的燭火一起點燃,領域展開 5 回合:每 1 回合對全體敵人造成 40% 攻擊的燃燒傷害;全隊獲得 130% 攻擊的護盾(3 回合)、攻擊 +30%(5 回合)。|The candles on the red heart apples ignite together, opening a realm for 5 turns: all enemies take 40% ATK burning damage every turn. The team gains a shield worth 130% ATK (3 turns) and ATK +30% (5 turns).
 永恆的沉星使者・妖精|Eternal Envoys of the Sinking Star · Fae
 夢境控場/增益|Dream Control / Buff
 星・翼|Star · Wing
