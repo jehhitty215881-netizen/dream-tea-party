@@ -7,7 +7,7 @@
   const TERMS = `
 塔巴思科＆塔塔醬|Ta Ba Si Ke & Ta Ta Jiang
 藍寶＆海藍|Sapphire & Aquamarine
-甜點雙子|Dessert Twins
+雪芙＆莓洛|Xue Fu & Mei Luo
 糖零＆糖壹|Tang Ling & Tang Yi
 無＆零|Wu & Ling
 露娜公主|Princess Luna
@@ -320,7 +320,7 @@ QQ軟糖(聖誕)|QQ Ruan Tang (Xmas)
 沉星領域|Sinking Star Realm
 展開沉星領域 5 回合:每 1 回合全體敵人減速 25%,並有 30% 機率讓隨機一名敵人沉睡(1 回合);全隊立即獲得 120% 攻擊的護盾(3 回合)、攻擊 +28%(5 回合)。|Opens the Sinking Star Realm for 5 turns: every turn all enemies are slowed 25% and a random enemy has a 30% chance to fall asleep (1 turn). The team instantly gains a shield worth 120% ATK (3 turns) and ATK +28% (5 turns).
 沉星使者|Envoys of the Sinking Star
-草莓蛋糕塔・野餐時光|Strawberry Cake Tower · Picnic Time
+甜點雙子・野餐時光|Dessert Twins · Picnic Time
 治療/增益|Heal / Buff
 花・甜|Flower · Sweet
 一人一半|Half Each
