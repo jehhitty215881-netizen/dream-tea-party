@@ -836,3 +836,5 @@ html body #app#app#app .tp-bar.only .tp-c{flex:1 1 0;max-width:44px;min-height:3
 html body #app#app#app .fight-picker:has(.tp-bar) .fp-actions{margin-top:12px}html body #app#app#app .fight-picker:has(.tp-bar) .fp-section{margin:10px 0 6px}
 html body #app#app#app#app#app .tp-b .btn.primary{background:linear-gradient(180deg,#f4efff,#cfc2ee)!important;color:#2a1a55!important;border-color:#fff!important;text-shadow:none!important}
 html body #app#app#app .fight-picker:has(.tp-bar){max-height:95dvh;padding-top:14px}
+/* 2026-12-24 角色名片:白底立繪上的名字、作者名看得清楚 */
+html body #app#app#app#app .sheet .d-art .nm{background:linear-gradient(transparent,#1a0f2dcc 38%,#1a0f2df2)!important;text-shadow:0 1px 3px #000c!important}

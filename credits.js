@@ -16,6 +16,7 @@
     yuzaip: '魚仔王子殿下',
     /* 2026-12-23 投稿雙人 SR 卡 */
     candleduo: '敕勒',
+    miaoyan: '草莓波波',
     anlilith: 'Han',
     wuling: 'Kirana',
     dessert: '金魚',

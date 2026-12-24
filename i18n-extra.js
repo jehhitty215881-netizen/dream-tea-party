@@ -11,6 +11,20 @@
 星塵回聲|Stardust Echo
 茶會布偶|Tea Party Puppet
 流派|Playstyle
+淼淼＆焱焱|Miao Miao & Yan Yan
+人魚與赤翼・水火相生|Mermaid & Crimson Wings · Water and Fire
+水・火|Water · Fire
+護盾/增益/沸騰|Shield / Buff / Boil
+水火相遇|When Water Meets Fire
+戰鬥開始時,全隊獲得 40% 攻擊的護盾(3 回合),全體敵人陷入「沸騰」:每回合受到 15% 攻擊的持續傷害(3 回合)。|At battle start, the team gains a shield worth 40% ATK (3 turns) and all enemies start to Boil, taking damage worth 15% ATK every turn (3 turns).
+沸騰|Boil
+水花與火星|Splash & Spark
+潮水為盾・火焰為刃|Shield of Tides, Blade of Flame
+淼淼用潮水護住隊友,焱焱替大家點燃武器:全隊獲得 75% 攻擊的護盾、攻擊 +15%(3 回合)。|Miao Miao guards the team with the tide while Yan Yan sets their weapons alight: the team gains a shield worth 75% ATK and ATK +15% (3 turns).
+水火共生領域|Realm of Water and Fire
+水火共生|Water and Fire
+水火相生|Water Feeds Fire
+潮水與火焰一起湧現,領域展開 5 回合:每 1 回合替全隊補上 25% 攻擊的護盾;全體敵人「沸騰」,每回合受到 35% 攻擊的持續傷害(4 回合);全隊獲得 110% 攻擊的護盾(3 回合)、攻擊 +26%(5 回合)。|Tide and flame rise together, opening a realm for 5 turns: the team gains a shield worth 25% ATK every turn. All enemies Boil, taking damage worth 35% ATK every turn (4 turns). The team gains a shield worth 110% ATK (3 turns) and ATK +26% (5 turns).
 安緹＆莉莉斯|An Ti & Lilith
 艾萊利斯＆艾萊尼斯|Elerys & Elenis
 塔巴思科＆塔塔醬|Ta Ba Si Ke & Ta Ta Jiang

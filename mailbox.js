@@ -15,6 +15,9 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'miaoyan-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🌊', title: '新角色:淼淼＆焱焱', en: 'New character: Miao Miao & Yan Yan',
+      body: ['人魚與赤翼少年的水火雙人組(SR),加入普通池。立繪作者:草莓波波。', ['技能', '全隊護盾、攻擊提升;水火相遇會讓敵人「沸騰」,每回合受到持續傷害'], ['流派', '雙人合擊、護盾反擊、持續傷害'], ['元素天賦', '「沸茶」反應效果 +50%']],
+      enBody: ['A water-and-fire duo, a mermaid and a crimson-winged boy (SR), joins the regular pool. The artist is credited on the card.', ['Skills', 'Shields and ATK for the whole team; when water meets fire, enemies Boil and take damage every turn'], ['Playstyles', 'Duo Strike, Shield Counter, Damage over Time'], ['Element talent', 'Brew reactions +50%']], act: { t: '去召喚', en: 'Go to Summon', go: 'summon' } },
     { id: 'teams-20261224', start: '2026-12-24', end: '2027-01-10', icon: '💾', title: '隊伍存檔:可以存 8 組', en: 'Saved teams: 8 slots',
       body: ['編隊頁的隊伍下面多了一排 1～8,點一下就換隊。', ['存隊伍', '點空格或「管理」,按「存入目前隊伍」。角色和順序都會記住,也可以自己取名'], ['出戰前換隊', '出戰視窗也能直接點數字換隊'], '裝備跟著角色走,換隊時不用重穿。'],
       enBody: ['The Team page now has a row of slots 1–8. Tap one to switch teams.', ['Save a team', 'Tap an empty slot or Manage, then Save current team. Members and order are kept, and you can name it'], ['Before a battle', 'The battle window has the same numbers, so you can switch there too'], 'Gear stays with each character, so nothing needs re-equipping.'], act: { t: '去編隊', en: 'Go to Team', go: 'team' } },

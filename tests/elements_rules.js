@@ -17,7 +17,7 @@ const st = E.dressStage({ waves: [[{ skin: 'plant-normal' }], [{ skin: 'plant-bo
 ok(st.waves[1][0].eshield && st.waves[1][0].eshield.pct === 0.25 && st.waves[1][1].eshield.pct === 0.15 && !st.waves[0][0].eshield, 'boss / elite element shields');
 // 2026-12-21 角色元素:每個角色都有元素和天賦,六種元素都有角色
 const ids = Object.keys(E.CHAR_EL);
-ok(ids.length === 60 && ids.every(id => E.TRAIT[id]) && ['fire', 'water', 'thunder', 'wind', 'ice', 'grass'].every(el => ids.some(id => E.CHAR_EL[id] === el)), 'every character has an element and a talent');
+ok(ids.length === 61 && ids.every(id => E.TRAIT[id]) && ['fire', 'water', 'thunder', 'wind', 'ice', 'grass'].every(el => ids.some(id => E.CHAR_EL[id] === el)), 'every character has an element and a talent');
 ok(E.charEl('mermaid') === 'water' && E.charEl('petalboy') === 'grass' && E.charEl('nope') === null, 'character element lookup');
 const tr = E.teamReactions(['crimson', 'mermaid', 'petalboy', 'clockgoth']);
 ok(['steam', 'melt', 'freeze', 'blaze', 'bloom'].every(r => tr.rx.includes(r)) && !tr.rx.includes('blast'), 'team reactions');

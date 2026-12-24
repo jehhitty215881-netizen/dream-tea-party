@@ -20,9 +20,9 @@
   const D = globalThis.DC = globalThis.DC || {}; if (!D.Battle || !D.PZ || !D.PZ.Puzzle) return;
   const L = (zh, en) => (D.L ? D.L(zh, en) : zh), NEED = 3, FOUR = 1.5;
   const MEMBERS = {
-    dot: ['bookstore', 'blackcat', 'hanatati', 'heartgoth', 'rosegoth', 'imp', 'selina', 'roka', 'lovesick', 'tatiduo', 'clockgoth', 'xingyu', 'qi', 'candleduo', 'tang'],
+    dot: ['bookstore', 'blackcat', 'hanatati', 'heartgoth', 'rosegoth', 'imp', 'selina', 'roka', 'lovesick', 'tatiduo', 'clockgoth', 'xingyu', 'qi', 'candleduo', 'tang', 'miaoyan'],
     burst: ['magician', 'nightwing', 'crimson', 'llwings', 'tynan', 'blackdog', 'umi', 'corwin', 'xiang', 'qqxmas', 'dreameater', 'tatiduo', 'tang'],
-    shield: ['candy', 'moon', 'witch', 'bluerose', 'steam', 'xinai', 'yuzaip', 'wuling', 'waterduo', 'sinkmoon', 'candleduo', 'anlilith', 'blackcat', 'butterfly', 'tilsina', 'mowei', 'mermaid', 'violetring'],
+    shield: ['candy', 'moon', 'witch', 'bluerose', 'steam', 'xinai', 'yuzaip', 'wuling', 'waterduo', 'sinkmoon', 'candleduo', 'anlilith', 'miaoyan', 'blackcat', 'butterfly', 'tilsina', 'mowei', 'mermaid', 'violetring'],
     ctrl: ['dreameater', 'clockgoth', 'bookstore', 'alice', 'tita', 'yanran', 'oneira', 'selina', 'blackdog', 'corwin', 'mowei', 'lovesick', 'tatiduo', 'tang', 'bouquet', 'imp', 'nightalice', 'qi', 'wuling'],
     heal: ['candy', 'moon', 'mushroom', 'witch', 'bluerose', 'mermaid', 'butterfly', 'glassbox', 'lumi', 'lunap', 'yuzaip', 'dessert']
   };
@@ -35,7 +35,7 @@
   MEMBERS.luck = ['magician', 'alice', 'tatiduo', 'tita', 'blackdog', 'imp', 'dreameater', 'steam', 'bluebox', 'violetring', 'bouquet', 'oneira', 'xingyu', 'mermaid', 'selina'];
   /* 加速連動 haste:會加速、縮短冷卻、加怒氣的角色;雙人合擊 duo:一張卡兩個人;偷取逆轉 steal:會驅散增益或降低敵人攻擊的角色 */
   MEMBERS.haste = ['candy', 'mermaid', 'yanran', 'petalboy', 'yuzaip', 'nihuai', 'waterduo', 'sugarduo', 'violetring', 'idolduo', 'stardeer', 'clockgoth', 'witch', 'steam', 'bluerose', 'bluebox', 'qqxmas', 'qiqi'];
-  MEMBERS.duo = ['tatiduo', 'dessert', 'wuling', 'anlilith', 'waterduo', 'sinkmoon', 'candleduo', 'sugarduo', 'bluerose', 'yanran', 'hanatati', 'idolduo', 'stardeer'];
+  MEMBERS.duo = ['tatiduo', 'dessert', 'wuling', 'anlilith', 'miaoyan', 'waterduo', 'sinkmoon', 'candleduo', 'sugarduo', 'bluerose', 'yanran', 'hanatati', 'idolduo', 'stardeer'];
   MEMBERS.steal = ['heartgoth', 'rosegoth', 'imp', 'crimson', 'magician', 'qi', 'mowei', 'wuling', 'sinkmoon', 'anlilith', 'idolduo'];
   MEMBERS.dusk = SIDE.day.concat(SIDE.night);
   const sideOf = id => SIDE.day.includes(id) ? 'day' : SIDE.night.includes(id) ? 'night' : null, duskOn = ids => ids.length >= 4 && ids.every(sideOf) && ids.some(i => sideOf(i) === 'day') && ids.some(i => sideOf(i) === 'night');
