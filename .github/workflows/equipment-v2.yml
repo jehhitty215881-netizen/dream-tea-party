@@ -92,6 +92,8 @@ jobs:
         run: python tests/battle_rules.py
       - name: Playstyles and playstyle sets
         run: python tests/styles.py
+      - name: Stages 1-600
+        run: python tests/stages.py
       - name: Rhythm stage tests
         run: python tests/rhythm.py
       - name: Gacha parity on a day with two limited UPs

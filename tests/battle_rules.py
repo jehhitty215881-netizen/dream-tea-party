@@ -29,7 +29,7 @@ with sync_playwright() as p:
     chk('chain combo shield counts the combos shown on screen', r['combo'] == [False, True], r['combo'])
     chk('a weaker field never replaces the stronger one of the same name', r['field'][0] == r['field'][1] and r['field'][2] == 1, r['field'])
     chk('damage over time stacks per character, refreshes for the same one', r['dots'] == 2, r['dots'])
-    chk('stage table covers 300 stages in four modes', len(r['tune']) == 4 and all(n == 300 and m >= 20 for n, m in r['tune']), r['tune'])
+    chk('stage table covers 600 stages in four modes', len(r['tune']) == 4 and all(n == 600 and m >= 20 for n, m in r['tune']), r['tune'])
     chk('tea party: even across six elements, never on boss stages', 'badBless' not in r and len(r['bless']) == 6 and max(r['bless'].values()) - min(r['bless'].values()) <= 2, r)
     chk('dungeon pity: the 30th run without a UR is a UR', r['pity'] == ['R', 'UR', 0], r['pity'])
     chk('dungeon sweep: cleared tiers only, spends sweeps, pays gear and gold', r['sweep'] == [True, 3, 1260, 5, False, 2, 0, 'no-sweeps'], r['sweep'])

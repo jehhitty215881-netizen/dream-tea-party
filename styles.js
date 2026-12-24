@@ -8,6 +8,9 @@
  *   直傷集火 burst :我方每打中同一個敵人一次,對牠的傷害就再高一點(疊層,換目標不會消失)。
  *   日夜切換 dusk  :全隊 4 位都是光系或暗系、兩邊都要有。白天光系強(回復也多)、夜晚暗系強;切換瞬間爆發。待越久加成越弱、爆發越強。
  *   賭運茶牌 luck  :每回合翻一張茶牌,出手前可以「再賭一次」加倍,賭輸這回合變弱;連輸累積幸運,最後必中。
+ *   加速連動 haste :放技能累積節拍(自動:流派成員技能 +1、大招 +2;轉珠類:每回合 +1、成員放技能 +2),集滿全隊再打一輪。
+ *   雙人合擊 duo   :雙人角色打中敵人時,搭檔補一刀;4 位都是雙人時,每隔幾回合放一次「合體大招」打全體。
+ *   偷取逆轉 steal :流派成員每回合第一次打中敵人,偷走牠一個增益;沒有增益就偷攻擊力(敵人變弱、全隊變強,可以疊)。
  *   溢補 heal      :補滿後多出來的血變成傷害的比例大幅提高,有效回復也有一部分變成傷害;轉珠類還會多給隊伍護盾;4 位治療時再 ×1.5。
  * 套裝(equipment-v2-draft.js 的 STYLE_SET_DEFS)的戰鬥效果也在這裡:stShield 荊棘茶盾、stSummon 布偶劇場、stChase 星塵回聲。
  * 寫法:在 elements.js 之後包一層 Puzzle / Battle 的方法,核心引擎沒有改。D.STYLE_OFF = true 可以整個關掉(測試、量數值用)。
@@ -30,6 +33,10 @@
   };
   /* 賭運茶牌 luck:玩牌、碰運氣的角色(技能裡本來就有機率或隨機) */
   MEMBERS.luck = ['magician', 'alice', 'tatiduo', 'tita', 'blackdog', 'imp', 'dreameater', 'steam', 'bluebox', 'violetring', 'bouquet', 'oneira', 'xingyu', 'mermaid', 'selina'];
+  /* 加速連動 haste:會加速、縮短冷卻、加怒氣的角色;雙人合擊 duo:一張卡兩個人;偷取逆轉 steal:會驅散增益或降低敵人攻擊的角色 */
+  MEMBERS.haste = ['candy', 'mermaid', 'yanran', 'petalboy', 'yuzaip', 'nihuai', 'waterduo', 'sugarduo', 'violetring', 'idolduo', 'stardeer', 'clockgoth', 'witch', 'steam', 'bluerose', 'bluebox', 'qqxmas', 'qiqi'];
+  MEMBERS.duo = ['tatiduo', 'dessert', 'wuling', 'anlilith', 'waterduo', 'sinkmoon', 'candleduo', 'sugarduo', 'bluerose', 'yanran', 'hanatati', 'idolduo', 'stardeer'];
+  MEMBERS.steal = ['heartgoth', 'rosegoth', 'imp', 'crimson', 'magician', 'qi', 'mowei', 'wuling', 'sinkmoon', 'anlilith', 'idolduo'];
   MEMBERS.dusk = SIDE.day.concat(SIDE.night);
   const sideOf = id => SIDE.day.includes(id) ? 'day' : SIDE.night.includes(id) ? 'night' : null, duskOn = ids => ids.length >= 4 && ids.every(sideOf) && ids.some(i => sideOf(i) === 'day') && ids.some(i => sideOf(i) === 'night');
   const needOf = k => k === 'dusk' ? 4 : NEED;
@@ -38,6 +45,9 @@
     shieldMax: 0.25,
     dot: { up: 0.25, auto: 0.6, pz: 0.6 },                                        // up = 持續傷害提高;auto / pz = 蔓延時傳幾成
     burst: { auto: [0.1, 6], drag: [0.06, 6], chain: [0.06, 6], tap: [0.06, 8] },   // 每層加多少、最多幾層
+    haste: { auto: { need: 4, hit: 2.4 }, drag: { need: 4, hit: 0.35 }, chain: { need: 4, hit: 1.8 }, tap: { need: 4, hit: 2.2 } },   // need = 幾拍;hit = 追打一輪,每人自己攻擊的幾倍
+    duo: { ur: 0.4, auto: { hit: 0.35, every: 4, all: 1.2 }, drag: { hit: 0.25, every: 4, all: 0.5 }, chain: { hit: 0.35, every: 4, all: 1 }, tap: { hit: 0.35, every: 4, all: 1 } },   // hit = 補刀比例(UR 再 ×ur);all = 合體大招,每人攻擊的幾倍打全體
+    steal: { step: 0.04, max: 5, team: 10, got: 0.2 },                               // step = 每層偷多少攻擊;max = 同一隻最多幾層;team = 全隊最多幾層;got = 偷到增益時全隊攻擊多少(2 回合)
     luck: { win: { 1: 0.65, 2: 0.5 }, step: 0.2, joker: 0.06, bust: 0.1, atk: 0.15, guard: 0.1, heal: 0.03, hit: { auto: 0.25, drag: 0.25, chain: 0.4, tap: 0.4 } },   // win = 1 倍賭 2 倍、2 倍賭 4 倍的勝率;step = 每次賭輸加多少勝率
     dusk: { auto: { dmg: 0.6, heal: 0.5, hit: 0.8, cure: 0.1, start: 'day' }, drag: { dmg: 0.4, heal: 0.4, hit: 0.5, cure: 0.08, start: 'day' }, chain: { dmg: 0.5, heal: 0.5, hit: 0.6, cure: 0.08, start: 'day' }, tap: { dmg: 0.6, heal: 0.6, hit: 0.6, cure: 0.08, start: 'day' } },
     auto: { shield: { per: 1.6, max: 0.6, back: 2.5 }, ctrl: { cut: 0.2, dmg: 0.4, kill: 0.2, boss: 0.08 }, heal: { over: 9, real: 4 } },
@@ -248,6 +258,63 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
   wrap(P, 'cast', function (run, i) { if (!this._lk || !this.canCast(i)) return run(i); const pre = []; this._useCard(pre); return pre.concat(run(i)); });
   wrap(P, '_endTurn', function (run, ev, skip) { const r = run(ev, skip); if (this._lk && !this.result && !off()) { lkDraw(this, () => this.rng.next()); ev.push({ t: 'luck', what: 'draw', suit: this._lk.suit, lv: 1 }); } return r; });
 
+  /* ---------------- 加速連動 ---------------- */
+  const isM = (u, k) => MEMBERS[k].includes(idOf(u)), urK = u => { const c = D.charById && D.charById[idOf(u)]; return c && D.rarOf && D.rarOf(c) === 'UR' ? CFG.duo.ur : 1; };
+  const beatB = (b, u, n) => {
+    if (off() || u.side !== 'A' || !st(b).haste || !isM(u, 'haste') || b.result) return; const C = CFG.haste.auto; b._beat = (b._beat | 0) + n;
+    if (b._beat < C.need) return; b._beat -= C.need; b.emit({ type: 'rush' });
+    for (const a of b.allies) { if (!a.alive || b.result || b.has(a, 'sleep') || b.has(a, 'stop') || b.has(a, 'confuse')) continue; const t = b.pickFoe(a, 'fam'); if (t && t.alive) b.dealDamage(a, t, { mult: C.hit * (st(b).haste > 1 ? 1.25 : 1), noCrit: true, fam: '⚡', style: true }, { skill: false }); }
+  };
+  wrap(B, 'castSkill', function (run, u) { const r = run(u); beatB(this, u, 1); return r; });
+  wrap(B, 'castUlt', function (run, u) { const r = run(u); if (r !== false) beatB(this, u, 2); return r; });
+  wrap(P, 'cast', function (run, i) { const u = this.units[i], ok = !off() && u && ps(this).haste && isM(u, 'haste') && this.canCast(i), r = run(i); if (ok) this._beat = (this._beat | 0) + 2; return r; });
+  /* ---------------- 雙人合擊 ---------------- */
+  wrap(B, 'dealDamage', function (run, src, t, e, ctx) {
+    const r = run(src, t, e, ctx); if (off() || !src || src.side !== 'A' || src.isSnap || !e || e.fam || e.style || !(r > 0) || !t.alive || this.result) return r;
+    const S = st(this);
+    if (S.duo && isM(src, 'duo')) this.dealDamage(src, t, { mult: (e.mult || 1) * CFG.duo.auto.hit * urK(src), noCrit: true, noElem: true, fam: '👯', style: true }, { skill: false });
+    if (S.steal && t.alive && t.side === 'E' && isM(src, 'steal') && src._stR !== this.round) { src._stR = this.round; stealB(this, src, t); }
+    return r;
+  });
+  wrap(B, 'beginRound', function (run) {
+    const out = run(), C = CFG.duo.auto; if (off() || this.result || st(this).duo !== FOUR || !this.queue.length || this.round % C.every !== 0) return out;
+    this.emit({ type: 'union' });
+    for (const a of this.allies) for (const t of this.foes(a).slice()) if (a.alive && t.alive && !this.result) this.dealDamage(a, t, { mult: C.all * urK(a), noCrit: true, noElem: true, fam: '💞', style: true }, { skill: false });
+    this.checkEnd(); return out;
+  });
+  /* ---------------- 偷取逆轉 ---------------- */
+  const STOLEN = ['reflect', 'absorb', 'atkup', 'defup', 'critup', 'skillup', 'hasteup', 'spdUp', 'dmgdown', 'evade', 'hot', 'resist'];
+  const stealB = (b, u, t) => {
+    const C = CFG.steal, put = (a, x) => { a.statuses = a.statuses.filter(s => s.key !== x.key); a.statuses.push(Object.assign({ stacks: 1, src: u.uid, name: '偷取逆轉' }, x)); }, al = b.allies.filter(a => a.alive);
+    const s = STOLEN.map(k => t.statuses.find(x => x.t === k && x.key !== 'warm')).find(Boolean);
+    if (s) { t.statuses = t.statuses.filter(x => x !== s); for (const a of al) put(a, { t: 'atkup', key: 'steal_got', val: C.got, dur: 4 }); b.emit({ type: 'text', tgt: t.uid, text: '🗝 ' + L('偷走增益', 'Buff stolen') }); return; }
+    if ((t._stl | 0) >= C.max) return; t._stl = (t._stl | 0) + 1; b._stl = Math.min(C.team, (b._stl | 0) + 1);
+    put(t, { t: 'atkdown', key: 'steal_dn', val: C.step * t._stl, dur: 1e9 }); for (const a of al) put(a, { t: 'atkup', key: 'steal_up', val: C.step * b._stl, dur: 1e9 });
+    b.emit({ type: 'text', tgt: t.uid, text: '🗝 ' + L('偷攻擊', 'ATK stolen') + ' ×' + t._stl });
+  };
+  const stealP = (p, ev, i, e) => {
+    const C = CFG.steal, w = e.reflect ? 'reflect' : e.absorb ? 'absorb' : e.armor ? 'armor' : e.atk0 && e.atk > e.atk0 * (1 - C.step) ** (e._stl | 0) * 1.02 ? 'rage' : null, tag = (k, val, turns) => { p.buffs = p.buffs.filter(b => b.tag !== k); p.buffs.push({ k: 'atk', who: 'team', val, turns, tag: k }); };
+    if (w) { if (w === 'rage') { e.atk = Math.round(e.atk0 * (1 - C.step) ** (e._stl | 0)); e.rageN = 0; } else e[w] = null; if (w === 'armor') ev.push({ t: 'earmor', e: e.idx, on: false }); tag('stealgot', C.got, 2); ev.push({ t: 'steal', e: e.idx, u: i, what: w }); return; }
+    if ((e._stl | 0) >= C.max) return; e._stl = (e._stl | 0) + 1; e.atk = Math.max(1, Math.round(e.atk * (1 - C.step))); p._stl = Math.min(C.team, (p._stl | 0) + 1);
+    tag('steal', C.step * p._stl, 99); ev.push({ t: 'steal', e: e.idx, u: i, what: 'atk', n: e._stl });
+  };
+  wrap(P, '_spawn', function (run, i) { run(i); if (!off() && ps(this).steal) for (const e of this.enemies) e.atk0 = e.atk; });
+  wrap(P, '_hit', function (run, ev, e, amount, src, tick) {
+    const u = !tick && !off() && !this._elemInner && src != null && src >= 0 ? this.units[src] : null, r = run(ev, e, amount, src, tick); if (!u || !(r > 0) || !e.alive) return r;
+    const S = ps(this);
+    if (S.duo && isM(u, 'duo') && !this._pair) { const rf = e.reflect; e.reflect = null; this._pair = true; try { run(ev, e, amount * CFG.duo[this.style].hit * urK(u), src, true); } finally { this._pair = false; if (e.alive) e.reflect = rf; } }
+    if (S.steal && e.alive && isM(u, 'steal') && u._stT !== this.turn) { u._stT = this.turn; stealP(this, ev, src, e); }
+    return r;
+  });
+  wrap(P, '_endTurn', function (run, ev, skip) {   // 回合結束前:節拍集滿 → 追打一輪;4 位雙人 → 合體大招
+    if (!off() && !skip && !this.result) {
+      const S = ps(this), H = CFG.haste[this.style], U = CFG.duo[this.style], w = this.weakMul();
+      if (S.haste) { this._beat = (this._beat | 0) + 1; if (this._beat >= H.need) { this._beat -= H.need; ev.push({ t: 'rush' }); for (const u of this.units) { const t = this._tgt(); if (t && t.alive) this._hit(ev, t, this.atkOf(u) * H.hit * (S.haste > 1 ? 1.25 : 1) * w, u.idx, true); } } }
+      if (S.duo === FOUR) { this._uni = (this._uni | 0) + 1; if (this._uni >= U.every && this.alive.length) { this._uni = 0; ev.push({ t: 'union' }); const d = this.units.reduce((a, u) => a + this.atkOf(u) * urK(u), 0) * U.all * w; for (const e of this.alive.slice()) this._hit(ev, e, d, null, true); } }
+    }
+    return run(ev, skip);
+  });
+
   D.Style = { MEMBERS, NEED, PETS, SIDE, sideOf, active, count, of };
 
   /* ---------------- 介面 ---------------- */
@@ -277,7 +344,19 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
     luck: { ic: '🃏', zh: '賭運茶牌', en: 'Tea Card Gamble',
       d: ['每回合翻一張茶牌。出手前可以再賭一次：賭贏效果加倍，最多 4 倍；賭輸這回合攻擊 -10%。', 'Flip a tea card every turn. Before you act you may gamble: win and it doubles, up to ×4; lose and the team has -10% ATK this turn.'],
       m: ['♠ 全隊攻擊、♥ 減傷和回復、♦ 技能冷卻變快、♣ 打全體敵人、🃏 鬼牌四種都有。每輸一次，下次勝率 +20%，連輸兩次後必中。自動戰鬥照你選的賭法：穩健、看情況、梭哈。', '♠ team ATK, ♥ damage reduction and healing, ♦ faster skills, ♣ hits all enemies, 🃏 joker does all four. Each loss adds 20% to your next chance, so after two losses the next one always wins. Auto follows your style: Safe, Smart or All-in.'],
-      t: ['bluebox', 'selina', 'steam', 'umi'] }
+      t: ['bluebox', 'selina', 'steam', 'umi'] },
+    haste: { ic: '⚡', zh: '加速連動', en: 'Tempo Rush',
+      d: ['放技能會累積節拍，集滿 4 拍，全隊立刻再打一輪。', 'Skills build beats. At 4 beats the whole team attacks once more.'],
+      m: ['轉珠、連線、點消：每回合 +1 拍，流派成員放技能 +2 拍。自動戰鬥：成員放技能 +1 拍，放大招 +2 拍。4 位時追打的傷害再 ×1.25。', 'Puzzle, Chain and Tap: +1 beat each turn, +2 when a member uses a skill. Auto: +1 for a member skill, +2 for an ultimate. With four members the extra attack is ×1.25.'],
+      t: ['nihuai', 'sugarduo', 'steam', 'tatiduo'] },
+    duo: { ic: '👯', zh: '雙人合擊', en: 'Duo Strike',
+      d: ['雙人角色打中敵人時，搭檔會補一刀。4 位都是雙人角色時，每 4 回合放一次「合體大招」，打全體敵人。', 'When a duo character lands a hit, the partner strikes too. With four duos, a Union Strike hits all enemies every 4 turns.'],
+      m: ['一張卡有兩個人就是雙人角色。UR 雙人角色本來就強，補刀的傷害比較低。', 'Any card with two people counts as a duo. UR duos are already strong, so their partner hits are weaker.'],
+      t: ['tatiduo', 'anlilith', 'candleduo', 'sinkmoon'] },
+    steal: { ic: '🗝', zh: '偷取逆轉', en: 'Turnabout',
+      d: ['成員每回合第一次打中敵人時，偷走牠的一個增益，換成全隊攻擊 +20%。敵人沒有增益，就偷牠 4% 攻擊力給全隊，可以一直疊。', "Each member's first hit every turn steals one buff from the enemy and turns it into +20% team ATK. If there is none, it steals 4% ATK for the team, and this stacks."],
+      m: ['同一個敵人最多偷 5 層，全隊最多疊 10 層。對會反擊、硬化、狂暴的首領特別有用。', 'Up to 5 stacks per enemy and 10 for the team. Great against bosses that reflect, harden or rage.'],
+      t: ['magician', 'crimson', 'mowei', 'candy'] }
   };
   D.Style.INFO = INFO; const UI = D.UI; if (!UI || !UI.ACT || typeof document === 'undefined') return;
   const nm = k => L(INFO[k].zh, INFO[k].en), cname = id => { const c = D.charById[id]; return c ? UI.esc(D.tr ? D.tr(c.name) : c.name) : ''; };
@@ -296,6 +375,11 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
     const day = p.s === 'day', lv = Math.min(4, p.n + 1); e.dataset.s = p.s; e.setAttribute('aria-label', day ? L('白天', 'Day') : L('夜晚', 'Night'));
     e.innerHTML = `<b>${day ? '☀' : '☾'}</b><span>${day ? L('光 ', '') : L('暗 ', '')}+${Math.round(CFG.dusk[b.style].dmg * at(FADE, p.n) * 100)}%</span><i>${'●'.repeat(lv)}${'○'.repeat(4 - lv)}</i>`;
   };
+  /* 節拍(加速連動)、合體大招倒數(雙人合擊) */
+  D.Style.chips = p => { if (off() || !p || !p.units) return ''; const S = ps(p), o = []; const tag = (ic, v, t) => `<em data-act="ststip" data-t="${UI.esc(t)}">${ic}${v}</em>`;
+    if (S.haste) o.push(tag('⚡', `${p._beat | 0}/${CFG.haste[p.style].need}`, L(`⚡ 節拍 ${p._beat | 0}/${CFG.haste[p.style].need}：每回合 +1，加速連動成員放技能 +2，集滿全隊再打一輪`, `⚡ Beats ${p._beat | 0}/${CFG.haste[p.style].need}: +1 each turn, +2 when a Tempo Rush member uses a skill. Full: the whole team attacks again`)));
+    if (S.duo === FOUR) { const n = CFG.duo[p.style].every - (p._uni | 0); o.push(tag('👯', n, L(`👯 再 ${n} 回合放合體大招`, `👯 Union Strike in ${n} turn${n > 1 ? 's' : ''}`))); } return o.join(''); };
+  D.Style.beatHTML = b => { if (off() || !b || !b.allies) return ''; const S = st(b), n = CFG.duo.auto.every - (b.round | 0) % CFG.duo.auto.every; return (S.haste ? `<em class="ph lk" data-act="styleinfo">⚡ ${L('節拍', 'Beats')} ${b._beat | 0}/${CFG.haste.auto.need}</em>` : '') + (S.duo === FOUR ? `<em class="ph lk" data-act="styleinfo">👯 ${n === CFG.duo.auto.every ? L('合體大招！', 'Union!') : L(`再 ${n} 回合`, `in ${n}`)}</em>` : ''); };
   /* ---------- 茶牌 ---------- */
   const GLYPH = { spade: '♠', heart: '♥', diamond: '♦', club: '♣', joker: '🃏' }, pct = x => Math.round(x * 100) + '%';
   const cardFx = (s, v, m) => ({ spade: L(`全隊攻擊 +${pct(LK.atk * v)}`, `Team ATK +${pct(LK.atk * v)}`), heart: L(`受傷 -${pct(LK.guard * v)}，回復 ${pct(LK.heal * v)} 生命`, `Damage taken -${pct(LK.guard * v)}, heal ${pct(LK.heal * v)} HP`), diamond: L(`${v} 位角色技能快 1 回合`, `${v} skill cooldown${v > 1 ? 's' : ''} -1 turn`), club: L(`對全體敵人造成${v > 2 ? '大量' : v > 1 ? '中等' : '少量'}傷害`, `${v > 2 ? 'Heavy' : v > 1 ? 'Solid' : 'Light'} damage to all enemies`) }[s] || L(`四種效果都有，×${v}`, `All four effects at ×${v}`));

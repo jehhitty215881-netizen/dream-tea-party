@@ -15,6 +15,11 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'stage600-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🗺', title: '主線加到 600 關,再加 3 個新流派', en: 'Main stages up to 600, plus 3 new playstyles',
+      body: ['第 301～600 關開放了,四種模式都有,越後面越難,第 600 關適合練滿的隊伍挑戰。', ['選關表', '首頁和出戰視窗的「選關」可以直接跳到任何打過的關卡,也看得到每關幾顆星'], ['新成就', '通關 400、500、600 關,還有更多累計星星的獎勵'],
+        ['加速連動', '放技能累積節拍,集滿 4 拍全隊再打一輪'], ['雙人合擊', '雙人角色出手時搭檔補一刀;4 位都是雙人角色,每 4 回合放合體大招'], ['偷取逆轉', '偷走敵人的增益;沒有增益就偷攻擊力'], '現在每一位角色都有自己的流派了。'],
+      enBody: ['Stages 301–600 are open in all four modes. They keep getting harder, and stage 600 is a challenge for finished teams.', ['Stage list', 'Tap Stages on Home or in the battle window to jump to any stage you have reached and see its stars'], ['New achievements', 'Rewards for clearing stages 400, 500 and 600, and for more total stars'],
+        ['Tempo Rush', 'Skills build beats; at 4 beats the whole team attacks again'], ['Duo Strike', 'The partner of a duo character strikes too; four duos unleash a Union Strike every 4 turns'], ['Turnabout', 'Steal enemy buffs, or their ATK when there is none'], 'Every character now has a playstyle.'], act: { t: '去編隊', en: 'Go to Team', go: 'team' } },
     { id: 'luck-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🃏', title: '新流派:賭運茶牌、持續傷害、直傷集火', en: 'New playstyles: Tea Cards, DoT, Focus Fire',
       body: ['三個新流派,同流派的角色上場 3 位就會啟動,四種模式都有。', ['賭運茶牌', '每回合翻一張牌,出手前可以收手或再賭一次。賭贏效果加倍,最多 4 倍;賭輸這回合攻擊 -10%。連輸兩次後,下一次必中'], ['怎麼賭', '轉珠、連線、點消:點左上角的牌。自動戰鬥:點牌的標籤換賭法(穩健、看情況、梭哈)'],
         ['持續傷害', '持續傷害提高 25%,敵人倒下時會把剩下的傷害傳給其他敵人'], ['直傷集火', '一直打同一個敵人,傷害會越疊越高']],

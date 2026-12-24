@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Playstyles (damage over time, focus fire, shield counter, lockdown, overheal, day & night, tea card gamble) and the three playstyle gear sets, in Auto and the Puzzle engine."""
+"""Playstyles (damage over time, focus fire, tempo rush, duo strike, turnabout, shield counter, lockdown, overheal, day & night, tea card gamble) and the three playstyle gear sets, in Auto and the Puzzle engine."""
 import os, sys
 from playwright.sync_api import sync_playwright
 URL = os.environ.get('DTP_URL', 'http://127.0.0.1:8765/index.html'); fails = 0
@@ -44,6 +44,17 @@ JS = """()=>{const D=DC,S=D.Style,o={},SH=['anlilith','waterduo','candleduo','bl
    return R});
   {const run=pol=>{let g=0;for(let i=0;i<30;i++){const b=au(LU);b.luckPol=pol;const s=i*37+1;let q=s;b.rng=()=>(q=(q*16807)%2147483647)/2147483647;b.beginRound();const e=b.ev.filter(x=>x.type==='luck').pop();if(e.lv>1||e.bust)g++}return g};o.pol=[run('safe'),run('smart'),run('allin')]}
   o.noLuck=pz(NO,'drag').luckInfo()}
+ {const HA=['nihuai','sugarduo','steam','tatiduo'],DU=['tatiduo','anlilith','candleduo','sinkmoon'],SL=['magician','crimson','mowei','candy'],C=D.STYLE_CFG,sum=b=>b.enemies.reduce((a,e)=>a+Math.max(0,e.hp),0);
+  o.n3=[S.active(HA).haste,S.active(DU).duo,S.active(SL).steal,S.active(NO).haste];
+  {const b=au(HA);b.beginRound();const u=b.allies[0],n=()=>b.ev.filter(e=>e.type==='rush').length;const h=sum(b);u.energy=100;b.castUlt(u);const a=[b._beat,n()];u.energy=100;b.castUlt(u);o.hAuto=[...a,b._beat,n(),b.ev.filter(e=>e.fam==='⚡').length]}
+  {const b=au(DU),u=b.allies[0],f=b.enemies[0];b.rng=()=>.5;f.statuses=[];const h=f.hp;b.dealDamage(u,f,{mult:1,noCrit:true,noElem:true},{});o.dAuto=[b.ev.filter(e=>e.fam==='👯').length,f.hp<h];let q=0;for(let i=0;i<4;i++){b.queue=[];b.beginRound();if(b.ev.some(e=>e.type==='union')){q=b.round;break}}o.dUni=q}
+  {const b=au(SL),u=b.allies[0],f=b.enemies[0];b.round=1;const up=b.sum(u,'atkup');f.statuses=[{t:'atkup',key:'z',val:.5,dur:9,stacks:1}];b.dealDamage(u,f,{mult:.01,noElem:true},{});const a=[f.statuses.some(s=>s.key==='z'),b.sum(u,'atkup')-up];b.dealDamage(u,f,{mult:.01,noElem:true},{});const n1=f._stl|0;for(let r=2;r<12;r++){b.round=r;b.dealDamage(u,f,{mult:.01,noElem:true},{})}o.sAuto=[...a,n1,f._stl]}
+  o.pz3=['drag','chain','tap'].map(m=>{const R={};
+   {const p=pz(HA,m),h=sum(p);for(const u of p.units)u.cd=0;const ev=[];p.cast(0);R.b1=p._beat;p._endTurn(ev,false);p.cast(1);const e2=[];p._endTurn(e2,false);R.rush=e2.some(x=>x.t==='rush')&&p._beat===2}
+   {const p=pz(DU,m),e=p.enemies[0],ev=[];p._hit(ev,e,1000,0);R.pair=ev.filter(x=>x.t==='hit').length===2;let k=0;for(let i=1;i<=4&&!k;i++){p.hp=p.maxHp;const v=[];p._endTurn(v,false);if(v.some(x=>x.t==='union'))k=i}R.uni=k===4}
+   {const p=pz(SL,m),e=p.enemies[0],ev=[];e.reflect={pct:.5,turns:3};p._hit(ev,e,100,0);p._hit(ev,e,100,0);const a0=e.atk;p.turn++;p._hit(ev,e,100,0);R.steal=!e.reflect&&ev.filter(x=>x.t==='steal').map(x=>x.what).join()==='reflect,atk'&&e.atk<a0;for(let i=0;i<9;i++){p.turn++;p._hit(ev,e,100,0)}R.cap=e._stl===5}
+   R.txt=S.chips(pz(HA,m)).includes('0/4')&&S.chips(pz(NO,m))==='';return R});
+  o.cover=D.CHARS.filter(c=>!S.of(c.id).length).map(c=>c.id)}
  const pz0=(off)=>{D.STYLE_OFF=off;const P=pz(NO,'drag');D.Bots.playBoard('puzzle',P,3);D.STYLE_OFF=false;return [P.hp,P.stats.moves,P.result].join()};o.same=pz0(true)===pz0(false);return o}"""
 with sync_playwright() as p:
     b = p.chromium.launch(); g = b.new_context(viewport={'width': 360, 'height': 645}, locale='zh-TW').new_page(); errs = []; g.on('pageerror', lambda e: errs.append(str(e))); g.goto(URL); g.wait_for_timeout(1500); r = g.evaluate(JS); A = r['active']
@@ -53,6 +64,8 @@ with sync_playwright() as p:
     ok(r['duskOn'] == [1, 0, 0], f'day & night needs four light / dark members with both sides {r["duskOn"]}'); ok(r['duskAuto'] == ['night', 'day', 2, True, True], f'auto: ultimates switch day and night, both bursts fire {r["duskAuto"]}')
     ok(all(x[0] == [['night', .6]] and x[1] == 0 and x[2] == 2 and x[3] == [['day', 1.5]] and x[4] == 'day' and x[5][0] > 0 and x[5][1] == 0 for x in r['duskPz']), f'orbs switch the phase, waiting charges the burst, one burst a turn {r["duskPz"]}')
     ok(all(x[1] == 'ok' and x[2] for x in r['sets']) and r['grant'] and r['fit'], f'sets: dungeon, text, drops, auto-equip value {r["sets"]}'); ok(r['same'], 'teams without a playstyle play exactly as before')
+    ok(r['n3'] == [1, 1.5, 1, 0] and r['cover'] == [], f'three more playstyles switch on, every character has one {r["n3"]} {r["cover"]}'); ok(r['hAuto'] == [2, 0, 0, 1, 4], f'auto: beats fill up and the team attacks again {r["hAuto"]}'); ok(r['dAuto'] == [1, True] and r['dUni'] == 4, f'auto: partner hit, union strike on round 4 {r["dAuto"]} {r["dUni"]}')
+    ok(r['sAuto'][0] is False and abs(r['sAuto'][1] - .2) < 1e-6 and r['sAuto'][2:] == [0, 5], f'auto: steal a buff, once a round, then ATK up to 5 stacks {r["sAuto"]}'); ok(all(x.pop('b1') == 2 and all(v is True for v in x.values()) for x in r['pz3']), f'puzzle modes: rush, pair, union, steal {r["pz3"]}')
     ok(r['newOn'] == [True, True, True, False], f'damage over time, focus fire and tea cards switch on {r["newOn"]}'); ok(abs(r['focAuto'][0] - r['focAuto'][1]) < .03 and all(abs(a - b) < .03 for a, b in r['focPz']), f'focus fire stacks to its cap {r["focAuto"]} {r["focPz"]}'); ok(all(r['spread']), 'a fallen enemy spreads its damage over time')
     ok(all(all(v is True for k, v in x.items() if k != 'sure') and x['sure'] == 'false,1,true,0,2' for x in r['luck']), f'tea cards: odds, loss, sure win after two losses, suits, cap {r["luck"]}'); ok(r['pol'][0] == 0 and r['pol'][1] == r['pol'][2] == 30 and r['noLuck'] is None, f'auto follows the gambling style {r["pol"]}')
     g.evaluate("()=>{const s=DC.Game.s;for(const c of DC.CHARS)s.owned[c.id]=s.owned[c.id]||{lv:1,star:0,sk:1,bt:0};DC.UI.stack.slice().forEach(o=>DC.UI.close(o));DC.UI.ACT.styleinfo()}"); g.wait_for_timeout(300); g.click('[data-act=styleteam][data-k=ctrl]'); g.wait_for_timeout(300)

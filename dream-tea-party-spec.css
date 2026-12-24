@@ -795,3 +795,23 @@ html[lang=en] body #app#app#app#app#app .catbar.skbar.stybar .cat{flex:1 1 44%!i
 html[lang=en] body #app#app#app#app .ftabs .ftab{font-size:13px}
 html[lang=en] body #app#app#app#app .ftabs .ftab b{margin-left:4px;padding:2px 6px;font-size:11px}
 html body #app#app#app#app .pick-card .pick-add{flex:none;min-width:52px;padding:7px 8px;border-radius:14px;text-align:center;white-space:nowrap}
+html body #app#app#app#app#app .catbar.skbar.stybar .cat{flex:0 0 calc((100% - 12px) / 3)!important}
+html[lang=en] body #app#app#app#app#app .catbar.skbar.stybar .cat{flex:0 0 calc((100% - 6px) / 2)!important}
+/* 2026-12-24 選關表 */
+.stg-more{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid #d9d6ea88;border-radius:10px;font-size:12px;font-style:normal;color:#efe9ff;vertical-align:middle;white-space:nowrap}
+.fp-stage-info .stg-more{margin:4px auto 0}
+.home-stage-heading[data-act],.fp-stage-info[data-act]{cursor:pointer}
+html body #app#app .stg-map{width:min(94vw,420px);max-height:88dvh;display:flex;flex-direction:column;text-align:center}
+.stg-map h3{margin:0}.stg-map .sub{margin:4px 0 8px;font-size:13px}
+.stg-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px;flex:none}.stg-tabs::-webkit-scrollbar{display:none}
+.stg-tabs button{flex:none;min-height:38px;padding:4px 12px;border:1px solid #d9d6ea55;border-radius:19px;background:#ffffff12;color:#efe9ff;font-size:13px;font-weight:700}.stg-tabs button.on{background:#d9d6ea;color:#2a1a55}.stg-tabs button.lock{opacity:.5}
+.stg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;overflow-y:auto;padding:2px;min-height:0}
+.stg-grid button{min-height:46px;padding:4px 0;border:1px solid #d9d6ea40;border-radius:10px;background:#ffffff10;color:#fff;line-height:1.2}.stg-grid button b{display:block;font-size:15px}.stg-grid button i{font-style:normal;font-size:10px;color:#ffe08a;letter-spacing:0}
+.stg-grid button.boss{background:#7a4fb855;border-color:#d9b8ff88}.stg-grid button.on{background:#d9d6ea;color:#2a1a55}.stg-grid button.on i{color:#7a5200}.stg-grid button:disabled{opacity:.4}
+.stg-map .row{margin-top:10px;justify-content:center;gap:10px;flex:none}
+html body #app#app#app#app .stg-tabs button.on,html body #app#app#app#app .stg-grid button.on,html body #app#app#app#app .stg-grid button.on b{background:#efeaff!important;color:#2a1a55!important}
+html body #app#app#app#app .stg-grid button.on i{color:#8a4a00!important}
+html body #app#app#app#app .stg-grid button.boss:not(.on){background:#8a58c866!important;border-color:#d9b8ff!important}
+html body #app#app#app .home-stage-heading{position:relative}
+html body #app#app#app .home-stage-heading .stg-more{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0;padding:7px 12px;border-radius:15px;background:#ffffff14}
+html[lang=en] body #app#app#app .home-stage-heading .stg-more{top:-6px;transform:none;right:8px;padding:5px 10px}

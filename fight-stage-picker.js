@@ -122,7 +122,7 @@
 
     function pickerHTML() {
       const g = D.Game, n = pickedStage, st = D.makeStage(n), rw = g.reward(st);
-      const rec = D.recLv(n);
+      const rec = D.recShow ? D.recShow(n) : D.recLv(n);
       const boss = st.boss ? '・首領關' : '';
       return `<div class="fight-picker">
         <h2>選擇關卡與玩法</h2>
@@ -130,7 +130,7 @@
         <div class="fp-section">✦ 挑戰關卡</div>
         <div class="fp-stage">
           <button class="fp-arrow" data-act="fightpick-stage" data-d="-1" aria-label="上一關">‹</button>
-          <div class="fp-stage-info"><b>第 ${n} 關</b><span>${st.waves.length} 波${boss}<br>建議 Lv.${rec}<br>🪙 ${rw.gold}　・　💎 ${rw.gems}${rw.first ? '（首通）' : ''}</span></div>
+          <div class="fp-stage-info" data-act="fightpick-map" role="button" tabindex="0" aria-label="${D.L('選擇關卡', 'Choose a stage')}"><b>第 ${n} 關</b><em class="stg-more">${D.L('選關', 'Stages')} ▾</em><span>${st.waves.length} 波${boss}<br>建議 Lv.${rec}<br>🪙 ${rw.gold}　・　💎 ${rw.gems}${rw.first ? '（首通）' : ''}</span></div>
           <button class="fp-arrow" data-act="fightpick-stage" data-d="1" aria-label="下一關">›</button>
         </div>
         <div class="fp-section">✦ 選擇玩法</div>
@@ -158,6 +158,7 @@
       pickedStage = Math.max(1, Math.min(D.Game.maxStage(pickedMode), pickedStage + (+d.d || 0)));
       redraw();
     };
+    UI.ACT['fightpick-map'] = function () { UI.stageMap(pickedMode, pickedStage, n => { pickedStage = n; redraw(); }); };
     UI.ACT['fightpick-mode'] = function (d) {
       if (modes.includes(d.m) && d.m !== pickedMode) {
         pickedMode = d.m;
