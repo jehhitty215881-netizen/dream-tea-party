@@ -15,6 +15,9 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'teams-20261224', start: '2026-12-24', end: '2027-01-10', icon: '💾', title: '隊伍存檔:可以存 8 組', en: 'Saved teams: 8 slots',
+      body: ['編隊頁的隊伍下面多了一排 1～8,點一下就換隊。', ['存隊伍', '點空格或「管理」,按「存入目前隊伍」。角色和順序都會記住,也可以自己取名'], ['出戰前換隊', '出戰視窗也能直接點數字換隊'], '裝備跟著角色走,換隊時不用重穿。'],
+      enBody: ['The Team page now has a row of slots 1–8. Tap one to switch teams.', ['Save a team', 'Tap an empty slot or Manage, then Save current team. Members and order are kept, and you can name it'], ['Before a battle', 'The battle window has the same numbers, so you can switch there too'], 'Gear stays with each character, so nothing needs re-equipping.'], act: { t: '去編隊', en: 'Go to Team', go: 'team' } },
     { id: 'stage600-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🗺', title: '主線加到 600 關,再加 3 個新流派', en: 'Main stages up to 600, plus 3 new playstyles',
       body: ['第 301～600 關開放了,四種模式都有,越後面越難,第 600 關適合練滿的隊伍挑戰。', ['選關表', '首頁和出戰視窗的「選關」可以直接跳到任何打過的關卡,也看得到每關幾顆星'], ['新成就', '通關 400、500、600 關,還有更多累計星星的獎勵'],
         ['加速連動', '放技能累積節拍,集滿 4 拍全隊再打一輪'], ['雙人合擊', '雙人角色出手時搭檔補一刀;4 位都是雙人角色,每 4 回合放合體大招'], ['偷取逆轉', '偷走敵人的增益;沒有增益就偷攻擊力'], '現在每一位角色都有自己的流派了。'],

@@ -815,3 +815,24 @@ html body #app#app#app#app .stg-grid button.boss:not(.on){background:#8a58c866!i
 html body #app#app#app .home-stage-heading{position:relative}
 html body #app#app#app .home-stage-heading .stg-more{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0;padding:7px 12px;border-radius:15px;background:#ffffff14}
 html[lang=en] body #app#app#app .home-stage-heading .stg-more{top:-6px;transform:none;right:8px;padding:5px 10px}
+/* 2026-12-24 隊伍存檔 */
+.tp-bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;margin:8px 0 2px}
+.tp-t{font-size:13px;font-weight:700;color:#e9dcff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp-t b{margin-left:8px;color:#fff}
+.tp-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+html body #app#app#app .tp-c{min-width:0;min-height:42px;padding:0;border:1px solid #d9d6ea99;border-radius:12px;background:#6a4aa8aa;color:#fff;font-size:16px;font-weight:800;line-height:1}
+html body #app#app#app .tp-c.empty{border-style:dashed;border-color:#d9d6ea55;background:none;color:#cbbfe899;font-weight:400}
+html body #app#app#app .tp-c.on{background:#efeaff;color:#2a1a55;border-color:#fff}
+html body #app#app#app .tp-m{min-height:36px;padding:4px 14px;border:1px solid #d9d6ea88;border-radius:18px;background:#ffffff14;color:#fff;font-size:13px;font-weight:700}
+.tp-title{margin:0;text-align:center}
+.tp-item{margin-top:8px;padding:9px 10px;border:1px solid #d9d6ea44;border-radius:14px;background:#00000026}.tp-item.on{border-color:#efeaff}.tp-item.none{display:flex;align-items:center;justify-content:space-between;border-style:dashed}
+.tp-h{display:flex;align-items:center;gap:8px;min-width:0}.tp-h em{flex:none;width:24px;height:24px;border-radius:12px;background:#d9d6ea;color:#2a1a55;font-style:normal;font-weight:800;font-size:13px;line-height:24px;text-align:center}.tp-h strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp-h>span{color:#cbbfe8}
+html body #app#app#app .tp-e{margin-left:auto;flex:none;min-height:36px;padding:2px 8px;border:0;background:none;color:#d8cdf0;font-size:13px}
+.tp-g{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.tp-fs{display:flex;gap:4px;flex:none}.tp-f{display:block;width:34px;height:42px;border-radius:8px;border:1px solid #eae6f2;background-size:cover;background-position:center;background-repeat:no-repeat}
+.tp-b{display:flex;align-items:center;justify-content:flex-end;gap:6px}html body #app#app#app .tp-b .btn{min-width:0;min-height:40px;padding:4px 12px;font-size:13px;white-space:nowrap}.tp-on{font-size:13px;font-weight:700;color:#fff}
+html body #app#app#app .tp-b .btn.warn{color:#ffd0dc}
+html body #app#app#app .tp-in{flex:1;min-width:0;min-height:42px;padding:6px 12px;border:1px solid #d9d6ea;border-radius:10px;background:#1b1030;color:#fff;font-size:16px}.tp-h+.tp-b{margin-top:8px}.tp-item.none .tp-b{margin-top:0}
+html body #app#app#app .tp-bar.only{display:flex;margin:12px 0 0}.tp-bar.only .tp-t{flex:none}html body #app#app#app .tp-bar.only .tp-row{flex:1;display:flex;gap:5px;justify-content:flex-end}
+html body #app#app#app .tp-bar.only .tp-c{flex:1 1 0;max-width:44px;min-height:38px;font-size:15px}
+html body #app#app#app .fight-picker:has(.tp-bar) .fp-actions{margin-top:12px}html body #app#app#app .fight-picker:has(.tp-bar) .fp-section{margin:10px 0 6px}
+html body #app#app#app#app#app .tp-b .btn.primary{background:linear-gradient(180deg,#f4efff,#cfc2ee)!important;color:#2a1a55!important;border-color:#fff!important;text-shadow:none!important}
+html body #app#app#app .fight-picker:has(.tp-bar){max-height:95dvh;padding-top:14px}

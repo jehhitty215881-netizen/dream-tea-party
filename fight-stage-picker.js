@@ -133,6 +133,7 @@
           <div class="fp-stage-info" data-act="fightpick-map" role="button" tabindex="0" aria-label="${D.L('選擇關卡', 'Choose a stage')}"><b>第 ${n} 關</b><em class="stg-more">${D.L('選關', 'Stages')} ▾</em><span>${st.waves.length} 波${boss}<br>建議 Lv.${rec}<br>🪙 ${rw.gold}　・　💎 ${rw.gems}${rw.first ? '（首通）' : ''}</span></div>
           <button class="fp-arrow" data-act="fightpick-stage" data-d="1" aria-label="下一關">›</button>
         </div>
+        ${D.Teams && D.Teams.barHTML ? D.Teams.barHTML(true) : ''}
         <div class="fp-section">✦ 選擇玩法</div>
         <div class="fp-modes">${modes.map(m => `<button class="fp-mode${pickedMode === m ? ' on' : ''}" data-act="fightpick-mode" data-m="${m}"><b>${labels[m][0]}</b><small>${labels[m][1]}</small></button>`).join('')}</div>
         ${D.Rhythm ? `<button class="fp-mode fp-rh" data-act="rhythm"><b>♪ ${D.L('節奏舞台', 'Rhythm Stage')}</b><small>${D.Rhythm.leftText()}</small></button>` : ''}
@@ -150,6 +151,7 @@
       picker = UI.overlay(pickerHTML(), 'center', () => { picker = null; });
     }
 
+    UI.fightRedraw = redraw;   // 隊伍存檔切換後重畫
     // Replace the old direct-start handler: the first tap now only opens this picker.
     UI.ACT.fight = openPicker;
     UI.ACT.fightpick = function () {};
