@@ -2,8 +2,9 @@
 import librosa,numpy as np,glob,sys
 from scipy.ndimage import gaussian_filter1d as gf
 hop=256; A='../../audio/'
+TILE={'fever':3}   # 太短的循環曲接成 3 遍
 def go(key,bpm,M=8):
-    f=glob.glob(A+key+'.*.mp3')[0]; y,sr=librosa.load(f,sr=44100,mono=True)
+    f=glob.glob(A+key+'.*.mp3')[0]; y,sr=librosa.load(f,sr=44100,mono=True); y=np.tile(y,TILE.get(key,1))
     S=np.abs(librosa.stft(y,n_fft=1024,hop_length=hop)); fr=librosa.fft_frequencies(sr=sr,n_fft=1024)
     def fl(a,b): X=np.log1p(20*S[(fr>=a)&(fr<b)]); d=np.r_[0,np.maximum(0,X[:,1:]-X[:,:-1]).mean(0)]; return d/d.std()
     k,m,h=fl(30,150),fl(150,2500),fl(6000,14000); mix=k+m+.7*h; t=np.arange(len(mix))*hop/sr

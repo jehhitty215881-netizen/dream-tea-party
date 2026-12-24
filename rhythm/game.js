@@ -36,13 +36,29 @@ async function load() {
       for (;;) { const { done, value } = await rd.read(); if (done) break; if (me !== tok) { rd.cancel(); return; } parts.push(value); n += value.length; say(L('載入歌曲 ', 'Loading song ') + (n / 1048576).toFixed(1) + ' MB'); }
       const all = new Uint8Array(n); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; } bytes[id] = all;
     }
-    if (me !== tok) return; const d = await new OfflineAudioContext(2, 44100, 44100).decodeAudioData(bytes[id].slice().buffer); if (me !== tok) return;
+    if (me !== tok) return; let d = await new OfflineAudioContext(2, 44100, 44100).decodeAudioData(bytes[id].slice().buffer); if (me !== tok) return;
+    const x = SL.find(y => y.id === id);
+    if (x.loop) {   // 很短的循環曲:接成好幾遍
+      const e = new AudioBuffer({ numberOfChannels: d.numberOfChannels, length: d.length * x.loop, sampleRate: d.sampleRate });
+      for (let c = 0; c < d.numberOfChannels; c++) for (let i = 0; i < x.loop; i++) e.copyToChannel(d.getChannelData(c), c, i * d.length); d = e;
+    }
     C = c; buf = d; cur = SL.find(x => x.id === id); go.disabled = false; go.textContent = L('開始', 'Start');
   } catch (e) { if (me === tok) { go.disabled = false; go.textContent = L('載入失敗，按這裡再試一次', 'Load failed. Tap to retry'); } }
 }
 const mmss = x => { x = Math.round(x); return L(Math.floor(x / 60) + ' 分 ' + x % 60 + ' 秒', Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0')); };
 const leader = () => HOST && HOST.leader(), artOf = x => '../' + (S.who === 'leader' && leader() ? leader().art : x.art);
-function pick(d) { const i = (SL.findIndex(x => x.id === S.song) + d + SL.length) % SL.length; S.song = SL[i].id; save(); menu(); load(); }
+function pick(d) { const i = (SL.findIndex(x => x.id === S.song) + d + SL.length) % SL.length; choose(SL[i].id); }
+function choose(id) { const same = id === S.song; S.song = id; save(); menu(); if (!same || !buf) load(); }
+const gradeOf = sc => sc >= 950000 ? 'S' : sc >= 860000 ? 'A' : sc >= 720000 ? 'B' : 'C';
+/* 歌單:右邊列出每種難度打過的最好評價 */
+function songList() {
+  const bestOf = (id, d) => Math.max(...['short', 'full'].map(l => { const k = id + '-' + d + '-' + l; return HOST ? HOST.best(k) : S.best[k] || 0; }));
+  $('rows').replaceChildren(...SL.map(x => {
+    const b = document.createElement('button'), el = (t, v) => { const e = document.createElement(t); e.textContent = v; b.append(e); };
+    b.className = 'sr'; b.setAttribute('aria-current', x.id === S.song); b.onclick = () => choose(x.id);
+    el('b', x.title); el('small', L(x.sub, x.sub_en) + '・' + mmss(x.dur)); el('span', Object.keys(DN).filter(d => bestOf(x.id, d)).map(d => DN[d] + ' ' + gradeOf(bestOf(x.id, d))).join('\n')); return b;
+  })); show('list'); const c = $('rows').querySelector('[aria-current=true]'); if (c) c.scrollIntoView({ block: 'center' });
+}
 
 /* ---------- 音效(程式產生,沒有外部檔案):點 = 鼓,上滑 = 拍手 ----------
  * tap :點到才響,沒點就沒聲音(預設)
@@ -197,7 +213,7 @@ function draw(now, t, A) {
 /* ---------- 結算 ---------- */
 let sug = 0;
 function result() {
-  const sc = pts(), n = P.j.reduce((a, b) => a + b, 0) || 1, g0 = sc >= 950000 ? 'S' : sc >= 860000 ? 'A' : sc >= 720000 ? 'B' : 'C', key = bestKey(), was = best(), full = !P.j[3];
+  const sc = pts(), n = P.j.reduce((a, b) => a + b, 0) || 1, g0 = gradeOf(sc), key = bestKey(), was = best(), full = !P.j[3];
   $('gr').textContent = g0; $('fc').textContent = P.j[0] === n ? L('全部完美！', 'All Perfect!') : full ? L('全部接到！Full Combo', 'Full Combo!') : ''; $('rs').textContent = sc.toLocaleString();
   $('rn').textContent = cur.title; $('rt').textContent = `${DN[S.diff]}・${S.len === 'short' ? L('短版', 'Short') : L('完整', 'Full')}・${L('最高連擊', 'Max combo')} ${P.max}${sc > was ? L('・新紀錄', '・New record') : ''}`;
   if (HOST) $('rw').textContent = HOST.settle({ key, score: sc, grade: g0, full, hit: (n - P.j[3]) / n }); else if (sc > was) { S.best[key] = sc; save(); }
@@ -235,7 +251,7 @@ $('cal').onclick = () => { audio(); $('dots').innerHTML = ''; $('cmsg').textCont
 
 /* ---------- 選單 ---------- */
 function menu() {
-  P = null; const x = SL.find(y => y.id === S.song); $('ti').textContent = x.title; $('su').textContent = L(`第 ${SL.indexOf(x) + 1} 首，共 ${SL.length} 首・${x.sub}`, `Song ${SL.indexOf(x) + 1} of ${SL.length} · ${x.sub_en}`) + `・BPM ${x.bpm}`; $('fl').textContent = mmss(x.dur);
+  P = null; const x = SL.find(y => y.id === S.song); $('ti').textContent = x.title; $('su').textContent = L(`第 ${SL.indexOf(x) + 1}／${SL.length} 首・${x.sub}`, `${SL.indexOf(x) + 1}/${SL.length} · ${x.sub_en}`) + `・BPM ${x.bpm}`; $('fl').textContent = mmss(x.dur);
   const im = artOf(x); $('who').hidden = !leader(); $('who').textContent = S.who === 'leader' ? L('背景：隊長', 'Art: leader') : L('背景：歌曲', 'Art: song'); $('out').hidden = !HOST; if ($('art').getAttribute('src') !== im) $('art').src = im; for (const k in DN) $('n-' + k).textContent = x.nps[k].toFixed(1) + L(' 顆/秒', ' / sec');
   for (const k of ['diff', 'len']) for (const b of $(k).children) b.setAttribute('aria-pressed', S[k] === b.dataset.v);
   $('sv').textContent = spd(); $('sfn').textContent = SFN[S.snd]; cv0(); const b = best(); $('best').textContent = [HOST ? HOST.leftText() : '', b ? L('最高分 ', 'Best ') + b.toLocaleString() : ''].filter(Boolean).join('・'); show('menu');
@@ -244,7 +260,7 @@ for (const k of ['diff', 'len']) $(k).onclick = e => { const b = e.target.closes
 $('sm').onclick = () => { S.sp[S.diff] = Math.max(1, spd() - 1); save(); menu(); }; $('sp').onclick = () => { S.sp[S.diff] = Math.min(11, spd() + 1); save(); menu(); };
 $('sfb').onclick = () => { const k = Object.keys(SFN); S.snd = k[(k.indexOf(S.snd) + 1) % 3]; save(); audio(); menu(); if (S.snd !== 'off') { sfx('t', ac.currentTime + .05); sfx('t', ac.currentTime + .25); sfx('f', ac.currentTime + .45); } };
 $('who').onclick = () => { S.who = S.who === 'leader' ? 'song' : 'leader'; save(); menu(); }; $('out').onclick = () => HOST && HOST.close();
-$('go').onclick = () => buf ? begin(false) : load(); $('pv').onclick = () => pick(-1); $('nx').onclick = () => pick(1);
+$('go').onclick = () => buf ? begin(false) : load(); $('ls').onclick = songList; $('lc').onclick = () => menu(); $('pv').onclick = () => pick(-1); $('nx').onclick = () => pick(1);
 /* 在角色圖上左右滑也能換歌 */
 { let x0 = null; $('menu').addEventListener('pointerdown', e => { x0 = e.target.closest('.box,button') ? null : e.clientX; }); $('menu').addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) pick(e.clientX < x0 ? 1 : -1); x0 = null; }); $('menu').style.touchAction = 'pan-y'; } $('demo').onclick = () => { if (buf) begin(true); }; $('ps').onclick = pause; $('res').onclick = resume;
 $('rst').onclick = () => { const a = P.auto; P = null; begin(a); }; $('quit').onclick = menu;

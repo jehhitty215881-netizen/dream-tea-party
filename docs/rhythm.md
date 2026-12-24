@@ -15,7 +15,8 @@
 - 存檔:`S.rh = { d, n, best }`,跟著備份碼走。延遲校正、珠子速度、音效設定存在這支手機的 `localStorage['dtp-rhythm']`。
 - 判定(毫秒,完美 / 很棒 / 還行):簡單 55 / 110 / 160,普通 45 / 90 / 135,困難 35 / 75 / 115,地獄 30 / 60 / 95。
 - 地獄:只用兩隻拇指,但有大量雙押,同一隻手會短連點(間隔 0.14 秒起、最多連 3 下;搖擺歌 0.11 秒、最多 2 下)。產生規則在 `scripts/rhythm/chart.py` 的 `hell()`。
-- 搖擺節奏的歌(Mellow Bunny、Gothic Sparkles)後半拍的小音符落在 2/3 的位置,產生譜面時最後一個參數要用 1。
+- 歌單共 19 首。`song_idol_loop` 和 Mellow Bunny 是同一首歌,所以沒有另外列;Relentless Drive 只有 27 秒,`loop: 3` 接成三遍。
+- 搖擺節奏的歌(Mellow Bunny、Gothic Sparkles I~III、Pastel Glitch Reveal)後半拍的小音符落在 2/3 的位置,產生譜面時最後一個參數要用 1。
 - 音效預設「點到才響」。「自動跟拍」會提前把聲音排好,所以停手時會多響一兩聲。
 
 ## 加一首歌

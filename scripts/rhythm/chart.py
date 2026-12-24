@@ -1,10 +1,10 @@
 # 節奏舞台譜面產生器(在 scripts/rhythm/ 裡執行;需要 librosa)。先跑 prep.py 抓拍子,再跑這個。
-#   song_idol 16 4 1 | bgm2 16 4 0 | battle_pz 16 4 0 | battle_auto 16 4 0 | battle_ev 16 4 1 | boss3 12 2 0
+#   song_idol 16 4 1 | bgm2 16 4 0 | battle_pz 16 4 0 | battle_auto 16 4 0 | battle_ev / battle_ev2 / battle_ev3 / summon 16 4 1 | battle / battle_pz2 / battle_tp / boss / fever 16 4 0 | boss3 / boss2 / battle_auto2 / battle_ch / battle_ch2 / bgm 12 2 0
 # 用法 chart.py <歌> <每段格數 16|12> <一拍幾格 4|2> <1=搖擺> → site/charts/<歌>.json
 import numpy as np,librosa,json,sys,glob
-OUT=dict(song_idol='idol',bgm2='lullaby',battle_ev='sparkles',battle_pz='clock',battle_auto='elegance',boss3='winding').get(sys.argv[1],sys.argv[1])
+OUT=dict(song_idol='idol',bgm2='lullaby',battle_ev='sparkles',battle_pz='clock',battle_auto='elegance',boss3='winding',battle='whimsy',battle_auto2='elegance2',battle_ch='waltz',battle_ch2='waltz2',battle_ev2='sparkles2',battle_ev3='sparkles3',battle_pz2='clock2',battle_tp='pulse',bgm='flecks',boss='thorns',boss2='winding1',summon='pastel').get(sys.argv[1],sys.argv[1])
 KEY,M,BD,SW=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); g=np.load(f'w/{KEY}.npy')
-y,sr=librosa.load(glob.glob(f'../../audio/{KEY}.*.mp3')[0],sr=44100,mono=True); hop=256; S=np.abs(librosa.stft(y,n_fft=1024,hop_length=hop)); fr=librosa.fft_frequencies(sr=sr,n_fft=1024)
+y,sr=librosa.load(glob.glob(f'../../audio/{KEY}.*.mp3')[0],sr=44100,mono=True); y=np.tile(y,3 if KEY=='fever' else 1); hop=256; S=np.abs(librosa.stft(y,n_fft=1024,hop_length=hop)); fr=librosa.fft_frequencies(sr=sr,n_fft=1024)
 def fl(a,b):
     X=np.log1p(20*S[(fr>=a)&(fr<b)]); return np.r_[0,np.maximum(0,X[:,1:]-X[:,:-1]).mean(0)]
 B=[fl(30,150),fl(300,3500),fl(6000,14000)]; B=[b/b.std() for b in B]
@@ -83,7 +83,7 @@ def build(kind):
     out.sort(key=lambda n:(n[0],n[1])); return [[round(float(G[n[0]]),3),n[1],n[2]]+([round(float(G[n[3]]),3)] if n[3] else []) for n in out]
 # 地獄:16 分連打 + 雙押混排。一樣只用兩隻拇指,但同一隻手可以短連點
 #   同手最短 FAST 秒;短連點(< .2 秒)最多連 3 下就要休息;上滑後要留 .24 秒收手
-FAST,RUN=(.1,1) if SW else (.136,2)   # 搖擺歌的短音只隔 .11 秒:同手最多點兩下
+_sl=float(np.median(np.diff(G))); FAST,RUN=(.1,1) if SW else (.12,1) if _sl<.136 else (.136,2)   # 搖擺歌的短音只隔 .11 秒:同手最多點兩下
 def hell():
     rng=np.random.default_rng(31); out=[]; last=[-9.,-9.]; run=[0,0]; hold=[-1.,-1.]; ll=[1,2]; prev=1
     sm=np.array([lvl[max(0,b-1):b+2].mean() for b in range(nb)]); T=G
@@ -100,6 +100,7 @@ def hell():
         H=None
         if b%HE==1:   # 長按:另一隻手照樣要打
             best=max((st[i]-np.mean(st[i+1:i+6]),i) for i in idx if pos(i)%BD==0 and pos(i)<=M//2); H=(best[1],min(len(G)-2,best[1]+(8 if hot>.5 else 6))); pick=sorted(set(pick)|{H[0]})
+        pick=[i for i in pick if not (pos(i)%2 and (i+1) in pick and T[i+1]-T[i]<FAST and (pos(i)+1)%BD==0 and st[i+1]>.75 and hot>.3)]   # 太快的歌:拍點前的短音讓給雙押
         for n,i in enumerate(pick):
             t=T[i]; p=pos(i); nx=T[pick[n+1]] if n+1<len(pick) else t+.4; ok=[h for h in(0,1) if can(h,t)]
             if not ok: continue

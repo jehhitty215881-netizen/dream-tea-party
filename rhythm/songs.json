@@ -36,6 +36,24 @@
   "art": "img/cut/dessert.c099785f.webp"
  },
  {
+  "id": "flecks",
+  "title": "Flecks of Fate",
+  "sub": "主畫面的歌・三拍子",
+  "bpm": 155,
+  "sub_en": "Main menu song · 3/4 time",
+  "src": "audio/bgm.b53218ee.mp3",
+  "char": "butterfly",
+  "art": "img/cut/butterfly.78e6bb8a.webp",
+  "dur": 215.33,
+  "short": 60.5,
+  "nps": {
+   "easy": 1.8,
+   "normal": 2.7,
+   "hard": 4.0,
+   "hell": 5.7
+  }
+ },
+ {
   "id": "sparkles",
   "title": "Gothic Sparkles",
   "sub": "活動關卡的歌",
@@ -52,6 +70,42 @@
   "src": "audio/battle_ev.1d2274af.mp3",
   "char": "rosegoth",
   "art": "img/cut/rosegoth.10acf60f.webp"
+ },
+ {
+  "id": "sparkles2",
+  "title": "Gothic Sparkles II",
+  "sub": "活動關卡的歌",
+  "bpm": 73,
+  "sub_en": "Event stage song",
+  "src": "audio/battle_ev2.2fa438e6.mp3",
+  "char": "candleduo",
+  "art": "img/cut/candleduo.5ac37768.webp",
+  "dur": 135.68,
+  "short": 61.0,
+  "nps": {
+   "easy": 1.8,
+   "normal": 2.5,
+   "hard": 4.1,
+   "hell": 5.5
+  }
+ },
+ {
+  "id": "sparkles3",
+  "title": "Gothic Sparkles III",
+  "sub": "活動關卡的歌",
+  "bpm": 72,
+  "sub_en": "Event stage song",
+  "src": "audio/battle_ev3.aea76e71.mp3",
+  "char": "selina",
+  "art": "img/cut/selina.b3d4700b.webp",
+  "dur": 96.71,
+  "short": 62.0,
+  "nps": {
+   "easy": 1.8,
+   "normal": 2.5,
+   "hard": 4.1,
+   "hell": 5.6
+  }
  },
  {
   "id": "clock",
@@ -72,6 +126,24 @@
   "art": "img/cut/clockgoth.c48a333d.webp"
  },
  {
+  "id": "clock2",
+  "title": "Ticking Clock II",
+  "sub": "轉珠戰鬥的歌",
+  "bpm": 95,
+  "sub_en": "Puzzle battle song",
+  "src": "audio/battle_pz2.f7583ef7.mp3",
+  "char": "bookstore",
+  "art": "img/cut/bookstore.4505e937.webp",
+  "dur": 65.2,
+  "short": 61.9,
+  "nps": {
+   "easy": 1.8,
+   "normal": 3.1,
+   "hard": 4.8,
+   "hell": 6.7
+  }
+ },
+ {
   "id": "elegance",
   "title": "Gothic Elegance",
   "sub": "自動戰鬥的歌",
@@ -88,6 +160,169 @@
   "src": "audio/battle_auto.8ca0aa01.mp3",
   "char": "bluerose",
   "art": "img/cut/bluerose.dbdf6383.webp"
+ },
+ {
+  "id": "elegance2",
+  "title": "Gothic Elegance II",
+  "sub": "自動戰鬥的歌・三拍子",
+  "bpm": 156,
+  "sub_en": "Auto battle song · 3/4 time",
+  "src": "audio/battle_auto2.8ffd6577.mp3",
+  "char": "heartgoth",
+  "art": "img/cut/heartgoth.f3381c84.webp",
+  "dur": 116.1,
+  "short": 60.6,
+  "nps": {
+   "easy": 1.5,
+   "normal": 2.5,
+   "hard": 3.7,
+   "hell": 5.3
+  }
+ },
+ {
+  "id": "waltz",
+  "title": "Waltz of the Moonlit Hall",
+  "sub": "連線戰鬥的歌・三拍子",
+  "bpm": 200,
+  "sub_en": "Chain battle song · 3/4 time",
+  "src": "audio/battle_ch.37e12da4.mp3",
+  "char": "moon",
+  "art": "img/cut/moon.21b2b448.webp",
+  "dur": 130.91,
+  "short": 60.2,
+  "nps": {
+   "easy": 1.8,
+   "normal": 3.3,
+   "hard": 4.9,
+   "hell": 7.3
+  }
+ },
+ {
+  "id": "waltz2",
+  "title": "Waltz of the Moonlit Hall II",
+  "sub": "連線戰鬥的歌・三拍子",
+  "bpm": 200,
+  "sub_en": "Chain battle song · 3/4 time",
+  "src": "audio/battle_ch2.74beb0ca.mp3",
+  "char": "nightwing",
+  "art": "img/cut/nightwing.016faf12.webp",
+  "dur": 106.42,
+  "short": 60.4,
+  "nps": {
+   "easy": 1.9,
+   "normal": 3.3,
+   "hard": 4.9,
+   "hell": 7.3
+  }
+ },
+ {
+  "id": "pulse",
+  "title": "Nimble Gothic Pulse",
+  "sub": "點消戰鬥的歌",
+  "bpm": 75,
+  "sub_en": "Tap battle song",
+  "src": "audio/battle_tp.152b01f9.mp3",
+  "char": "mushroom",
+  "art": "img/cut/mushroom.bbda696c.webp",
+  "dur": 73.03,
+  "short": 61.5,
+  "nps": {
+   "easy": 1.8,
+   "normal": 2.8,
+   "hard": 4.2,
+   "hell": 5.5
+  }
+ },
+ {
+  "id": "fever",
+  "title": "Relentless Drive",
+  "sub": "點消 FEVER 的歌",
+  "bpm": 87,
+  "sub_en": "Tap FEVER song",
+  "src": "audio/fever.7519afcc.mp3",
+  "char": "witch",
+  "art": "img/cut/witch.e67c965e.webp",
+  "loop": 3,
+  "dur": 80.43,
+  "short": 61.5,
+  "nps": {
+   "easy": 1.8,
+   "normal": 2.9,
+   "hard": 4.6,
+   "hell": 6.3
+  }
+ },
+ {
+  "id": "whimsy",
+  "title": "Card Table Whimsy",
+  "sub": "戰鬥的歌",
+  "bpm": 113,
+  "sub_en": "Battle song",
+  "src": "audio/battle.fb96f301.mp3",
+  "char": "magician",
+  "art": "img/cut/magician.4257b9e3.webp",
+  "dur": 197.96,
+  "short": 60.0,
+  "nps": {
+   "easy": 2.0,
+   "normal": 3.8,
+   "hard": 5.5,
+   "hell": 7.8
+  }
+ },
+ {
+  "id": "pastel",
+  "title": "Pastel Glitch Reveal",
+  "sub": "召喚的歌",
+  "bpm": 106,
+  "sub_en": "Summon song",
+  "src": "audio/summon.63961355.mp3",
+  "char": "candy",
+  "art": "img/cut/candy.0d321994.webp",
+  "dur": 65.78,
+  "short": 61.6,
+  "nps": {
+   "easy": 1.8,
+   "normal": 3.4,
+   "hard": 5.0,
+   "hell": 6.1
+  }
+ },
+ {
+  "id": "thorns",
+  "title": "Music Box of Thorns",
+  "sub": "首領戰的歌",
+  "bpm": 89,
+  "sub_en": "Boss song",
+  "src": "audio/boss.6175474c.mp3",
+  "char": "glassbox",
+  "art": "img/cut/glassbox.bfa18fb3.webp",
+  "dur": 162.54,
+  "short": 62.4,
+  "nps": {
+   "easy": 1.9,
+   "normal": 3.0,
+   "hard": 4.7,
+   "hell": 6.3
+  }
+ },
+ {
+  "id": "winding1",
+  "title": "Winding Card Table",
+  "sub": "首領戰的歌・三拍子",
+  "bpm": 177,
+  "sub_en": "Boss song · 3/4 time",
+  "src": "audio/boss2.921c3a8f.mp3",
+  "char": "nightalice",
+  "art": "img/cut/nightalice.542e5ac6.webp",
+  "dur": 212.51,
+  "short": 60.9,
+  "nps": {
+   "easy": 1.9,
+   "normal": 3.0,
+   "hard": 4.6,
+   "hell": 6.6
+  }
  },
  {
   "id": "winding",

@@ -17,8 +17,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #menu .art{position:absolute;left:50%;top:0;height:62%;width:min(100%,560px);transform:translateX(-50%);object-fit:contain;object-position:50% 100%;pointer-events:none}
 #menu .box{position:relative;width:min(100%,520px);margin:0 auto;padding:84px 18px 16px;background:linear-gradient(transparent,#1d1238e6 74px,#1d1238 130px);overflow-y:auto}
 .pill{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));z-index:2;padding:0 14px;border-radius:22px;background:#1d1238cc;font-size:14px}#out{left:10px}#who{right:10px}
-.ar{position:absolute;top:26%;width:48px;height:64px;font-size:34px;line-height:1;background:#1d123899;z-index:2}#pv{left:8px}#nx{right:8px}
-h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
+.ar{position:absolute;top:calc(86px + env(safe-area-inset-top,0px));width:48px;height:60px;font-size:34px;line-height:1;background:#1d123899;z-index:2}#pv{left:8px}#nx{right:8px}
+
+.tt{display:flex;align-items:center;justify-content:space-between;gap:10px}#ls{flex:none;padding:0 14px;font-size:15px}
+h1{margin:0;overflow-wrap:anywhere;font-size:26px;line-height:1.1;font-weight:800}
 .lead{margin:6px 0 12px;color:var(--sub);font-size:14px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}#diff{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#diff button{padding:6px 0}#diff [data-v=hell]{background:#8c2350}#diff [data-v=hell] small{color:#ffd0e2}#diff [data-v=hell][aria-pressed=true]{background:#ff5f93;color:#3a0420}#diff [data-v=hell][aria-pressed=true] small{color:#5a0a30}
@@ -34,7 +36,7 @@ h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
   <button id="out" class="pill" data-en="‹ Back">‹ 返回</button><button id="who" class="pill"></button>
   <button id="pv" class="ar" aria-label="上一首" data-la="Previous song">‹</button><button id="nx" class="ar" aria-label="下一首" data-la="Next song">›</button>
   <div class="box">
-    <h1 id="ti" aria-live="polite"></h1>
+    <div class="tt"><h1 id="ti" aria-live="polite"></h1><button id="ls" data-en="☰ Songs">☰ 歌單</button></div>
     <p class="lead" id="su"></p>
     <div class="row" id="diff"><button data-v="easy"><span data-en="Easy">簡單</span><small id="n-easy"></small></button><button data-v="normal"><span data-en="Normal">普通</span><small id="n-normal"></small></button><button data-v="hard"><span data-en="Hard">困難</span><small id="n-hard"></small></button><button data-v="hell"><span data-en="Hell">地獄</span><small id="n-hell"></small></button></div>
     <div class="row" id="len"><button data-v="short"><span data-en="Short">短版</span><small data-en="about 1 min">約 1 分鐘</small></button><button data-v="full"><span data-en="Full">完整</span><small id="fl"></small></button></div>
@@ -53,6 +55,13 @@ h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
 .ov button{width:min(280px,100%)}.ov h2{margin:0;font-size:28px}
 #cnt{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:96px;font-weight:800;pointer-events:none}
 </style>
+<style>
+#list{background:#1d1238}#list header{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;border-bottom:1px solid #ffffff26}#list h2{margin:0;font-size:22px}#list header button{padding:0 16px}
+#rows{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 24px;touch-action:pan-y}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;width:100%;min-height:60px;padding:8px 14px;margin-bottom:6px;text-align:left;background:#2e1f57;line-height:1.3}.sr b{font-size:16px;overflow-wrap:anywhere}.sr small{grid-column:1;font-size:13px;color:var(--sub)}.sr span{grid-column:2;grid-row:1/3;text-align:right;font-size:13px;color:var(--gold);line-height:1.35;white-space:pre-line}
+.sr[aria-current=true]{background:var(--silver);color:#2a1a55}.sr[aria-current=true] small{color:#5b4694}.sr[aria-current=true] span{color:#7a4a00}
+</style>
+<section id="list" class="scr"><header><h2 data-en="Songs">歌單</h2><button id="lc" data-en="Close">關閉</button></header><div id="rows"></div></section>
 <section id="play" class="scr">
   <canvas id="cv"></canvas><div id="hud"><b id="sc">0</b><span id="acc"></span><button id="ps" aria-label="暫停" data-la="Pause">❚❚</button></div><div id="bar"></div><div id="cnt"></div>
   <div class="ov" id="pause"><h2 data-en="Paused">暫停</h2><button id="res" class="go" data-en="Resume">繼續</button><button id="rst" data-en="Restart">重新開始</button><button id="quit" data-en="Back to songs">回選單</button></div>
@@ -86,4 +95,4 @@ h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
   <div id="tim"><span id="tt"></span><div id="his"></div><div class="hl"><span data-en="Early">太早</span><span data-en="On beat">準</span><span data-en="Late">太晚</span></div><button id="fix" hidden></button></div>
   <button class="go" id="again" data-en="Play again">再打一次</button><button id="back" data-en="Back to songs" style="width:100%">回選單</button>
 </div></section>
-<script src="game.js?v=20261224-lav30"></script></body></html>
+<script src="game.js?v=20261224-lav31"></script></body></html>
