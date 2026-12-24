@@ -6,6 +6,11 @@
   const D = (globalThis.DC = globalThis.DC || {});
   const TERMS = `
 機制|Special Play
+荊棘茶盾|Thorned Teashield
+布偶劇場|Puppet Theatre
+星塵回聲|Stardust Echo
+茶會布偶|Tea Party Puppet
+流派|Playstyle
 安緹＆莉莉斯|An Ti & Lilith
 艾萊利斯＆艾萊尼斯|Elerys & Elenis
 塔巴思科＆塔塔醬|Ta Ba Si Ke & Ta Ta Jiang
@@ -1123,6 +1128,12 @@ FEVER 多 1 回合|FEVER lasts 1 more turn
 期間|Dates
 花&琳醬的限定池到 12/26 為止,兩個池的保底分開計算。|The Hua & Lin banner runs until 12/26. Each banner has its own pity count.
 選擇關卡與玩法|Choose Stage & Mode
+自身給的護盾、減傷 +20%|Shields and damage reduction you give +20%
+有護盾或減傷時，自身傷害 +30%|While shielded or under damage reduction, own damage +30%
+召喚物威力 +40%；連線、點消：會召喚的角色每回合多打一次（自身攻擊 25%，轉珠 5%）|Summon power +40%. Chain and Tap: summoners make one extra hit each turn (25% of own ATK, 5% in Puzzle)
+帶一隻茶會布偶，每回合攻擊一次（自身攻擊 50%，轉珠 10%），誰穿都有|Brings a puppet that attacks once a turn (50% of own ATK, 10% in Puzzle). Works for any wearer
+星月追擊、應援追擊的威力 +30%|Star-Moon Chase and Encore power +30%
+每次出手後多追一下（威力 25%）|Every action adds a follow-up hit (25% power)
 確認挑戰關卡與戰鬥方式後，才會進入戰鬥|Pick a stage and a battle mode to begin
 ✦ 挑戰關卡|✦ Stage
 ✦ 選擇玩法|✦ Battle mode

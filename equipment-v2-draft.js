@@ -120,6 +120,19 @@
   });
   Object.assign(SETS, ELEM_SETS);
   const ELEM_SET_IDS = Object.freeze(ELEM_SET_DEFS.map(x => x[0]));
+  /* 2026-12-24 流派套裝:四種模式都有效,戰鬥效果在 styles.js 實作(數值在 DC.STYLE_CFG.set)。 */
+  const STYLE_SET_DEFS = [
+    ['stShield', '荊棘茶盾', '自身給的護盾、減傷 +20%', '有護盾或減傷時，自身傷害 +30%'],
+    ['stSummon', '布偶劇場', '召喚物威力 +40%；連線、點消：會召喚的角色每回合多打一次（自身攻擊 25%，轉珠 5%）', '帶一隻茶會布偶，每回合攻擊一次（自身攻擊 50%，轉珠 10%），誰穿都有'],
+    ['stChase', '星塵回聲', '星月追擊、應援追擊的威力 +30%', '每次出手後多追一下（威力 25%）']
+  ];
+  const STYLE_SETS = {};
+  STYLE_SET_DEFS.forEach(([id, name, two, four]) => {
+    STYLE_SETS[id] = Object.freeze({ name, style: id, two: { text: two }, four: { text: four },
+      support: { puzzle: [true, true], chain: [true, true], tap: [true, true], auto: [true, true] } });
+  });
+  Object.assign(SETS, STYLE_SETS);
+  const STYLE_SET_IDS = Object.freeze(STYLE_SET_DEFS.map(x => x[0]));
   const LEGACY_SLOT_MAP = Object.freeze({ w: 'ring', a: 'clothing', x: 'necklace', r1: 'earrings', r2: 'relic' });
   const LEGACY_TYPE_MAP = Object.freeze({ w: 'ring', a: 'clothing', x: 'necklace' });
   const OLD_SLOT_ORDER = Object.freeze(['w', 'a', 'x', 'r1', 'r2']);
@@ -790,12 +803,12 @@
     tap:    { dps: [1.4, 1.6, 0.6, 0.8, 0.9, 3.0, 0.8, 0.9, 3.0, 0.1, 0.5], sup: [0.8, 1.9, 1.2, 0.3, 0.2, 2.2, 0.4, 1.0, 2.0, 0.3, 0.5] }
   };
   const FIT_SETS = {   // [輸出 2 件, 輸出 4 件, 其他 2 件, 其他 4 件](4 件是總共,已含 2 件)
-    auto:   { moonflower: [0.6, 2.4, 0.4, 1.4], ember: [1, 2.2, 0.8, 1.8], starmetal: [1, 1.6, 1, 2], rose: [0.5, 1.1, 0.7, 1.5], butterfly: [0.5, 1.9, 0.6, 2], whiteTea: [0.2, 0.7, 1.1, 2.6], el: [1.7, 2.4, 0.9, 1.5] },
-    puzzle: { moonflower: [0.8, 1.3, 0.8, 1.1], ember: [0.8, 1.6, 0.5, 1], starmetal: [2.1, 3.4, 4, 4.8], rose: [0.6, 1.6, 0.7, 2.4], butterfly: [1.6, 2.2, 1.1, 1.4], whiteTea: [0.3, 1.6, 0.8, 2.7], el: [2.1, 2.6, 1.5, 1.9],
+    auto:   { moonflower: [0.6, 2.4, 0.4, 1.4], ember: [1, 2.2, 0.8, 1.8], starmetal: [1, 1.6, 1, 2], rose: [0.5, 1.1, 0.7, 1.5], butterfly: [0.5, 1.9, 0.6, 2], whiteTea: [0.2, 0.7, 1.1, 2.6], el: [1.7, 2.4, 0.9, 1.5], stShield: [0.4, 1.6, 1.5, 2.6], stSummon: [0.8, 2.4, 0.8, 2.2], stChase: [0.6, 2.6, 0.6, 1.2] },
+    puzzle: { moonflower: [0.8, 1.3, 0.8, 1.1], ember: [0.8, 1.6, 0.5, 1], starmetal: [2.1, 3.4, 4, 4.8], rose: [0.6, 1.6, 0.7, 2.4], butterfly: [1.6, 2.2, 1.1, 1.4], whiteTea: [0.3, 1.6, 0.8, 2.7], el: [2.1, 2.6, 1.5, 1.9], stShield: [0.3, 1.2, 0.4, 1.6], stSummon: [0.5, 2.4, 0.5, 2], stChase: [0.3, 2, 0.3, 1.6],
       pzCombo: [0.5, 0.9, 0.3, 0.6], pzTime: [1, 2.2, 1, 2.2], pzHeart: [0.4, 0.8, 0.7, 0.9], pzColor: [1.6, 1.8, 0.9, 1], pzShield: [0.2, 1.9, 0.1, 0.9], pzBoss: [0.3, 1.6, 0.2, 0.9] },
-    chain:  { moonflower: [0.6, 1.9, 0.6, 1], ember: [0.8, 1.6, 0.5, 0.9], starmetal: [1.3, 2.4, 1.5, 2.8], rose: [0.4, 0.8, 0.7, 0.9], butterfly: [2.6, 3, 1.4, 1.6], whiteTea: [0.2, 1.4, 0.3, 3.2], el: [3.2, 4.5, 2, 2.6],
+    chain:  { moonflower: [0.6, 1.9, 0.6, 1], ember: [0.8, 1.6, 0.5, 0.9], starmetal: [1.3, 2.4, 1.5, 2.8], rose: [0.4, 0.8, 0.7, 0.9], butterfly: [2.6, 3, 1.4, 1.6], whiteTea: [0.2, 1.4, 0.3, 3.2], el: [3.2, 4.5, 2, 2.6], stShield: [0.3, 2.4, 0.4, 2.4], stSummon: [0.8, 3, 0.8, 2.2], stChase: [0.6, 3, 0.6, 2.6],
       chTime: [1, 2.6, 1, 2.6], chLong: [1.6, 3.3, 1.3, 1.8], chRhythm: [1, 1.8, 0.5, 1.4], chHeart: [0.3, 1.2, 0.4, 1.4], chFirst: [0.1, 0.5, 0.2, 0.7], chBoss: [1.4, 3.3, 0.6, 1.7] },
-    tap:    { moonflower: [0.8, 1.8, 0.5, 0.9], ember: [0.9, 1.6, 0.5, 0.9], starmetal: [1.8, 4.6, 1.5, 3.8], rose: [0.4, 0.8, 0.7, 1.3], butterfly: [1.5, 2.2, 1.1, 1.4], whiteTea: [0.1, 1.8, 0.2, 2], el: [1.8, 3, 0.8, 1.8],
+    tap:    { moonflower: [0.8, 1.8, 0.5, 0.9], ember: [0.9, 1.6, 0.5, 0.9], starmetal: [1.8, 4.6, 1.5, 3.8], rose: [0.4, 0.8, 0.7, 1.3], butterfly: [1.5, 2.2, 1.1, 1.4], whiteTea: [0.1, 1.8, 0.2, 2], el: [1.8, 3, 0.8, 1.8], stShield: [0.2, 1.8, 0.3, 1.7], stSummon: [0.5, 1.8, 0.5, 1], stChase: [0.2, 2.6, 0.2, 2.4],
       tpBig: [0.6, 2.6, 0.2, 1.2], tpFever: [0.5, 2.7, 0.4, 2.4], tpCombo: [0.8, 1.4, 0.2, 1], tpHeart: [0.1, 1.4, 0.1, 1.2], tpRage: [0.1, 0.4, 0.1, 0.2], tpBoss: [0.8, 3, 0.7, 1.2] }
   };
   /* 整隊共用、第二個人穿不會再疊的 4 件效果(數值 = 第二個人還剩幾成價值) */
@@ -821,12 +834,15 @@
     else if (setId === 'ember') { if (!ctx.cats.has('dot')) return 0; }
     else if (setId === 'butterfly') { if (pieces >= 4 && !ctx.ctrl) v = two; }
     else if (setId === 'whiteTea') { if (!ctx.cats.has('heal') && ctx.mode === 'auto') v *= 0.2; }
+    else if (setId === 'stShield') { if (!ctx.cats.has('guard')) v = pieces >= 4 ? four * 0.4 : 0; }   // 自己不給護盾:只剩 4 件(靠隊友的盾)
+    else if (setId === 'stSummon') { if (pieces < 4 && !ctx.pet) return 0; }
+    else if (setId === 'stChase') { if (pieces < 4 && !ctx.chase) return 0; }
     if (pieces >= 4 && ctx.once[setId] && Object.prototype.hasOwnProperty.call(FIT_ONCE, setId)) v = two * (FIT_ONCE[setId] ? 1 : 0) + (v - two) * FIT_ONCE[setId];
     return v * (ctx.preference === 'survival' && FIT_TANKY.has(setId) ? 1.6 : 1);
   }
   function fitContext(charId, mode, preference, once) {
     const c = (DC.charById && DC.charById[charId]) || { role: '特殊' }, cats = DC.skCats && c.skill ? DC.skCats(c) : new Set();
-    return { mode, preference, once, cats, dps: c.role === '主C' || c.role === '副C', el: DC.Elem && DC.Elem.charEl ? DC.Elem.charEl(charId) : null,
+    return { mode, preference, once, cats, pet: !!(DC.Style && DC.Style.PETS.includes(charId)), chase: !!(c.passive && c.passive.chase) || charId === 'idolduo', dps: c.role === '主C' || c.role === '副C', el: DC.Elem && DC.Elem.charEl ? DC.Elem.charEl(charId) : null,
       ctrl: ['stop', 'confuse', 'silence'].some(k => cats.has(k)) };
   }
   function fitEvaluate(items, ctx) {
@@ -1291,7 +1307,7 @@
     version: VERSION, SLOTS, RARITY, SUBSTAT_COUNT, SUBSTAT_POOL, SUBSTAT_ROLL_RANGE,
     DROP_RATES, SETS, LEGACY_SLOT_MAP, LEGACY_TYPE_MAP,
     MAX_ITEMS, SALVAGE_WARNING_AT, PREF_WEIGHTS, substatCount, rollSubstats, setSupport, activeSetEffects, countEquippedSets, equippedSetEffects, combatSetBonuses, bonusForCharacter, statBonus, equippedIndex,
-    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, grantGear, GEAR_TABLE, gearName, renameAll, CORE_SET_IDS, MODE_SET_IDS, ELEM_SET_IDS, listItems, inventoryStatus, trimInventory,
+    validateOwnership, equip, unequip, setLocked, compareItems, grantItem, grantLegacyDrop, grantGear, GEAR_TABLE, gearName, renameAll, CORE_SET_IDS, MODE_SET_IDS, ELEM_SET_IDS, STYLE_SET_IDS, listItems, inventoryStatus, trimInventory,
     FUSION, fusionStock, fuse, fitSetValue, FIT_SETS,
     scoreItem, optimizeCharacter, optimizeTeam, restoreOptimization, salvageMany,
     rollEquipmentRarity, rollSetId, resolveEffectChance, scaleEnergyGain, ENHANCEMENT, SALVAGE, enhancementCost, enhanceItem, salvageItem, calculateEnhancementRefund, migratePreview, commit, rollback,

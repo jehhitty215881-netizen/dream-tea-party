@@ -132,12 +132,12 @@
     const setInventoryCounts = Object.create(null);
     Object.values(items).forEach(it => { if (it && it.setId && V.SETS[it.setId]) setInventoryCounts[it.setId] = (setInventoryCounts[it.setId] || 0) + 1; });
     const setIcon = id => (D.GearArt && D.GearArt.setSrc(id, 'head')) ? '<img class="eqv2-mini-art" src="' + esc(D.GearArt.setSrc(id, 'head')) + '" alt="" draggable="false">' : '';
-    const MODE_TAG = { puzzle: '轉珠', chain: '連線', tap: '點消', elem: '元素' };
+    const MODE_TAG = { puzzle: '轉珠', chain: '連線', tap: '點消', elem: '元素', style: '流派' };
     // 2026-12-21:只列出這位角色身上「生效中」的套裝(同一套穿 2 件以上);其他套裝看秘境或「套裝取得方式」
     const setRows = Object.keys(V.SETS).filter(id => (setCounts[id] || 0) >= 2).map(id => {
       const set = V.SETS[id], n = setCounts[id] || 0, bag = setInventoryCounts[id] || 0;
       const lv = n >= 4 ? ' four' : n >= 2 ? ' two' : '';
-      return '<details class="eqv2-mini-set' + lv + '"><summary>' + setIcon(id) + '<b>' + esc(set.name) + ((set.mode || set.el) ? '<i class="eqv2-mode-tag">' + MODE_TAG[set.mode || 'elem'] + '</i>' : '') + '</b>' +
+      return '<details class="eqv2-mini-set' + lv + '"><summary>' + setIcon(id) + '<b>' + esc(set.name) + ((set.mode || set.el || set.style) ? '<i class="eqv2-mode-tag">' + MODE_TAG[set.mode || (set.el ? 'elem' : 'style')] + '</i>' : '') + '</b>' +
         '<span class="eqv2-mini-n" title="目前角色穿戴">' + n + '/6</span><span class="eqv2-mini-bag" title="背包裡這套的件數">背包 ' + bag + '</span></summary>' +
         '<small class="' + (n >= 2 ? 'met' : '') + '">2 件：' + esc(setEffectText(set.two)) + (n >= 2 ? ' ✓' : '') + '</small>' +
         '<small class="' + (n >= 4 ? 'met' : '') + '">4 件：' + esc(setEffectText(set.four)) + (n >= 4 ? ' ✓' : '') + '</small><small class="eqv2-mini-bagline">背包裡有 ' + bag + ' 件</small></details>';
@@ -603,7 +603,7 @@
     };
     /* 裝備合成 */
     const fz={rarity:'SR',setId:'moonflower',slot:'head',grp:'core'};
-    const GRP=[['core','通用',V.CORE_SET_IDS],['elem','元素',V.ELEM_SET_IDS],['puzzle','轉珠',V.MODE_SET_IDS.puzzle],['chain','連線',V.MODE_SET_IDS.chain],['tap','點消',V.MODE_SET_IDS.tap]];
+    const GRP=[['core','通用',V.CORE_SET_IDS],['elem','元素',V.ELEM_SET_IDS],['style','流派',V.STYLE_SET_IDS],['puzzle','轉珠',V.MODE_SET_IDS.puzzle],['chain','連線',V.MODE_SET_IDS.chain],['tap','點消',V.MODE_SET_IDS.tap]];
     function fuseHTML(got) {
       const f=V.FUSION[fz.rarity], keep=q=>V.FUSION[q].to===q?{setId:fz.setId,slot:fz.slot}:null, have=q=>V.fusionStock(G.s,q,keep(q)).length, ok=have(fz.rarity)>=f.need&&G.s.gold>=f.gold;
       const chip=(k,v,label,on)=>'<button type="button" class="eqv2-filter-chip'+(on?' on':'')+'" data-act="eqv2fuseset" data-k="'+k+'" data-v="'+esc(v)+'">'+label+'</button>';

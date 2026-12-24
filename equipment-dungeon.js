@@ -16,11 +16,11 @@
   const SET_IDS = (V.CORE_SET_IDS || Object.keys(V.SETS)).slice();   // 六套通用
   const MODE_IDS = V.MODE_SET_IDS || {};                              // 轉珠 / 連線 / 點消各 6 套專屬
   const ELEM_IDS = V.ELEM_SET_IDS || [];                              // 2026-12-21 元素套裝 6 套:秘境裡的怪物全是那個元素
-  const GROUPS = [['core', '通用'], ['elem', '元素'], ['puzzle', '轉珠'], ['chain', '連線'], ['tap', '點消']];
-  const idsOf = g => g === 'core' ? SET_IDS : g === 'elem' ? ELEM_IDS : (MODE_IDS[g] || []);
-  const groupOf = id => (V.SETS[id] && (V.SETS[id].mode || (V.SETS[id].el && 'elem'))) || 'core';
+  const GROUPS = [['core', '通用'], ['elem', '元素'], ['style', '流派'], ['puzzle', '轉珠'], ['chain', '連線'], ['tap', '點消']];
+  const idsOf = g => g === 'core' ? SET_IDS : g === 'elem' ? ELEM_IDS : g === 'style' ? (V.STYLE_SET_IDS || []) : (MODE_IDS[g] || []);
+  const groupOf = id => (V.SETS[id] && (V.SETS[id].mode || (V.SETS[id].el && 'elem') || (V.SETS[id].style && 'style'))) || 'core';
   const TIERS = [5, 15, 30, 50, 75, 100, 130, 170, 220, 280];
-  const ICON = { moonflower: '🌙', ember: '🔥', starmetal: '⭐', rose: '🌹', butterfly: '🦋', whiteTea: '🍵', elFire: '🔥', elWater: '💧', elThunder: '⚡', elWind: '🌀', elIce: '❄', elGrass: '🌸' };
+  const ICON = { moonflower: '🌙', ember: '🔥', starmetal: '⭐', rose: '🌹', butterfly: '🦋', whiteTea: '🍵', elFire: '🔥', elWater: '💧', elThunder: '⚡', elWind: '🌀', elIce: '❄', elGrass: '🌸', stShield: '🛡', stSummon: '🧸', stChase: '✨' };
   const esc = UI.esc || (x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
 
   function best() { const s = G().s; return Math.max(0, ...(D.MODES || ['puzzle', 'auto', 'chain', 'tap']).map(m => (s.prog && s.prog[m] && s.prog[m].cleared) | 0)); }
@@ -111,7 +111,7 @@
     let h = `<h3 style="margin:0 0 4px;letter-spacing:.15em">🗝 套裝秘境</h3>
       <div class="sub">${D.L('每套裝備一座秘境，可以無限重刷，只掉這一套（部位隨機，含頭飾）。層數越高，UR／SR 越容易出。', 'One dungeon per gear set. Replay as much as you like; drops are always this set (random slot, including head). Higher tiers give better rarity.')}</div>
       <div class="seg dg-groups" style="display:flex;gap:6px;margin:10px 0 4px">${GROUPS.map(([g, nm]) => `<button class="${g === grp ? 'on' : ''}" data-act="dgset" data-s="${idsOf(g)[0]}" style="flex:1">${nm}</button>`).join('')}</div>
-      ${grp === 'elem' ? `<div class="sub" style="margin:2px 0">${D.L('元素套裝四種模式都有效。秘境裡的怪物（和首領的元素護盾）全是這個元素，帶能跟它起反應的角色去打。', 'Element sets work in every mode. Every monster here (and the boss shield) is this element: bring characters that react with it.')}</div>` : grp !== 'core' ? `<div class="sub" style="margin:2px 0">${D.L('這一組只在「' + GROUPS.find(x => x[0] === grp)[1] + '」模式有效，用那個模式去打最合適。', 'These sets only work in that mode.')}</div>` : ''}
+      ${grp === 'elem' ? `<div class="sub" style="margin:2px 0">${D.L('元素套裝四種模式都有效。秘境裡的怪物（和首領的元素護盾）全是這個元素，帶能跟它起反應的角色去打。', 'Element sets work in every mode. Every monster here (and the boss shield) is this element: bring characters that react with it.')}</div>` : grp === 'style' ? `<div class="sub" style="margin:2px 0">${D.L('流派套裝四種模式都有效：護盾隊、召喚隊、追擊隊各一套。', 'Playstyle sets work in every mode: one each for shield, summon and follow-up teams.')}</div>` : grp !== 'core' ? `<div class="sub" style="margin:2px 0">${D.L('這一組只在「' + GROUPS.find(x => x[0] === grp)[1] + '」模式有效，用那個模式去打最合適。', 'These sets only work in that mode.')}</div>` : ''}
       <div class="seg dg-sets" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px">${list.map(id => `<button class="${id === sel ? 'on' : ''}" data-act="dgset" data-s="${id}" style="flex:1 1 30%">${ICON[id] || '✦'} ${esc(V.SETS[id].name)}<small style="display:block;opacity:.75">${DG.cleared(id)}/${TIERS.length}</small></button>`).join('')}</div>
       <div class="sub" style="margin-bottom:6px"><b>${esc(set.name)}</b>・2 件：${esc(UI.gearSetText ? UI.gearSetText(sel, 2) : '')}<br>4 件：${esc(UI.gearSetText ? UI.gearSetText(sel, 4) : '')}</div>`;
     h += `<div class="dg-info">${D.L(`再 ${DG.PITY - DG.pity()} 次內必出 UR・剩餘掃蕩 ${G().sweepInfo().n} 次`, `UR guaranteed within ${DG.PITY - DG.pity()} runs · ${G().sweepInfo().n} sweeps left`)}</div>`;
@@ -130,7 +130,7 @@
   /* 套裝效果文字(裝備工坊也用) */
   UI.gearSetText = (setId, k) => {
     const s = V.SETS[setId]; if (!s) return '';
-    if (s.mode || s.el) return k === 2 ? s.two.text : s.four.text;
+    if (s.two.text) return k === 2 ? s.two.text : s.four.text;
     const names = { critRate: '暴擊率', dotDamage: '持續傷害', energyRegen: '能量回復', hpPct: '生命', effectHit: '效果命中', healingBonus: '治療加成' };
     if (k === 2) return (names[s.two.stat] || s.two.stat) + ' +' + s.two.value + '%';
     const f = s.four;

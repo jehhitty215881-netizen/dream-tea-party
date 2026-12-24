@@ -15,6 +15,11 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'styles-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🛡', title: '新機制:流派', en: 'New: Playstyles',
+      body: ['同流派的角色上場 3 位,就會啟動流派效果,四種模式都有。在編隊頁點「流派」看名單。', ['護盾反擊', '護盾越厚打得越痛,擋下的傷害會反擊敵人'], ['控場處刑', '打被控制的敵人更痛,血量很低時直接打倒'], ['溢補', '補滿後多出來的血變成大量傷害,全補師隊也能贏'],
+        ['新套裝', '荊棘茶盾、布偶劇場、星塵回聲,在套裝秘境的「流派」分頁']],
+      enBody: ['Bring three members of one playstyle to switch it on, in all four modes. Tap Playstyle on the Team page to see who belongs.', ['Shield Counter', 'Thicker shields hit harder, and blocked damage strikes back'], ['Lockdown', 'Hit controlled enemies harder and finish them off at low HP'], ['Overheal', 'Extra healing becomes heavy damage, so all-healer teams can win'],
+        ['New sets', 'Thorned Teashield, Puppet Theatre and Stardust Echo, under Playstyle in Set Dungeons']], act: { t: '去編隊', en: 'Go to Team', go: 'team' } },
     { id: 'rhythm-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🎵', title: '新玩法:節奏舞台', en: 'New mode: Rhythm Stage',
       body: ['跟著歌點珠子的音樂玩法開放了!首頁和「出戰」都能進去,跟關卡進度和角色強弱都沒有關係。', ['歌曲', '19 首,遊戲裡的配樂都能打,每首有簡單、普通、困難、地獄,可選短版或完整版'], ['獎勵', '每天前 3 場:🪙500 + 💎10,拿到 S 再 💎5,全接再 💎5'], ['第一次玩', '先按「校正聲音」,會比較好打']],
       enBody: ['Tap orbs along to the music! Open it from Home or the battle menu. Stage progress and character power do not matter.', ['Songs', '19 songs (all the game music) with Easy, Normal, Hard and Hell, in short or full length'], ['Rewards', 'First 3 plays each day: 🪙500 + 💎10, plus 💎5 for an S and 💎5 for a Full Combo'], ['First time', 'Press Sync first so taps line up with the sound']], act: { t: '去玩玩看', en: 'Play now', go: 'rhythm' } },
