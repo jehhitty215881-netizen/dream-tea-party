@@ -25,7 +25,7 @@
     /* 一首打完:記最高分、發獎勵,回傳要顯示的文字 */
     settle(x) {
       const g = Gm(), r = rec(), sc = Math.max(0, Math.min(1e6, Math.round(+x.score) || 0));
-      if (/^[a-z]+-(easy|normal|hard)-(short|full)$/.test(x.key) && sc > (r.best[x.key] | 0)) r.best[x.key] = sc;
+      if (/^[a-z]+-(easy|normal|hard|hell)-(short|full)$/.test(x.key) && sc > (r.best[x.key] | 0)) r.best[x.key] = sc;
       let t;
       if (!R.left()) t = R.leftText();
       else if (!(x.hit >= .5)) t = L('打到一半以上的珠子就有獎勵', 'Hit at least half of the orbs to earn rewards');

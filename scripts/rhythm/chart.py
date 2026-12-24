@@ -81,10 +81,44 @@ def build(kind):
             ll[h]=L; same=same+1 if h==prev else 0; prev=h
     out=[n for n in out if .8<G[n[0]] and G[n[3] or n[0]]<len(y)/sr-.7]
     out.sort(key=lambda n:(n[0],n[1])); return [[round(float(G[n[0]]),3),n[1],n[2]]+([round(float(G[n[3]]),3)] if n[3] else []) for n in out]
+# 地獄:16 分連打 + 雙押混排。一樣只用兩隻拇指,但同一隻手可以短連點
+#   同手最短 FAST 秒;短連點(< .2 秒)最多連 3 下就要休息;上滑後要留 .24 秒收手
+FAST,RUN=(.1,1) if SW else (.136,2)   # 搖擺歌的短音只隔 .11 秒:同手最多點兩下
+def hell():
+    rng=np.random.default_rng(31); out=[]; last=[-9.,-9.]; run=[0,0]; hold=[-1.,-1.]; ll=[1,2]; prev=1
+    sm=np.array([lvl[max(0,b-1):b+2].mean() for b in range(nb)]); T=G
+    can=lambda h,t:hold[h]<t-.12 and t-last[h]>=FAST and not (t-last[h]<.2 and run[h]>=RUN)
+    def put(h,i,ty,end=None,x=None):
+        t=T[i]; run[h]=run[h]+1 if t-last[h]<.2 else 0
+        if x is None: x=ll[h]%2 if run[h] and rng.random()<.45 else 1-ll[h]%2
+        L=2*h+x; out.append([i,L,ty,end]); ll[h]=L; last[h]=T[end] if end else t+(.1 if ty=='f' else 0)
+        if end: hold[h]=T[end]; run[h]=0
+    for b in range(1,nb):
+        if be[b]<QUIET: continue
+        hot=sm[b]; idx=[2+M*b+k for k in range(M) if 2+M*b+k<len(G)-1]
+        thr=.55-.35*hot; pick=[i for i in idx if st[i]>(thr if pos(i)%2 else .3)]
+        H=None
+        if b%HE==1:   # 長按:另一隻手照樣要打
+            best=max((st[i]-np.mean(st[i+1:i+6]),i) for i in idx if pos(i)%BD==0 and pos(i)<=M//2); H=(best[1],min(len(G)-2,best[1]+(8 if hot>.5 else 6))); pick=sorted(set(pick)|{H[0]})
+        for n,i in enumerate(pick):
+            t=T[i]; p=pos(i); nx=T[pick[n+1]] if n+1<len(pick) else t+.4; ok=[h for h in(0,1) if can(h,t)]
+            if not ok: continue
+            if H and i==H[0] and len([1 for h in(0,1) if hold[h]>t])==0:
+                h=ok[0] if len(ok)==1 else 1-prev; put(h,i,'h',H[1]); prev=h
+                if can(1-h,t) and hot>.35: put(1-h,i,'t'); prev=1-h
+                continue
+            fl=(n==len(pick)-1 or p==M//2 and hot>.5) and nx-t>.13
+            # 雙押:越熱鬧越密;高潮連八分的位置都有
+            two=len(ok)==2 and p%2==0 and st[i]>.75 and (p%BD==0 or hot>.6) and (p%(2*BD)==0 or hot>.3)
+            if two:
+                x=int(rng.random()<.5); same=rng.random()<.35; ty='f' if fl else 't'; put(0,i,ty,x=x); put(1,i,ty,x=x if same else 1-x); prev=int(rng.random()<.5); continue
+            h=1-prev if (1-prev) in ok else ok[0]; put(h,i,'f' if fl else 't'); prev=h
+    out=[n for n in out if .8<G[n[0]] and G[n[3] or n[0]]<len(y)/sr-.7]; out.sort(key=lambda n:(n[0],n[1]))
+    return [[round(float(G[n[0]]),3),n[1],n[2]]+([round(float(G[n[3]]),3)] if n[3] else []) for n in out]
 C={'beats':[round(float(x),3) for x in (g[1::2] if BD==4 else g[1:])],'bars':[round(float(x),3) for x in (g[1::8] if BD==4 else g[1::3])],'dur':round(len(y)/sr,2)}
 cut=[x for x in C['bars'] if x>=60]; C['short']=cut[0] if cut else C['dur']
-for k in('easy','normal','hard'):
-    c=build(k); C[k]=c; T=np.array([n[0] for n in c]); u=np.unique(T); d=np.diff(u)
+for k in('easy','normal','hard','hell'):
+    c=hell() if k=='hell' else build(k); C[k]=c; T=np.array([n[0] for n in c]); u=np.unique(T); d=np.diff(u)
     print(k,len(c),'首',T[0],'尾',T[-1],'NPS',round(len(c)/(T[-1]-T[0]),2),'型',{t:sum(n[2]==t for n in c) for t in 'thf'},'雙押',len(T)-len(u),'最短間隔',round(d.min(),3),'每10秒',[int(((T>=a)&(T<b)).sum()) for a,b in zip(np.arange(0,C['dur'],10),np.arange(10,C['dur']+10,10))])
     # 可玩性檢查:同一時間最多兩指;長按同軌不重疊
     bad=0
@@ -96,7 +130,7 @@ for k in('easy','normal','hard'):
     print('  需要三指或重疊:',bad,'同手最短間隔',[round(min(b[0]-a[1] for a,b in zip(h,h[1:])),3) for h in hand],'同手同時兩顆',sum(b[0]<=a[1] for h in hand for a,b in zip(h,h[1:])),'最忙 5 秒',max(((T>=x)&(T<x+5)).sum() for x in T)/5)
 json.dump(C,open(f'../../rhythm/charts/{OUT}.json','w'),separators=(',',':'))
 
-q=np.concatenate([[n[0]] for k in('hard',) for n in C[k]]); 
+q=np.concatenate([[n[0]] for k in('hell',) for n in C[k]]); 
 from tempo import oenv
 e=oenv(y,sr); f2=sr/256; pkv=lambda t:float(e[max(0,int((t-.02)*f2)):int((t+.025)*f2)+1].max(initial=0))
 off={round(float(G[i]),3) for i in range(1,len(G),2)}; A=[pkv(t) for t in q if t in off]; B=[pkv(t+.055) for t in q if t in off]; print('  小音符落點強度',round(np.mean(A),2),'往後55ms',round(np.mean(B),2),'往前55ms',round(np.mean([pkv(t-.055) for t in q if t in off]),2))

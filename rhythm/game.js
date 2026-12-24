@@ -1,14 +1,14 @@
 /* 夢境茶會・節奏舞台(2026-12-24)。在主遊戲裡用 iframe 開(../rhythm-host.js),獎勵和最高分由主遊戲存檔。
  * 時間軸:一律用音訊時鐘(AudioContext.currentTime)換算,不用畫面影格計時。
  * lat = 瀏覽器回報的輸出延遲 + 玩家校正值(adj);畫面和判定都用扣掉 lat 之後的「耳朵聽到的時間」。
- * songs.json:歌單;charts/<歌>.json:beats / bars(秒)、short = 短版結束、easy / normal / hard = [時間, 軌道 0~3, 種類 t 點 h 長按 f 上滑, 長按結束] */
+ * songs.json:歌單;charts/<歌>.json:beats / bars(秒)、short = 短版結束、easy / normal / hard / hell = [時間, 軌道 0~3, 種類 t 點 h 長按 f 上滑, 長按結束] */
 {
 let HOST = null; try { HOST = parent !== window && parent.DC && parent.DC.Rhythm || null; } catch (e) { /* 單獨開這頁也能玩,只是沒有獎勵 */ }
 const EN = !!(HOST && HOST.lang() === 'en'), L = (zh, en) => EN ? en : zh, VER = (/\?v=[^&]*/.exec(document.currentScript.src) || [''])[0];
 if (EN) { document.documentElement.lang = 'en'; document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset.en; }); document.querySelectorAll('[data-la]').forEach(e => e.setAttribute('aria-label', e.dataset.la)); }
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const WIN = { easy: [.055, .11, .16], normal: [.045, .09, .135], hard: [.035, .075, .115] };   // 完美 / 很棒 / 還行
-const DN = { easy: L('簡單', 'Easy'), normal: L('普通', 'Normal'), hard: L('困難', 'Hard') }, SPD0 = { easy: 5, normal: 6, hard: 7 };   // 難度名稱、預設珠子速度
+const WIN = { easy: [.055, .11, .16], normal: [.045, .09, .135], hard: [.035, .075, .115], hell: [.03, .06, .095] };   // 完美 / 很棒 / 還行
+const DN = { easy: L('簡單', 'Easy'), normal: L('普通', 'Normal'), hard: L('困難', 'Hard'), hell: L('地獄', 'Hell') }, SPD0 = { easy: 5, normal: 6, hard: 7, hell: 8 };   // 難度名稱、預設珠子速度
 const JN = [L('完美', 'Perfect'), L('很棒', 'Great'), L('還行', 'Good'), L('漏掉', 'Miss')], JC = ['#ffe08a', '#9fe3ff', '#b9e6b3', '#9d90bd'], JV = [1, .8, .5, 0], LC = ['#ffc65c', '#5c9dff', '#b07cff', '#ff7fbf'];
 let S = { adj: 0, sp: {}, snd: 'tap', song: 'idol', diff: 'easy', len: 'short', who: 'song', best: {} };
 try { Object.assign(S, JSON.parse(localStorage.getItem('dtp-rhythm') || '{}')); } catch (e) { /* 沒有儲存空間 */ }
@@ -84,7 +84,8 @@ function size() {
   const r = cv.getBoundingClientRect(); if (!r.width) return; const d = Math.min(2, devicePixelRatio || 1);
   W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); JY = H * .82; HZ = H * .08;
   bg = document.createElement('canvas'); bg.width = W; bg.height = H; const b = bg.getContext('2d');
-  const a = b.createLinearGradient(0, 0, 0, H); a.addColorStop(0, '#6a48c4'); a.addColorStop(.5, '#3a2378'); a.addColorStop(1, '#1d1238'); b.fillStyle = a; b.fillRect(0, 0, W, H);
+  const a = b.createLinearGradient(0, 0, 0, H); const hell = S.diff === 'hell'; a.addColorStop(0, hell ? '#a8285f' : '#6a48c4'); a.addColorStop(.5, hell ? '#541a4f' : '#3a2378'); a.addColorStop(1, '#1d1238');   // 地獄:舞台變成紅色
+  b.fillStyle = a; b.fillRect(0, 0, W, H);
   if (IDOL.complete && IDOL.naturalWidth) { const h = H * .56, w = h * IDOL.naturalWidth / IDOL.naturalHeight; b.globalAlpha = .5; b.drawImage(IDOL, (W - w) / 2, H * .07, w, h); b.globalAlpha = 1; }
   const t = b.createLinearGradient(0, H * .3, 0, H * .7); t.addColorStop(0, '#1d123800'); t.addColorStop(1, '#1d1238e0'); b.fillStyle = t; b.fillRect(0, 0, W, H);
 }
@@ -235,12 +236,12 @@ $('cal').onclick = () => { audio(); $('dots').innerHTML = ''; $('cmsg').textCont
 /* ---------- 選單 ---------- */
 function menu() {
   P = null; const x = SL.find(y => y.id === S.song); $('ti').textContent = x.title; $('su').textContent = L(`第 ${SL.indexOf(x) + 1} 首，共 ${SL.length} 首・${x.sub}`, `Song ${SL.indexOf(x) + 1} of ${SL.length} · ${x.sub_en}`) + `・BPM ${x.bpm}`; $('fl').textContent = mmss(x.dur);
-  const im = artOf(x); $('who').hidden = !leader(); $('who').textContent = S.who === 'leader' ? L('背景：隊長', 'Art: leader') : L('背景：歌曲', 'Art: song'); $('out').hidden = !HOST; if ($('art').getAttribute('src') !== im) $('art').src = im; for (const k in DN) $('n-' + k).textContent = L('每秒 ' + x.nps[k].toFixed(1) + ' 顆', x.nps[k].toFixed(1) + ' / sec');
+  const im = artOf(x); $('who').hidden = !leader(); $('who').textContent = S.who === 'leader' ? L('背景：隊長', 'Art: leader') : L('背景：歌曲', 'Art: song'); $('out').hidden = !HOST; if ($('art').getAttribute('src') !== im) $('art').src = im; for (const k in DN) $('n-' + k).textContent = x.nps[k].toFixed(1) + L(' 顆/秒', ' / sec');
   for (const k of ['diff', 'len']) for (const b of $(k).children) b.setAttribute('aria-pressed', S[k] === b.dataset.v);
   $('sv').textContent = spd(); $('sfn').textContent = SFN[S.snd]; cv0(); const b = best(); $('best').textContent = [HOST ? HOST.leftText() : '', b ? L('最高分 ', 'Best ') + b.toLocaleString() : ''].filter(Boolean).join('・'); show('menu');
 }
 for (const k of ['diff', 'len']) $(k).onclick = e => { const b = e.target.closest('button'); if (b) { S[k] = b.dataset.v; save(); menu(); } };
-$('sm').onclick = () => { S.sp[S.diff] = Math.max(1, spd() - 1); save(); menu(); }; $('sp').onclick = () => { S.sp[S.diff] = Math.min(10, spd() + 1); save(); menu(); };
+$('sm').onclick = () => { S.sp[S.diff] = Math.max(1, spd() - 1); save(); menu(); }; $('sp').onclick = () => { S.sp[S.diff] = Math.min(11, spd() + 1); save(); menu(); };
 $('sfb').onclick = () => { const k = Object.keys(SFN); S.snd = k[(k.indexOf(S.snd) + 1) % 3]; save(); audio(); menu(); if (S.snd !== 'off') { sfx('t', ac.currentTime + .05); sfx('t', ac.currentTime + .25); sfx('f', ac.currentTime + .45); } };
 $('who').onclick = () => { S.who = S.who === 'leader' ? 'song' : 'leader'; save(); menu(); }; $('out').onclick = () => HOST && HOST.close();
 $('go').onclick = () => buf ? begin(false) : load(); $('pv').onclick = () => pick(-1); $('nx').onclick = () => pick(1);

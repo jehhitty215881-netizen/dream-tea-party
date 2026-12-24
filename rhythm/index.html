@@ -21,7 +21,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
 .lead{margin:6px 0 12px;color:var(--sub);font-size:14px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
-#diff,.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}#diff{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#diff button{padding:6px 0}#diff [data-v=hell]{background:#8c2350}#diff [data-v=hell] small{color:#ffd0e2}#diff [data-v=hell][aria-pressed=true]{background:#ff5f93;color:#3a0420}#diff [data-v=hell][aria-pressed=true] small{color:#5a0a30}
 .row button{line-height:1.25;padding:6px 4px}.row small{display:block;font-size:13px;color:var(--sub)}
 .row button[aria-pressed=true]{background:var(--silver);color:#2a1a55;font-weight:700}.row button[aria-pressed=true] small{color:#5b4694}
 .spd{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:15px}.spd b{flex:1;text-align:center;font-variant-numeric:tabular-nums}.spd button{width:52px;font-size:20px}
@@ -36,7 +36,7 @@ h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
   <div class="box">
     <h1 id="ti" aria-live="polite"></h1>
     <p class="lead" id="su"></p>
-    <div class="row" id="diff"><button data-v="easy"><span data-en="Easy">簡單</span><small id="n-easy"></small></button><button data-v="normal"><span data-en="Normal">普通</span><small id="n-normal"></small></button><button data-v="hard"><span data-en="Hard">困難</span><small id="n-hard"></small></button></div>
+    <div class="row" id="diff"><button data-v="easy"><span data-en="Easy">簡單</span><small id="n-easy"></small></button><button data-v="normal"><span data-en="Normal">普通</span><small id="n-normal"></small></button><button data-v="hard"><span data-en="Hard">困難</span><small id="n-hard"></small></button><button data-v="hell"><span data-en="Hell">地獄</span><small id="n-hell"></small></button></div>
     <div class="row" id="len"><button data-v="short"><span data-en="Short">短版</span><small data-en="about 1 min">約 1 分鐘</small></button><button data-v="full"><span data-en="Full">完整</span><small id="fl"></small></button></div>
     <div class="spd"><span data-en="Orb speed">珠子速度</span><button id="sm" aria-label="慢一點" data-la="Slower">−</button><b id="sv"></b><button id="sp" aria-label="快一點" data-la="Faster">＋</button></div>
     <p id="best"></p>
@@ -86,4 +86,4 @@ h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
   <div id="tim"><span id="tt"></span><div id="his"></div><div class="hl"><span data-en="Early">太早</span><span data-en="On beat">準</span><span data-en="Late">太晚</span></div><button id="fix" hidden></button></div>
   <button class="go" id="again" data-en="Play again">再打一次</button><button id="back" data-en="Back to songs" style="width:100%">回選單</button>
 </div></section>
-<script src="game.js?v=20261224-lav29"></script></body></html>
+<script src="game.js?v=20261224-lav30"></script></body></html>

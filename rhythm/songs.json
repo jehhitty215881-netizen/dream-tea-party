@@ -9,7 +9,8 @@
   "nps": {
    "easy": 1.8,
    "normal": 3.1,
-   "hard": 4.7
+   "hard": 4.7,
+   "hell": 6.8
   },
   "sub_en": "Idol stage song",
   "src": "audio/song_idol.910596b3.mp3",
@@ -26,7 +27,8 @@
   "nps": {
    "easy": 1.8,
    "normal": 3.6,
-   "hard": 5.1
+   "hard": 5.1,
+   "hell": 6.8
   },
   "sub_en": "Main menu song",
   "src": "audio/bgm2.52e71d50.mp3",
@@ -43,7 +45,8 @@
   "nps": {
    "easy": 1.8,
    "normal": 2.5,
-   "hard": 4.1
+   "hard": 4.1,
+   "hell": 5.5
   },
   "sub_en": "Event stage song",
   "src": "audio/battle_ev.1d2274af.mp3",
@@ -60,7 +63,8 @@
   "nps": {
    "easy": 1.8,
    "normal": 3.2,
-   "hard": 4.9
+   "hard": 4.9,
+   "hell": 7.2
   },
   "sub_en": "Puzzle battle song",
   "src": "audio/battle_pz.eca0b5bc.mp3",
@@ -77,7 +81,8 @@
   "nps": {
    "easy": 1.9,
    "normal": 3.7,
-   "hard": 5.1
+   "hard": 5.1,
+   "hell": 7.1
   },
   "sub_en": "Auto battle song",
   "src": "audio/battle_auto.8ca0aa01.mp3",
@@ -94,7 +99,8 @@
   "nps": {
    "easy": 1.8,
    "normal": 3.1,
-   "hard": 4.7
+   "hard": 4.7,
+   "hell": 6.8
   },
   "sub_en": "Boss song · 3/4 time",
   "src": "audio/boss3.82395bf9.mp3",

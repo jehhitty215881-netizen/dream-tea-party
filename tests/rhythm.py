@@ -9,14 +9,14 @@ def ok(c, m):
 songs = json.load(open(ROOT + '/rhythm/songs.json', encoding='utf-8')); nps = []
 for s in songs:
     ok(all(os.path.exists(f'{ROOT}/{s[k]}') for k in ('src', 'art')), f'{s["id"]}: files exist'); C = json.load(open(f'{ROOT}/rhythm/charts/{s["id"]}.json')); bad = []
-    for d, hand in (('easy', .5), ('normal', .27), ('hard', .27)):
+    for d, hand in (('easy', .5), ('normal', .27), ('hard', .27), ('hell', .1)):
         N = C[d]; H = [[], []]
         for n in N:
             if not (n[1] in (0, 1, 2, 3) and n[2] in 'thf' and .5 < n[0] < C['dur'] and (n[2] != 'h' or n[0] + .2 < n[3] < C['dur'])): bad.append(n)
             H[n[1] // 2].append((n[0], n[3] if n[2] == 'h' else n[0]))
         for h in H: bad += [(d, a, b) for a, b in zip(h, h[1:]) if b[0] - a[1] < hand]   # two thumbs are always enough
         nps.append((s['id'], d, round(len(N) / (N[-1][0] - N[0][0]), 1)))
-    ok(not bad and 55 < C['short'] < 65, f'{s["id"]}: charts playable with two thumbs {bad[:2]}'); x = [v for i, _, v in nps if i == s['id']]; ok(x[0] < x[1] < x[2] and x == [s['nps'][k] for k in ('easy', 'normal', 'hard')], f'{s["id"]}: difficulty rises {x}')
+    ok(not bad and 55 < C['short'] < 65, f'{s["id"]}: charts playable with two thumbs {bad[:2]}'); x = [v for i, _, v in nps if i == s['id']]; ok(x[0] < x[1] < x[2] < x[3] - .9 and x == [s['nps'][k] for k in ('easy', 'normal', 'hard', 'hell')], f'{s["id"]}: difficulty rises {x}')
 BOT = """()=>new Promise(res=>{const cv=document.getElementById('cv'),me=__rh.P,R=cv.getBoundingClientRect(),lw=Math.min(R.width*.96,560)/4,live=[];let id=50;const ev=(t,i,x,y)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:i,clientX:x,clientY:y,bubbles:true,cancelable:true}));
  const iv=setInterval(()=>{if(__rh.P!==me){clearInterval(iv);return res(1)}const t=__rh.T(performance.now());for(const n of me.notes)if(!n.z&&t>=n.t){n.z=++id;const x=R.width/2+(n.l-1.5)*lw,y=R.height*.82;ev('pointerdown',id,x,y);if(n.k==='h')live.push(n);else{if(n.k==='f')ev('pointermove',id,x,y-30);ev('pointerup',id,x,y)}}for(const n of live)if(!n.y&&t>=n.e-.05){n.y=1;ev('pointerup',n.z,0,0)}},4)})"""
 with sync_playwright() as p:
@@ -30,6 +30,7 @@ with sync_playwright() as p:
     box = pg.evaluate("(()=>{const r=document.querySelector('.rh-frame').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()"); ok(box == [0, 0, 360, 645], f'covers the whole screen {box}')
     over = fr().evaluate("[...document.querySelectorAll('#menu button')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.left<0||r.right>innerWidth||r.bottom>innerHeight||r.height<43||e.scrollWidth>e.clientWidth+1)}).map(e=>e.textContent)"); ok(not over, f'menu buttons fit a 360x645 phone {over}')
     f.locator('#who').click(); pg.wait_for_timeout(500); ok(fr().evaluate("document.getElementById('art').src.endsWith(parent.DC.Rhythm.leader().art)&&document.getElementById('art').naturalWidth>0"), 'team leader can stand on stage'); shot('leader')
+    f.locator('#diff [data-v=hell]').click(); f.locator('#go').click(); pg.wait_for_timeout(200); fr().evaluate('()=>{(' + BOT + ')();return 1}'); pg.wait_for_timeout(16000); shot('hell'); j = fr().evaluate('[__rh.P.j,__rh.P.combo]'); ok(j[0][3] == 0 and sum(j[0]) > 45, f'hell chart can be full-comboed {j}'); pg.evaluate('DC.UI.handleBack();DC.UI.handleBack()'); f.locator('#diff [data-v=easy]').click()
     B = "DC.UI.handleBack()"; f.locator('#go').click(); pg.wait_for_timeout(1500); shot('play'); pg.evaluate(B); ok(fr().evaluate("__rh.P.paused&&document.getElementById('pause').classList.contains('on')"), 'back pauses a song'); pg.evaluate(B); ok(f.locator('#menu.on').count() == 1, 'back again returns to the song list')
     for _ in range(4): f.locator('#nx').click()
     f.locator('#go:not([disabled])').wait_for(timeout=30000); ok(f.locator('#ti').inner_text() == 'Gothic Elegance', 'change song'); f.locator('#diff [data-v=normal]').click(); f.locator('#go').click(); pg.wait_for_timeout(200); g0 = pg.evaluate("[DC.Game.s.gold,DC.Game.s.gems]"); fr().evaluate(BOT); f.locator('#result.on').wait_for(timeout=20000); pg.wait_for_timeout(200); shot('result')
