@@ -773,3 +773,12 @@ html body #app#app#app#app#app #s-home .home-bless b{display:inline;font-size:10
 .dg-got .dg-q{font-weight:700;color:#d9cdf2}.dg-got .dg-q.qSR{color:#ffd98a}.dg-got .dg-q.qUR{color:#ff9fd0}
 html body #app#app#app#app#app #s-home .home-stage-meta i.warn,html body #app#app#app#app#app #s-home .home-stage-meta i.ready{position:static!important;display:inline!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:inherit!important;color:#ffd98a!important}
 html body #app#app#app#app#app #s-home .home-stage-meta i.ready{color:#b9e6b3!important}
+
+/* 2026-12-24 轉珠類的狀態標籤:右上角直排小標籤,不再蓋住角色卡 */
+html body #app#app#app#app#app #s-puzzle .pz-arena{position:relative!important}
+html body #app#app#app#app#app #s-puzzle .pz-st{position:absolute!important;right:4px!important;top:8px!important;left:auto!important;z-index:4!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-end!important;gap:3px!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important}
+html body #app#app#app#app#app #s-puzzle .pz-st:empty,html body #app#app#app#app#app #s-puzzle .pz-st:empty::before{display:none!important}
+html body #app#app#app#app#app #s-puzzle .pz-st em{top:0!important;display:flex!important;align-items:center!important;gap:3px!important;min-height:20px!important;padding:1px 5px!important;border-radius:10px!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;cursor:pointer}
+html body #app#app#app#app#app #s-puzzle .pz-st em i{font-style:normal!important;min-width:14px;padding:0 3px;border-radius:7px;background:rgba(255,255,255,.24);text-align:center;font-size:10px}
+html body #app#app #s-puzzle .ph-badge[data-s=day]{background:linear-gradient(180deg,#ffe9a8,#e9b64a)!important;color:#3b2505!important;border-color:#fff2c9!important;text-shadow:none!important}
+html body #app#app #s-puzzle .ph-badge[data-s=night]{background:linear-gradient(180deg,#4b46a8,#1e1a55)!important;color:#fff!important;border-color:#b9b4ff!important}

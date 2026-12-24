@@ -4,6 +4,7 @@
  *   護盾反擊 shield:護盾越厚(轉珠類:減傷越多、隊伍護盾越厚),我方傷害越高;擋下的傷害會反擊攻擊者;轉珠類另外受傷 -10%。
  *   控場處刑 ctrl  :打「被控制」的敵人更痛;被控制的敵人生命很低時直接打倒,牠打過來的傷害也比較低。
  *       被控制 = 自動戰鬥:沉睡、定身、混亂、沉默、減速;轉珠類:行動被延遲後 3 回合內,或正處於易傷。
+ *   日夜切換 dusk  :全隊 4 位都是光系或暗系、兩邊都要有。白天光系強(回復也多)、夜晚暗系強;切換瞬間爆發。待越久加成越弱、爆發越強。
  *   溢補 heal      :補滿後多出來的血變成傷害的比例大幅提高,有效回復也有一部分變成傷害;轉珠類還會多給隊伍護盾;4 位治療時再 ×1.5。
  * 套裝(equipment-v2-draft.js 的 STYLE_SET_DEFS)的戰鬥效果也在這裡:stShield 荊棘茶盾、stSummon 布偶劇場、stChase 星塵回聲。
  * 寫法:在 elements.js 之後包一層 Puzzle / Battle 的方法,核心引擎沒有改。D.STYLE_OFF = true 可以整個關掉(測試、量數值用)。
@@ -17,8 +18,18 @@
     ctrl: ['dreameater', 'clockgoth', 'bookstore', 'alice', 'tita', 'yanran', 'oneira', 'selina', 'blackdog', 'corwin', 'mowei', 'lovesick', 'tatiduo', 'tang', 'bouquet', 'imp', 'nightalice', 'qi', 'wuling'],
     heal: ['candy', 'moon', 'mushroom', 'witch', 'bluerose', 'mermaid', 'butterfly', 'glassbox', 'lumi', 'lunap', 'yuzaip', 'dessert']
   };
+  /* 日夜切換 dusk:全隊 4 位都是光系或暗系,而且兩邊都要有 */
+  const SIDE = {
+    day: ['candy', 'moon', 'mushroom', 'witch', 'bluerose', 'butterfly', 'petalboy', 'lumi', 'xiang', 'idolduo', 'stardeer', 'qqxmas'],
+    night: ['dreameater', 'clockgoth', 'bookstore', 'blackcat', 'tita', 'hanatati', 'nightwing', 'heartgoth', 'imp', 'crimson', 'llwings', 'selina', 'tynan', 'tilsina', 'roka', 'blackdog', 'nightalice', 'corwin', 'sinkmoon', 'lovesick', 'tatiduo', 'tang']
+  };
+  MEMBERS.dusk = SIDE.day.concat(SIDE.night);
+  const sideOf = id => SIDE.day.includes(id) ? 'day' : SIDE.night.includes(id) ? 'night' : null, duskOn = ids => ids.length >= 4 && ids.every(sideOf) && ids.some(i => sideOf(i) === 'day') && ids.some(i => sideOf(i) === 'night');
+  const needOf = k => k === 'dusk' ? 4 : NEED;
+  const FADE = [1, 0.7, 0.4, 0.2], CHARGE = [0.6, 1, 1.5, 2], at = (a, n) => a[Math.min(a.length - 1, n)];   // 同一邊待了幾回合:加成剩多少 / 下次切換的爆發倍率
   const CFG = D.STYLE_CFG = {
     shieldMax: 0.25,
+    dusk: { auto: { dmg: 0.6, heal: 0.5, hit: 0.8, cure: 0.1, start: 'day' }, drag: { dmg: 0.4, heal: 0.4, hit: 0.5, cure: 0.08, start: 'day' }, chain: { dmg: 0.5, heal: 0.5, hit: 0.6, cure: 0.08, start: 'day' }, tap: { dmg: 0.6, heal: 0.6, hit: 0.6, cure: 0.08, start: 'day' } },
     auto: { shield: { per: 1.6, max: 0.6, back: 2.5 }, ctrl: { cut: 0.2, dmg: 0.4, kill: 0.2, boss: 0.08 }, heal: { over: 9, real: 4 } },
     drag: { shield: { per: 0.9, max: 0.4, back: 1.6, cut: 0.1 }, ctrl: { cut: 0.35, dmg: 0.5, kill: 0.2, boss: 0.08 }, heal: { over: 0.6, real: 0.2, shield: 0.1 } },
     chain: { shield: { per: 1.2, max: 0.5, back: 2, cut: 0.1 }, ctrl: { cut: 0.25, dmg: 0.5, kill: 0.2, boss: 0.08 }, heal: { over: 4, real: 1.8, shield: 0.3 } },
@@ -28,7 +39,7 @@
   const PETS = ['bookstore', 'blackcat', 'mushroom', 'tilsina', 'umi', 'bluebox', 'tang'];   // 會召喚的角色(轉珠類布偶劇場 2 件用)
   const off = () => !!D.STYLE_OFF, idOf = u => u.id || (u.spec && u.spec.id), sb = u => (u && u.setBonuses) || {};
   const count = (ids, k) => ids.filter(id => MEMBERS[k].includes(id)).length;
-  const active = ids => { const o = {}; if (!off()) for (const k in MEMBERS) { const n = count(ids, k); o[k] = n >= 4 ? FOUR : n >= NEED ? 1 : 0; } return o; };   // 0 = 沒啟動、1 = 3 位、FOUR = 4 位(只有溢補會用到這個倍率)
+  const active = ids => { const o = {}; if (!off()) for (const k in MEMBERS) { const n = count(ids, k); o[k] = k === 'dusk' ? (duskOn(ids) ? 1 : 0) : n >= 4 ? FOUR : n >= NEED ? 1 : 0; } return o; };   // 0 = 沒啟動、1 = 3 位、FOUR = 4 位(只有溢補會用到這個倍率)
 
   /* ---------------- 自動戰鬥 ---------------- */
   const B = D.Battle.prototype, CTRL = ['sleep', 'stop', 'confuse', 'silence', 'slow'];
@@ -55,6 +66,7 @@
     if (S.shield && sh > 0) k += Math.min(C.shield.max, sh / src.maxHp * C.shield.per);
     if (s.stShield4 && sh > 0) k += CFG.set.shieldDmg;
     if (S.ctrl && locked(t)) k += C.ctrl.dmg;
+    if (S.dusk && this._ph && sideOf(idOf(src)) === this._ph.s) k += CFG.dusk.auto.dmg * at(FADE, this._ph.n);
     if (s.stChase2 && (e.fam === '♪' || e.fam === '✦')) k += CFG.set.chasePow;
     const dealt = run(src, t, k > 1 ? Object.assign({}, e, { mult: (e.mult || 1) * k }) : e, ctx);
     if (S.ctrl && t.alive && dealt > 0 && locked(t) && !this.barrierUp(t) && !(t.esh && t.esh.left > 0) && t.hp <= t.maxHp * (t.spec && t.spec.boss ? C.ctrl.boss : C.ctrl.kill)) {
@@ -76,6 +88,7 @@
     return r;
   });
   wrap(B, 'heal', function (run, src, t, amt, info) {
+    if (!off() && src && src.side === 'A' && this._ph && this._ph.s === 'day' && !(info && (info.kind === 'leech' || info.kind === 'dawn'))) amt *= 1 + CFG.dusk.auto.heal * at(FADE, this._ph.n);
     if (off() || !src || src.side !== 'A' || !t || t.side !== 'A' || !st(this).heal || (info && info.kind === 'leech')) return run(src, t, amt, info);
     const C = CFG.auto.heal, n = st(this).heal, g = D.CFG, o = g.autoOverHeal; let real;
     g.autoOverHeal = 0; try { real = run(src, t, amt, info); } finally { g.autoOverHeal = o; }
@@ -87,6 +100,15 @@
     }
     return real;
   });
+  /* 日夜切換(自動):光系放大招 → 白天、暗系放大招 → 夜晚,所以手動時「先放誰的大招」就是抉擇 */
+  const duskB = (b, s) => {
+    const p = b._ph, C = CFG.dusk.auto, pw = at(CHARGE, p.n); if (p.s === s) return; p.s = s; p.n = 0;
+    b.emit({ type: 'phase', to: s, power: pw });
+    if (s === 'night') { for (const a of b.friends(b.allies.find(u => u.alive)).filter(u => sideOf(idOf(u)) === 'night')) for (const t of b.foes(a).slice()) if (t.alive && !b.result) b.dealDamage(a, t, { mult: C.hit * pw, noCrit: true, noElem: true, fam: '🌙' }, { skill: false }); }
+    else for (const a of b.allies) if (a.alive) b.heal(a, a, a.maxHp * C.cure * pw, { kind: 'dawn' });
+  };
+  wrap(B, 'beginRound', function (run) { if (!off() && st(this).dusk) { if (!this._ph) this._ph = { s: CFG.dusk.auto.start, n: 0 }; else this._ph.n++; } return run(); });
+  wrap(B, 'castUlt', function (run, u) { if (!off() && u.side === 'A' && this._ph && this.ultReady(u)) { const s = sideOf(idOf(u)); if (s) duskB(this, s); if (this.result || !this.foes(u).length) return false; } return run(u); });
   wrap(B, 'encoreHit', function (run, u) {
     run(u); if (off() || !u || !u.alive || this.result || !sb(u).stChase4 || this.has(u, 'confuse')) return;
     const t = this.pickFoe(u, 'fam'); if (t) this.dealDamage(u, t, { mult: CFG.set.echo, fam: '✧' }, { skill: false });
@@ -98,7 +120,8 @@
   const cover = p => Math.min(1, 1 - Math.max(0, 1 - p.buffs.filter(b => b.k === 'guard').reduce((a, b) => a + b.pct, 0))) + (p.gshield || 0) / Math.max(1, p.maxHp);
 
   wrap(P, '_spawn', function (run, i) {
-    run(i); if (i === 0 && !off() && ps(this).heal) { this.cfg.overHeal = this.cfg.chainOverHeal = pc(this).heal.over * ps(this).heal; }
+    run(i); if (i === 0 && !off() && ps(this).dusk) this._ph = { s: CFG.dusk[this.style].start, n: 0, t: -1 };
+    if (i === 0 && !off() && ps(this).heal) { this.cfg.overHeal = this.cfg.chainOverHeal = pc(this).heal.over * ps(this).heal; }
   });
   wrap(P, '_hit', function (run, ev, e, amount, src, tick) {
     if (off() || !e || !e.alive || !(amount > 0)) return run(ev, e, amount, src, tick);
@@ -107,6 +130,7 @@
       if (S.shield && u) k += Math.min(C.shield.max, cover(this) * C.shield.per);
       if (u && sb(u).stShield4 && cover(this) > 0) k += CFG.set.shieldDmg;
       if (S.ctrl && slowed(this, e)) k += C.ctrl.dmg;
+      if (u && this._ph && sideOf(idOf(u)) === this._ph.s) k += CFG.dusk[this.style].dmg * at(FADE, this._ph.n);
     }
     const rf = this._ovh || this._hs || this._ctr ? e.reflect : null; if (rf) e.reflect = null;   // 溢補、反擊的傷害不會被敵人反彈
     const ok0 = this._okMap, free = S.heal && (this._ovh || this._hs) && e.shield && this.style !== 'drag'; if (free) this._okMap = { [e.idx]: true };   // 溢補流派:連線 / 點消的溢補傷害穿過珠子盾(轉珠要照規則破盾)
@@ -125,7 +149,17 @@
     if (back > 0) { ev.push({ t: 'counter', e: e.idx, dmg: back }); if (this.style !== 'drag') this._okMap = { [e.idx]: true }; this._ctr = true; try { this._hit(ev, e, back, null, true); } finally { this._ctr = false; this._okMap = null; } }
     return left;
   });
+  /* 日夜切換(轉珠類):消的月光金珠比夜幕暗珠多 → 白天,相反 → 夜晚。index.html 的 _settle 在攻擊之前呼叫。一回合只會有一次切換爆發 */
+  P._afterClear = function (ev, groups) {
+    const p = this._ph; if (off() || !p || this.result) return;
+    const n = t => groups.reduce((a, g) => a + (g.t === t ? g.n : 0), 0), d = n(2) - n(4), s = d > 0 ? 'day' : d < 0 ? 'night' : p.s; if (s === p.s) return;
+    const C = CFG.dusk[this.style], burst = p.t !== this.turn, pw = burst ? at(CHARGE, p.n) : 0; p.s = s; p.n = 0; p.t = this.turn;
+    ev.push({ t: 'phase', to: s, power: pw }); if (!burst) return;
+    if (s === 'night') { const dmg = this.units.reduce((a, u) => a + (sideOf(idOf(u)) === 'night' ? this.atkOf(u) : 0), 0) * C.hit * pw * this.weakMul(); for (const e of this.alive.slice()) this._hit(ev, e, dmg, null, true); }
+    else { this._dawn = true; try { this._heal(ev, this.maxHp * C.cure * pw, null); } finally { this._dawn = false; } }
+  };
   wrap(P, '_heal', function (run, ev, amount, src, keep) {
+    if (!off() && this._ph && this._ph.s === 'day' && !this._dawn) amount *= 1 + CFG.dusk[this.style].heal * at(FADE, this._ph.n);
     if (off() || !ps(this).heal) return run(ev, amount, src, keep);
     const h0 = this.hp, r = run(ev, amount, src, keep), real = Math.max(0, this.hp - h0), over = Math.round(amount) - (Math.min(this.maxHp, h0 + Math.round(amount)) - h0);
     const add = Math.round(Math.min(this.maxHp * CFG.shieldMax - this.gshield, over * pc(this).heal.shield));   // 多出來的血也有一部分變成隊伍護盾
@@ -139,6 +173,7 @@
     const k = 1 + CFG.set.chasePow * own / Math.max(1, this.units.reduce((a, u) => a + this.atkOf(u), 0)), c0 = this.chase, bs = this.buffs.filter(b => b.k === 'chase' || b.k === 'encore').map(b => [b, b.val]);
     this.chase *= k; bs.forEach(([b, v]) => { b.val = v * k; }); try { return run(ev, res, endTurn); } finally { this.chase = c0; bs.forEach(([b, v]) => { b.val = v; }); }
   });
+  wrap(P, '_endTurn', function (run, ev, skip) { const r = run(ev, skip), p = this._ph; if (p && !off() && p.t !== this.turn - 1) p.n++; return r; });   // 日夜:這回合沒切換 → 又待久了一點
   wrap(P, '_endTurn', function (run, ev, skip) {   // 布偶劇場:回合結束前,布偶 / 召喚物幫忙打一下
     if (!off() && !skip && !this.result) for (const u of this.units) {
       const s = sb(u), k = (this.style === 'drag' ? CFG.set.petDrag : 1) * ((s.stSummon4 ? CFG.set.puppet : 0) + (s.stSummon2 && PETS.includes(idOf(u)) ? CFG.set.petHelp : 0)), t = k > 0 && this._tgt();
@@ -152,7 +187,7 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
   });
 
   const of = id => Object.keys(MEMBERS).filter(k => MEMBERS[k].includes(id));
-  D.Style = { MEMBERS, NEED, PETS, active, count, of };
+  D.Style = { MEMBERS, NEED, PETS, SIDE, sideOf, active, count, of };
 
   /* ---------------- 介面 ---------------- */
   const INFO = {
@@ -167,24 +202,43 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
     heal: { ic: '💗', zh: '溢補', en: 'Overheal',
       d: ['補滿後多出來的血會變成大量傷害，有補到的血也有一部分變成傷害。4 位時傷害再 ×1.5。', 'Extra healing turns into heavy damage, and part of real healing does too. With four members the damage is ×1.5.'],
       m: ['連線和點消的溢補傷害能穿過珠子盾，多出來的血也會變成隊伍護盾。', 'In Chain and Tap, this damage goes through orb shields and extra healing also builds a team shield.'],
-      t: ['lunap', 'dessert', 'mermaid', 'xiang'] }
+      t: ['lunap', 'dessert', 'mermaid', 'xiang'] },
+    dusk: { ic: '🌗', zh: '日夜切換', en: 'Day & Night',
+      d: ['白天光系強、回復更多；夜晚暗系強。切換的瞬間有爆發：入夜對全體敵人造成傷害，破曉回復隊伍。', 'Light characters are stronger by day (healing too), dark ones by night. Switching bursts: nightfall hits all enemies, daybreak heals the team.'],
+      m: ['轉珠、連線、點消：消的月光金珠比較多就變白天，夜幕暗珠比較多就變夜晚。自動戰鬥：光系放大招變白天，暗系放大招變夜晚。同一邊待越久，加成越弱，但下次切換的爆發越強。', 'Puzzle, Chain and Tap: clear more Moonlight Gold orbs for day, more Night Dark orbs for night. Auto: a light ultimate brings day, a dark one brings night. The longer you stay, the weaker the bonus but the bigger the next burst.'],
+      t: ['tang', 'llwings', 'witch', 'candy'] }
   };
   D.Style.INFO = INFO; const UI = D.UI; if (!UI || !UI.ACT || typeof document === 'undefined') return;
   const nm = k => L(INFO[k].zh, INFO[k].en), cname = id => { const c = D.charById[id]; return c ? UI.esc(D.tr ? D.tr(c.name) : c.name) : ''; };
   D.Style.name = nm;
+  /* 戰鬥中的日夜標籤:現在是白天還是夜晚、加成剩多少、下次切換爆發有多強(4 格) */
+  D.Style.phaseHTML = b => { const p = b && b._ph; if (!p) return ''; const day = p.s === 'day', C = CFG.dusk[b.style || 'auto'], pc = Math.round(C.dmg * at(FADE, p.n) * 100), lv = Math.min(4, p.n + 1);
+    return `<em class="ph ${p.s}" data-act="phinfo">${day ? '☀ ' + L('白天', 'Day') : '☾ ' + L('夜晚', 'Night')} ${day ? L('光系', 'Light') : L('暗系', 'Dark')} +${pc}%<i>${'●'.repeat(lv)}${'○'.repeat(4 - lv)}</i></em>`; };
+  D.Style.phaseBadge = (host, b) => {
+    if (!host) return; let e = host.querySelector('.ph-badge'); const p = b && b._ph; if (!p) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement('button'); e.className = 'ph-badge'; e.dataset.act = 'phinfo'; host.appendChild(e); }
+    const day = p.s === 'day', lv = Math.min(4, p.n + 1); e.dataset.s = p.s; e.setAttribute('aria-label', day ? L('白天', 'Day') : L('夜晚', 'Night'));
+    e.innerHTML = `<b>${day ? '☀' : '☾'}</b><span>${day ? L('光', 'Light') : L('暗', 'Dark')} +${Math.round(CFG.dusk[b.style].dmg * at(FADE, p.n) * 100)}%</span><i>${'●'.repeat(lv)}${'○'.repeat(4 - lv)}</i>`;
+  };
+  UI.ACT.ststip = d => UI.toast(d.t);
+  UI.ACT.phinfo = () => UI.toast(L('圓點越多，下次切換的爆發越強', 'More dots: the next switch bursts harder'));
   /* 編隊頁:三種流派目前幾位、有沒有啟動 */
-  D.Style.teamHTML = ids => `<button class="sty-team" data-act="styleinfo"><b>${L('流派', 'Playstyle')}</b>${Object.keys(INFO).map(k => { const n = count(ids, k), on = n >= NEED; return `<span class="sty${on ? ' on' : ''}">${INFO[k].ic} ${nm(k)} ${on ? '✓' : n + '/' + NEED}</span>`; }).join('')}<em>ⓘ</em></button>`;
-  D.Style.charHTML = id => { const l = of(id); return l.length ? `<div class="skill sty-char"><h4><span>${L('流派', 'Playstyle')}</span></h4><p>${l.map(k => `<b>${INFO[k].ic} ${nm(k)}</b>：${L(INFO[k].d[0], INFO[k].d[1])}`).join('<br>')}<br><small>${L(`同流派上場 ${NEED} 位就會啟動。`, `Active when ${NEED} members of the same playstyle are in the team.`)}</small></p></div>` : ''; };
-  const infoHTML = () => { const g = D.Game; return `<h3 class="sty-h">${L('流派', 'Playstyles')}</h3><p class="sub">${L(`同流派的角色上場 ${NEED} 位以上就會啟動，四種模式都有效。`, `Bring ${NEED} or more members of one playstyle to activate it. Works in all four modes.`)}</p>` + Object.keys(INFO).map(k => {
+  D.Style.teamHTML = ids => `<button class="sty-team" data-act="styleinfo"><b>${L('流派', 'Playstyle')}</b>${Object.keys(INFO).map(k => { const n = count(ids, k), need = needOf(k), on = !!active(ids)[k] || (off() && n >= need), lack = k === 'dusk' && n >= 4 && !on ? (ids.some(i => sideOf(i) === 'day') ? L('缺暗系', 'needs dark') : L('缺光系', 'needs light')) : ''; return `<span class="sty${on ? ' on' : ''}">${INFO[k].ic} ${nm(k)} ${on ? '✓' : lack || n + '/' + need}</span>`; }).join('')}<em>ⓘ</em></button>`;
+  D.Style.charHTML = id => { const l = of(id); return l.length ? `<div class="skill sty-char"><h4><span>${L('流派', 'Playstyle')}</span></h4><p>${l.map(k => `<b>${INFO[k].ic} ${nm(k)}</b>：${L(INFO[k].d[0], INFO[k].d[1])}`).join('<br>')}<br><small>${l.filter(k => k !== 'dusk').length ? L(`同流派上場 ${NEED} 位就會啟動。`, `Active when ${NEED} members of the same playstyle are in the team. `) : ''}${sideOf(id) ? L(`日夜切換：${sideOf(id) === 'day' ? '光系' : '暗系'}，要 4 位都是光系或暗系、而且兩邊都有。`, `Day & Night: ${sideOf(id) === 'day' ? 'light' : 'dark'}. Needs all 4 members to be light or dark, with both present.`) : ''}</small></p></div>` : ''; };
+  const infoHTML = () => { const g = D.Game; return `<h3 class="sty-h">${L('流派', 'Playstyles')}</h3><p class="sub">${L(`同流派的角色上場 ${NEED} 位以上就會啟動，四種模式都有效。日夜切換比較特別，要 4 位都是光系或暗系、而且兩邊都有。`, `Bring ${NEED} or more members of one playstyle to activate it, in all four modes. Day & Night is special: all 4 members must be light or dark, with both present.`)}</p>` + Object.keys(INFO).map(k => {
     const I = INFO[k], own = I.t.every(id => g.owned(id));
     return `<section class="sty-box"><h4>${I.ic} ${nm(k)}</h4><p>${L(I.d[0], I.d[1])}</p><p class="sub">${L(I.m[0], I.m[1])}</p>
-      <div class="sty-mem">${MEMBERS[k].map(id => `<span class="${g.owned(id) ? '' : 'no'}">${cname(id)}</span>`).join('')}</div>
+      <div class="sty-mem">${MEMBERS[k].map(id => `<span class="${g.owned(id) ? '' : 'no'}">${k === 'dusk' ? (sideOf(id) === 'day' ? '☀ ' : '☾ ') : ''}${cname(id)}</span>`).join('')}</div>
       <div class="sty-ex"><span>${L('範例（不用 UR）：', 'Example (no UR): ')}${I.t.map(cname).join(L('、', ', '))}</span>${own ? `<button class="btn sm" data-act="styleteam" data-k="${k}">${L('套用', 'Use')}</button>` : ''}</div></section>`; }).join('') + `<p class="sub">${L('暗掉的是還沒擁有的角色。追擊、召喚沒有流派效果，但在套裝秘境有專屬套裝。', 'Dimmed names are not owned yet. Follow-up and summon teams have their own gear sets in Set Dungeons instead.')}</p>`; };
   UI.ACT.styleinfo = () => UI.sheet(infoHTML());
   UI.ACT.styleteam = d => { const I = INFO[d.k], g = D.Game; if (!I || !I.t.every(id => g.owned(id))) return; g.s.team = I.t.slice(); g.save(); UI.closeTop(); if (UI.onTeamChange) UI.onTeamChange(); UI.go('team'); UI.toast(L('已換成這個隊伍', 'Team updated')); };
   const css = document.createElement('style'); css.textContent = `
   .sty-team{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;min-height:44px;margin:8px 0 0;padding:8px 12px;border:1px solid rgba(217,214,234,.35);border-radius:14px;background:rgba(40,26,78,.72);color:#efe9ff;text-align:left;font-size:13px}.sty-team b{margin-right:2px}.sty-team em{margin-left:auto;font-style:normal;opacity:.8}
   .sty{padding:3px 9px;border-radius:12px;background:rgba(255,255,255,.08);color:#cbbfe8;white-space:nowrap}.sty.on{background:#d9d6ea;color:#2a1a55;font-weight:700}
+  .ph{display:inline-flex!important;align-items:center;gap:6px;font-style:normal;font-weight:700}.ph i{font-style:normal;font-size:.72em;letter-spacing:1px}.fchips em.ph.day{background:linear-gradient(180deg,#ffe9a8,#e9b64a)!important;color:#3b2505!important;border-color:#fff2c9!important}.fchips em.ph.night{background:linear-gradient(180deg,#4b46a8,#1e1a55)!important;color:#fff!important;border-color:#b9b4ff!important}
+  .pz-arena{position:relative}.ph-badge{position:absolute;left:4px;top:8px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:1px;width:58px;min-height:62px;padding:5px 0;border-radius:14px;border:1px solid;line-height:1.2}.ph-badge b{font-size:22px;line-height:1}.ph-badge span{font-size:11px;font-weight:700;white-space:nowrap}.ph-badge i{font-style:normal;font-size:9px;letter-spacing:1px}
+  .ph-badge[data-s=day]{background:linear-gradient(180deg,#ffe9a8,#e9b64a);color:#3b2505;border-color:#fff2c9}.ph-badge[data-s=night]{background:linear-gradient(180deg,#4b46a8,#1e1a55);color:#fff;border-color:#b9b4ff}
+  .fchips em.ph{padding:3px 10px;border-radius:12px;border:1px solid;font-size:13px}
   .sty-h{margin:0 0 4px;letter-spacing:.12em}.sty-box{margin:10px 0;padding:12px;border-radius:14px;background:rgba(255,255,255,.06)}.sty-box h4{margin:0 0 4px;font-size:17px}.sty-box p{margin:4px 0;font-size:14px;line-height:1.55}
   .sty-ex .btn{flex:none;min-width:68px;white-space:nowrap}.dg-groups{flex-wrap:wrap}.dg-groups button{white-space:nowrap}
   .sty-mem{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.sty-mem span{padding:2px 8px;border-radius:9px;background:rgba(217,214,234,.18);font-size:13px}.sty-mem .no{opacity:.45}.sty-ex{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#e0d6f7}.sty-char p{line-height:1.6}`;

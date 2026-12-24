@@ -15,6 +15,11 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'dusk-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🌗', title: '新流派:日夜切換', en: 'New playstyle: Day & Night',
+      body: ['全隊 4 位都是光系或暗系、而且兩邊都有,就會啟動。白天光系強,夜晚暗系強,切換的瞬間有爆發。', ['轉珠・連線・點消', '月光金珠消得多變白天,夜幕暗珠消得多變夜晚'], ['自動戰鬥', '光系放大招變白天,暗系放大招變夜晚'], ['什麼時候切', '待越久加成越弱,但下次切換的爆發越強'],
+        '另外,轉珠類的狀態標籤移到右上角,不會再蓋住角色,點一下看說明。'],
+      enBody: ['Active when all four members are light or dark, with both present. Light is stronger by day, dark by night, and every switch bursts.', ['Puzzle, Chain, Tap', 'Clear more Moonlight Gold orbs for day, more Night Dark orbs for night'], ['Auto', 'A light ultimate brings day, a dark one brings night'], ['When to switch', 'Staying weakens the bonus but charges the next burst'],
+        'Status tags in puzzle modes moved to the top right so they no longer cover your characters. Tap one for details.'], act: { t: '去編隊', en: 'Go to Team', go: 'team' } },
     { id: 'styles-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🛡', title: '新機制:流派', en: 'New: Playstyles',
       body: ['同流派的角色上場 3 位,就會啟動流派效果,四種模式都有。在編隊頁點「流派」看名單。', ['護盾反擊', '護盾越厚打得越痛,擋下的傷害會反擊敵人'], ['控場處刑', '打被控制的敵人更痛,血量很低時直接打倒'], ['溢補', '補滿後多出來的血變成大量傷害,全補師隊也能贏'],
         ['新套裝', '荊棘茶盾、布偶劇場、星塵回聲,在套裝秘境的「流派」分頁']],
