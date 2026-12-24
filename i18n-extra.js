@@ -341,7 +341,7 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 金幣不夠，需要 🪙 {}|Not enough gold, need 🪙 {1}
 閒置的裝備不夠|Not enough spare gear
 集中打最快能打倒的敵人,控制技能挑攻擊最高的;避開盾、反擊、吸收,優先處理倒數炸彈|Focuses the enemy that falls fastest, uses control on the hardest hitter; avoids shields, counters and absorbs, and handles countdown bombs first
-♛ 隊長・{}|♛ Leader · {}
+♛ 隊長・{}|♛ Leader · {1}
 輔助・治療|Support · Healing
 輔助・護盾|Support · Shield
 輔助・增益|Support · Buff

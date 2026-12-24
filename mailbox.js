@@ -15,6 +15,11 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'luck-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🃏', title: '新流派:賭運茶牌、持續傷害、直傷集火', en: 'New playstyles: Tea Cards, DoT, Focus Fire',
+      body: ['三個新流派,同流派的角色上場 3 位就會啟動,四種模式都有。', ['賭運茶牌', '每回合翻一張牌,出手前可以收手或再賭一次。賭贏效果加倍,最多 4 倍;賭輸這回合攻擊 -10%。連輸兩次後,下一次必中'], ['怎麼賭', '轉珠、連線、點消:點左上角的牌。自動戰鬥:點牌的標籤換賭法(穩健、看情況、梭哈)'],
+        ['持續傷害', '持續傷害提高 25%,敵人倒下時會把剩下的傷害傳給其他敵人'], ['直傷集火', '一直打同一個敵人,傷害會越疊越高']],
+      enBody: ['Three new playstyles. Bring three members of one to switch it on, in all four modes.', ['Tea Card Gamble', 'Flip a card every turn, then hold or gamble before you act. A win doubles it, up to ×4; a loss means -10% ATK this turn. After two losses in a row the next one always wins'], ['How to gamble', 'Puzzle, Chain, Tap: tap the card at the top left. Auto: tap the card tag to change style (Safe, Smart, All-in)'],
+        ['Damage over Time', 'Damage over time +25%, and a fallen enemy passes on what is left'], ['Focus Fire', 'Keep hitting the same enemy and the damage keeps stacking']], act: { t: '去編隊', en: 'Go to Team', go: 'team' } },
     { id: 'dusk-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🌗', title: '新流派:日夜切換', en: 'New playstyle: Day & Night',
       body: ['全隊 4 位都是光系或暗系、而且兩邊都有,就會啟動。白天光系強,夜晚暗系強,切換的瞬間有爆發。', ['轉珠・連線・點消', '月光金珠消得多變白天,夜幕暗珠消得多變夜晚'], ['自動戰鬥', '光系放大招變白天,暗系放大招變夜晚'], ['什麼時候切', '待越久加成越弱,但下次切換的爆發越強'],
         '另外,轉珠類的狀態標籤移到右上角,不會再蓋住角色,點一下看說明。'],

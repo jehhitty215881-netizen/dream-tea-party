@@ -782,3 +782,5 @@ html body #app#app#app#app#app #s-puzzle .pz-st em{top:0!important;display:flex!
 html body #app#app#app#app#app #s-puzzle .pz-st em i{font-style:normal!important;min-width:14px;padding:0 3px;border-radius:7px;background:rgba(255,255,255,.24);text-align:center;font-size:10px}
 html body #app#app #s-puzzle .ph-badge[data-s=day]{background:linear-gradient(180deg,#ffe9a8,#e9b64a)!important;color:#3b2505!important;border-color:#fff2c9!important;text-shadow:none!important}
 html body #app#app #s-puzzle .ph-badge[data-s=night]{background:linear-gradient(180deg,#4b46a8,#1e1a55)!important;color:#fff!important;border-color:#b9b4ff!important}
+html body #app#app #s-puzzle .lk-badge{background:linear-gradient(160deg,#fffdf6,#e6dcf3)!important;color:#2c1d4f!important;border:1px solid #fff!important;text-shadow:none!important}
+html body #app#app #s-puzzle .lk-badge.bust{filter:grayscale(1) brightness(.75)}

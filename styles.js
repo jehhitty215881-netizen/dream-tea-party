@@ -4,7 +4,10 @@
  *   護盾反擊 shield:護盾越厚(轉珠類:減傷越多、隊伍護盾越厚),我方傷害越高;擋下的傷害會反擊攻擊者;轉珠類另外受傷 -10%。
  *   控場處刑 ctrl  :打「被控制」的敵人更痛;被控制的敵人生命很低時直接打倒,牠打過來的傷害也比較低。
  *       被控制 = 自動戰鬥:沉睡、定身、混亂、沉默、減速;轉珠類:行動被延遲後 3 回合內,或正處於易傷。
+ *   持續傷害 dot   :持續傷害 +25%;敵人倒下時,身上剩的持續傷害傳給其他敵人。
+ *   直傷集火 burst :我方每打中同一個敵人一次,對牠的傷害就再高一點(疊層,換目標不會消失)。
  *   日夜切換 dusk  :全隊 4 位都是光系或暗系、兩邊都要有。白天光系強(回復也多)、夜晚暗系強;切換瞬間爆發。待越久加成越弱、爆發越強。
+ *   賭運茶牌 luck  :每回合翻一張茶牌,出手前可以「再賭一次」加倍,賭輸這回合變弱;連輸累積幸運,最後必中。
  *   溢補 heal      :補滿後多出來的血變成傷害的比例大幅提高,有效回復也有一部分變成傷害;轉珠類還會多給隊伍護盾;4 位治療時再 ×1.5。
  * 套裝(equipment-v2-draft.js 的 STYLE_SET_DEFS)的戰鬥效果也在這裡:stShield 荊棘茶盾、stSummon 布偶劇場、stChase 星塵回聲。
  * 寫法:在 elements.js 之後包一層 Puzzle / Battle 的方法,核心引擎沒有改。D.STYLE_OFF = true 可以整個關掉(測試、量數值用)。
@@ -14,6 +17,8 @@
   const D = globalThis.DC = globalThis.DC || {}; if (!D.Battle || !D.PZ || !D.PZ.Puzzle) return;
   const L = (zh, en) => (D.L ? D.L(zh, en) : zh), NEED = 3, FOUR = 1.5;
   const MEMBERS = {
+    dot: ['bookstore', 'blackcat', 'hanatati', 'heartgoth', 'rosegoth', 'imp', 'selina', 'roka', 'lovesick', 'tatiduo', 'clockgoth', 'xingyu', 'qi', 'candleduo', 'tang'],
+    burst: ['magician', 'nightwing', 'crimson', 'llwings', 'tynan', 'blackdog', 'umi', 'corwin', 'xiang', 'qqxmas', 'dreameater', 'tatiduo', 'tang'],
     shield: ['candy', 'moon', 'witch', 'bluerose', 'steam', 'xinai', 'yuzaip', 'wuling', 'waterduo', 'sinkmoon', 'candleduo', 'anlilith', 'blackcat', 'butterfly', 'tilsina', 'mowei', 'mermaid', 'violetring'],
     ctrl: ['dreameater', 'clockgoth', 'bookstore', 'alice', 'tita', 'yanran', 'oneira', 'selina', 'blackdog', 'corwin', 'mowei', 'lovesick', 'tatiduo', 'tang', 'bouquet', 'imp', 'nightalice', 'qi', 'wuling'],
     heal: ['candy', 'moon', 'mushroom', 'witch', 'bluerose', 'mermaid', 'butterfly', 'glassbox', 'lumi', 'lunap', 'yuzaip', 'dessert']
@@ -23,12 +28,17 @@
     day: ['candy', 'moon', 'mushroom', 'witch', 'bluerose', 'butterfly', 'petalboy', 'lumi', 'xiang', 'idolduo', 'stardeer', 'qqxmas'],
     night: ['dreameater', 'clockgoth', 'bookstore', 'blackcat', 'tita', 'hanatati', 'nightwing', 'heartgoth', 'imp', 'crimson', 'llwings', 'selina', 'tynan', 'tilsina', 'roka', 'blackdog', 'nightalice', 'corwin', 'sinkmoon', 'lovesick', 'tatiduo', 'tang']
   };
+  /* 賭運茶牌 luck:玩牌、碰運氣的角色(技能裡本來就有機率或隨機) */
+  MEMBERS.luck = ['magician', 'alice', 'tatiduo', 'tita', 'blackdog', 'imp', 'dreameater', 'steam', 'bluebox', 'violetring', 'bouquet', 'oneira', 'xingyu', 'mermaid', 'selina'];
   MEMBERS.dusk = SIDE.day.concat(SIDE.night);
   const sideOf = id => SIDE.day.includes(id) ? 'day' : SIDE.night.includes(id) ? 'night' : null, duskOn = ids => ids.length >= 4 && ids.every(sideOf) && ids.some(i => sideOf(i) === 'day') && ids.some(i => sideOf(i) === 'night');
   const needOf = k => k === 'dusk' ? 4 : NEED;
   const FADE = [1, 0.7, 0.4, 0.2], CHARGE = [0.6, 1, 1.5, 2], at = (a, n) => a[Math.min(a.length - 1, n)];   // 同一邊待了幾回合:加成剩多少 / 下次切換的爆發倍率
   const CFG = D.STYLE_CFG = {
     shieldMax: 0.25,
+    dot: { up: 0.25, auto: 0.6, pz: 0.6 },                                        // up = 持續傷害提高;auto / pz = 蔓延時傳幾成
+    burst: { auto: [0.1, 6], drag: [0.06, 6], chain: [0.06, 6], tap: [0.06, 8] },   // 每層加多少、最多幾層
+    luck: { win: { 1: 0.65, 2: 0.5 }, step: 0.2, joker: 0.06, bust: 0.1, atk: 0.15, guard: 0.1, heal: 0.03, hit: { auto: 0.25, drag: 0.25, chain: 0.4, tap: 0.4 } },   // win = 1 倍賭 2 倍、2 倍賭 4 倍的勝率;step = 每次賭輸加多少勝率
     dusk: { auto: { dmg: 0.6, heal: 0.5, hit: 0.8, cure: 0.1, start: 'day' }, drag: { dmg: 0.4, heal: 0.4, hit: 0.5, cure: 0.08, start: 'day' }, chain: { dmg: 0.5, heal: 0.5, hit: 0.6, cure: 0.08, start: 'day' }, tap: { dmg: 0.6, heal: 0.6, hit: 0.6, cure: 0.08, start: 'day' } },
     auto: { shield: { per: 1.6, max: 0.6, back: 2.5 }, ctrl: { cut: 0.2, dmg: 0.4, kill: 0.2, boss: 0.08 }, heal: { over: 9, real: 4 } },
     drag: { shield: { per: 0.9, max: 0.4, back: 1.6, cut: 0.1 }, ctrl: { cut: 0.35, dmg: 0.5, kill: 0.2, boss: 0.08 }, heal: { over: 0.6, real: 0.2, shield: 0.1 } },
@@ -68,6 +78,7 @@
     if (S.ctrl && locked(t)) k += C.ctrl.dmg;
     if (S.dusk && this._ph && sideOf(idOf(src)) === this._ph.s) k += CFG.dusk.auto.dmg * at(FADE, this._ph.n);
     if (s.stChase2 && (e.fam === '♪' || e.fam === '✦')) k += CFG.set.chasePow;
+    if (S.burst && !e.fam) { k += CFG.burst.auto[0] * (t._foc | 0); t._foc = Math.min(CFG.burst.auto[1], (t._foc | 0) + 1); }
     const dealt = run(src, t, k > 1 ? Object.assign({}, e, { mult: (e.mult || 1) * k }) : e, ctx);
     if (S.ctrl && t.alive && dealt > 0 && locked(t) && !this.barrierUp(t) && !(t.esh && t.esh.left > 0) && t.hp <= t.maxHp * (t.spec && t.spec.boss ? C.ctrl.boss : C.ctrl.kill)) {
       this.emit({ type: 'text', tgt: t.uid, text: '⚔ ' + L('處刑', 'Executed') }); this.hurt(t, t.hp + this.sum0(t, 'shield') + 1, { src, kind: 'execute' });
@@ -78,7 +89,10 @@
   wrap(B, 'hurt', function (run, t, dmg, info) {
     const on = !off() && t && t.side === 'A' && t.alive && info && info.src && info.src.side === 'E' && info.kind !== 'dot' && info.kind !== 'reflect' && st(this).shield;
     if (!off() && t && t.side === 'A' && info && info.src && info.src.side === 'E' && st(this).ctrl && locked(info.src)) dmg *= 1 - CFG.auto.ctrl.cut;
+    if (!off() && t && t.side === 'E' && info && info.kind === 'dot' && st(this).dot) dmg *= 1 + CFG.dot.up;
+    const sp = !off() && t && t.side === 'E' && t.alive && st(this).dot ? t.statuses.filter(s => (s.t === 'dot' || s.t === 'curse') && s.dur > 0).map(s => Object.assign({}, s)) : null;
     const before = on ? this.sum0(t, 'shield') : 0, r = run(t, dmg, info);
+    if (sp && sp.length && !t.alive && !this.result) { const fs = this.enemies.filter(x => x.alive); for (const f of fs) for (const s of sp) { const key = s.key + ':sp', o = f.statuses.find(x => x.key === key), v = s.val * CFG.dot.auto; if (o) { o.val = Math.max(o.val, v); o.dur = Math.max(o.dur, s.dur); } else f.statuses.push(Object.assign({}, s, { key, val: v })); } if (fs.length) this.emit({ type: 'text', tgt: fs[0].uid, text: '🔥 ' + L('蔓延', 'Spread') }); }
     if (on && before > 0 && !this.result) {
       const got = before - this.sum0(t, 'shield'), foe = info.src, at = t.alive ? this.atkOf(t) : 0;
       if (got > 0 && foe.alive && at > 0 && !this.barrierUp(foe) && !this._ctr) {
@@ -130,11 +144,14 @@
       if (S.shield && u) k += Math.min(C.shield.max, cover(this) * C.shield.per);
       if (u && sb(u).stShield4 && cover(this) > 0) k += CFG.set.shieldDmg;
       if (S.ctrl && slowed(this, e)) k += C.ctrl.dmg;
+      if (S.burst && u) { const [a, m] = CFG.burst[this.style]; k += a * (e._foc | 0); e._foc = Math.min(m, (e._foc | 0) + 1); }
       if (u && this._ph && sideOf(idOf(u)) === this._ph.s) k += CFG.dusk[this.style].dmg * at(FADE, this._ph.n);
     }
     const rf = this._ovh || this._hs || this._ctr ? e.reflect : null; if (rf) e.reflect = null;   // 溢補、反擊的傷害不會被敵人反彈
     const ok0 = this._okMap, free = S.heal && (this._ovh || this._hs) && e.shield && this.style !== 'drag'; if (free) this._okMap = { [e.idx]: true };   // 溢補流派:連線 / 點消的溢補傷害穿過珠子盾(轉珠要照規則破盾)
-    const r = run(ev, e, amount * k, src, tick); if (rf && e.alive) e.reflect = rf; if (free) this._okMap = ok0;
+    const sp = S.dot && e.dots && e.dots.length ? e.dots.map(d => Object.assign({}, d)) : null;
+    const r = run(ev, e, amount * k, src, tick); if (sp && !e.alive) { const ot = this.alive; ot.forEach(o => sp.forEach(d => { if (d.turns > 0) o.dots.push(Object.assign({}, d, { dmg: Math.max(1, Math.round(d.dmg * CFG.dot.pz)) })); })); if (ot.length) ev.push({ t: 'spread' }); }
+    if (rf && e.alive) e.reflect = rf; if (free) this._okMap = ok0;
     if (S.ctrl && e.alive && r > 0 && slowed(this, e) && !(e.esh && e.esh.left > 0) && !this._exe && e.hp <= e.maxHp * (e.boss ? C.ctrl.boss : C.ctrl.kill)) {
       this._exe = true; try { ev.push({ t: 'execute', e: e.idx }); const ok = this._okMap; this._okMap = Object.assign({}, ok, { [e.idx]: true }); const ar = e.armor, ab = e.absorb; e.armor = null; e.absorb = null; run(ev, e, e.hp + 1, null, true); if (e.alive) { e.armor = ar; e.absorb = ab; } this._okMap = ok; } finally { this._exe = false; }
     }
@@ -187,10 +204,60 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
   });
 
   const of = id => Object.keys(MEMBERS).filter(k => MEMBERS[k].includes(id));
+  /* ---------------- 賭運茶牌 ---------------- */
+  const LK = CFG.luck, SUITS = ['spade', 'heart', 'diamond', 'club'];
+  const lkDraw = (eng, r) => { const k = eng._lk || (eng._lk = { luck: 0 }); k.lv = 1; k.st = 'open'; k.suit = r() < LK.joker ? 'joker' : SUITS[Math.min(3, Math.floor(r() * 4))]; return k; };
+  const lkChance = k => k.lv >= 4 ? 0 : Math.min(1, LK.win[k.lv] + k.luck * LK.step);
+  const lkGamble = (eng, r) => { const k = eng._lk; if (!k || k.st !== 'open' || k.lv >= 4) return null; const win = r() < lkChance(k); if (win) { k.lv *= 2; k.luck = 0; } else { k.st = 'bust'; k.luck = Math.min(3, k.luck + 1); } return win; };
+  const has = (k, s) => k.suit === s || k.suit === 'joker', POL = ['safe', 'smart', 'allin'];
+  const luckPol = b => b.luckPol || (D.Game && D.Game.s && POL.includes(D.Game.s.luckPol) ? D.Game.s.luckPol : 'smart');
+
+  /* 自動戰鬥:每回合開始翻牌,照「賭法」決定(穩健 = 不賭、看情況 = 勝率 6 成以上才賭、梭哈 = 一路賭到 4 倍) */
+  wrap(B, 'beginRound', function (run) {
+    const out = run(); if (off() || this.result || !st(this).luck || !this.queue.length) return out;
+    const r = () => this.rng(), k = lkDraw(this, r), pol = luckPol(this); while (k.st === 'open' && k.lv < 4 && (pol === 'allin' || pol === 'smart' && lkChance(k) >= 0.6)) lkGamble(this, r);
+    const al = this.allies.filter(a => a.alive), v = k.lv, put = (a, x) => { a.statuses = a.statuses.filter(s => s.key !== x.key); a.statuses.push(Object.assign({ dur: 2, stacks: 1, src: a.uid }, x)); };
+    this.emit({ type: 'luck', suit: k.suit, lv: v, bust: k.st === 'bust' });
+    if (k.st === 'bust') { for (const a of al) put(a, { t: 'atkdown', key: 'luck_bust', val: LK.bust, name: '賭運茶牌' }); k.st = 'lost'; return out; }
+    k.st = 'done';
+    if (has(k, 'spade')) for (const a of al) put(a, { t: 'atkup', key: 'luck_atk', val: LK.atk * v, name: '賭運茶牌' });
+    if (has(k, 'heart')) for (const a of al) { this.heal(a, a, a.maxHp * LK.heal * v, { kind: 'dawn' }); put(a, { t: 'dmgdown', key: 'luck_guard', val: LK.guard * v, name: '賭運茶牌' }); }
+    if (has(k, 'diamond')) for (const a of al.slice().sort((x, y) => y.cdT - x.cdT).slice(0, v)) { a.cdT = Math.max(0, a.cdT - 2); this.gainEnergy(a, 10); }
+    if (has(k, 'club')) { const a = al.slice().sort((x, y) => this.atkOf(y) - this.atkOf(x))[0]; for (const t of this.foes(a).slice()) if (t.alive && !this.result) this.dealDamage(a, t, { mult: LK.hit.auto * v * 2, noCrit: true, noElem: true, fam: '♣' }, { skill: false }); if (this.checkEnd()) return out; }
+    return out;
+  });
+
+  wrap(P, 'cast', function (run, i) {   // 持續傷害流派:技能掛上的持續傷害 +25%
+    if (off() || !ps(this).dot) return run(i); const old = new Set(this.enemies.flatMap(e => e.dots || [])), r = run(i);
+    for (const e of this.enemies) for (const d of e.dots || []) if (!old.has(d) && !d.el) d.dmg = Math.round(d.dmg * (1 + CFG.dot.up)); return r;
+  });
+  /* 轉珠類:回合一開始翻牌;第一次出手(或放大招)時牌才生效,在那之前都可以再賭 */
+  P.luckInfo = function () { const k = this._lk; return k && !off() ? { suit: k.suit, lv: k.lv, st: k.st, luck: k.luck, chance: lkChance(k), can: k.st === 'open' && k.lv < 4 && !this.result && !(this._acc && this._acc.length) } : null; };
+  P.gamble = function () { const i = this.luckInfo(); return i && i.can ? lkGamble(this, () => this.rng.next()) : null; };
+  P._useCard = function (ev) {
+    const k = this._lk; if (off() || !k || this.result || !(k.st === 'open' || k.st === 'bust')) return;
+    const v = k.lv, bust = k.st === 'bust'; k.st = bust ? 'lost' : 'done'; ev.push({ t: 'luck', what: 'use', suit: k.suit, lv: v, bust });
+    if (bust) { this.buffs.push({ k: 'atk', who: 'team', val: -LK.bust, turns: 1, tag: 'luck' }); return; }
+    if (has(k, 'spade')) this.buffs.push({ k: 'atk', who: 'team', val: LK.atk * v, turns: 1, tag: 'luck' });
+    if (has(k, 'heart')) { this.buffs.push({ k: 'guard', pct: LK.guard * v, turns: 1, tag: 'luck' }); this._heal(ev, this.maxHp * LK.heal * v, null); }
+    if (has(k, 'diamond')) this.units.filter(u => u.cd > 0).sort((a, b) => b.cd - a.cd).slice(0, v).forEach(u => { u.cd--; });
+    if (has(k, 'club')) { const d = this.units.reduce((a, u) => a + this.atkOf(u), 0) * LK.hit[this.style] * v * this.weakMul(); for (const e of this.alive.slice()) this._hit(ev, e, d, null, true); }
+  };
+  wrap(P, '_spawn', function (run, i) { run(i); if (i === 0 && !off() && ps(this).luck) lkDraw(this, () => this.rng.next()); });
+  wrap(P, '_settle', function (run, ev, res, endTurn) { this._useCard(ev); return run(ev, res, endTurn); });
+  wrap(P, 'cast', function (run, i) { if (!this._lk || !this.canCast(i)) return run(i); const pre = []; this._useCard(pre); return pre.concat(run(i)); });
+  wrap(P, '_endTurn', function (run, ev, skip) { const r = run(ev, skip); if (this._lk && !this.result && !off()) { lkDraw(this, () => this.rng.next()); ev.push({ t: 'luck', what: 'draw', suit: this._lk.suit, lv: 1 }); } return r; });
+
   D.Style = { MEMBERS, NEED, PETS, SIDE, sideOf, active, count, of };
 
   /* ---------------- 介面 ---------------- */
   const INFO = {
+    dot: { ic: '🔥', zh: '持續傷害', en: 'Damage over Time',
+      d: ['持續傷害 +25%；敵人倒下時，身上剩的持續傷害會傳給其他敵人。', 'Damage over time +25%. When an enemy falls, what is left on it spreads to the others.'],
+      m: ['先把持續傷害掛滿，再打倒最弱的那隻，讓它蔓延出去。', 'Stack it up first, then finish the weakest enemy to make it spread.'], t: ['bookstore', 'blackcat', 'imp', 'candy'] },
+    burst: { ic: '⚔️', zh: '直傷集火', en: 'Focus Fire',
+      d: ['每打中同一個敵人一次，對牠的傷害就再高一點，最多疊 6 層（點消 8 層）。', 'Every hit on the same enemy makes the next one stronger, up to 6 stacks (8 in Tap).'],
+      m: ['層數跟著敵人，換目標不會消失。選好目標集中打，最能發揮。', 'Stacks stay on the enemy even if you switch targets. Pick one and focus it.'], t: ['crimson', 'nightwing', 'magician', 'candy'] },
     shield: { ic: '🛡', zh: '護盾反擊', en: 'Shield Counter',
       d: ['護盾越厚，我方傷害越高；擋下的傷害會反擊敵人。', 'The thicker your shields, the harder you hit; blocked damage strikes back.'],
       m: ['自動戰鬥看自己的護盾；轉珠、連線、點消看減傷和隊伍護盾，另外受到的攻擊傷害 -10%。', 'Auto uses each character\'s own shield. Puzzle, Chain and Tap use damage reduction and the team shield, and attacks deal 10% less damage to you.'],
@@ -206,7 +273,11 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
     dusk: { ic: '🌗', zh: '日夜切換', en: 'Day & Night',
       d: ['白天光系強、回復更多；夜晚暗系強。切換的瞬間有爆發：入夜對全體敵人造成傷害，破曉回復隊伍。', 'Light characters are stronger by day (healing too), dark ones by night. Switching bursts: nightfall hits all enemies, daybreak heals the team.'],
       m: ['轉珠、連線、點消：消的月光金珠比較多就變白天，夜幕暗珠比較多就變夜晚。自動戰鬥：光系放大招變白天，暗系放大招變夜晚。同一邊待越久，加成越弱，但下次切換的爆發越強。', 'Puzzle, Chain and Tap: clear more Moonlight Gold orbs for day, more Night Dark orbs for night. Auto: a light ultimate brings day, a dark one brings night. The longer you stay, the weaker the bonus but the bigger the next burst.'],
-      t: ['tang', 'llwings', 'witch', 'candy'] }
+      t: ['tang', 'llwings', 'witch', 'candy'] },
+    luck: { ic: '🃏', zh: '賭運茶牌', en: 'Tea Card Gamble',
+      d: ['每回合翻一張茶牌。出手前可以再賭一次：賭贏效果加倍，最多 4 倍；賭輸這回合攻擊 -10%。', 'Flip a tea card every turn. Before you act you may gamble: win and it doubles, up to ×4; lose and the team has -10% ATK this turn.'],
+      m: ['♠ 全隊攻擊、♥ 減傷和回復、♦ 技能冷卻變快、♣ 打全體敵人、🃏 鬼牌四種都有。每輸一次，下次勝率 +20%，連輸兩次後必中。自動戰鬥照你選的賭法：穩健、看情況、梭哈。', '♠ team ATK, ♥ damage reduction and healing, ♦ faster skills, ♣ hits all enemies, 🃏 joker does all four. Each loss adds 20% to your next chance, so after two losses the next one always wins. Auto follows your style: Safe, Smart or All-in.'],
+      t: ['bluebox', 'selina', 'steam', 'umi'] }
   };
   D.Style.INFO = INFO; const UI = D.UI; if (!UI || !UI.ACT || typeof document === 'undefined') return;
   const nm = k => L(INFO[k].zh, INFO[k].en), cname = id => { const c = D.charById[id]; return c ? UI.esc(D.tr ? D.tr(c.name) : c.name) : ''; };
@@ -218,12 +289,36 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
     if (!host) return; let e = host.querySelector('.ph-badge'); const p = b && b._ph; if (!p) { if (e) e.remove(); return; }
     if (!e) { e = document.createElement('button'); e.className = 'ph-badge'; e.dataset.act = 'phinfo'; host.appendChild(e); }
     const day = p.s === 'day', lv = Math.min(4, p.n + 1); e.dataset.s = p.s; e.setAttribute('aria-label', day ? L('白天', 'Day') : L('夜晚', 'Night'));
-    e.innerHTML = `<b>${day ? '☀' : '☾'}</b><span>${day ? L('光', 'Light') : L('暗', 'Dark')} +${Math.round(CFG.dusk[b.style].dmg * at(FADE, p.n) * 100)}%</span><i>${'●'.repeat(lv)}${'○'.repeat(4 - lv)}</i>`;
+    e.innerHTML = `<b>${day ? '☀' : '☾'}</b><span>${day ? L('光 ', '') : L('暗 ', '')}+${Math.round(CFG.dusk[b.style].dmg * at(FADE, p.n) * 100)}%</span><i>${'●'.repeat(lv)}${'○'.repeat(4 - lv)}</i>`;
   };
+  /* ---------- 茶牌 ---------- */
+  const GLYPH = { spade: '♠', heart: '♥', diamond: '♦', club: '♣', joker: '🃏' }, pct = x => Math.round(x * 100) + '%';
+  const cardFx = (s, v, m) => ({ spade: L(`全隊攻擊 +${pct(LK.atk * v)}`, `Team ATK +${pct(LK.atk * v)}`), heart: L(`受傷 -${pct(LK.guard * v)}，回復 ${pct(LK.heal * v)} 生命`, `Damage taken -${pct(LK.guard * v)}, heal ${pct(LK.heal * v)} HP`), diamond: L(`${v} 位角色技能快 1 回合`, `${v} skill cooldown${v > 1 ? 's' : ''} -1 turn`), club: L(`對全體敵人造成${v > 2 ? '大量' : v > 1 ? '中等' : '少量'}傷害`, `${v > 2 ? 'Heavy' : v > 1 ? 'Solid' : 'Light'} damage to all enemies`) }[s] || L(`四種效果都有，×${v}`, `All four effects at ×${v}`));
+  const cardHTML = (k, cls) => `<div class="tc ${cls || ''} ${k.suit}${k.st === 'bust' || k.st === 'lost' ? ' bust' : ''}"><i>${GLYPH[k.suit]}</i><b>${GLYPH[k.suit]}</b><em>×${k.lv}</em></div>`;
+  /* 左上角的小牌:還能賭的時候會發亮,點一下打開大牌 */
+  D.Style.luckBadge = (host, p) => {
+    if (!host) return; let e = host.querySelector('.lk-badge'); const k = p && p.luckInfo && p.luckInfo(); if (!k) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement('button'); e.className = 'lk-badge'; e.dataset.act = 'luckopen'; host.appendChild(e); }
+    e.classList.toggle('can', !!k.can); e.classList.toggle('low', !!p._ph); e.classList.toggle('bust', k.st === 'bust' || k.st === 'lost'); e.setAttribute('aria-label', L('茶牌', 'Tea card'));
+    e.innerHTML = `<b class="${k.suit}">${GLYPH[k.suit]}<small>×${k.lv}</small></b><span>${k.st === 'bust' || k.st === 'lost' ? L('賭輸', 'Lost') : k.can ? L('再賭 ', 'Bet ') + pct(k.chance) : k.st === 'done' ? L('已生效', 'In play') : L('收手', 'Held')}</span>`;
+  };
+  const cur = () => { const t = D.PuzzleUI && D.PuzzleUI._test; return t && t.P ? t : null; };
+  let lkOv = null;
+  const lkDraw2 = note => { const t = cur(), k = t && t.P.luckInfo(); if (!lkOv || !k) return; const lost = k.st === 'bust' || k.st === 'lost', dots = '●'.repeat(k.luck) + '○'.repeat(Math.max(0, 2 - k.luck));
+    lkOv.querySelector('.lk-in').innerHTML = `<h3>${lost ? L('賭輸了…', 'You lost…') : note === 'win' ? L('賭贏了！', 'You won!') : L('這回合的茶牌', "This turn's card")}</h3>${cardHTML(k, note ? 'flip' : '')}<p class="lk-fx">${lost ? L('這回合全隊攻擊 -10%，下次勝率 +20%', 'Team ATK -10% this turn, next chance +20%') : cardFx(k.suit, k.lv)}</p>
+      <p class="sub">${k.can ? (k.chance >= 1 ? L('幸運滿了，這次必中！', 'Luck is full: this one cannot fail!') : L(`賭贏變成：${cardFx(k.suit, k.lv * 2)}`, `Win: ${cardFx(k.suit, k.lv * 2)}`)) : lost ? '' : k.st === 'done' ? L('這張牌已經生效', 'This card is already in play') : L('已經是最高 4 倍', 'Already at the maximum ×4')}<br>${L('幸運', 'Luck')} ${dots}</p>
+      <div class="row lk-b"><button class="btn" data-act="luckhold">${k.can ? L('收手', 'Hold') : L('知道了', 'OK')}</button>${k.can ? `<button class="btn primary" data-act="luckbet">${L('再賭一次', 'Gamble')} ${pct(k.chance)}</button>` : ''}</div>`; };
+  UI.ACT.luckopen = () => { const t = cur(); if (!t || lkOv || !t.P.luckInfo()) return; if (t.busy) { UI.toast(L('請等這一手結束', 'Wait for this move to finish')); return; } lkOv = UI.overlay('<div class="dialog lk-in"></div>', 'center lk-ov', () => { lkOv = null; }); D.sfx && D.sfx('tap'); lkDraw2(); };
+  UI.ACT.luckhold = () => { if (lkOv) UI.close(lkOv); };
+  UI.ACT.luckbet = () => { const t = cur(); if (!t || !lkOv || t.busy) return; const w = t.P.gamble(); if (w == null) return; D.sfx && D.sfx(w ? 'combo' : 'nope', { n: w ? 6 + t.P.luckInfo().lv * 2 : 0 }); lkDraw2(w ? 'win' : 'lose'); D.Style.luckBadge(document.querySelector('.pz-arena'), t.P); };
+  /* 自動戰鬥:這回合的牌 + 賭法(點一下換) */
+  const POLN = { safe: ['穩健', 'Safe'], smart: ['看情況', 'Smart'], allin: ['梭哈', 'All-in'] };
+  D.Style.luckHTML = b => { const k = b && b._lk; if (!k || !k.suit) return ''; const lost = k.st === 'lost' || k.st === 'bust', p = luckPol(b); return `<em class="ph lk ${lost ? 'bust' : ''}" data-act="luckpol">${lost ? '✕' : GLYPH[k.suit]} ×${k.lv}<i>${L('賭法：', 'Style: ')}${L(POLN[p][0], POLN[p][1])}</i></em>`; };
+  UI.ACT.luckpol = () => { const s = D.Game.s, n = POL[(POL.indexOf(POL.includes(s.luckPol) ? s.luckPol : 'smart') + 1) % 3]; s.luckPol = n; D.Game.save(); const fc = document.querySelector('#fchips'); if (fc) fc._sig = null; UI.toast({ safe: L('穩健：不賭，每回合拿基本效果', 'Safe: never gamble'), smart: L('看情況：勝率 60% 以上才賭', 'Smart: gamble at 60% or better'), allin: L('梭哈：每回合一路賭到 4 倍', 'All-in: always push for ×4') }[n]); };
   UI.ACT.ststip = d => UI.toast(d.t);
   UI.ACT.phinfo = () => UI.toast(L('圓點越多，下次切換的爆發越強', 'More dots: the next switch bursts harder'));
   /* 編隊頁:三種流派目前幾位、有沒有啟動 */
-  D.Style.teamHTML = ids => `<button class="sty-team" data-act="styleinfo"><b>${L('流派', 'Playstyle')}</b>${Object.keys(INFO).map(k => { const n = count(ids, k), need = needOf(k), on = !!active(ids)[k] || (off() && n >= need), lack = k === 'dusk' && n >= 4 && !on ? (ids.some(i => sideOf(i) === 'day') ? L('缺暗系', 'needs dark') : L('缺光系', 'needs light')) : ''; return `<span class="sty${on ? ' on' : ''}">${INFO[k].ic} ${nm(k)} ${on ? '✓' : lack || n + '/' + need}</span>`; }).join('')}<em>ⓘ</em></button>`;
+  D.Style.teamHTML = ids => `<button class="sty-team" data-act="styleinfo"><b>${L('流派', 'Playstyle')}</b>${Object.keys(INFO).map(k => [k, count(ids, k), !!active(ids)[k]]).filter(x => x[2] || x[1] >= 2).sort((a, b) => b[2] - a[2] || b[1] - a[1]).slice(0, 5).map(([k]) => { const n = count(ids, k), need = needOf(k), on = !!active(ids)[k] || (off() && n >= need), lack = k === 'dusk' && n >= 4 && !on ? (ids.some(i => sideOf(i) === 'day') ? L('缺暗系', 'needs dark') : L('缺光系', 'needs light')) : ''; return `<span class="sty${on ? ' on' : ''}">${INFO[k].ic} ${nm(k)} ${on ? '✓' : lack || n + '/' + need}</span>`; }).join('') || `<span class="sty">${L('還沒有成形，點我看名單', 'None yet. Tap to see the list')}</span>`}<em>ⓘ</em></button>`;
   D.Style.charHTML = id => { const l = of(id); return l.length ? `<div class="skill sty-char"><h4><span>${L('流派', 'Playstyle')}</span></h4><p>${l.map(k => `<b>${INFO[k].ic} ${nm(k)}</b>：${L(INFO[k].d[0], INFO[k].d[1])}`).join('<br>')}<br><small>${l.filter(k => k !== 'dusk').length ? L(`同流派上場 ${NEED} 位就會啟動。`, `Active when ${NEED} members of the same playstyle are in the team. `) : ''}${sideOf(id) ? L(`日夜切換：${sideOf(id) === 'day' ? '光系' : '暗系'}，要 4 位都是光系或暗系、而且兩邊都有。`, `Day & Night: ${sideOf(id) === 'day' ? 'light' : 'dark'}. Needs all 4 members to be light or dark, with both present.`) : ''}</small></p></div>` : ''; };
   const infoHTML = () => { const g = D.Game; return `<h3 class="sty-h">${L('流派', 'Playstyles')}</h3><p class="sub">${L(`同流派的角色上場 ${NEED} 位以上就會啟動，四種模式都有效。日夜切換比較特別，要 4 位都是光系或暗系、而且兩邊都有。`, `Bring ${NEED} or more members of one playstyle to activate it, in all four modes. Day & Night is special: all 4 members must be light or dark, with both present.`)}</p>` + Object.keys(INFO).map(k => {
     const I = INFO[k], own = I.t.every(id => g.owned(id));
@@ -238,6 +333,13 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
   .ph{display:inline-flex!important;align-items:center;gap:6px;font-style:normal;font-weight:700}.ph i{font-style:normal;font-size:.72em;letter-spacing:1px}.fchips em.ph.day{background:linear-gradient(180deg,#ffe9a8,#e9b64a)!important;color:#3b2505!important;border-color:#fff2c9!important}.fchips em.ph.night{background:linear-gradient(180deg,#4b46a8,#1e1a55)!important;color:#fff!important;border-color:#b9b4ff!important}
   .pz-arena{position:relative}.ph-badge{position:absolute;left:4px;top:8px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:1px;width:58px;min-height:62px;padding:5px 0;border-radius:14px;border:1px solid;line-height:1.2}.ph-badge b{font-size:22px;line-height:1}.ph-badge span{font-size:11px;font-weight:700;white-space:nowrap}.ph-badge i{font-style:normal;font-size:9px;letter-spacing:1px}
   .ph-badge[data-s=day]{background:linear-gradient(180deg,#ffe9a8,#e9b64a);color:#3b2505;border-color:#fff2c9}.ph-badge[data-s=night]{background:linear-gradient(180deg,#4b46a8,#1e1a55);color:#fff;border-color:#b9b4ff}
+  .lk-badge{position:absolute;left:4px;top:8px;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:58px;min-height:62px;padding:4px 0;border-radius:12px}.lk-badge.low{top:74px;min-height:46px}
+  .lk-badge b{font-size:24px;line-height:1}.lk-badge b small{font-size:12px;margin-left:1px}.lk-badge span{font-size:11px;font-weight:700;white-space:nowrap}.lk-badge.low b{font-size:19px}
+  .lk-in{text-align:center;width:min(300px,86vw)}.lk-in h3{margin:0 0 10px}.lk-fx{margin:12px 0 2px;font-size:17px;font-weight:700;line-height:1.4}.lk-in .sub{margin:4px 0 12px;font-size:14px;line-height:1.6}.lk-b{justify-content:center;gap:10px}.lk-b .btn{min-width:112px;white-space:nowrap}
+  .tc{position:relative;width:118px;height:164px;margin:0 auto;border-radius:14px;background:linear-gradient(160deg,#fffdf6,#efe6f7);border:2px solid #d9d6ea;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #b9a3dc,0 8px 20px #0008;color:#2c1d4f}.tc i{position:absolute;left:14px;top:12px;font-style:normal;font-size:20px;line-height:1}.tc b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:70px;line-height:1}.tc em{position:absolute;right:14px;bottom:11px;font-style:normal;font-weight:800;font-size:22px}
+  .tc.heart,.tc.diamond,.lk-badge b.heart,.lk-badge b.diamond{color:#c92757}.tc.joker{color:#6b3fb8}.tc.bust{filter:grayscale(1) brightness(.72);transform:rotate(-7deg)}.tc.flip{animation:tcflip .45s ease-out}@keyframes tcflip{0%{transform:rotateY(90deg) scale(.9)}100%{transform:none}}
+  .lk-badge.can{animation:lkp 1.6s ease-in-out infinite}@keyframes lkp{50%{box-shadow:0 0 0 3px #ffe08a}}@media (prefers-reduced-motion:reduce){.tc.flip,.lk-badge.can{animation:none}}
+  .fchips em.ph.lk{background:linear-gradient(180deg,#fffdf6,#e6dcf3)!important;color:#2c1d4f!important;border-color:#fff!important}.fchips em.ph.lk.bust{filter:grayscale(1) brightness(.8)}.fchips em.ph.lk i{font-size:12px;letter-spacing:0}
   .fchips em.ph{padding:3px 10px;border-radius:12px;border:1px solid;font-size:13px}
   .sty-h{margin:0 0 4px;letter-spacing:.12em}.sty-box{margin:10px 0;padding:12px;border-radius:14px;background:rgba(255,255,255,.06)}.sty-box h4{margin:0 0 4px;font-size:17px}.sty-box p{margin:4px 0;font-size:14px;line-height:1.55}
   .sty-ex .btn{flex:none;min-width:68px;white-space:nowrap}.dg-groups{flex-wrap:wrap}.dg-groups button{white-space:nowrap}
