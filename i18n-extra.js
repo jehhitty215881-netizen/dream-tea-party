@@ -356,6 +356,13 @@ FEVER 多 1 回合，而且少 1 連擊就能進入|FEVER lasts 1 more turn and 
 閒置的裝備不夠|Not enough spare gear
 集中打最快能打倒的敵人,控制技能挑攻擊最高的;避開盾、反擊、吸收,優先處理倒數炸彈|Focuses the enemy that falls fastest, uses control on the hardest hitter; avoids shields, counters and absorbs, and handles countdown bombs first
 ♛ 隊長・{}|♛ Leader · {1}
+先花 20 秒認識三件事。想跳過可以按「略過」,之後在 ⚙ 設定裡能重看。|Three quick things, 20 seconds. Press Skip if you like; you can see this again from ⚙ Settings.
+先召喚,再出戰|Summon first, then battle
+用一開始的 💎 十連召喚,至少 1 張 SR 以上。抽完按「出戰」,有轉珠、自動、連線、點消四種玩法,挑喜歡的打就好。|Use your starting 💎 on a ten-pull; it has at least one SR or better. Then press Battle. There are four modes, Puzzle, Auto, Chain and Tap: play whichever you like.
+點一下角色加入或移出,長按看技能。第 1 位是隊長,隊長技能在轉珠類玩法生效。|Tap a character to add or remove them, hold to see skills. The first slot is the leader; leader skills work in the puzzle modes.
+接下來跟著新手任務走|Follow the starter tasks
+裝備、元素反應、流派、每週首領,不用一次記住。「任務 → 新手」會一步一步帶你,做到就能領 💎。|Gear, element reactions, playstyles, the weekly boss: no need to learn them all at once. Quests → Starter walks you through step by step, with 💎 for each.
+新手|Starter
 輔助・治療|Support · Healing
 輔助・護盾|Support · Shield
 輔助・增益|Support · Buff

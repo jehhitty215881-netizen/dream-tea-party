@@ -15,6 +15,11 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'weekly-20261224', start: '2026-12-24', end: '2027-01-10', icon: '👑', title: '每週首領、新手任務,還有角色補強', en: 'Weekly boss, starter tasks and character buffs',
+      body: [['每週首領', '每週一換一隻,在限定回合內打出最多傷害。每隻怕兩種流派,打中弱點傷害 +50%。首頁「活動」或出戰視窗都能進去,通關第 10 關開放'], ['獎勵', '分數越高,獎勵越多,每週最多 💎220 和 🍃9。不限次數,倒下也算分'], ['戰績圖', '打完可以做成一張圖,分享給朋友比分數'],
+        ['新手任務', '任務頁多了「新手」分頁,12 個步驟帶你認識所有玩法。老玩家做過的可以直接領'], ['角色補強', '四種玩法裡最弱的角色都變強了,例如烏米、LL・雙翼、羅卡、奧涅菈']],
+      enBody: [['Weekly boss', 'A new one every Monday: deal as much damage as you can within the turn limit. Each boss is weak to two playstyles (+50% damage). Open it from Events or the battle window after stage 10'], ['Rewards', 'Higher scores earn more, up to 💎220 and 🍃9 a week. Unlimited tries, and falling early still counts'], ['Score card', 'Turn your result into a picture to share with friends'],
+        ['Starter tasks', 'A new Starter tab under Quests: 12 steps through everything in the game. Anything you have already done can be claimed right away'], ['Buffs', 'The weakest characters in each mode got stronger, such as Umi, LL (Wings), Roka and Oneira']], act: { t: '去編隊', en: 'Go to Team', go: 'team' } },
     { id: 'miaoyan-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🌊', title: '新角色:淼淼＆焱焱', en: 'New character: Miao Miao & Yan Yan',
       body: ['人魚與赤翼少年的水火雙人組(SR),加入普通池。立繪作者:草莓波波。', ['技能', '全隊護盾、攻擊提升;水火相遇會讓敵人「沸騰」,每回合受到持續傷害'], ['流派', '雙人合擊、護盾反擊、持續傷害'], ['元素天賦', '「沸茶」反應效果 +50%']],
       enBody: ['A water-and-fire duo, a mermaid and a crimson-winged boy (SR), joins the regular pool. The artist is credited on the card.', ['Skills', 'Shields and ATK for the whole team; when water meets fire, enemies Boil and take damage every turn'], ['Playstyles', 'Duo Strike, Shield Counter, Damage over Time'], ['Element talent', 'Brew reactions +50%']], act: { t: '去召喚', en: 'Go to Summon', go: 'summon' } },

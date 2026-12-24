@@ -842,3 +842,7 @@ html body #app#app#app#app .sheet .d-art .nm{background:linear-gradient(transpar
 html body #app#app#app .home-fan button{min-height:32px;padding:2px 10px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit}.home-fan i{font-style:normal;opacity:.8}
 .ai-h{margin:0;text-align:center}.ai-row{margin-top:10px;padding:10px 12px;border:1px solid #d9d6ea44;border-radius:12px;background:#00000026}.ai-row b{font-size:15px}.ai-row p{margin:4px 0 0;font-size:14px;line-height:1.6;color:#e4dbf6}
 html body #app#app#app .ai-link{min-height:32px;padding:2px 10px;margin-left:4px;border:1px solid #d9d6ea77;border-radius:14px;background:none;color:inherit;font-size:12px;font-weight:700}
+/* 2026-12-24 新手任務分頁:自己一整排,有新手分頁時分頁列不固定在上面 */
+html body #app#app#app#app#app#app #s-quest .qtabs button[data-k="guide"]{grid-column:1/-1!important;justify-self:center;width:72%!important;height:auto!important;min-height:42px!important;aspect-ratio:auto!important;padding:4px 16px!important;border:1px solid #d9d6ea!important;border-radius:21px!important;background:linear-gradient(180deg,#5b3f9a,#3a2568)!important;color:#fff!important}
+html body #app#app#app#app#app#app #s-quest .qtabs button[data-k="guide"].on{background:linear-gradient(180deg,#f4efff,#cfc2ee)!important;color:#2a1a55!important;text-shadow:none!important}
+html body #app#app#app#app#app#app #s-quest .qtabs:has([data-k="guide"]){position:relative!important;top:auto!important}

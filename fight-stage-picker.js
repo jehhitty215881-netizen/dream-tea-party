@@ -136,7 +136,7 @@
         ${D.Teams && D.Teams.barHTML ? D.Teams.barHTML(true) : ''}
         <div class="fp-section">✦ 選擇玩法</div>
         <div class="fp-modes">${modes.map(m => `<button class="fp-mode${pickedMode === m ? ' on' : ''}" data-act="fightpick-mode" data-m="${m}"><b>${labels[m][0]}</b><small>${labels[m][1]}</small></button>`).join('')}</div>
-        ${D.Rhythm ? `<button class="fp-mode fp-rh" data-act="rhythm"><b>♪ ${D.L('節奏舞台', 'Rhythm Stage')}</b><small>${D.Rhythm.leftText()}</small></button>` : ''}
+        <div class="fp-two">${D.Rhythm ? `<button class="fp-mode fp-rh" data-act="rhythm"><b>♪ ${D.L('節奏舞台', 'Rhythm Stage')}</b></button>` : ''}${D.WB && D.WB.title ? `<button class="fp-mode fp-rh" data-act="weekly"><b>${D.WB.title()}</b></button>` : ''}</div>
         <div class="fp-actions">
           <button class="btn" data-act="fightpick-cancel">返回</button>
           <button class="btn primary" data-act="fightpick-confirm">確認出戰</button>
