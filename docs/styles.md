@@ -19,6 +19,8 @@
 
 賭運茶牌:狀態在引擎的 `_lk`,介面用 `P.luckInfo()` / `P.gamble()`;第一次出手或放技能時 `_useCard` 讓牌生效。自動戰鬥的賭法存在 `S.luckPol`(safe / smart / allin,smart = 勝率 60% 以上才賭)。花色數值在 `CFG.luck`。三種賭法實測差不多強,改機率時要重量。
 
+篩選:編隊、圖鑑(`findBar`,流派 / 技能兩個分頁)和選隊員視窗(`pickf`)都能依流派找角色,名單直接讀 `MEMBERS`。流派說明的「找角色」會跳到篩好的編隊頁。
+
 ## 流派套裝(`STYLE_SET_DEFS`,只從套裝秘境「流派」分頁掉)
 荊棘茶盾 `stShield`、布偶劇場 `stSummon`、星塵回聲 `stChase`。數值在 `CFG.set`;轉珠一場回合多,布偶威力 ×`petDrag`。還沒有專屬圖,先顯示部位圖示。
 

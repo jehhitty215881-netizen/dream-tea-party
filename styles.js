@@ -282,6 +282,11 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
   D.Style.INFO = INFO; const UI = D.UI; if (!UI || !UI.ACT || typeof document === 'undefined') return;
   const nm = k => L(INFO[k].zh, INFO[k].en), cname = id => { const c = D.charById[id]; return c ? UI.esc(D.tr ? D.tr(c.name) : c.name) : ''; };
   D.Style.name = nm;
+  /* 篩選下方的一行說明:目前隊伍差幾位(圖鑑沒有隊伍,只寫效果) */
+  D.Style.hint = (k, ids) => { const fx = L(INFO[k].d[0], INFO[k].d[1]); if (!ids) return fx; const n = count(ids, k), need = needOf(k);
+    if (active(ids)[k]) return `<b>✓ ${L('隊伍已啟動', 'Active in your team')}</b>　${fx}`;
+    if (k === 'dusk') { const d = ids.filter(i => sideOf(i) === 'day').length, m = ids.filter(i => sideOf(i) === 'night').length; return `<b>${L(`目前光系 ${d} 位、暗系 ${m} 位`, `Light ${d}, dark ${m}`)}</b>　${L('要 4 位，而且兩邊都有', 'needs 4 in total, with both sides')}`; }
+    return `<b>${L(`隊伍 ${n}/${need}，再選 ${need - n} 位就啟動`, `Team ${n}/${need}, ${need - n} more to activate`)}</b>　${fx}`; };
   /* 戰鬥中的日夜標籤:現在是白天還是夜晚、加成剩多少、下次切換爆發有多強(4 格) */
   D.Style.phaseHTML = b => { const p = b && b._ph; if (!p) return ''; const day = p.s === 'day', C = CFG.dusk[b.style || 'auto'], pc = Math.round(C.dmg * at(FADE, p.n) * 100), lv = Math.min(4, p.n + 1);
     return `<em class="ph ${p.s}" data-act="phinfo">${day ? '☀ ' + L('白天', 'Day') : '☾ ' + L('夜晚', 'Night')} ${day ? L('光系', 'Light') : L('暗系', 'Dark')} +${pc}%<i>${'●'.repeat(lv)}${'○'.repeat(4 - lv)}</i></em>`; };
@@ -324,7 +329,7 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
     const I = INFO[k], own = I.t.every(id => g.owned(id));
     return `<section class="sty-box"><h4>${I.ic} ${nm(k)}</h4><p>${L(I.d[0], I.d[1])}</p><p class="sub">${L(I.m[0], I.m[1])}</p>
       <div class="sty-mem">${MEMBERS[k].map(id => `<span class="${g.owned(id) ? '' : 'no'}">${k === 'dusk' ? (sideOf(id) === 'day' ? '☀ ' : '☾ ') : ''}${cname(id)}</span>`).join('')}</div>
-      <div class="sty-ex"><span>${L('範例（不用 UR）：', 'Example (no UR): ')}${I.t.map(cname).join(L('、', ', '))}</span>${own ? `<button class="btn sm" data-act="styleteam" data-k="${k}">${L('套用', 'Use')}</button>` : ''}</div></section>`; }).join('') + `<p class="sub">${L('暗掉的是還沒擁有的角色。追擊、召喚沒有流派效果，但在套裝秘境有專屬套裝。', 'Dimmed names are not owned yet. Follow-up and summon teams have their own gear sets in Set Dungeons instead.')}</p>`; };
+      <div class="sty-ex"><span>${L('範例（不用 UR）：', 'Example (no UR): ')}${I.t.map(cname).join(L('、', ', '))}</span><button class="btn sm" data-act="stylefind" data-k="${k}">${L('找角色', 'Find')}</button>${own ? `<button class="btn sm" data-act="styleteam" data-k="${k}">${L('套用', 'Use')}</button>` : ''}</div></section>`; }).join('') + `<p class="sub">${L('暗掉的是還沒擁有的角色。追擊、召喚沒有流派效果，但在套裝秘境有專屬套裝。', 'Dimmed names are not owned yet. Follow-up and summon teams have their own gear sets in Set Dungeons instead.')}</p>`; };
   UI.ACT.styleinfo = () => UI.sheet(infoHTML());
   UI.ACT.styleteam = d => { const I = INFO[d.k], g = D.Game; if (!I || !I.t.every(id => g.owned(id))) return; g.s.team = I.t.slice(); g.save(); UI.closeTop(); if (UI.onTeamChange) UI.onTeamChange(); UI.go('team'); UI.toast(L('已換成這個隊伍', 'Team updated')); };
   const css = document.createElement('style'); css.textContent = `
