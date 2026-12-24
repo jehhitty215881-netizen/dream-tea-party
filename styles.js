@@ -216,7 +216,7 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
   const of = id => Object.keys(MEMBERS).filter(k => MEMBERS[k].includes(id));
   /* ---------------- 賭運茶牌 ---------------- */
   const LK = CFG.luck, SUITS = ['spade', 'heart', 'diamond', 'club'];
-  const lkDraw = (eng, r) => { const k = eng._lk || (eng._lk = { luck: 0 }); k.lv = 1; k.st = 'open'; k.suit = r() < LK.joker ? 'joker' : SUITS[Math.min(3, Math.floor(r() * 4))]; return k; };
+  const lkDraw = (eng, r) => { const k = eng._lk || (eng._lk = { luck: 0 }); k.lv = 1; k.st = 'open'; k.ask = true; k.suit = r() < LK.joker ? 'joker' : SUITS[Math.min(3, Math.floor(r() * 4))]; return k; };
   const lkChance = k => k.lv >= 4 ? 0 : Math.min(1, LK.win[k.lv] + k.luck * LK.step);
   const lkGamble = (eng, r) => { const k = eng._lk; if (!k || k.st !== 'open' || k.lv >= 4) return null; const win = r() < lkChance(k); if (win) { k.lv *= 2; k.luck = 0; } else { k.st = 'bust'; k.luck = Math.min(3, k.luck + 1); } return win; };
   const has = (k, s) => k.suit === s || k.suit === 'joker', POL = ['safe', 'smart', 'allin'];
@@ -343,7 +343,7 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
       t: ['tang', 'llwings', 'witch', 'candy'] },
     luck: { ic: '🃏', zh: '賭運茶牌', en: 'Tea Card Gamble',
       d: ['每回合翻一張茶牌。出手前可以再賭一次：賭贏效果加倍，最多 4 倍；賭輸這回合攻擊 -10%。', 'Flip a tea card every turn. Before you act you may gamble: win and it doubles, up to ×4; lose and the team has -10% ATK this turn.'],
-      m: ['♠ 全隊攻擊、♥ 減傷和回復、♦ 技能冷卻變快、♣ 打全體敵人、🃏 鬼牌四種都有。每輸一次，下次勝率 +20%，連輸兩次後必中。自動戰鬥照你選的賭法：穩健、看情況、梭哈。', '♠ team ATK, ♥ damage reduction and healing, ♦ faster skills, ♣ hits all enemies, 🃏 joker does all four. Each loss adds 20% to your next chance, so after two losses the next one always wins. Auto follows your style: Safe, Smart or All-in.'],
+      m: ['每回合開始會自動翻牌，按「收手」或「再賭一次」就好；不想每回合跳出來，可以在視窗下方關掉。♠ 全隊攻擊、♥ 減傷和回復、♦ 技能冷卻變快、♣ 打全體敵人、🃏 鬼牌四種都有。每輸一次，下次勝率 +20%，連輸兩次後必中。自動戰鬥照你選的賭法：穩健、看情況、梭哈。', 'A card flips at the start of every turn: press Hold or Gamble. You can turn the pop-up off at the bottom of the card. ♠ team ATK, ♥ damage reduction and healing, ♦ faster skills, ♣ hits all enemies, 🃏 joker does all four. Each loss adds 20% to your next chance, so after two losses the next one always wins. Auto follows your style: Safe, Smart or All-in.'],
       t: ['bluebox', 'selina', 'steam', 'umi'] },
     haste: { ic: '⚡', zh: '加速連動', en: 'Tempo Rush',
       d: ['放技能會累積節拍，集滿 4 拍，全隊立刻再打一輪。', 'Skills build beats. At 4 beats the whole team attacks once more.'],
@@ -392,14 +392,28 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
     e.innerHTML = `<b class="${k.suit}">${GLYPH[k.suit]}<small>×${k.lv}</small></b><span>${k.st === 'bust' || k.st === 'lost' ? L('賭輸', 'Lost') : k.can ? L('再賭 ', 'Bet ') + pct(k.chance) : k.st === 'done' ? L('已生效', 'In play') : L('收手', 'Held')}</span>`;
   };
   const cur = () => { const t = D.PuzzleUI && D.PuzzleUI._test; return t && t.P ? t : null; };
-  let lkOv = null;
+  let lkOv = null, lkAt = 0;
+  const popOn = () => D.Game.s.luckPop !== 0;   // 每回合自動跳出來(預設開,視窗下方可以關)
   const lkDraw2 = note => { const t = cur(), k = t && t.P.luckInfo(); if (!lkOv || !k) return; const lost = k.st === 'bust' || k.st === 'lost', dots = '●'.repeat(k.luck) + '○'.repeat(Math.max(0, 2 - k.luck));
-    lkOv.querySelector('.lk-in').innerHTML = `<h3>${lost ? L('賭輸了…', 'You lost…') : note === 'win' ? L('賭贏了！', 'You won!') : L('這回合的茶牌', "This turn's card")}</h3>${cardHTML(k, note ? 'flip' : '')}<p class="lk-fx">${lost ? L('這回合全隊攻擊 -10%，下次勝率 +20%', 'Team ATK -10% this turn, next chance +20%') : cardFx(k.suit, k.lv)}</p>
+    lkOv.querySelector('.lk-in').innerHTML = `<h3>${lost ? L('賭輸了…', 'You lost…') : note === 'win' ? L('賭贏了！', 'You won!') : L('這回合的茶牌', "This turn's card")}</h3>${cardHTML(k, note === 'deal' ? 'deal' : note ? 'flip' : '')}<p class="lk-fx">${lost ? L('這回合全隊攻擊 -10%，下次勝率 +20%', 'Team ATK -10% this turn, next chance +20%') : cardFx(k.suit, k.lv)}</p>
       <p class="sub">${k.can ? (k.chance >= 1 ? L('幸運滿了，這次必中！', 'Luck is full: this one cannot fail!') : L(`賭贏變成：${cardFx(k.suit, k.lv * 2)}`, `Win: ${cardFx(k.suit, k.lv * 2)}`)) : lost ? '' : k.st === 'done' ? L('這張牌已經生效', 'This card is already in play') : L('已經是最高 4 倍', 'Already at the maximum ×4')}<br>${L('幸運', 'Luck')} ${dots}</p>
-      <div class="row lk-b"><button class="btn" data-act="luckhold">${k.can ? L('收手', 'Hold') : L('知道了', 'OK')}</button>${k.can ? `<button class="btn primary" data-act="luckbet">${L('再賭一次', 'Gamble')} ${pct(k.chance)}</button>` : ''}</div>`; };
-  UI.ACT.luckopen = () => { const t = cur(); if (!t || lkOv || !t.P.luckInfo()) return; if (t.busy) { UI.toast(L('請等這一手結束', 'Wait for this move to finish')); return; } lkOv = UI.overlay('<div class="dialog lk-in"></div>', 'center lk-ov', () => { lkOv = null; }); D.sfx && D.sfx('tap'); lkDraw2(); };
-  UI.ACT.luckhold = () => { if (lkOv) UI.close(lkOv); };
-  UI.ACT.luckbet = () => { const t = cur(); if (!t || !lkOv || t.busy) return; const w = t.P.gamble(); if (w == null) return; D.sfx && D.sfx(w ? 'combo' : 'nope', { n: w ? 6 + t.P.luckInfo().lv * 2 : 0 }); lkDraw2(w ? 'win' : 'lose'); D.Style.luckBadge(document.querySelector('.pz-arena'), t.P); };
+      <div class="row lk-b"><button class="btn" data-act="luckhold">${k.can ? L('收手', 'Hold') : L('知道了', 'OK')}</button>${k.can ? `<button class="btn primary" data-act="luckbet">${L('再賭一次', 'Gamble')} ${pct(k.chance)}</button>` : ''}</div>
+      <button class="lk-auto" data-act="luckpop">${popOn() ? L('☑ 每回合自動翻牌', '☑ Show a card every turn') : L('☐ 每回合自動翻牌', '☐ Show a card every turn')}</button>`; };
+  const lkOpen = note => { const t = cur(); t.P._lk.ask = false; lkOv = UI.overlay('<div class="dialog lk-in"></div>', 'center lk-ov', () => { lkOv = null; }); lkAt = note ? Date.now() : 0; lkDraw2(note); };
+  /* 每回合一開始自動翻牌。free() = 現在可以打擾玩家(沒在動畫、沒在拖珠子);有別的視窗或教學就等它關掉。玩家先出手了就不跳 */
+  let lkWait = 0;
+  D.Style.luckAsk = (p, free, wait) => {
+    clearTimeout(lkWait); const k = p && p._lk; if (off() || !k || !k.ask || !popOn()) return;
+    const go = () => { const t = cur(), i = p.luckInfo(); if (!t || t.P !== p || !k.ask || !i || !i.can) return; if (!free() || UI.stack.length || (D.Tut && D.Tut.on && D.Tut.on())) { lkWait = setTimeout(go, 200); return; } D.sfx && D.sfx('pick', { k: 4 }); lkOpen('deal'); };
+    lkWait = setTimeout(go, wait || 60);
+  };
+  UI.ACT.luckpop = () => { D.Game.s.luckPop = popOn() ? 0 : 1; D.Game.save(); lkDraw2(); };
+  /* 自動戰鬥:每回合翻出大牌閃一下,不用按 */
+  D.Style.luckFlash = (e, spd) => { const h = document.querySelector('#s-battle'); if (!h || !e || !e.suit || !popOn()) return; const o = h.querySelector('.lk-flash'); if (o) o.remove(); const d = document.createElement('div'); d.className = 'lk-flash'; d.style.setProperty('--lt', (1.15 / Math.max(1, spd || 1)) + 's'); d.innerHTML = cardHTML({ suit: e.suit, lv: e.lv, st: e.bust ? 'bust' : 'open' }, 'deal') + `<b>${e.bust ? L('賭輸 攻擊 -10%', 'Lost: ATK -10%') : cardFx(e.suit, e.lv)}</b>`; h.appendChild(d); setTimeout(() => d.remove(), 1250 / Math.max(1, spd || 1)); };
+  UI.ACT.luckopen = () => { const t = cur(); if (!t || lkOv || !t.P.luckInfo()) return; if (t.busy) { UI.toast(L('請等這一手結束', 'Wait for this move to finish')); return; } D.sfx && D.sfx('tap'); lkOpen(); };
+  const early = () => Date.now() - lkAt < 450;   // 剛跳出來時,正在點珠子的手指不會誤按
+  UI.ACT.luckhold = () => { if (early()) return; if (lkOv) UI.close(lkOv); };
+  UI.ACT.luckbet = () => { const t = cur(); if (!t || !lkOv || t.busy || early()) return; const w = t.P.gamble(); if (w == null) return; D.sfx && D.sfx(w ? 'combo' : 'nope', { n: w ? 6 + t.P.luckInfo().lv * 2 : 0 }); lkDraw2(w ? 'win' : 'lose'); if (!t.P.luckInfo().can) { const o = lkOv; setTimeout(() => { if (lkOv === o && o) UI.close(o); }, 1500); }   /* 賭輸或已經 4 倍:看完結果自動關 */ D.Style.luckBadge(document.querySelector('.pz-arena'), t.P); };
   /* 自動戰鬥:這回合的牌 + 賭法(點一下換) */
   const POLN = { safe: ['穩健', 'Safe'], smart: ['看情況', 'Smart'], allin: ['梭哈', 'All-in'] };
   D.Style.luckHTML = b => { const k = b && b._lk; if (!k || !k.suit) return ''; const lost = k.st === 'lost' || k.st === 'bust', p = luckPol(b); return `<em class="ph lk ${lost ? 'bust' : ''}" data-act="luckpol">${lost ? '✕' : GLYPH[k.suit]} ×${k.lv}<i>${L('賭法：', 'Style: ')}${L(POLN[p][0], POLN[p][1])}</i></em>`; };
@@ -426,8 +440,9 @@ const old = new Set(this.buffs), out = run(i); this.buffs.forEach(b => { if (!ol
   .lk-badge b{font-size:24px;line-height:1}.lk-badge b small{font-size:12px;margin-left:1px}.lk-badge span{font-size:11px;font-weight:700;white-space:nowrap}.lk-badge.low b{font-size:19px}
   .lk-in{text-align:center;width:min(300px,86vw)}.lk-in h3{margin:0 0 10px}.lk-fx{margin:12px 0 2px;font-size:17px;font-weight:700;line-height:1.4}.lk-in .sub{margin:4px 0 12px;font-size:14px;line-height:1.6}.lk-b{justify-content:center;gap:10px}.lk-b .btn{min-width:112px;white-space:nowrap}
   .tc{position:relative;width:118px;height:164px;margin:0 auto;border-radius:14px;background:linear-gradient(160deg,#fffdf6,#efe6f7);border:2px solid #d9d6ea;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #b9a3dc,0 8px 20px #0008;color:#2c1d4f}.tc i{position:absolute;left:14px;top:12px;font-style:normal;font-size:20px;line-height:1}.tc b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:70px;line-height:1}.tc em{position:absolute;right:14px;bottom:11px;font-style:normal;font-weight:800;font-size:22px}
-  .tc.heart,.tc.diamond,.lk-badge b.heart,.lk-badge b.diamond{color:#c92757}.tc.joker{color:#6b3fb8}.tc.bust{filter:grayscale(1) brightness(.72);transform:rotate(-7deg)}.tc.flip{animation:tcflip .45s ease-out}@keyframes tcflip{0%{transform:rotateY(90deg) scale(.9)}100%{transform:none}}
-  .lk-badge.can{animation:lkp 1.6s ease-in-out infinite}@keyframes lkp{50%{box-shadow:0 0 0 3px #ffe08a}}@media (prefers-reduced-motion:reduce){.tc.flip,.lk-badge.can{animation:none}}
+  .tc.heart,.tc.diamond,.lk-badge b.heart,.lk-badge b.diamond{color:#c92757}.tc.joker{color:#6b3fb8}.tc.bust{filter:grayscale(1) brightness(.72);transform:rotate(-7deg)}.tc.flip{animation:tcflip .45s ease-out}.tc.deal{animation:tcdeal .5s ease-out}.tc.deal::after{content:'✦';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:repeating-linear-gradient(45deg,#6a4aa8 0 10px,#8465c4 10px 20px);box-shadow:inset 0 0 0 5px #efeaff;color:#efeaff;font-size:48px;opacity:0;animation:tcback .5s linear}@keyframes tcdeal{0%{transform:translateY(-60px) rotateY(180deg) scale(.8)}50%{transform:rotateY(90deg)}100%{transform:none}}@keyframes tcback{0%,50%{opacity:1}51%,100%{opacity:0}}
+  .lk-auto{display:block;min-height:40px;margin:8px auto 0;padding:4px 12px;border:0;background:none;color:#d8cdf0;font-size:13px}.lk-flash{position:absolute;left:0;right:0;top:59%;z-index:30;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:10px;animation:lkfl var(--lt,1.1s) ease both}.lk-flash b{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:14px;background:#1a0f2de6;color:#fff;font-size:15px}.lk-flash .tc{margin:0;width:82px;height:114px}#s-battle:has(.lk-flash) .fchips .lk{visibility:hidden}.lk-flash .tc b{display:flex;margin:0;padding:0;background:none;color:inherit;font-size:50px}.lk-flash>b{margin:0;max-width:190px}@keyframes lkfl{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}@keyframes tcflip{0%{transform:rotateY(90deg) scale(.9)}100%{transform:none}}
+  .lk-badge.can{animation:lkp 1.6s ease-in-out infinite}@keyframes lkp{50%{box-shadow:0 0 0 3px #ffe08a}}@media (prefers-reduced-motion:reduce){.tc.flip,.tc.deal,.tc.deal::after,.lk-badge.can{animation:none}}
   .fchips em.ph.lk{background:linear-gradient(180deg,#fffdf6,#e6dcf3)!important;color:#2c1d4f!important;border-color:#fff!important}.fchips em.ph.lk.bust{filter:grayscale(1) brightness(.8)}.fchips em.ph.lk i{font-size:12px;letter-spacing:0}
   .fchips em.ph{padding:3px 10px;border-radius:12px;border:1px solid;font-size:13px}
   .sty-h{margin:0 0 4px;letter-spacing:.12em}.sty-box{margin:10px 0;padding:12px;border-radius:14px;background:rgba(255,255,255,.06)}.sty-box h4{margin:0 0 4px;font-size:17px}.sty-box p{margin:4px 0;font-size:14px;line-height:1.55}

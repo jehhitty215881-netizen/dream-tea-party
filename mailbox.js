@@ -15,6 +15,9 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'luckpop-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🃏', title: '賭運茶牌:每回合自動翻牌', en: 'Tea cards now flip by themselves',
+      body: ['隊伍有「賭運茶牌」流派時,每回合開始會自動跳出茶牌,選「收手」或「再賭一次」就好,不會再忘記。', ['不想每回合跳出來', '視窗最下面可以關掉,之後點左上角的牌一樣能賭'], ['自動戰鬥', '每回合會閃一下翻到的牌,不用按']],
+      enBody: ['With the Tea Card Gamble playstyle, a card now pops up at the start of every turn. Just press Hold or Gamble.', ['Too often?', 'Turn it off at the bottom of the card. You can still tap the card at the top left'], ['Auto battle', 'The card you drew flashes each round, nothing to press']], act: { t: '去編隊', en: 'Go to Team', go: 'team' } },
     { id: 'weekly-20261224', start: '2026-12-24', end: '2027-01-10', icon: '👑', title: '每週首領、新手任務,還有角色補強', en: 'Weekly boss, starter tasks and character buffs',
       body: [['每週首領', '每週一換一隻,在限定回合內打出最多傷害。每隻怕兩種流派,打中弱點傷害 +50%。首頁「活動」或出戰視窗都能進去,通關第 10 關開放'], ['獎勵', '分數越高,獎勵越多,每週最多 💎220 和 🍃9。不限次數,倒下也算分'], ['戰績圖', '打完可以做成一張圖,分享給朋友比分數'],
         ['新手任務', '任務頁多了「新手」分頁,12 個步驟帶你認識所有玩法。老玩家做過的可以直接領'], ['角色補強', '四種玩法裡最弱的角色都變強了,例如烏米、LL・雙翼、羅卡、奧涅菈']],
