@@ -20,7 +20,7 @@ with sync_playwright() as p:
         for t in pg.evaluate(SEEN):
             if CJK.search(t) and t not in OK: bad.setdefault(t, tag)
     for s in ['home', 'team', 'gear', 'dex', 'summon', 'quest']: pg.evaluate("k=>{DC.UI.stack.slice().forEach(o=>DC.UI.close(o));DC.UI.go(k)}", s); look(s)
-    for a in ['settings', 'events', 'bag', 'news', 'fight', 'teams', 'redeem', 'mondex', 'dungeon', 'poolinfo', 'elemguide', 'guide']: pg.evaluate("k=>{DC.UI.stack.slice().forEach(o=>DC.UI.close(o));DC.UI.ACT[k]({},document.createElement('i'))}", a); look(a)
+    for a in ['settings', 'events', 'bag', 'news', 'fight', 'teams', 'aiinfo', 'redeem', 'mondex', 'dungeon', 'poolinfo', 'elemguide', 'guide']: pg.evaluate("k=>{DC.UI.stack.slice().forEach(o=>DC.UI.close(o));DC.UI.ACT[k]({},document.createElement('i'))}", a); look(a)
     for c in pg.evaluate("DC.CHARS.map(c=>c.id)"): pg.evaluate("k=>{DC.UI.stack.slice().forEach(o=>DC.UI.close(o));DC.UI.ACT.detail({id:k})}", c); look('detail ' + c)
     for z, t in pg.evaluate(DATA):
         if t and CJK.search(t): bad.setdefault(z + ' => ' + t, 'data')

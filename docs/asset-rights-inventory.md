@@ -122,7 +122,7 @@
 | `sugarduo.3b2812e4.webp` | Purenista 玩家「QQ軟糖」投稿 #夢境茶會(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
 | `candleduo.bb59963f.webp` | Purenista 玩家「敕勒」投稿 #夢境茶會(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
 | `anlilith.e2a1d9f7.webp` | Purenista 玩家「Han」投稿 #夢境茶會(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
-| `miaoyan.7453d140.webp` | Purenista 玩家「草莓波波」投稿 #夢境茶會雙人(素材 © ENSAPIA) | 依官方二創指南,非營利 | 待負責人確認作者同意 |
+| `miaoyan.7453d140.webp` | Purenista 玩家「草莓波波」投稿 #夢境茶會雙人(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存(2026-12-24 確認) |
 | `alice.1c365205.webp` | 待確認 | 待確認 | 未核實 |
 | `blackcat.9c1900bd.webp` | 待確認 | 待確認 | 未核實 |
 | `bluebox.48ee82ba.webp` | 待確認 | 待確認 | 未核實 |
@@ -188,7 +188,7 @@
 | `sugarduo.96b900d9.webp` | Purenista 玩家「QQ軟糖」投稿 #夢境茶會(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
 | `candleduo.5ac37768.webp` | Purenista 玩家「敕勒」投稿 #夢境茶會(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
 | `anlilith.61e2d97f.webp` | Purenista 玩家「Han」投稿 #夢境茶會(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
-| `miaoyan.3a6a88b0.webp` | Purenista 玩家「草莓波波」投稿 #夢境茶會雙人(素材 © ENSAPIA) | 依官方二創指南,非營利 | 待負責人確認作者同意 |
+| `miaoyan.3a6a88b0.webp` | Purenista 玩家「草莓波波」投稿 #夢境茶會雙人(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存(2026-12-24 確認) |
 | `alice.551e2193.webp` | 待確認 | 待確認 | 未核實 |
 | `blackcat.60fa31be.webp` | 待確認 | 待確認 | 未核實 |
 | `bluebox.b524bbd7.webp` | 待確認 | 待確認 | 未核實 |
@@ -330,3 +330,8 @@
 ### 追加（2026-12-21）：第二張 UI 套組設計稿（1536×1024）
 
 `assets/ui/royal/` 再增 9 個：ic-music / ic-gear / ic-globe / ic-friends / ic-gem / ic-coin（頂欄圓形圖示）、rar-ur / rar-sr / rar-r（稀有度徽章）。切自專案負責人提供的第二張設計稿；來源、產生方式與授權同上，仍待負責人確認。ic-friends 目前尚未使用。
+
+
+## AI 使用標示(2026-12-24)
+
+首頁標示「非官方・個人非營利二創・AI使用」,點開是「AI 使用說明」(mailbox.js 的 `AI`),設定與公告下方也有連結:程式 / 數值 / 文字 = Claude 協助;音樂 = Suno;介面 / 裝備 / 怪物圖 = AI 生圖工具(依負責人提供的製作方式);角色立繪 = Purenista 造型,非 AI 生成,僅去背、裁切、放大。來源有變動時要同步更新。
