@@ -133,7 +133,8 @@
   const NOTICE = `<p class="pn-note pn-fan">${L('本遊戲是非官方的個人非營利二創。', 'This game is an unofficial, non-profit fan work by an individual.')} <button class="ai-link" data-act="aiinfo">${L('AI 使用說明', 'How AI is used')}</button></p><p class="pn-note" lang="ja">『ピュアニスタ』は、ENSAPIA Tokyo株式会社の商標です。『ピュアニスタ』に関わる著作権その他一切の知的財産権はENSAPIA Tokyo株式会社に属しており、このサイトはENSAPIA Tokyo株式会社とは、一切関係がありません。該当画像の転載、配布は禁止しています。</p>`;
   /* AI 使用說明(2026-12-24):首頁那行、設定、公告都能打開。換了工具或素材來源要一起改 */
   const AI = [
-    ['💻', '程式、數值、文字', 'Code, balance and text', '用 AI（Claude）協助製作，由作者決定內容和方向。', 'Made with help from AI (Claude). The author decides the content and direction.'],
+    ['👑', '作者做的', 'What the author does', '遊戲企劃和規則、美術方向、部分角色造型、投稿邀請與徵求同意，還有用手機試玩、抓問題。每個版本都由作者決定要不要用。', 'Game design and rules, art direction, some of the character looks, inviting artists and asking for their consent, and playtesting on a phone. The author decides what goes into every version.'],
+    ['💻', '程式、數值、文字', 'Code, balance and text', '用 AI（Claude）協助製作，內容和方向由作者決定。', 'Made with help from AI (Claude), following the author’s decisions.'],
     ['🎵', '音樂', 'Music', '由作者下指令，用 AI 音樂工具 Suno 生成。', 'Generated with the AI music tool Suno from the author’s prompts.'],
     ['🖼', '介面、裝備、怪物圖', 'Interface, gear and monster art', '用 AI 生圖工具製作，再裁切整理。', 'Made with AI image tools, then cut and cleaned up.'],
     ['🎨', '角色立繪', 'Character art', '不是 AI 生成。是作者和玩家在 Purenista 搭配創作的造型，只用工具去背、裁切和放大。作者名字會標在角色名片上，部分還在補。', 'Not AI-generated. These are looks created in Purenista by the author and by players; tools were only used to remove backgrounds, crop and enlarge. Artists are credited on the character card (some names are still being added).']

@@ -75,6 +75,6 @@ with sync_playwright() as p:
     g.evaluate("DC.UI.ACT.pickteam({slot:3})"); g.wait_for_timeout(300); g.click('[data-act=pickf][data-f=dot]'); ok(set(ids('.pick-card')) == mem('dot'), 'member picker: playstyle filter'); g.evaluate("DC.UI.closeTop()")
     g.evaluate("DC.UI.ACT.styleinfo()"); g.wait_for_timeout(300); g.click('[data-act=stylefind][data-k=shield]'); g.wait_for_timeout(300); ok(set(ids('#s-team .grid .card')) == mem('shield'), 'guide: Find opens the filtered list')
     g.evaluate("DC.UI.go('dex')"); g.wait_for_timeout(300); g.click('#s-dex [data-act=styf][data-f=dusk]'); g.wait_for_timeout(200); ok(set(ids('#s-dex .grid .card')) == mem('dusk'), 'collection: playstyle filter')
-    g.evaluate("DC.UI.go('home')"); g.wait_for_timeout(300); t = g.inner_text('.home-fan'); g.click('.home-fan button'); g.wait_for_timeout(300); ok('非官方・個人非營利二創・AI使用' in t and 'Suno' in g.inner_text('.sheet') and '不是 AI 生成' in g.inner_text('.sheet'), 'AI use is stated on the home screen and explained'); g.evaluate("DC.UI.closeTop()")
+    g.evaluate("DC.UI.go('home')"); g.wait_for_timeout(300); t = g.inner_text('.home-fan'); g.click('.home-fan button'); g.wait_for_timeout(300); ok('非官方・個人非營利二創・AI使用' in t and 'Suno' in g.inner_text('.sheet') and '作者做的' in g.inner_text('.sheet') and '不是 AI 生成' in g.inner_text('.sheet'), 'AI use is stated on the home screen and explained'); g.evaluate("DC.UI.closeTop()")
     ok(not errs, f'no page errors {errs}'); b.close()
 print(fails, 'failed'); sys.exit(1 if fails else 0)
