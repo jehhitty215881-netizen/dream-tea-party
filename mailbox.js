@@ -15,6 +15,9 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'rhythm-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🎵', title: '新玩法:節奏舞台', en: 'New mode: Rhythm Stage',
+      body: ['跟著歌點珠子的音樂玩法開放了!首頁和「出戰」都能進去,跟關卡進度和角色強弱都沒有關係。', ['歌曲', '6 首,每首有簡單、普通、困難,可選短版或完整版'], ['獎勵', '每天前 3 場:🪙500 + 💎10,拿到 S 再 💎5,全接再 💎5'], ['第一次玩', '先按「校正聲音」,會比較好打']],
+      enBody: ['Tap orbs along to the music! Open it from Home or the battle menu. Stage progress and character power do not matter.', ['Songs', '6 songs with Easy, Normal and Hard, in short or full length'], ['Rewards', 'First 3 plays each day: 🪙500 + 💎10, plus 💎5 for an S and 💎5 for a Full Combo'], ['First time', 'Press Sync first so taps line up with the sound']], act: { t: '去玩玩看', en: 'Play now', go: 'rhythm' } },
     { id: 'art-contest-2027', draft: true, start: '2026-12-23', end: '2027-01-18', icon: '🎨', title: '角色雙人立繪招募競賽', en: 'Duo character art contest',
       body: ['在 Purenista 投稿雙人立繪,前三名保證收錄到夢境茶會,成為可以抽到的新角色!',
         ['投稿', '在 Purenista 標註 #夢境茶會雙人'], ['畫面', '雙角色為主,背景純白或純灰,四周留白'], ['註記', '一定要寫角色名稱,稱號選填'],
@@ -143,7 +146,7 @@
   }
   ACT.news = () => openNews(live());
   ACT.newsclose = () => { if (ov) UI.close(ov); };
-  ACT.newsgo = d => { if (ov) UI.close(ov); UI.go(d.go); };
+  ACT.newsgo = d => { if (ov) UI.close(ov); if (d.go === 'rhythm') { if (D.Rhythm) D.Rhythm.open(); } else UI.go(d.go); };
   const chips0 = UI.homeChips;
   UI.homeChips = () => (chips0 ? chips0() : '') + `<button class="news-btn" data-act="news">📢 ${L('公告', 'News')}${unseen().length ? '<i class="dot"></i>' : ''}</button>`;
   /* 開遊戲自動跳一次:玩過的人才跳(新手先跑教學),而且等首頁沒有別的視窗 */

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>夢境茶會・節奏舞台</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#1d1238;--panel:#2e1f57;--ink:#f6f1ff;--sub:#c9bbea;--silver:#d9d6ea;--gold:#ffe08a;--pink:#ff9fd0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:14px;background:#46337d}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scr{position:fixed;inset:0;display:none;flex-direction:column}.scr.on{display:flex}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#menu{justify-content:flex-end;background:radial-gradient(120% 60% at 50% 24%,#8d6fe0 0,#4b2f94 42%,#1d1238 78%)}
+#menu .art{position:absolute;left:50%;top:0;height:62%;width:min(100%,560px);transform:translateX(-50%);object-fit:contain;object-position:50% 100%;pointer-events:none}
+#menu .box{position:relative;width:min(100%,520px);margin:0 auto;padding:84px 18px 16px;background:linear-gradient(transparent,#1d1238e6 74px,#1d1238 130px);overflow-y:auto}
+.pill{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));z-index:2;padding:0 14px;border-radius:22px;background:#1d1238cc;font-size:14px}#out{left:10px}#who{right:10px}
+.ar{position:absolute;top:26%;width:48px;height:64px;font-size:34px;line-height:1;background:#1d123899;z-index:2}#pv{left:8px}#nx{right:8px}
+h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
+.lead{margin:6px 0 12px;color:var(--sub);font-size:14px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+#diff,.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.row button{line-height:1.25;padding:6px 4px}.row small{display:block;font-size:13px;color:var(--sub)}
+.row button[aria-pressed=true]{background:var(--silver);color:#2a1a55;font-weight:700}.row button[aria-pressed=true] small{color:#5b4694}
+.spd{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:15px}.spd b{flex:1;text-align:center;font-variant-numeric:tabular-nums}.spd button{width:52px;font-size:20px}
+.go{width:100%;min-height:56px;font-size:20px;font-weight:800;background:var(--pink);color:#4a0f33;margin-bottom:8px}
+.go:disabled{background:#5d4a92;color:var(--sub)}
+#best{font-size:14px;color:var(--gold);min-height:21px;margin:0 0 6px}
+</style>
+<section id="menu" class="scr on">
+  <img class="art" id="art" alt="">
+  <button id="out" class="pill" data-en="‹ Back">‹ 返回</button><button id="who" class="pill"></button>
+  <button id="pv" class="ar" aria-label="上一首" data-la="Previous song">‹</button><button id="nx" class="ar" aria-label="下一首" data-la="Next song">›</button>
+  <div class="box">
+    <h1 id="ti" aria-live="polite"></h1>
+    <p class="lead" id="su"></p>
+    <div class="row" id="diff"><button data-v="easy"><span data-en="Easy">簡單</span><small id="n-easy"></small></button><button data-v="normal"><span data-en="Normal">普通</span><small id="n-normal"></small></button><button data-v="hard"><span data-en="Hard">困難</span><small id="n-hard"></small></button></div>
+    <div class="row" id="len"><button data-v="short"><span data-en="Short">短版</span><small data-en="about 1 min">約 1 分鐘</small></button><button data-v="full"><span data-en="Full">完整</span><small id="fl"></small></button></div>
+    <div class="spd"><span data-en="Orb speed">珠子速度</span><button id="sm" aria-label="慢一點" data-la="Slower">−</button><b id="sv"></b><button id="sp" aria-label="快一點" data-la="Faster">＋</button></div>
+    <p id="best"></p>
+    <button class="go" id="go" disabled data-en="Loading…">載入中…</button>
+    <div class="row three"><button id="cal"><span data-en="Sync">校正聲音</span><small id="calv"></small></button><button id="demo"><span data-en="Demo">看示範</span><small data-en="auto play">自動打</small></button><button id="sfb"><span data-en="Sound">音效</span><small id="sfn"></small></button></div>
+  </div>
+</section>
+<style>
+#play{background:#1d1238}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#hud{position:absolute;left:0;right:0;top:0;padding:10px 12px;display:flex;align-items:center;gap:10px;pointer-events:none}
+#hud b{font-size:20px;font-variant-numeric:tabular-nums;flex:1}#hud button{pointer-events:auto;width:48px;font-size:18px;background:#46337dcc}
+#bar{position:absolute;left:0;top:0;height:4px;width:100%;background:var(--pink);transform-origin:0 0;transform:scaleX(0)}
+.ov{position:absolute;inset:0;background:#140b2bd9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}.ov.on{display:flex}
+.ov button{width:min(280px,100%)}.ov h2{margin:0;font-size:28px}
+#cnt{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:96px;font-weight:800;pointer-events:none}
+</style>
+<section id="play" class="scr">
+  <canvas id="cv"></canvas><div id="hud"><b id="sc">0</b><span id="acc"></span><button id="ps" aria-label="暫停" data-la="Pause">❚❚</button></div><div id="bar"></div><div id="cnt"></div>
+  <div class="ov" id="pause"><h2 data-en="Paused">暫停</h2><button id="res" class="go" data-en="Resume">繼續</button><button id="rst" data-en="Restart">重新開始</button><button id="quit" data-en="Back to songs">回選單</button></div>
+</section>
+<style>
+#calib{align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;background:#2e1f57;touch-action:none}
+#calib h2{margin:0;font-size:28px}#calib p{margin:0;max-width:22em;color:var(--sub)}
+#pad{width:min(62vw,260px);height:min(62vw,260px);border-radius:50%;background:var(--silver);color:#2a1a55;font-size:24px;font-weight:800;touch-action:none}
+#pad.hit{background:var(--pink)}#dots{display:flex;gap:6px;min-height:12px}#dots i{width:12px;height:12px;border-radius:50%;background:#5d4a92}#dots i.on{background:var(--gold)}
+#man{display:flex;align-items:center;gap:8px}#man button{width:56px;font-size:15px}#man b{width:7em;font-variant-numeric:tabular-nums}
+</style>
+<section id="calib" class="scr">
+  <h2 data-en="Sound sync">校正聲音</h2><p id="cmsg"></p>
+  <button id="pad" data-en="Start">開始</button><div id="dots"></div>
+  <div id="man"><button id="mm">−5</button><b id="mv"></b><button id="mp">＋5</button></div>
+  <button id="cdone" data-en="Done" style="width:min(280px,100%)">完成</button>
+</section>
+<style>
+#result{background:linear-gradient(#5b3bb0,#1d1238 62%);overflow-y:auto;align-items:center;padding:14px 18px 20px}
+#result .in{width:min(100%,460px);margin:auto}
+#rn{text-align:center;margin:0;font-weight:700}
+#gr{font-size:104px;line-height:1;font-weight:900;text-align:center;color:var(--gold)}#fc{text-align:center;font-weight:800;color:var(--pink);min-height:24px}
+#rs{text-align:center;font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;margin:2px 0 2px}#rt{text-align:center;color:var(--sub);font-size:14px;margin:0 0 12px}
+#rw{text-align:center;margin:-4px 0 10px;font-size:15px;color:var(--gold);min-height:22px}
+.j{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:15px;margin:4px 0}.j div{height:12px;border-radius:6px;background:#ffffff1f;overflow:hidden}.j div i{display:block;height:100%}.j b{text-align:right;font-variant-numeric:tabular-nums}
+#tim{background:#ffffff14;border-radius:14px;padding:10px 12px;margin:12px 0;font-size:15px}#tim button{width:100%;margin-top:8px;background:var(--silver);color:#2a1a55;font-weight:700}
+#his{display:flex;align-items:flex-end;gap:2px;height:44px;margin-top:8px}#his i{flex:1;background:#b79cff;border-radius:2px 2px 0 0;min-height:1px}#his i.m{background:var(--gold)}.hl{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+</style>
+<section id="result" class="scr"><div class="in">
+  <p id="rn"></p><div id="gr"></div><div id="fc"></div><div id="rs"></div><p id="rt"></p><p id="rw"></p><div id="js"></div>
+  <div id="tim"><span id="tt"></span><div id="his"></div><div class="hl"><span data-en="Early">太早</span><span data-en="On beat">準</span><span data-en="Late">太晚</span></div><button id="fix" hidden></button></div>
+  <button class="go" id="again" data-en="Play again">再打一次</button><button id="back" data-en="Back to songs" style="width:100%">回選單</button>
+</div></section>
+<script src="game.js?v=20261224-lav29"></script></body></html>

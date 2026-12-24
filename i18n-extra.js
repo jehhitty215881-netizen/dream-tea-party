@@ -1122,6 +1122,19 @@ FEVER 多 1 回合|FEVER lasts 1 more turn
 聖誕限定池開放中!抽到 UR 時,50% 是 QQ軟糖(聖誕)。|The Christmas banner is open! When you pull a UR, there's a 50% chance it's QQ Ruan Tang (Xmas).
 期間|Dates
 花&琳醬的限定池到 12/26 為止,兩個池的保底分開計算。|The Hua & Lin banner runs until 12/26. Each banner has its own pity count.
+選擇關卡與玩法|Choose Stage & Mode
+確認挑戰關卡與戰鬥方式後，才會進入戰鬥|Pick a stage and a battle mode to begin
+✦ 挑戰關卡|✦ Stage
+✦ 選擇玩法|✦ Battle mode
+{#} 波|{1} waves
+{#} 波・首領關|{1} waves · Boss
+建議 Lv.{#}|Recommended Lv.{1}
+🪙 {#}　・　💎 {#}（首通）|🪙 {1} · 💎 {2} (first clear)
+拖曳珠子消除連擊，依角色屬性攻擊。|Drag orbs to make combos; characters attack by element.
+角色依速度輪流行動，可手動施放大招。|Characters act in speed order; cast ultimates yourself.
+限時連起同色珠子，時間到後全隊攻擊。|Link same-colour orbs before time runs out, then attack.
+點擊相連同色珠子消除，每回合可點三次。|Tap groups of same-colour orbs, three taps a turn.
+確認出戰|Start battle
 前往召喚|Go to Summon`;
   const rows = s => s.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; });
   const esc = s => s.replace(/[.*+?^$()|[\]\\]/g, '\\$&');

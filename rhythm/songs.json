@@ -1,0 +1,104 @@
+[
+ {
+  "id": "idol",
+  "title": "Mellow Bunny",
+  "sub": "偶像舞台的歌",
+  "bpm": 91,
+  "dur": 149.45,
+  "short": 61.1,
+  "nps": {
+   "easy": 1.8,
+   "normal": 3.1,
+   "hard": 4.7
+  },
+  "sub_en": "Idol stage song",
+  "src": "audio/song_idol.910596b3.mp3",
+  "char": "idolduo",
+  "art": "img/cut/idolduo.7314bc77.webp"
+ },
+ {
+  "id": "lullaby",
+  "title": "Tea-Party Lullaby",
+  "sub": "主畫面的歌",
+  "bpm": 102,
+  "dur": 146.86,
+  "short": 62.2,
+  "nps": {
+   "easy": 1.8,
+   "normal": 3.6,
+   "hard": 5.1
+  },
+  "sub_en": "Main menu song",
+  "src": "audio/bgm2.52e71d50.mp3",
+  "char": "dessert",
+  "art": "img/cut/dessert.c099785f.webp"
+ },
+ {
+  "id": "sparkles",
+  "title": "Gothic Sparkles",
+  "sub": "活動關卡的歌",
+  "bpm": 73,
+  "dur": 135.86,
+  "short": 61.8,
+  "nps": {
+   "easy": 1.8,
+   "normal": 2.5,
+   "hard": 4.1
+  },
+  "sub_en": "Event stage song",
+  "src": "audio/battle_ev.1d2274af.mp3",
+  "char": "rosegoth",
+  "art": "img/cut/rosegoth.10acf60f.webp"
+ },
+ {
+  "id": "clock",
+  "title": "Ticking Clock",
+  "sub": "轉珠戰鬥的歌",
+  "bpm": 100,
+  "dur": 84.52,
+  "short": 61.7,
+  "nps": {
+   "easy": 1.8,
+   "normal": 3.2,
+   "hard": 4.9
+  },
+  "sub_en": "Puzzle battle song",
+  "src": "audio/battle_pz.eca0b5bc.mp3",
+  "char": "clockgoth",
+  "art": "img/cut/clockgoth.c48a333d.webp"
+ },
+ {
+  "id": "elegance",
+  "title": "Gothic Elegance",
+  "sub": "自動戰鬥的歌",
+  "bpm": 107,
+  "dur": 69.1,
+  "short": 60.4,
+  "nps": {
+   "easy": 1.9,
+   "normal": 3.7,
+   "hard": 5.1
+  },
+  "sub_en": "Auto battle song",
+  "src": "audio/battle_auto.8ca0aa01.mp3",
+  "char": "bluerose",
+  "art": "img/cut/bluerose.dbdf6383.webp"
+ },
+ {
+  "id": "winding",
+  "title": "Winding Card Table II",
+  "sub": "首領戰的歌・三拍子",
+  "bpm": 178,
+  "dur": 169.69,
+  "short": 60.5,
+  "nps": {
+   "easy": 1.8,
+   "normal": 3.1,
+   "hard": 4.7
+  },
+  "sub_en": "Boss song · 3/4 time",
+  "src": "audio/boss3.82395bf9.mp3",
+  "char": "alice",
+  "art": "img/cut/alice.551e2193.webp"
+ }
+]
