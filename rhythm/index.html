@@ -43,8 +43,13 @@ h1{margin:0;overflow-wrap:anywhere;font-size:26px;line-height:1.1;font-weight:80
     <div class="spd"><span data-en="Orb speed">珠子速度</span><button id="sm" aria-label="慢一點" data-la="Slower">−</button><b id="sv"></b><button id="sp" aria-label="快一點" data-la="Faster">＋</button></div>
     <p id="best"></p>
     <button class="go" id="go" disabled data-en="Loading…">載入中…</button>
-    <div class="row three"><button id="cal"><span data-en="Sync">校正聲音</span><small id="calv"></small></button><button id="demo"><span data-en="Demo">看示範</span><small data-en="auto play">自動打</small></button><button id="sfb"><span data-en="Sound">音效</span><small id="sfn"></small></button></div>
+    <div class="row three"><button id="cal"><span data-en="Sync">校正聲音</span><small id="calv"></small></button><button id="demo"><span data-en="Demo">看示範</span><small data-en="auto play">自動打</small></button><button id="sfb"><span data-en="Sound">聲音</span><small id="sfn"></small></button></div>
   </div>
+  <div class="ov" id="snd"><h2 data-en="Sound">聲音</h2>
+    <label class="vl"><span data-en="Song">歌曲</span><input type="range" min="0" max="100" id="vm"><b id="vmn"></b></label>
+    <label class="vl"><span data-en="Hits">打擊音</span><input type="range" min="0" max="100" id="vh"><b id="vhn"></b></label>
+    <div class="row three" id="sfm" style="width:min(340px,100%)"></div>
+    <button class="go" id="sndok" data-en="Done">完成</button></div>
 </section>
 <style>
 #play{background:#1d1238}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -52,6 +57,7 @@ h1{margin:0;overflow-wrap:anywhere;font-size:26px;line-height:1.1;font-weight:80
 #hud b{font-size:20px;font-variant-numeric:tabular-nums;flex:1}#hud button{pointer-events:auto;width:48px;font-size:18px;background:#46337dcc}
 #bar{position:absolute;left:0;top:0;height:4px;width:100%;background:var(--pink);transform-origin:0 0;transform:scaleX(0)}
 .ov{position:absolute;inset:0;background:#140b2bd9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}.ov.on{display:flex}
+.vl{display:grid;grid-template-columns:4em minmax(0,1fr) 3.2em;gap:8px;align-items:center;width:min(340px,100%);min-height:48px;text-align:left}.vl input{width:100%;height:44px;margin:0;accent-color:var(--pink)}.vl b{text-align:right;font-variant-numeric:tabular-nums}#sfm button{width:100%}#snd{z-index:5;background:#1d1238f7}
 .ov button{width:min(280px,100%)}.ov h2{margin:0;font-size:28px}
 #cnt{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:96px;font-weight:800;pointer-events:none}
 </style>
@@ -95,4 +101,4 @@ h1{margin:0;overflow-wrap:anywhere;font-size:26px;line-height:1.1;font-weight:80
   <div id="tim"><span id="tt"></span><div id="his"></div><div class="hl"><span data-en="Early">太早</span><span data-en="On beat">準</span><span data-en="Late">太晚</span></div><button id="fix" hidden></button></div>
   <button class="go" id="again" data-en="Play again">再打一次</button><button id="back" data-en="Back to songs" style="width:100%">回選單</button>
 </div></section>
-<script src="game.js?v=20261228-lav44"></script></body></html>
+<script src="game.js?v=20261228-lav45"></script></body></html>

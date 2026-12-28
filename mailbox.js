@@ -15,6 +15,9 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'feedback-20261229', start: '2026-12-28', end: '2027-01-15', icon: '💌', title: '玩家建議更新:UR、自動鎖定、音量', en: 'Player requests: UR power, auto-target, volume',
+      body: ['謝謝大家玩過之後告訴我們想法!這次先做這三項:', ['UR 變強了', '生命和攻擊多 25%,低星也派得上用場,已經有的 UR 直接生效。戰力也會把技能強度算進去'], ['自動鎖定', '轉珠、連線、點消會自動打最快要攻擊的敵人。自己點敵人時,以你點的為主。不需要的話可以在設定關掉'], ['音量滑桿', '音樂和音效改成 0～100% 自己拉。節奏舞台的歌曲和打擊音也能分開調(選歌畫面的「聲音」)']],
+      enBody: ['Thank you for telling us what you think! Here are the first three:', ['Stronger URs', '25% more HP and ATK, so even a low-star UR is worth using. It applies to URs you already have, and power now counts skill strength'], ['Auto-target', 'Puzzle, Chain and Tap aim at the enemy who attacks next. Tapping an enemy yourself always wins, and you can turn this off in Settings'], ['Volume sliders', 'Music and sound effects now go from 0 to 100%. In the Rhythm Stage, song and hit sounds have their own sliders under Sound']], act: { t: '去編隊', en: 'Go to Team', go: 'team' } },
     { id: 'firstbattle-20261228', start: '2026-12-28', end: '2027-01-15', icon: '🔰', title: '輸了會告訴你怎麼打得過', en: 'Lost a battle? Now it tells you what to do',
       body: [['打輸的時候', '結算會寫出差在哪:等級差幾級、隊伍沒有人補血、裝備還沒穿,旁邊按一下就能處理'], ['戰鬥提示', '停 5 秒沒動,可以消的珠子會發亮。設定頁可以打開「戰鬥提示」'], ['新玩家', '第一場改成手把手帶,其他玩法和流派會一步一步開放。介紹朋友來玩更簡單了'], '已經在玩的人,進度和開放的內容都不變。'],
       enBody: [['After a defeat', 'The result says what is missing (levels, a healer, gear) and one tap fixes it'], ['Battle hints', 'Orbs you can clear glow after 5 idle seconds. Turn on Battle hints in Settings'], ['New players', 'The first battle is guided step by step, and other modes and playstyles open along the way'], 'Nothing changes for progress you already have.'], act: { t: '去出戰', en: 'Battle', go: 'home' } },

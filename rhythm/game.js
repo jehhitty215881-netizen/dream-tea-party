@@ -10,7 +10,7 @@ const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced
 const WIN = { easy: [.055, .11, .16], normal: [.045, .09, .135], hard: [.035, .075, .115], hell: [.03, .06, .095] };   // 完美 / 很棒 / 還行
 const DN = { easy: L('簡單', 'Easy'), normal: L('普通', 'Normal'), hard: L('困難', 'Hard'), hell: L('地獄', 'Hell') }, SPD0 = { easy: 5, normal: 6, hard: 7, hell: 8 };   // 難度名稱、預設珠子速度
 const JN = [L('完美', 'Perfect'), L('很棒', 'Great'), L('還行', 'Good'), L('漏掉', 'Miss')], JC = ['#ffe08a', '#9fe3ff', '#b9e6b3', '#9d90bd'], JV = [1, .8, .5, 0], LC = ['#ffc65c', '#5c9dff', '#b07cff', '#ff7fbf'];
-let S = { adj: 0, sp: {}, snd: 'tap', song: 'idol', diff: 'easy', len: 'short', who: 'song', best: {} };
+let S = { adj: 0, sp: {}, vm: 100, vh: 100, snd: 'tap', song: 'idol', diff: 'easy', len: 'short', who: 'song', best: {} };
 try { Object.assign(S, JSON.parse(localStorage.getItem('dtp-rhythm') || '{}')); } catch (e) { /* 沒有儲存空間 */ }
 if (!DN[S.diff]) S.diff = 'easy'; if (!S.sp) S.sp = {}; if (!['beat', 'tap', 'off'].includes(S.snd)) S.snd = 'tap';
 const spd = () => S.sp[S.diff] || SPD0[S.diff], bestKey = () => S.song + '-' + S.diff + '-' + S.len,
@@ -64,7 +64,8 @@ function songList() {
  * tap :點到才響,沒點就沒聲音(預設)
  * beat:提前排進音訊時鐘,和歌完全對拍,但漏掉的第一顆還是會響(聲音要先送出去,來不及收回)   off:關
  * 示範播放一律用 beat */
-const SFN = { tap: L('點到才響', 'on tap'), beat: L('自動跟拍', 'on beat'), off: L('關閉', 'off') }, SONG = .74; let SB = null;
+const SFN = { tap: L('點到才響', 'on tap'), beat: L('自動跟拍', 'on beat'), off: L('關閉', 'off') }, SONG = .74, vol = k => { const v = Number(S[k]); return Number.isFinite(v) ? (Math.max(0, Math.min(100, v)) / 100) ** 2 : 1; };   // 滑桿 0~100,平方後才是實際音量(每一格聽起來差不多);100 = 原本的音量
+ let SB = null;
 function sounds() {
   if (SB) return SB; const sr = ac.sampleRate, TAU = 6.28318;
   const mk = (d, f) => { const b = ac.createBuffer(1, Math.ceil(d * sr), sr), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) { const t = i / sr; x[i] = f(t) * Math.min(1, t / .0005) * Math.min(1, (d - t) / .004); } return b; };
@@ -115,15 +116,15 @@ let P = null;
 const rawT = ms => acAt(ms) - P.t0, T = ms => rawT(ms) - P.lat;
 function begin(auto) {
   audio(); est = null; sync(); const short = S.len === 'short', cut = short ? C.short : buf.duration;
-  P = { auto, cut, notes: C[S.diff].filter(n => (n[3] || n[0]) < cut - .6).map(n => ({ t: n[0], l: n[1], k: n[2], e: n[3], st: 0 })), win: WIN[S.diff], j: [0, 0, 0, 0], combo: 0, max: 0, pts: 0, err: [], fx: [], ptr: {}, flash: [-9, -9, -9, -9], paused: false, lost: 0, lat: devLat() + S.adj, from: 0 };
+  preStop(); P = { auto, cut, notes: C[S.diff].filter(n => (n[3] || n[0]) < cut - .6).map(n => ({ t: n[0], l: n[1], k: n[2], e: n[3], st: 0 })), win: WIN[S.diff], j: [0, 0, 0, 0], combo: 0, max: 0, pts: 0, err: [], fx: [], ptr: {}, flash: [-9, -9, -9, -9], paused: false, lost: 0, lat: devLat() + S.adj, from: 0 };
   P.units = P.notes.reduce((a, n) => a + (n.k === 'h' ? 2 : 1), 0);
   show('play'); $('pause').classList.remove('on'); $('cnt').style.display = 'none'; $('sc').textContent = '0'; $('acc').textContent = auto ? L('示範', 'Demo') : ''; size(); startAt(-1.6); requestAnimationFrame(loop);
 }
 function startAt(pos) {   // pos 可以是負的:先空一段再開始
   const s = ac.createBufferSource(), v = ac.createGain(); s.buffer = buf; s.connect(v).connect(ac.destination);
   const when = ac.currentTime + .08; P.t0 = when - pos; s.start(when + Math.max(0, -pos), Math.max(0, pos));
-  v.gain.setValueAtTime(SONG, when); { v.gain.setValueAtTime(SONG, P.t0 + P.cut - (P.cut < buf.duration ? 2 : .8));   /* 結尾淡出 */ v.gain.linearRampToValueAtTime(0, P.t0 + P.cut); }
-  P.bus = ac.createGain(); P.bus.gain.value = .75; P.bus.connect(ac.destination); for (const n of P.notes) if (n.st === 0) n.s1 = n.s2 = 0; P.lastS = -1; sounds();   // 繼續時重新排音效
+  const sg = SONG * vol('vm'); v.gain.setValueAtTime(sg, when); { v.gain.setValueAtTime(sg, P.t0 + P.cut - (P.cut < buf.duration ? 2 : .8));   /* 結尾淡出 */ v.gain.linearRampToValueAtTime(0, P.t0 + P.cut); }
+  P.bus = ac.createGain(); P.bus.gain.value = .75 * vol('vh'); P.bus.connect(ac.destination); for (const n of P.notes) if (n.st === 0) n.s1 = n.s2 = 0; P.lastS = -1; sounds();   // 繼續時重新排音效
   P.src = s; P.paused = false;
 }
 const stop = () => { if (P.bus) P.bus.disconnect(); try { P.src.stop(); } catch (e) { /* 還沒開始 */ } };
@@ -258,18 +259,27 @@ function menu() {
 }
 for (const k of ['diff', 'len']) $(k).onclick = e => { const b = e.target.closest('button'); if (b) { S[k] = b.dataset.v; save(); menu(); } };
 $('sm').onclick = () => { S.sp[S.diff] = Math.max(1, spd() - 1); save(); menu(); }; $('sp').onclick = () => { S.sp[S.diff] = Math.min(11, spd() + 1); save(); menu(); };
-$('sfb').onclick = () => { const k = Object.keys(SFN); S.snd = k[(k.indexOf(S.snd) + 1) % 3]; save(); audio(); menu(); if (S.snd !== 'off') { sfx('t', ac.currentTime + .05); sfx('t', ac.currentTime + .25); sfx('f', ac.currentTime + .45); } };
+/* 聲音面板:歌曲 / 打擊音各一條滑桿,拉歌曲時試聽一小段 */
+let pre = null; const preStop = () => { if (pre) { try { pre.s.stop(); } catch (e) { /* 已經停了 */ } pre = null; } };
+const hitTry = () => { if (S.snd === 'off') return; const g = ac.createGain(); g.gain.value = .75 * vol('vh'); g.connect(ac.destination); sfx('t', ac.currentTime + .05, 1, g); sfx('t', ac.currentTime + .25, 1, g); sfx('f', ac.currentTime + .45, 1, g); };
+const sndDraw = () => { for (const k of ['vm', 'vh']) { $(k).value = S[k]; $(k + 'n').textContent = S[k] + '%'; } $('sfm').innerHTML = Object.keys(SFN).map(k => `<button data-v="${k}" aria-pressed="${S.snd === k}">${SFN[k]}</button>`).join(''); };
+$('sfb').onclick = () => { audio(); sndDraw(); $('snd').classList.add('on'); };
+$('sfm').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.snd = b.dataset.v; save(); sndDraw(); hitTry(); };
+$('vm').oninput = () => { S.vm = +$('vm').value; $('vmn').textContent = S.vm + '%'; if (!buf) return; if (!pre) { const s = ac.createBufferSource(), v = ac.createGain(); s.buffer = buf; s.connect(v).connect(ac.destination); s.start(0, Math.min(30, buf.duration / 3), 6); s.onended = () => { if (pre && pre.s === s) pre = null; }; pre = { s, v }; } pre.v.gain.value = SONG * vol('vm'); };
+$('vh').oninput = () => { S.vh = +$('vh').value; $('vhn').textContent = S.vh + '%'; }; $('vh').onchange = () => { save(); hitTry(); }; $('vm').onchange = save;
+$('sndok').onclick = () => { preStop(); save(); $('snd').classList.remove('on'); menu(); };
 $('who').onclick = () => { S.who = S.who === 'leader' ? 'song' : 'leader'; save(); menu(); }; $('out').onclick = () => HOST && HOST.close();
 $('go').onclick = () => buf ? begin(false) : load(); $('ls').onclick = songList; $('lc').onclick = () => menu(); $('pv').onclick = () => pick(-1); $('nx').onclick = () => pick(1);
 /* 在角色圖上左右滑也能換歌 */
-{ let x0 = null; $('menu').addEventListener('pointerdown', e => { x0 = e.target.closest('.box,button') ? null : e.clientX; }); $('menu').addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) pick(e.clientX < x0 ? 1 : -1); x0 = null; }); $('menu').style.touchAction = 'pan-y'; } $('demo').onclick = () => { if (buf) begin(true); }; $('ps').onclick = pause; $('res').onclick = resume;
+{ let x0 = null; $('menu').addEventListener('pointerdown', e => { x0 = e.target.closest('.box,button,.ov') ? null : e.clientX; }); $('menu').addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) pick(e.clientX < x0 ? 1 : -1); x0 = null; }); $('menu').style.touchAction = 'pan-y'; } $('demo').onclick = () => { if (buf) begin(true); }; $('ps').onclick = pause; $('res').onclick = resume;
 $('rst').onclick = () => { const a = P.auto; P = null; begin(a); }; $('quit').onclick = menu;
 fetch('songs.json' + VER).then(q => q.json()).then(l => { SL = l; if (!SL.some(x => x.id === S.song)) S.song = SL[0].id; menu(); load(); }).catch(() => { $('go').textContent = L('載入失敗，請重新開啟', 'Load failed. Please reopen'); });
 /* 主遊戲的返回鍵:遊玩中 → 暫停;結算 / 校正 → 選單;選單 → 交給主遊戲關閉(回傳 false) */
 function back() {
+  if ($('snd').classList.contains('on')) { $('sndok').onclick(); return true; }
   if ($('play').classList.contains('on')) { if (P && !P.paused) pause(); else menu(); return true; }
   if ($('menu').classList.contains('on')) return false;
   calStop(); menu(); return true;
 }
-window.__rh = { get P() { return P; }, get C() { return C; }, get buf() { return buf; }, T: ms => T(ms), S, result, back, stopAll() { if (P) { stop(); P = null; } calStop(); if (ac) ac.close(); }, sounds: () => { audio(); return sounds(); } };   // 測試用
+window.__rh = { get P() { return P; }, get C() { return C; }, get buf() { return buf; }, T: ms => T(ms), S, result, back, stopAll() { preStop(); if (P) { stop(); P = null; } calStop(); if (ac) ac.close(); }, sounds: () => { audio(); return sounds(); } };   // 測試用
 }
