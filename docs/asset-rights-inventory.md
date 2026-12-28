@@ -123,6 +123,8 @@
 | `candleduo.bb59963f.webp` | Purenista 玩家「敕勒」投稿 #夢境茶會(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
 | `anlilith.e2a1d9f7.webp` | Purenista 玩家「Han」投稿 #夢境茶會(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
 | `miaoyan.7453d140.webp` | Purenista 玩家「草莓波波」投稿 #夢境茶會雙人(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存(2026-12-24 確認) |
+| `xieduo.2d3a77d6.webp` | Purenista 玩家「彌谷」的造型(素材 © ENSAPIA) | 依官方二創指南,非營利 | 待負責人確認作者同意 |
+| `yunqi.9aa21423.webp` | Purenista 玩家「yun」的造型(素材 © ENSAPIA) | 依官方二創指南,非營利 | 待負責人確認作者同意 |
 | `alice.1c365205.webp` | 待確認 | 待確認 | 未核實 |
 | `blackcat.9c1900bd.webp` | 待確認 | 待確認 | 未核實 |
 | `bluebox.48ee82ba.webp` | 待確認 | 待確認 | 未核實 |
@@ -189,6 +191,8 @@
 | `candleduo.5ac37768.webp` | Purenista 玩家「敕勒」投稿 #夢境茶會(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
 | `anlilith.61e2d97f.webp` | Purenista 玩家「Han」投稿 #夢境茶會(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存 |
 | `miaoyan.3a6a88b0.webp` | Purenista 玩家「草莓波波」投稿 #夢境茶會雙人(素材 © ENSAPIA) | 依官方二創指南,非營利 | 作者同意紀錄由負責人保存(2026-12-24 確認) |
+| `xieduo.cddb3ac5.webp` | Purenista 玩家「彌谷」的造型(素材 © ENSAPIA) | 依官方二創指南,非營利 | 待負責人確認作者同意 |
+| `yunqi.66f87421.webp` | Purenista 玩家「yun」的造型(素材 © ENSAPIA) | 依官方二創指南,非營利 | 待負責人確認作者同意 |
 | `alice.551e2193.webp` | 待確認 | 待確認 | 未核實 |
 | `blackcat.60fa31be.webp` | 待確認 | 待確認 | 未核實 |
 | `bluebox.b524bbd7.webp` | 待確認 | 待確認 | 未核實 |

@@ -15,6 +15,9 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'xieduo-yunqi-20261228', start: '2026-12-28', end: '2027-01-15', icon: '🐅', title: '新角色:謝拂衣＆謝長安、雲棲', en: "New characters: Xie Fuyi & Xie Chang'an, Yunqi",
+      body: ['兩張新的 SR 卡加入普通池。立繪作者:彌谷、yun。', ['謝拂衣＆謝長安', '浮生酒店的姊弟檔:驅散增益、看穿弱點、提升全隊攻擊,奧義召喚白虎。流派:雙人合擊、偷取逆轉、加速連動'], ['雲棲', '獨角獸少年:淨化、治療、讓敵人混亂或沉默,開場替隊友抽命運牌。流派:溢補、控場處刑、賭運茶牌、日夜切換(光)']],
+      enBody: ['Two new SR cards join the regular pool. The artists are credited on the cards.', ["Xie Fuyi & Xie Chang'an", 'The siblings of Fusheng Inn: remove buffs, expose weak spots, raise team ATK and summon a White Tiger. Playstyles: Duo Strike, Turnabout, Tempo Rush'], ['Yunqi', 'A unicorn boy who cleanses, heals, Confuses and Silences, and draws fate cards for the team at the start. Playstyles: Overheal, Lockdown, Tea Card Gamble, Day & Night (light)']], act: { t: '去召喚', en: 'Go to Summon', go: 'summon' } },
     { id: 'luckpop-20261224', start: '2026-12-24', end: '2027-01-10', icon: '🃏', title: '賭運茶牌:每回合自動翻牌', en: 'Tea cards now flip by themselves',
       body: ['隊伍有「賭運茶牌」流派時,每回合開始會自動跳出茶牌,選「收手」或「再賭一次」就好,不會再忘記。', ['不想每回合跳出來', '視窗最下面可以關掉,之後點左上角的牌一樣能賭'], ['自動戰鬥', '每回合會閃一下翻到的牌,不用按']],
       enBody: ['With the Tea Card Gamble playstyle, a card now pops up at the start of every turn. Just press Hold or Gamble.', ['Too often?', 'Turn it off at the bottom of the card. You can still tap the card at the top left'], ['Auto battle', 'The card you drew flashes each round, nothing to press']], act: { t: '去編隊', en: 'Go to Team', go: 'team' } },

@@ -23,20 +23,20 @@
     dot: ['bookstore', 'blackcat', 'hanatati', 'heartgoth', 'rosegoth', 'imp', 'selina', 'roka', 'lovesick', 'tatiduo', 'clockgoth', 'xingyu', 'qi', 'candleduo', 'tang', 'miaoyan'],
     burst: ['magician', 'nightwing', 'crimson', 'llwings', 'tynan', 'blackdog', 'umi', 'corwin', 'xiang', 'qqxmas', 'dreameater', 'tatiduo', 'tang'],
     shield: ['candy', 'moon', 'witch', 'bluerose', 'steam', 'xinai', 'yuzaip', 'wuling', 'waterduo', 'sinkmoon', 'candleduo', 'anlilith', 'miaoyan', 'blackcat', 'butterfly', 'tilsina', 'mowei', 'mermaid', 'violetring'],
-    ctrl: ['dreameater', 'clockgoth', 'bookstore', 'alice', 'tita', 'yanran', 'oneira', 'selina', 'blackdog', 'corwin', 'mowei', 'lovesick', 'tatiduo', 'tang', 'bouquet', 'imp', 'nightalice', 'qi', 'wuling'],
-    heal: ['candy', 'moon', 'mushroom', 'witch', 'bluerose', 'mermaid', 'butterfly', 'glassbox', 'lumi', 'lunap', 'yuzaip', 'dessert']
+    ctrl: ['dreameater', 'clockgoth', 'bookstore', 'alice', 'tita', 'yanran', 'oneira', 'selina', 'blackdog', 'corwin', 'mowei', 'lovesick', 'tatiduo', 'tang', 'bouquet', 'imp', 'nightalice', 'qi', 'wuling', 'yunqi'],
+    heal: ['candy', 'moon', 'mushroom', 'witch', 'bluerose', 'mermaid', 'butterfly', 'glassbox', 'lumi', 'lunap', 'yuzaip', 'dessert', 'yunqi']
   };
   /* 日夜切換 dusk:全隊 4 位都是光系或暗系,而且兩邊都要有 */
   const SIDE = {
-    day: ['candy', 'moon', 'mushroom', 'witch', 'bluerose', 'butterfly', 'petalboy', 'lumi', 'xiang', 'idolduo', 'stardeer', 'qqxmas'],
+    day: ['candy', 'moon', 'mushroom', 'witch', 'bluerose', 'butterfly', 'petalboy', 'lumi', 'xiang', 'idolduo', 'stardeer', 'qqxmas', 'yunqi'],
     night: ['dreameater', 'clockgoth', 'bookstore', 'blackcat', 'tita', 'hanatati', 'nightwing', 'heartgoth', 'imp', 'crimson', 'llwings', 'selina', 'tynan', 'tilsina', 'roka', 'blackdog', 'nightalice', 'corwin', 'sinkmoon', 'lovesick', 'tatiduo', 'tang']
   };
   /* 賭運茶牌 luck:玩牌、碰運氣的角色(技能裡本來就有機率或隨機) */
-  MEMBERS.luck = ['magician', 'alice', 'tatiduo', 'tita', 'blackdog', 'imp', 'dreameater', 'steam', 'bluebox', 'violetring', 'bouquet', 'oneira', 'xingyu', 'mermaid', 'selina'];
+  MEMBERS.luck = ['magician', 'alice', 'tatiduo', 'tita', 'blackdog', 'imp', 'dreameater', 'steam', 'bluebox', 'violetring', 'bouquet', 'oneira', 'xingyu', 'mermaid', 'selina', 'yunqi'];
   /* 加速連動 haste:會加速、縮短冷卻、加怒氣的角色;雙人合擊 duo:一張卡兩個人;偷取逆轉 steal:會驅散增益或降低敵人攻擊的角色 */
-  MEMBERS.haste = ['candy', 'mermaid', 'yanran', 'petalboy', 'yuzaip', 'nihuai', 'waterduo', 'sugarduo', 'violetring', 'idolduo', 'stardeer', 'clockgoth', 'witch', 'steam', 'bluerose', 'bluebox', 'qqxmas', 'qiqi'];
-  MEMBERS.duo = ['tatiduo', 'dessert', 'wuling', 'anlilith', 'miaoyan', 'waterduo', 'sinkmoon', 'candleduo', 'sugarduo', 'bluerose', 'yanran', 'hanatati', 'idolduo', 'stardeer'];
-  MEMBERS.steal = ['heartgoth', 'rosegoth', 'imp', 'crimson', 'magician', 'qi', 'mowei', 'wuling', 'sinkmoon', 'anlilith', 'idolduo'];
+  MEMBERS.haste = ['candy', 'mermaid', 'yanran', 'petalboy', 'yuzaip', 'nihuai', 'waterduo', 'sugarduo', 'violetring', 'idolduo', 'stardeer', 'clockgoth', 'witch', 'steam', 'bluerose', 'bluebox', 'qqxmas', 'qiqi', 'xieduo'];
+  MEMBERS.duo = ['tatiduo', 'dessert', 'wuling', 'anlilith', 'miaoyan', 'waterduo', 'sinkmoon', 'candleduo', 'sugarduo', 'bluerose', 'yanran', 'hanatati', 'idolduo', 'stardeer', 'xieduo'];
+  MEMBERS.steal = ['heartgoth', 'rosegoth', 'imp', 'crimson', 'magician', 'qi', 'mowei', 'wuling', 'sinkmoon', 'anlilith', 'idolduo', 'xieduo'];
   MEMBERS.dusk = SIDE.day.concat(SIDE.night);
   const sideOf = id => SIDE.day.includes(id) ? 'day' : SIDE.night.includes(id) ? 'night' : null, duskOn = ids => ids.length >= 4 && ids.every(sideOf) && ids.some(i => sideOf(i) === 'day') && ids.some(i => sideOf(i) === 'night');
   const needOf = k => k === 'dusk' ? 4 : NEED;
@@ -56,7 +56,7 @@
     tap: { shield: { per: 1.4, max: 0.55, back: 2, cut: 0.1 }, ctrl: { cut: 0.25, dmg: 0.4, kill: 0.15, boss: 0.06 }, heal: { over: 4, real: 2, shield: 0.3 } },
     set: { shieldGive: 0.2, shieldDmg: 0.3, petPow: 0.4, petHelp: 0.25, puppet: 0.5, petDrag: 0.2, chasePow: 0.3, echo: 0.25 }
   };
-  const PETS = ['bookstore', 'blackcat', 'mushroom', 'tilsina', 'umi', 'bluebox', 'tang'];   // 會召喚的角色(轉珠類布偶劇場 2 件用)
+  const PETS = ['bookstore', 'blackcat', 'mushroom', 'tilsina', 'umi', 'bluebox', 'tang', 'xieduo'];   // 會召喚的角色(轉珠類布偶劇場 2 件用)
   const off = () => !!D.STYLE_OFF, idOf = u => u.id || (u.spec && u.spec.id), sb = u => (u && u.setBonuses) || {};
   const count = (ids, k) => ids.filter(id => MEMBERS[k].includes(id)).length;
   const active = ids => { const o = {}; if (!off()) for (const k in MEMBERS) { const n = count(ids, k); o[k] = k === 'dusk' ? (duskOn(ids) ? 1 : 0) : n >= 4 ? FOUR : n >= NEED ? 1 : 0; } return o; };   // 0 = 沒啟動、1 = 3 位、FOUR = 4 位(只有溢補會用到這個倍率)

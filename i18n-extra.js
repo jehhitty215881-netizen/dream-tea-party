@@ -11,6 +11,41 @@
 星塵回聲|Stardust Echo
 茶會布偶|Tea Party Puppet
 流派|Playstyle
+謝拂衣＆謝長安|Xie Fuyi & Xie Chang'an
+浮生酒店・掌櫃與帳房|Fusheng Inn · Keeper and Bookkeeper
+霜・虎|Frost · Tiger
+增益/削弱/白虎|Buff / Weaken / White Tiger
+抗壓應對|Cool Under Pressure
+長安什麼場面都見過:戰鬥開始時,全隊獲得 50% 異常抗性(4 回合)和 35% 攻擊的護盾(3 回合)。|Chang'an has seen it all: at battle start, the team gains 50% status resistance (4 turns) and a shield worth 35% ATK (3 turns).
+茶酒微醺|Tea and Wine
+對單體造成 92% 傷害,20% 機率讓目標微醺(混亂 1 回合)。|Deals 92% damage to one enemy, with a 20% chance to leave it tipsy (Confused for 1 turn).
+微醺|Tipsy
+掌櫃話術・冷面洞察|Smooth Talk, Cold Eye
+拂衣談笑間讓對手放下敵意,長安看穿偽裝:驅散目標的增益,並看出弱點(受到傷害 +12%,3 回合);全體敵人攻擊 -12%,全隊攻擊 +16%(3 回合)。|Fuyi talks foes out of a fight while Chang'an sees through every disguise: removes the target's buffs and exposes its weak spot (+12% damage taken, 3 turns). All enemies have ATK -12% and the team gains ATK +16% (3 turns).
+看穿弱點|Seen Through
+放下敵意|Disarmed
+掌櫃話術|Smooth Talk
+白虎契・浮生夜宴|White Tiger Pact: Night Banquet
+浮生夜宴|Night Banquet
+白虎|White Tiger
+解開白虎契:白虎現身 5 回合,持續攻擊敵人;對全體敵人造成 160% 傷害。帳房暗線同時發動:全隊怒氣 +12、獲得 90% 攻擊的護盾(3 回合)、攻擊 +24%(5 回合)。|The pact is released: the White Tiger appears for 5 turns and keeps attacking. Deals 160% damage to all enemies. The bookkeeper pulls his strings too: the team gains 12 energy, a shield worth 90% ATK (3 turns) and ATK +24% (5 turns).
+浮生酒店|Fusheng Inn
+雲棲|Yunqi
+浮雲名冊・獨角獸少年|Book of Clouds · Unicorn Boy
+光・雲|Light · Cloud
+治療/淨化/命運牌|Heal / Cleanse / Fate Cards
+浮雲名冊|Book of Clouds
+戰鬥開始時翻開名冊,替每位隊友各抽三張命運牌,每張有 60% 機率生效:「風」加速 12%、「月」持續回血(每回合 40% 攻擊)、「星」攻擊 +12%(都是 3 回合)。|At battle start he opens the book and draws three fate cards for each ally, each with a 60% chance to work: Wind (speed +12%), Moon (heals 40% ATK every turn) and Star (ATK +12%), all for 3 turns.
+命運牌・風|Fate Card: Wind
+命運牌・月|Fate Card: Moon
+命運牌・星|Fate Card: Star
+飛牌|Flying Card
+獨角獸淨化|Unicorn's Blessing
+獨角獸低頭一碰,雜念都散了:淨化全體友方的負面狀態,全隊回復 125% 攻擊;夢境幻象讓隨機一名敵人有 40% 機率混亂(1 回合)。|One touch from the unicorn clears every worry: cleanses all allies and heals the team for 125% ATK. Its dream vision has a 40% chance to Confuse a random enemy (1 turn).
+夢境幻象|Dream Vision
+浮雲入夢|Into the Clouds
+雲海漫進戰場,領域展開 5 回合:每 1 回合全隊回復 45% 攻擊,並有 30% 機率讓隨機一名敵人陷入幻象(混亂 1 回合)。卡牌操控:全體敵人 45% 機率沉默(1 回合)、減速 20%(3 回合);全隊攻擊 +22%(5 回合)。|A sea of clouds rolls in for 5 turns: every turn the team heals 45% ATK, with a 30% chance to Confuse a random enemy (1 turn). Card Control: all enemies have a 45% chance to be Silenced (1 turn) and are slowed by 20% (3 turns). The team gains ATK +22% (5 turns).
+卡牌操控|Card Control
 淼淼＆焱焱|Miao Miao & Yan Yan
 人魚與赤翼・水火相生|Mermaid & Crimson Wings · Water and Fire
 水・火|Water · Fire
