@@ -22,7 +22,7 @@ BOT = """()=>new Promise(res=>{const cv=document.getElementById('cv'),me=__rh.P,
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); c = b.new_context(viewport={'width': 360, 'height': 645}, locale='zh-TW', timezone_id='Asia/Taipei', has_touch=True, is_mobile=True); pg = c.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('requestfailed', lambda r: errs.append('failed ' + r.url) if '/rhythm/' in r.url else None); pg.on('response', lambda r: errs.append(f'{r.status} {r.url}') if r.status >= 400 else None)
-    pg.goto(URL); pg.wait_for_timeout(1300); pg.evaluate("DC.UI.stack.slice().forEach(o=>DC.UI.close(o))"); shot = lambda n: SHOT and pg.screenshot(path=f'{SHOT}/{n}.png')
+    pg.goto(URL); pg.wait_for_timeout(1300); pg.evaluate("DC.Game.s.nb=0;DC.Game.s.mode='puzzle';DC.First.sync()"); pg.evaluate("DC.UI.stack.slice().forEach(o=>DC.UI.close(o))"); shot = lambda n: SHOT and pg.screenshot(path=f'{SHOT}/{n}.png')
     pg.wait_for_timeout(300); shot('home'); pg.mouse.click(150, 610); pg.evaluate("DC.UI.go('home');DC.BGM.play()"); pg.wait_for_timeout(500); playing = "DC.BGM.all().filter(a=>!a.paused).length"; ok(pg.evaluate(playing) == 1, 'game music is playing first')
     pg.evaluate("DC.UI.ACT.fight({})"); pg.wait_for_timeout(300); shot('fight'); pg.click('.fp-rh'); pg.wait_for_selector('.rh-frame'); f = pg.frame_locator('.rh-frame'); fr = lambda: next(x for x in pg.frames if '/rhythm/' in x.url)
     f.locator('#go:not([disabled])').wait_for(timeout=30000); pg.wait_for_timeout(700); ok(pg.evaluate(playing) == 0 and pg.locator('.fight-picker').count() == 0, 'opens from the battle menu and stops the game music'); shot('menu')

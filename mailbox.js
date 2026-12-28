@@ -15,6 +15,9 @@
     // 'sha256(大寫短碼) 的 hex': { id: 'tp2027', exp: 20270131, rw: 'g300' }
   };
   const NEWS = [
+    { id: 'firstbattle-20261228', start: '2026-12-28', end: '2027-01-15', icon: '🔰', title: '輸了會告訴你怎麼打得過', en: 'Lost a battle? Now it tells you what to do',
+      body: [['打輸的時候', '結算會寫出差在哪:等級差幾級、隊伍沒有人補血、裝備還沒穿,旁邊按一下就能處理'], ['戰鬥提示', '停 5 秒沒動,可以消的珠子會發亮。設定頁可以打開「戰鬥提示」'], ['新玩家', '第一場改成手把手帶,其他玩法和流派會一步一步開放。介紹朋友來玩更簡單了'], '已經在玩的人,進度和開放的內容都不變。'],
+      enBody: [['After a defeat', 'The result says what is missing (levels, a healer, gear) and one tap fixes it'], ['Battle hints', 'Orbs you can clear glow after 5 idle seconds. Turn on Battle hints in Settings'], ['New players', 'The first battle is guided step by step, and other modes and playstyles open along the way'], 'Nothing changes for progress you already have.'], act: { t: '去出戰', en: 'Battle', go: 'home' } },
     { id: 'xieduo-yunqi-20261228', start: '2026-12-28', end: '2027-01-15', icon: '🐅', title: '新角色:謝拂衣＆謝長安、雲棲', en: "New characters: Xie Fuyi & Xie Chang'an, Yunqi",
       body: ['兩張新的 SR 卡加入普通池。立繪作者:彌谷、yun。', ['謝拂衣＆謝長安', '浮生酒店的姊弟檔:驅散增益、看穿弱點、提升全隊攻擊,奧義召喚白虎。流派:雙人合擊、偷取逆轉、加速連動'], ['雲棲', '獨角獸少年:淨化、治療、讓敵人混亂或沉默,開場替隊友抽命運牌。流派:溢補、控場處刑、賭運茶牌、日夜切換(光)']],
       enBody: ['Two new SR cards join the regular pool. The artists are credited on the cards.', ["Xie Fuyi & Xie Chang'an", 'The siblings of Fusheng Inn: remove buffs, expose weak spots, raise team ATK and summon a White Tiger. Playstyles: Duo Strike, Turnabout, Tempo Rush'], ['Yunqi', 'A unicorn boy who cleanses, heals, Confuses and Silences, and draws fate cards for the team at the start. Playstyles: Overheal, Lockdown, Tea Card Gamble, Day & Night (light)']], act: { t: '去召喚', en: 'Go to Summon', go: 'summon' } },

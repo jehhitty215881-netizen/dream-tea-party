@@ -135,8 +135,8 @@
         </div>
         ${D.Teams && D.Teams.barHTML ? D.Teams.barHTML(true) : ''}
         <div class="fp-section">✦ 選擇玩法</div>
-        <div class="fp-modes">${modes.map(m => `<button class="fp-mode${pickedMode === m ? ' on' : ''}" data-act="fightpick-mode" data-m="${m}"><b>${labels[m][0]}</b><small>${labels[m][1]}</small></button>`).join('')}</div>
-        <div class="fp-two">${D.Rhythm ? `<button class="fp-mode fp-rh" data-act="rhythm"><b>♪ ${D.L('節奏舞台', 'Rhythm Stage')}</b></button>` : ''}${D.WB && D.WB.title ? `<button class="fp-mode fp-rh" data-act="weekly"><b>${D.WB.title()}</b></button>` : ''}</div>
+        <div class="fp-modes">${modes.map(m => { const lk = D.First && D.First.locked(m); return `<button class="fp-mode${pickedMode === m ? ' on' : ''}${lk ? ' lock' : ''}" data-act="fightpick-mode" data-m="${m}"><b>${lk ? labels[m][0].replace(/^\S+/, '🔒') : labels[m][0]}</b><small>${lk ? D.L(`通過第 ${D.First.MODES_AT} 關開放`, `Opens after stage ${D.First.MODES_AT}`) : labels[m][1]}</small></button>`; }).join('')}</div>
+        <div class="fp-two">${D.Rhythm && !(D.First && D.First.locked('auto')) ? `<button class="fp-mode fp-rh" data-act="rhythm"><b>♪ ${D.L('節奏舞台', 'Rhythm Stage')}</b></button>` : ''}${D.WB && D.WB.title && !(D.First && D.First.hide()) ? `<button class="fp-mode fp-rh" data-act="weekly"><b>${D.WB.title()}</b></button>` : ''}</div>
         <div class="fp-actions">
           <button class="btn" data-act="fightpick-cancel">返回</button>
           <button class="btn primary" data-act="fightpick-confirm">確認出戰</button>
@@ -145,9 +145,11 @@
     }
     function redraw() { if (picker && picker.isConnected) picker.innerHTML = pickerHTML(); }
     function openPicker() {
+      if (D.First && D.First.fight()) return;   // 新手第一場:直接帶進點消第 1 關
       const g = D.Game;
       pickedStage = g.prog().sel;
       pickedMode = modes.includes(g.s.mode) ? g.s.mode : 'puzzle';
+      if (D.First && D.First.locked(pickedMode)) { pickedMode = 'tap'; pickedStage = g.prog('tap').sel; }
       picker = UI.overlay(pickerHTML(), 'center', () => { picker = null; });
     }
 
@@ -162,6 +164,7 @@
     };
     UI.ACT['fightpick-map'] = function () { UI.stageMap(pickedMode, pickedStage, n => { pickedStage = n; redraw(); }); };
     UI.ACT['fightpick-mode'] = function (d) {
+      if (D.First && D.First.locked(d.m)) return UI.toast(D.L(`先過第 ${D.First.MODES_AT} 關就會開放`, `Clear stage ${D.First.MODES_AT} to open this mode`));
       if (modes.includes(d.m) && d.m !== pickedMode) {
         pickedMode = d.m;
         // 切換玩法時載入該玩法自己的選擇關卡，不沿用其他玩法的關卡。

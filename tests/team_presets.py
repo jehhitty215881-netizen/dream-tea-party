@@ -7,7 +7,7 @@ def ok(c, m):
     global fails
     print('PASS' if c else 'FAIL', m); fails += (not c)
 with sync_playwright() as p:
-    b = p.chromium.launch(); g = b.new_context(viewport={'width': 360, 'height': 645}, locale='zh-TW').new_page(); errs = []; g.on('pageerror', lambda e: errs.append(str(e))); g.goto(URL); g.wait_for_timeout(1500)
+    b = p.chromium.launch(); g = b.new_context(viewport={'width': 360, 'height': 645}, locale='zh-TW').new_page(); errs = []; g.on('pageerror', lambda e: errs.append(str(e))); g.goto(URL); g.wait_for_timeout(1500); g.evaluate("DC.Game.s.nb=0;DC.Game.s.mode='puzzle';DC.First.sync()")
     team = lambda: g.evaluate("DC.Game.s.team.join()"); shut = lambda: (g.evaluate("DC.UI.stack.slice().forEach(o=>DC.UI.close(o))"), g.wait_for_timeout(250)); A, B = 'bluebox,selina,steam,umi', 'tatiduo,anlilith,candleduo,sinkmoon'
     setT = lambda t: g.evaluate("t=>{DC.Game.s.team=t.split(',');DC.Game.save();DC.UI.go('team')}", t)
     g.evaluate("()=>{const s=DC.Game.s;for(const c of DC.CHARS)s.owned[c.id]=s.owned[c.id]||{lv:1,star:0,sk:1,bt:0}}"); shut(); setT(A); g.wait_for_timeout(200)
