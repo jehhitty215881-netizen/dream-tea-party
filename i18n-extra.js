@@ -11,6 +11,25 @@
 星塵回聲|Stardust Echo
 茶會布偶|Tea Party Puppet
 流派|Playstyle
+開場應援・合唱|Opening Cheer: Chorus
+戰鬥開始時,全隊怒氣 +12,並獲得 40% 攻擊的護盾(3 回合)。「合唱」:同一回合出手的隊友元素越多種,追加的合唱越重。|At battle start, the team gains 12 energy and a shield worth 40% ATK (3 turns). Chorus: the more elements that act in one turn, the harder the extra chorus hits.
+前方女孩舉手散播光效:全隊行動加速 12%(3 回合)、怒氣 +8;後方女孩用光芒吸引敵人:全體敵人命中降低(3 回合),隨機一名敵人有 35% 機率目眩(動彈不得 1 回合)。|The front girl raises her hand in a spray of light: team speed +12% (3 turns) and +8 energy. The back girl draws the enemies in with her glow: all enemies lose accuracy (3 turns), and one random enemy has a 35% chance to be dazzled (cannot act for 1 turn).
+開啟偶像舞台 5 回合(開大招時會放她們的歌):「合唱」威力加倍,每 1 回合全隊怒氣 +7,全體敵人命中降低。「安可」:其他隊友立刻再行動一次。全隊行動加速 15%(5 回合),回復 70% 攻擊的生命,獲得 80% 攻擊的護盾(3 回合);全體敵人有 50% 機率被光芒吸引(動彈不得 1 回合)。|Opens the idol stage for 5 turns (their song plays): Chorus is doubled, the team gains 7 energy every turn and all enemies lose accuracy. Encore: every other teammate acts again at once. Team speed +15% (5 turns), heals 70% ATK and grants a shield worth 80% ATK (3 turns). All enemies have a 50% chance to be dazzled (cannot act for 1 turn).
+星之約定|Promise of Stars
+戰鬥開始時,隊伍最前面兩位元素不同的隊友「結伴」3 回合:出手後,再用搭檔的元素補一擊(45%),自己就能觸發元素反應。|At battle start, the first two teammates with different elements pair up for 3 turns: after each hit they strike again with their partner's element (45%), setting off element reactions on their own.
+結伴延續 3 回合;展開「星鹿領域」5 回合:全隊技能冷卻加快 20%,每回合回復 35% 攻擊。|The pair lasts 3 more turns. Opens the Starfawn Field for 5 turns: team skill cooldowns run 20% faster and everyone heals 35% ATK every turn.
+結伴延續 5 回合;花散播星光、琳醬延長祝福,展開強化版「星鹿之約」6 回合:全隊技能冷卻加快 30%,每回合回復 45% 攻擊;全隊行動加速 20%(4 回合)。|The pair lasts 5 more turns. Hua scatters starlight and Lin holds the blessing: a stronger Starfawn Promise for 6 turns, with team skill cooldowns 30% faster and 45% ATK healing every turn. Team speed +20% (4 turns).
+聖誕倒數|Christmas Countdown
+戰鬥開始時倒數 4 回合,數到 0 時,隊友的怒氣全滿(她自己不算)。|Counts down 4 turns from the start of battle. At zero, every teammate's energy is full (her own is not).
+金色星光灑落:全體敵人受到 420% 光屬傷害,並開始「聖誕倒數」3 回合:數到 0 時,隊友的怒氣全滿。|Golden starlight falls: all enemies take 420% light damage, and a 3-turn Christmas Countdown begins. At zero, every teammate's energy is full.
+星月同調|Moonlight Attunement
+戰鬥開始時,全隊獲得 50% 攻擊的護盾(3 回合)。她在場時,每回合輪到一位隊友的元素當「月光」(照編隊順序),全隊攻擊都算那個元素,元素反應效果 +30%,輪到的那位攻擊 +50%;我方每行動一次,就對全體敵人追加一次該角色 20% 攻擊的「星月追擊」,並把月光留在敵人身上。|At battle start, the team gains a shield worth 50% ATK (3 turns). While she is present, each turn one teammate's element becomes the moonlight (in team order): every attack counts as that element, reactions are 30% stronger, and that teammate gains 50% ATK. Every ally action also hits all enemies for 20% of that ally's ATK (Star-Moon Chase) and leaves moonlight on them.
+展開星月領域 5 回合:「星月追擊」威力 ×1.6;全隊怒氣 +6;對全體敵人造成 80% 傷害。|Opens the Star-Moon Field for 5 turns: Star-Moon Chase power ×1.6. The team gains 6 energy and all enemies take 80% damage.
+月光共鳴 5 回合:全隊元素反應效果再 +60%,「星月追擊」威力 ×1.8;全體敵人受到 340% 傷害(算當下的月光元素)。|Moonlight resonance for 5 turns: team reactions another +60% and Star-Moon Chase power ×1.8. All enemies take 340% damage of the current moonlight element.
+合唱追擊/舞台控場|Chorus strikes / Stage control
+結伴共用元素/星鹿領域|Shared elements / Starfawn field
+光屬爆發/聖誕倒數|Light burst / Christmas countdown
+月光換元素/全體追擊|Moonlight elements / Team-wide chase
 謝拂衣＆謝長安|Xie Fuyi & Xie Chang'an
 浮生酒店・掌櫃與帳房|Fusheng Inn · Keeper and Bookkeeper
 霜・虎|Frost · Tiger
