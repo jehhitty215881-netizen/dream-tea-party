@@ -30,6 +30,27 @@
 結伴共用元素/星鹿領域|Shared elements / Starfawn field
 光屬爆發/聖誕倒數|Light burst / Christmas countdown
 月光換元素/全體追擊|Moonlight elements / Team-wide chase
+免死・月光庇佑|Undying Moon
+戰鬥開始時,每位隊友都有一次「免死」:受到致命傷不會倒下,回到 30% 生命。|At battle start, every ally can survive one fatal blow: instead of falling, they return to 30% HP.
+全隊的「免死」重新準備好。展開月下淨土 5 回合:每回合全隊回復 100% 攻擊,且受到的治療 +50%;全隊獲得 80% 攻擊的護盾。|Undying Moon is ready again for the whole team. Opens the Moonlit Sanctuary for 5 turns: heals the team for 100% ATK every turn and healing received is +50%. The team gains a shield worth 80% ATK.
+改寫命運|Rewritten Fate
+戰鬥開始時,每位隊友都有一次「改寫」:敵人打過來的下一擊不會受傷,打多少就回復多少生命。|At battle start, every ally can rewrite one hit: the next enemy attack deals no damage and heals them for the same amount.
+改寫生命最多的敵人的命運:造成 180% 傷害,沉默 2 回合、行動延遲(減速 40%,2 回合)。|Rewrites the fate of the enemy with the most HP: deals 180% damage, silences it for 2 turns and slows it by 40% for 2 turns.
+全隊的「改寫」重新準備好。展開故事書領域 5 回合:敵方技能冷卻速度 -40%,每 1 回合飛出撲克牌,對全體敵人造成 55% 傷害,並讓隨機一名敵人沉默 1 回合;全體敵人行動延遲(減速 40%)3 回合。|Rewrite is ready again for the whole team. Opens the Storybook Realm for 5 turns: enemy skill cooldowns run 40% slower, and every turn flying cards deal 55% damage to all enemies and silence a random one for 1 turn. All enemies are slowed by 40% for 3 turns.
+重現・雙生光環|Encore Bloom: Twin Halo
+隊友放的大招會再放一次(30% 效果)。戰鬥開始時,全隊獲得 60% 攻擊的護盾(4 回合),並持續回血 3 回合(每回合 60% 攻擊)。|Every teammate's ultimate goes off a second time at 30% power. At battle start, the team gains a shield worth 60% ATK (4 turns) and heals 60% ATK every turn for 3 turns.
+前方女孩淨化全隊並回復 120% 攻擊,後方角色替全隊加 12 點怒氣,讓下一個大招更快到。|The girl in front cleanses the team and heals 120% ATK; the one behind gives everyone 12 energy, so the next ultimate comes sooner.
+兩人共同展開聖域 5 回合:「重現」的效果 ×1.5,每 1 回合全隊回復 55% 攻擊並淨化負面狀態,友方受到的治療 +40%;全隊獲得 100% 攻擊的護盾(3 回合)。|The two open a sanctuary for 5 turns: Encore Bloom is ×1.5, and every turn the team heals 55% ATK and is cleansed. Healing received is +40%, and the team gains a shield worth 100% ATK (3 turns).
+「審判」:把全體敵人身上的控制(沉睡、定身、混亂、沉默、減速)剩下的回合全部換成傷害,80% + 每回合 60%,最多算 8 回合,之後控制留 1 回合。接著展開仙境茶會 5 回合:敵方技能冷卻速度 -40%,每 1 回合對全體敵人造成 70% 傷害,並有 50% 機率讓隨機一名敵人混亂 1 回合。|Verdict: turns every remaining turn of control on all enemies (Sleep, Stun, Confuse, Silence, Slow) into damage: 80% plus 60% per turn, up to 8 turns; 1 turn of control stays. Then opens the Wonderland Tea Party for 5 turns: enemy skill cooldowns run 40% slower, and every turn all enemies take 70% damage with a 50% chance to Confuse a random one for 1 turn.
+收夢|Dream Harvest
+打倒的敵人會變成「夢影」幫忙攻擊(每回合 50% 攻擊),最多 3 隻;戰鬥開始時就有 1 隻。開場讓隨機一名敵人「入夢」(沉睡 1 回合)。|Defeated enemies become dream shades that fight for you (50% ATK every turn), up to 3. One is there from the start. At battle start, a random enemy falls asleep for 1 turn.
+前方深紫裙的女孩施放「夢魘」:目標沉睡 1 回合並受到的傷害 +12%(3 回合),再對其造成 160% 傷害(沉睡時 +30%);後方白裙的女孩為全隊回復 70% 攻擊。|The girl in dark violet casts a nightmare: the target sleeps for 1 turn, takes +12% damage for 3 turns and suffers 160% damage (+30% while asleep). The girl in white heals the team for 70% ATK.
+多 1 隻夢影,而且全部夢影立刻出手。把敵人拉進星空夢境 5 回合:敵方技能冷卻速度 -40%,每 1 回合對全體敵人造成 70% 傷害,並使隨機一名敵人沉睡 1 回合;立即使全體敵人沉睡(1 回合,70% 機率)。全隊獲得 80% 攻擊的護盾(3 回合)。|Adds 1 dream shade and all shades strike at once. Pulls the enemies into a starry dream for 5 turns: enemy skill cooldowns run 40% slower, and every turn all enemies take 70% damage and a random one sleeps for 1 turn. All enemies have a 70% chance to fall asleep for 1 turn. The team gains a shield worth 80% ATK (3 turns).
+免死/強力治療|Survive a fatal blow / Strong healing
+改寫攻擊/控場|Rewrites attacks / Control
+大招重現/治療|Repeats ultimates / Healing
+審判爆發/茶會控場|Verdict burst / Tea party control
+收夢/夢境控場|Dream harvest / Dream control
 謝拂衣＆謝長安|Xie Fuyi & Xie Chang'an
 浮生酒店・掌櫃與帳房|Fusheng Inn · Keeper and Bookkeeper
 霜・虎|Frost · Tiger
